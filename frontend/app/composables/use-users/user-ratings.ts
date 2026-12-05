@@ -26,7 +26,11 @@ function fetchRatings(): Promise<void> {
     if (request !== latestRequest) {
       return;
     }
-    userRatings.value = data?.ratings || [];
+    // A failed fetch keeps what's on screen rather than clearing every heart and rating
+    if (!data) {
+      return;
+    }
+    userRatings.value = data.ratings || [];
     ready.value = true;
   });
   return latestFetch;
@@ -39,9 +43,16 @@ export const useUserSelfRatings = function () {
     if (!auth.user.value) {
       return;
     }
-    firstLoad ??= fetchRatings().finally(() => {
-      firstLoad = null;
+    if (firstLoad) {
+      return;
+    }
+    // A reset can start a new first load before this one settles; only clear our own
+    const load: Promise<void> = fetchRatings().finally(() => {
+      if (firstLoad === load) {
+        firstLoad = null;
+      }
     });
+    firstLoad = load;
   }
 
   /** Fetch the ratings again and wait until the newest answer is in, e.g. after saving a change */

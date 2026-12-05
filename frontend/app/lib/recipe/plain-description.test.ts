@@ -14,8 +14,17 @@ describe("plainDescription", () => {
     ["~~Old~~ new and __improved__", "Old new and improved"],
     ["Use `baking soda`, not *powder*", "Use baking soda, not powder"],
     ["snake_case_name and 2*3*4 stay", "snake_case_name and 2*3*4 stay"],
+    ["snake__case__name and a~~b~~c stay", "snake__case__name and a~~b~~c stay"],
     ["Serves 4 * 2 people", "Serves 4 * 2 people"],
+    ["*one*, *two* and _three_", "one, two and three"],
+    ["(**bold**) and **a** **b**", "(bold) and a b"],
+    ["**Quick**\n_easy_ weeknight", "Quick easy weeknight"],
   ])("%j -> %j", (markdown, expected) => {
     expect(plainDescription(markdown)).toBe(expected);
+  });
+
+  // A regex lookbehind is a parse error on Safari before 16.4, which would break every chunk that imports this
+  test("uses no regex lookbehind", () => {
+    expect(plainDescription.toString()).not.toMatch(/\(\?<[!=]/);
   });
 });
