@@ -1,10 +1,5 @@
 <template>
-  <v-toolbar
-    class="fixed-bar mt-0"
-    style="z-index: 2; position: sticky; background: transparent; box-shadow: none;"
-    density="compact"
-    elevation="0"
-  >
+  <div class="rp-action-menu">
     <BaseDialog
       v-model="deleteDialog"
       bottom-sheet
@@ -19,98 +14,187 @@
       </v-card-text>
     </BaseDialog>
 
-    <v-spacer />
-    <div v-if="!open" class="custom-btn-group ma-1">
-      <RecipeFavoriteBadge v-if="loggedIn" color="secondary" button-style :recipe-id="recipe.id" show-always />
-      <RecipeTimelineBadge
-        v-if="loggedIn"
-        class="ml-1"
-        color="secondary"
-        button-style
-        :slug="recipe.slug"
-        :recipe-name="recipe.name"
-      />
-      <div v-if="loggedIn">
-        <v-tooltip v-if="canEdit" location="bottom" color="info">
-          <template #activator="{ props: tooltipProps }">
-            <v-btn
-              icon
-              variant="flat"
-              rounded="circle"
-              size="small"
-              color="secondary"
-              class="ml-1"
-              v-bind="tooltipProps"
-              @click="$emit('edit', true)"
-            >
-              <v-icon size="x-large">
-                {{ $globals.icons.edit }}
-              </v-icon>
-            </v-btn>
-          </template>
-          <span>{{ $t("general.edit") }}</span>
-        </v-tooltip>
-      </div>
-
-      <RecipeContextMenu
-        show-print
-        :menu-top="false"
-        :name="recipe.name"
-        :slug="recipe.slug"
-        :menu-icon="$globals.icons.dotsVertical"
-        fab
-        color="secondary"
-        :card-menu="false"
-        :recipe="recipe"
-        :recipe-id="recipe.id"
-        :recipe-scale="recipeScale"
-        :use-items="{
-          edit: false,
-          download: loggedIn,
-          downloadPdf: loggedIn,
-          duplicate: loggedIn,
-          mealplanner: loggedIn,
-          shoppingList: loggedIn,
-          print: true,
-          printPreferences: true,
-          share: loggedIn,
-          recipeActions: true,
-          delete: loggedIn,
-        }"
-        class="ml-1"
-        @print="$emit('print')"
-      />
-    </div>
-    <div v-if="open" class="custom-btn-group gapped ma-1">
+    <!-- Reading: one pill of actions, labelled -->
+    <div
+      v-if="!open"
+      class="rp-actions"
+      role="toolbar"
+      :aria-label="$t('recipe-page.recipe-actions')"
+    >
       <v-btn
-        v-for="(btn, index) in editorButtons"
-        :key="index"
-        :class="{ 'rounded-circle': $vuetify.display.xs }"
-        :size="$vuetify.display.xs ? 'small' : undefined"
-        :color="btn.color"
-        variant="elevated"
-        :icon="$vuetify.display.xs"
-        @click="emitHandler(btn.event)"
+        v-if="loggedIn"
+        class="rp-act"
+        :class="{ 'rp-act--on': isFavorite, 'rp-act--pop': popping }"
+        variant="text"
+        :stacked="compact"
+        :aria-pressed="isFavorite ? 'true' : 'false'"
+        @click="toggleFavorite"
       >
-        <v-icon :left="!$vuetify.display.xs">
-          {{ btn.icon }}
-        </v-icon>
-        {{ $vuetify.display.xs ? "" : btn.text }}
+        <span class="rp-act__heart">
+          <v-icon
+            :icon="isFavorite ? $globals.icons.heart : $globals.icons.heartOutline"
+            size="22"
+          />
+          <span
+            class="rp-act__burst"
+            aria-hidden="true"
+          >
+            <i
+              v-for="n in 6"
+              :key="n"
+              :style="{ '--a': `${n * 60}deg` }"
+            />
+          </span>
+        </span>
+        <span class="rp-act__label">{{ isFavorite ? $t("recipe-page.favorited") : $t("recipe-page.favorite") }}</span>
+      </v-btn>
+
+      <v-btn
+        v-if="loggedIn"
+        class="rp-act"
+        variant="text"
+        :stacked="compact"
+        @click="timelineDialog = true"
+      >
+        <v-icon
+          :icon="$globals.icons.timelineText"
+          size="22"
+        />
+        <span class="rp-act__label">{{ $t("recipe-page.timeline") }}</span>
+      </v-btn>
+
+      <v-btn
+        v-if="loggedIn && canEdit"
+        class="rp-act"
+        variant="text"
+        :stacked="compact"
+        @click="$emit('edit', true)"
+      >
+        <v-icon
+          :icon="$globals.icons.edit"
+          size="22"
+        />
+        <span class="rp-act__label">{{ $t("general.edit") }}</span>
+      </v-btn>
+
+      <v-menu
+        :eager="moreLoaded"
+        location="bottom end"
+        offset="8"
+        content-class="d-print-none"
+        @update:model-value="onMoreToggle"
+      >
+        <template #activator="{ props: menuProps }">
+          <v-btn
+            class="rp-act"
+            variant="text"
+            :stacked="compact"
+            :aria-label="$t('recipe-page.more-actions')"
+            v-bind="menuProps"
+          >
+            <v-icon
+              :icon="$globals.icons.dotsHorizontal"
+              size="22"
+            />
+            <span class="rp-act__label">{{ $t("recipe-page.more") }}</span>
+          </v-btn>
+        </template>
+        <RecipeContextMenuContent
+          v-if="moreLoaded"
+          :name="recipe.name"
+          :slug="recipe.slug"
+          :recipe="recipe"
+          :recipe-id="recipe.id"
+          :recipe-scale="recipeScale"
+          :use-items="{
+            edit: false,
+            download: loggedIn,
+            downloadPdf: loggedIn,
+            duplicate: loggedIn,
+            mealplanner: loggedIn,
+            shoppingList: loggedIn,
+            print: true,
+            printPreferences: true,
+            share: loggedIn,
+            recipeActions: true,
+            delete: loggedIn,
+          }"
+          @print="$emit('print')"
+        />
+      </v-menu>
+    </div>
+    <BaseDialog
+      v-if="!open && loggedIn"
+      v-model="timelineDialog"
+      :title="$t('recipe.timeline')"
+      :icon="$globals.icons.timelineText"
+      width="70%"
+    >
+      <RecipeTimeline
+        v-model="timelineDialog"
+        :query-filter="timelineFilter"
+      />
+    </BaseDialog>
+
+    <!-- Editing: a floating bar; save is the one rose action, delete sits apart -->
+    <div
+      v-if="open"
+      class="rp-editbar"
+      role="toolbar"
+      :aria-label="$t('recipe-page.editor-actions')"
+    >
+      <v-btn
+        class="rp-editbar__delete"
+        color="error"
+        variant="text"
+        :icon="compact"
+        :aria-label="compact ? $t('general.delete') : undefined"
+        @click="deleteDialog = true"
+      >
+        <v-icon
+          :icon="$globals.icons.delete"
+          :start="!compact"
+        />
+        <template v-if="!compact">
+          {{ $t("general.delete") }}
+        </template>
+      </v-btn>
+      <span
+        class="rp-editbar__sep"
+        aria-hidden="true"
+      />
+      <v-btn
+        variant="text"
+        :prepend-icon="$globals.icons.codeBraces"
+        @click="$emit('json')"
+      >
+        {{ $t("general.json") }}
+      </v-btn>
+      <v-btn
+        variant="text"
+        :prepend-icon="$globals.icons.close"
+        @click="emitClose"
+      >
+        {{ $t("general.close") }}
+      </v-btn>
+      <v-btn
+        class="rp-editbar__save"
+        color="primary"
+        variant="flat"
+        :prepend-icon="$globals.icons.save"
+        @click="$emit('save')"
+      >
+        {{ $t("general.save") }}
       </v-btn>
     </div>
-  </v-toolbar>
+  </div>
 </template>
 
 <script setup lang="ts">
-import RecipeContextMenu from "./RecipeContextMenu/RecipeContextMenu.vue";
-import RecipeFavoriteBadge from "./RecipeFavoriteBadge.vue";
-import RecipeTimelineBadge from "./RecipeTimelineBadge.vue";
+import RecipeTimeline from "./RecipeTimeline.vue";
 import type { RecipeOut } from "~/lib/api/types/recipe";
-
-const SAVE_EVENT = "save";
-const DELETE_EVENT = "delete";
-const CLOSE_EVENT = "close";
-const JSON_EVENT = "json";
+import { useUserApi } from "~/composables/api";
+import { useUserSelfRatings } from "~/composables/use-users";
 
 interface Props {
   recipe: RecipeOut;
@@ -122,7 +206,7 @@ interface Props {
   recipeId: string;
   canEdit?: boolean;
 }
-withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props>(), {
   recipeScale: 1,
   loggedIn: false,
   canEdit: false,
@@ -130,51 +214,54 @@ withDefaults(defineProps<Props>(), {
 
 const emit = defineEmits(["print", "input", "save", "delete", "close", "json", "edit"]);
 
+// The menu's items (and the dialogs they open) load the first time the menu opens, then stay
+const RecipeContextMenuContent = defineAsyncComponent(
+  () => import("./RecipeContextMenu/RecipeContextMenuContent.vue"),
+);
+
+const display = useDisplay();
+// Phones get icon-over-label buttons that share the width evenly
+const compact = computed(() => display.xs.value);
+
 const deleteDialog = ref(false);
+const timelineDialog = ref(false);
+const timelineFilter = computed(() => `recipe.slug="${props.slug}"`);
+const moreLoaded = ref(false);
 
-const i18n = useI18n();
-const { $globals } = useNuxtApp();
-
-const editorButtons = [
-  {
-    text: i18n.t("general.delete"),
-    icon: $globals.icons.delete,
-    event: DELETE_EVENT,
-    color: "error",
-  },
-  {
-    text: i18n.t("general.json"),
-    icon: $globals.icons.codeBraces,
-    event: JSON_EVENT,
-    color: "accent",
-  },
-  {
-    text: i18n.t("general.close"),
-    icon: $globals.icons.close,
-    event: CLOSE_EVENT,
-    color: "",
-  },
-  {
-    text: i18n.t("general.save"),
-    icon: $globals.icons.save,
-    event: SAVE_EVENT,
-    color: "success",
-  },
-];
-
-function emitHandler(event: string) {
-  switch (event) {
-    case CLOSE_EVENT:
-      emit("close");
-      emit("input", false);
-      break;
-    case DELETE_EVENT:
-      deleteDialog.value = true;
-      break;
-    default:
-      emit(event as any);
-      break;
+function onMoreToggle(isOpen: boolean) {
+  if (isOpen) {
+    moreLoaded.value = true;
   }
+}
+
+// ---- Favorite ----
+const auth = useSporkAuth();
+const { userRatings, refreshUserRatings } = useUserSelfRatings();
+const isFavorite = computed(() => !!userRatings.value.find(r => r.recipeId === props.recipeId)?.isFavorite);
+const popping = ref(false);
+
+async function toggleFavorite() {
+  const user = auth.user.value;
+  if (!user) {
+    return;
+  }
+
+  const api = useUserApi();
+  if (isFavorite.value) {
+    await api.users.removeFavorite(user.id, props.recipeId);
+  }
+  else {
+    popping.value = true;
+    setTimeout(() => (popping.value = false), 700);
+    await api.users.addFavorite(user.id, props.recipeId);
+  }
+  await refreshUserRatings();
+}
+
+// ---- Editor ----
+function emitClose() {
+  emit("close");
+  emit("input", false);
 }
 
 function emitDelete() {
@@ -184,37 +271,213 @@ function emitDelete() {
 </script>
 
 <style scoped>
-.custom-btn-group {
-  flex: 0, 1, auto;
+/* ---- Reading actions ---- */
+.rp-actions {
   display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+  padding: 4px;
+  border-radius: var(--sp-radius-pill);
+  background: var(--sp-surface);
+  border: 1px solid var(--sp-line);
+  box-shadow: var(--sp-shadow-sm);
 }
 
-.gapped {
-  gap: 0.25rem;
+.rp-act.v-btn {
+  height: 44px;
+  padding: 0 16px 0 13px;
+  color: var(--sp-ink);
+  font-weight: 800;
+  font-size: 0.9375rem;
+  letter-spacing: 0;
 }
 
-.vertical {
-  flex-direction: column !important;
+.rp-act.v-btn :deep(.v-btn__content) {
+  gap: 7px;
 }
 
-.sticky {
-  margin-left: auto;
-  position: fixed !important;
-  margin-top: 4.25rem;
+.rp-act.v-btn :deep(.v-btn__overlay) {
+  background: var(--sp-ink);
 }
 
-.fixed-bar {
-  position: sticky;
-  top: 4.5em;
-  z-index: 2;
-  background: transparent !important;
-  box-shadow: none !important;
-  min-height: 0 !important;
-  height: 48px;
-  padding: 0 8px;
+.rp-act--on.v-btn {
+  color: var(--sp-primary-ink);
 }
 
-.fixed-bar-mobile {
-  top: 1.5em !important;
+.rp-act--on .rp-act__heart .v-icon {
+  color: var(--sp-primary);
+}
+
+/* Phones: the buttons share the full width evenly, icon above label */
+@media (max-width: 599.98px) {
+  .rp-actions:has(.rp-act + .rp-act) {
+    display: flex;
+    width: 100%;
+  }
+
+  .rp-act.v-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 58px;
+    padding: 0 4px;
+    font-size: 0.8125rem;
+  }
+
+  .rp-actions:not(:has(.rp-act + .rp-act)) .rp-act.v-btn {
+    min-width: 88px;
+    padding: 0 18px;
+  }
+
+  .rp-act.v-btn :deep(.v-btn__content) {
+    gap: 2px;
+  }
+}
+
+.rp-act__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Favoriting pops the heart with a little burst */
+.rp-act__heart {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+}
+
+.rp-act--pop .rp-act__heart .v-icon {
+  animation: rp-heart-pop 520ms var(--sp-ease-pop);
+}
+
+.rp-act__burst {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  pointer-events: none;
+}
+
+.rp-act__burst i {
+  position: absolute;
+  left: -2.5px;
+  top: -2.5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--sp-primary);
+  opacity: 0;
+}
+
+.rp-act__burst i:nth-child(even) {
+  background: var(--sp-caramel);
+}
+
+.rp-act--pop .rp-act__burst i {
+  animation: rp-burst 620ms var(--sp-ease-out) both;
+}
+
+@keyframes rp-heart-pop {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.35);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes rp-burst {
+  0% {
+    opacity: 1;
+    transform: rotate(var(--a)) translateY(-6px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--a)) translateY(-19px) scale(0.3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rp-act--pop .rp-act__heart .v-icon,
+  .rp-act--pop .rp-act__burst i {
+    animation: none;
+  }
+}
+
+/* ---- Editor bar ---- */
+.rp-editbar {
+  position: fixed;
+  z-index: 5;
+  bottom: calc(var(--sp-bottom-inset) + 16px + env(safe-area-inset-bottom, 0px));
+  /* centred on the content area, not the window (the sidebar takes the left) */
+  left: calc(var(--v-layout-left, 0px) + (100vw - var(--v-layout-left, 0px) - var(--v-layout-right, 0px)) / 2);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: calc(100vw - 24px);
+  padding: 6px;
+  border-radius: var(--sp-radius-pill);
+  background: var(--sp-glass);
+  backdrop-filter: blur(16px) saturate(1.3);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  border: 1px solid var(--sp-line);
+  box-shadow: var(--sp-shadow-lg);
+  transform: translateX(-50%);
+  animation: rp-bar-in var(--sp-dur-slow) var(--sp-ease-out) both;
+}
+
+.rp-editbar .v-btn {
+  height: 44px;
+}
+
+.rp-editbar .v-btn--icon {
+  width: 44px;
+}
+
+.rp-editbar__sep {
+  width: 1px;
+  height: 26px;
+  margin: 0 6px;
+  background: var(--sp-line-strong);
+}
+
+.rp-editbar__save.v-btn {
+  padding-inline: 20px;
+}
+
+@keyframes rp-bar-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 16px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @keyframes rp-bar-in {
+    from {
+      opacity: 0;
+      transform: translate(-50%, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  }
+}
+
+@media (max-width: 599.98px) {
+  .rp-editbar .v-btn:not(.v-btn--icon) {
+    padding-inline: 12px;
+  }
+
+  .rp-editbar__sep {
+    margin: 0 2px;
+  }
 }
 </style>

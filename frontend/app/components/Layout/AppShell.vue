@@ -27,7 +27,9 @@
     </v-main>
 
     <template v-if="!isDesktop">
+      <!-- Hidden while a page takes the whole screen (cook mode, the recipe editor) -->
       <TheBottomNav
+        v-if="!immersive"
         @create="createOpen = true"
         @more="moreOpen = true"
       />
@@ -55,6 +57,7 @@ import AppCreateSheet from "~/components/Layout/LayoutParts/AppCreateSheet.vue";
 import AppMoreSheet from "~/components/Layout/LayoutParts/AppMoreSheet.vue";
 import TheSnackbar from "~/components/Layout/LayoutParts/TheSnackbar.vue";
 import { useCreateLinks, useIsDesktopShell } from "~/composables/use-app-navigation";
+import { useImmersiveMode } from "~/composables/use-immersive-mode";
 import type { SideBarLink } from "~/types/application-types";
 
 /**
@@ -74,6 +77,7 @@ withDefaults(defineProps<{
 const isDesktop = useIsDesktopShell();
 const { sidebar, toggleSidebar } = useSidebarState();
 const createLinks = useCreateLinks();
+const { immersive } = useImmersiveMode();
 
 const createOpen = ref(false);
 const moreOpen = ref(false);

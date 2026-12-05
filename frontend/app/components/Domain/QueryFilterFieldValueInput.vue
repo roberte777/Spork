@@ -6,19 +6,27 @@
     item-title="label"
     item-value="value"
     multiple
+    chips
+    closable-chips
+    :label="label"
     :variant="variant"
+    :density="density"
     @update:model-value="emit('update:values', $event)"
   />
   <v-text-field
     v-else-if="field.type === 'string'"
     :model-value="field.value"
+    :label="label"
     :variant="variant"
+    :density="density"
     @update:model-value="emit('update:value', $event)"
   />
   <v-number-input
     v-else-if="field.type === 'number'"
     :model-value="field.value as number || 0"
+    :label="label"
     :variant="variant"
+    :density="density"
     inset
     :min="0"
     :max="5"
@@ -28,6 +36,7 @@
   <v-checkbox
     v-else-if="field.type === 'boolean'"
     :model-value="field.value"
+    :label="label"
     @update:model-value="emit('update:value', $event!)"
   />
   <v-menu
@@ -42,7 +51,9 @@
     <template #activator="{ props: activatorProps }">
       <v-text-field
         :model-value="$d(safeNewDate(field.value + 'T00:00:00'))"
+        :label="label"
         :variant="variant"
+        :density="density"
         color="primary"
         class="date-input"
         v-bind="activatorProps"
@@ -65,8 +76,9 @@
     v-else-if="field.type === 'relativeDate'"
     :model-value="parseRelativeDateOffset(field.value as string)"
     :suffix="$t('query-filter.dates.days-ago', parseRelativeDateOffset(field.value as string))"
+    :label="label"
     :variant="variant"
-    density="compact"
+    :density="density || 'compact'"
     inset
     :min="0"
     :precision="0"
@@ -86,7 +98,8 @@
     :model-value="field.organizers"
     :selector-type="field.type"
     :show-add="false"
-    :show-label="false"
+    :show-label="!!label"
+    :input-attrs="density ? { density } : {}"
     :show-icon="false"
     :variant="variant"
     @update:model-value="val => emit('update:organizers', (val || []) as OrganizerBase[])"
@@ -101,9 +114,14 @@ import { type Field, type FieldValue, type OrganizerBase, safeNewDate, toFilterD
 
 withDefaults(defineProps<{
   field: Field;
-  variant?: "underlined" | "outlined";
+  variant?: "underlined" | "outlined" | "filled";
+  /** A visible label for the input; organizer pickers use their own ("Tags", "Categories"…) */
+  label?: string;
+  density?: "default" | "comfortable" | "compact";
 }>(), {
   variant: "underlined",
+  label: undefined,
+  density: undefined,
 });
 
 const emit = defineEmits<{

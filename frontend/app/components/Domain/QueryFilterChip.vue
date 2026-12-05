@@ -8,16 +8,15 @@
     <template #activator="{ props: activatorProps }">
       <v-chip
         v-bind="activatorProps"
-        :variant="isValid ? 'tonal' : 'outlined'"
-        color="accent"
-        density="comfortable"
-        class="filter-chip"
+        class="sp-sticker filter-chip"
+        :class="[tintClass, { 'filter-chip--incomplete': !isValid }]"
         closable
+        close-label="search.remove-filter"
         @click:close="emit('remove')"
       >
-        <span class="font-weight-bold text-high-emphasis">{{ field.label }}</span>
-        <span class="mx-1 text-medium-emphasis">{{ field.relationalOperatorValue.label }}</span>
-        <span class="filter-chip__value text-high-emphasis">{{ valueText }}</span>
+        <span class="filter-chip__label">{{ field.label }}</span>
+        <span class="filter-chip__op">{{ field.relationalOperatorValue.label }}</span>
+        <span class="filter-chip__value">{{ valueText }}</span>
       </v-chip>
     </template>
     <QueryFilterChipEditor
@@ -32,6 +31,7 @@
 import { VBottomSheet, VMenu } from "vuetify/components";
 import QueryFilterChipEditor from "~/components/Domain/QueryFilterChipEditor.vue";
 import { type Field, useQueryFilterBuilder } from "~/composables/use-query-filter-builder";
+import { stickerTint } from "~/lib/recipe/sticker-tint";
 
 const MAX_NAMES = 2;
 
@@ -45,6 +45,16 @@ const emit = defineEmits<{
 const { buildQueryFilterString, formatFieldValue, isNullOperator, isOrganizerType } = useQueryFilterBuilder();
 
 const isValid = computed(() => !!buildQueryFilterString([field.value], false));
+
+// An organizer filter takes the colour its sticker has on the recipe cards, so "Winter" stays lavender
+const tintClass = computed(() => {
+  if (!isOrganizerType(field.value.type)) {
+    return "sp-sticker--foam";
+  }
+  const first = field.value.organizers[0];
+  const tint = stickerTint(first?.fullName || first?.name || field.value.label);
+  return tint === "blush" ? "" : `sp-sticker--${tint}`;
+});
 
 const valueText = computed(() => {
   if (isNullOperator(field.value.relationalOperatorValue)) {
@@ -86,9 +96,38 @@ const valueText = computed(() => {
   white-space: nowrap;
 }
 
+.filter-chip.v-chip {
+  min-height: 34px;
+  padding-inline: 14px 8px;
+  cursor: pointer;
+}
+
+.filter-chip__label {
+  font-weight: 800;
+}
+
+.filter-chip__op {
+  margin-inline: 0.3em;
+  font-weight: 600;
+  opacity: 0.75;
+}
+
 .filter-chip__value {
   overflow: hidden;
   text-overflow: ellipsis;
   max-width: 16em;
+}
+
+/* Not filled in yet: a dashed outline, like a sticker waiting to be stuck down */
+.filter-chip--incomplete.v-chip {
+  background: transparent;
+  box-shadow: none;
+  outline: 1.5px dashed color-mix(in srgb, currentColor 45%, transparent);
+  outline-offset: -1.5px;
+}
+
+.filter-chip :deep(.v-chip__close) {
+  margin-inline-start: 6px;
+  opacity: 0.8;
 }
 </style>

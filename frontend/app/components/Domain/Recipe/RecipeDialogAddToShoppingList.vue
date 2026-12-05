@@ -7,51 +7,77 @@
       :title="$t('recipe.add-to-list')"
       :icon="$globals.icons.cartCheck"
     >
-      <v-container v-if="!filteredShoppingLists.length && !newListForm.show">
-        <BasePageTitle>
-          <template #title>
-            {{ $t('shopping-list.no-shopping-lists-found') }}
-          </template>
-        </BasePageTitle>
-      </v-container>
-      <v-card-text>
-        <v-card
-          v-for="list in filteredShoppingLists"
-          :key="list.id"
-          hover
-          class="my-2 left-border"
-          @click="openShoppingListIngredientDialog(list)"
-        >
-          <v-card-title class="py-2">
-            {{ list.name }}
-          </v-card-title>
-        </v-card>
+      <v-card-text class="rp-lists">
+        <div class="rp-lists__bar">
+          <p class="rp-lists__label">
+            {{ $t("recipe-page.shopping-pick-list") }}
+          </p>
+          <v-checkbox
+            v-model="preferences.viewAllLists"
+            hide-details
+            density="compact"
+            :label="$t('general.show-all')"
+            @click="setShowAllToggled()"
+          />
+        </div>
+        <BaseEmptyState
+          v-if="!filteredShoppingLists.length && !newListForm.show"
+          compact
+          doodle="tote"
+          :message="$t('shopping-list.no-shopping-lists-found')"
+        />
+        <template v-else>
+          <ul class="rp-lists__list">
+            <li
+              v-for="(list, i) in filteredShoppingLists"
+              :key="list.id"
+              class="sp-stagger-item"
+              :style="{ '--i': i }"
+            >
+              <button
+                type="button"
+                class="rp-lists__item sp-press"
+                @click="openShoppingListIngredientDialog(list)"
+              >
+                <span class="sp-icon-tile sp-icon-tile--matcha rp-lists__tile">
+                  <v-icon
+                    :icon="$globals.icons.cartCheck"
+                    size="20"
+                  />
+                </span>
+                <span class="rp-lists__name">{{ list.name }}</span>
+                <v-icon
+                  :icon="$globals.icons.chevronRight"
+                  class="rp-lists__chevron"
+                />
+              </button>
+            </li>
+          </ul>
+        </template>
 
         <v-expand-transition>
-          <div v-if="newListForm.show" class="mt-3">
+          <div
+            v-if="newListForm.show"
+            class="rp-lists__new"
+          >
             <v-text-field
               v-model="newListForm.name"
               :label="$t('shopping-list.new-list-name')"
               :loading="newListForm.loading"
               autofocus
-              variant="outlined"
-              density="compact"
               hide-details
               @keyup.enter="createAndOpenList"
             />
             <div class="d-flex justify-end mt-2 ga-2">
               <v-btn
                 variant="text"
-                color="grey"
-                size="small"
                 @click="resetNewListForm"
               >
                 {{ $t("general.cancel") }}
               </v-btn>
               <v-btn
-                variant="tonal"
+                variant="flat"
                 color="primary"
-                size="small"
                 :disabled="!newListForm.name.trim()"
                 :loading="newListForm.loading"
                 @click="createAndOpenList"
@@ -65,27 +91,15 @@
       <template #card-actions>
         <v-btn
           variant="text"
-          color="grey"
           @click="dialog = false"
         >
           {{ $t("general.cancel") }}
         </v-btn>
-        <div
-          class="d-flex justify-end align-center"
-          style="width: 100%;"
-        >
-          <v-checkbox
-            v-model="preferences.viewAllLists"
-            hide-details
-            :label="$t('general.show-all')"
-            class="my-auto mr-4"
-            @click="setShowAllToggled()"
-          />
+        <div class="rp-lists__actions">
           <v-btn
             v-if="!newListForm.show"
             variant="tonal"
-            color="primary"
-            size="small"
+            color="secondary"
             :prepend-icon="$globals.icons.create"
             @click="newListForm.show = true"
           >
@@ -99,137 +113,102 @@
       v-model="dialog"
       :title="selectedShoppingList?.name || $t('recipe.add-to-list')"
       :icon="$globals.icons.cartCheck"
-      width="70%"
+      width="760"
       :submit-text="$t('recipe.add-to-list')"
       can-submit
       @submit="addRecipesToList()"
     >
-      <div style="max-height: 70vh;  overflow-y: auto">
-        <v-card
+      <div class="rp-pick">
+        <div class="rp-pick__bar">
+          <p class="rp-pick__label">
+            {{ $t("recipe-page.shopping-choose-items") }}
+          </p>
+          <div class="rp-pick__bulk">
+            <v-btn
+              variant="text"
+              size="small"
+              :prepend-icon="$globals.icons.checkboxMultipleBlankOutline"
+              @click="bulkCheckIngredients(false)"
+            >
+              {{ $t('shopping-list.uncheck-all-items') }}
+            </v-btn>
+            <v-btn
+              variant="tonal"
+              color="secondary"
+              size="small"
+              :prepend-icon="$globals.icons.checkboxMultipleMarkedOutline"
+              @click="bulkCheckIngredients(true)"
+            >
+              {{ $t('shopping-list.check-all-items') }}
+            </v-btn>
+          </div>
+        </div>
+        <section
           v-for="(recipeSection, recipeSectionIndex) in recipeIngredientSections"
           :key="recipeSection.recipeId + recipeSectionIndex"
-          elevation="0"
-          height="fit-content"
-          width="100%"
+          class="rp-pick__recipe"
         >
-          <v-divider
-            v-if="recipeSectionIndex > 0"
-            class="mt-3"
-          />
-          <v-card-title
+          <header
             v-if="recipeIngredientSections.length > 1"
-            class="justify-center text-h5"
-            width="100%"
+            class="rp-pick__recipe-head"
           >
-            <v-container style="width: 100%;">
-              <v-row
-                no-gutters
-                class="ma-0 pa-0"
-              >
-                <v-col
-                  cols="12"
-                  align-self="center"
-                  class="text-center"
-                >
-                  {{ recipeSection.recipeName }}
-                  <v-tooltip v-if="recipeSection.parentRecipe?.name" location="top">
-                    <template #activator="{ props: tooltipProps }">
-                      <v-icon
-                        v-bind="tooltipProps"
-                        size="tiny"
-                        class="mb-2 ml-2"
-                        style="cursor: pointer"
-                      >
-                        {{ $globals.icons.potSteam }}
-                      </v-icon>
-                    </template>
-                    <span>{{ $t("shopping-list.ingredient-of-recipe", { recipe: recipeSection.parentRecipe.name }) }}</span>
-                  </v-tooltip>
-                </v-col>
-              </v-row>
-              <v-row
-                v-if="recipeSection.recipeScale > 1"
-                no-gutters
-                class="ma-0 pa-0"
-              >
-                <!-- TODO: make this editable in the dialog and visible on single-recipe lists -->
-                <v-col
-                  cols="12"
-                  align-self="center"
-                  class="text-center"
-                >
-                  ({{ $t("recipe.quantity") }}: {{ recipeSection.recipeScale }})
-                </v-col>
-              </v-row>
-            </v-container>
-          </v-card-title>
-          <div>
-            <div
-              v-for="(ingredientSection, ingredientSectionIndex) in recipeSection.ingredientSections"
-              :key="recipeSection.recipeId + recipeSectionIndex + ingredientSectionIndex"
+            <h3 class="rp-pick__recipe-name">
+              {{ recipeSection.recipeName }}
+            </h3>
+            <p
+              v-if="recipeSection.parentRecipe?.name"
+              class="rp-pick__note"
             >
-              <v-card-title
-                v-if="ingredientSection.sectionName"
-                class="ingredient-title mt-2 pb-0 text-h6"
+              <v-icon
+                :icon="$globals.icons.potSteam"
+                size="16"
+              />
+              {{ $t("shopping-list.ingredient-of-recipe", { recipe: recipeSection.parentRecipe.name }) }}
+            </p>
+            <!-- TODO: make this editable in the dialog and visible on single-recipe lists -->
+            <p
+              v-if="recipeSection.recipeScale > 1"
+              class="rp-pick__note"
+            >
+              {{ $t("recipe.quantity") }}: {{ recipeSection.recipeScale }}
+            </p>
+          </header>
+          <div
+            v-for="(ingredientSection, ingredientSectionIndex) in recipeSection.ingredientSections"
+            :key="recipeSection.recipeId + recipeSectionIndex + ingredientSectionIndex"
+          >
+            <h4
+              v-if="ingredientSection.sectionName"
+              class="rp-pick__section"
+            >
+              {{ ingredientSection.sectionName }}
+            </h4>
+            <ul class="rp-pick__grid">
+              <li
+                v-for="(ingredientData, i) in ingredientSection.ingredients"
+                :key="recipeSection.recipeId + recipeSectionIndex + ingredientSectionIndex + i"
+                class="rp-pick__item"
+                :class="{ 'rp-pick__item--off': !ingredientData.checked }"
+                @click="($event.target as HTMLElement).closest('input, a, button') || (ingredientData.checked = !ingredientData.checked)"
               >
-                {{ ingredientSection.sectionName }}
-              </v-card-title>
-              <div
-                :class="$vuetify.display.smAndDown ? '' : 'ingredient-grid'"
-                :style="$vuetify.display.smAndDown ? '' : { gridTemplateRows: `repeat(${Math.ceil(ingredientSection.ingredients.length / 2)}, min-content)` }"
-              >
-                <v-list-item
-                  v-for="(ingredientData, i) in ingredientSection.ingredients"
-                  :key="recipeSection.recipeId + recipeSectionIndex + ingredientSectionIndex + i"
-                  density="compact"
-                  @click="recipeIngredientSections[recipeSectionIndex]
-                    .ingredientSections[ingredientSectionIndex]
-                    .ingredients[i].checked = !recipeIngredientSections[recipeSectionIndex]
-                      .ingredientSections[ingredientSectionIndex]
-                      .ingredients[i]
-                      .checked"
+                <RecipePageCheckbox
+                  :model-value="ingredientData.checked"
+                  :label="stripCheckboxGlyphs(parseIngredientText(ingredientData.ingredient, recipeSection.recipeScale, false))"
+                  @update:model-value="ingredientData.checked = $event"
+                />
+                <div
+                  :key="`${ingredientData.ingredient?.quantity || 'no-qty'}-${i}`"
+                  class="rp-pick__text"
                 >
-                  <v-container class="pa-0 ma-0">
-                    <v-row no-gutters>
-                      <v-checkbox
-                        hide-details
-                        :model-value="ingredientData.checked"
-                        :aria-label="parseIngredientText(ingredientData.ingredient, recipeSection.recipeScale, false)"
-                        class="pt-0 my-auto py-auto mr-2"
-                        color="secondary"
-                        density="compact"
-                      />
-                      <div :key="`${ingredientData.ingredient?.quantity || 'no-qty'}-${i}`" class="pa-auto my-auto">
-                        <RecipeIngredientListItem
-                          :ingredient="ingredientData.ingredient"
-                          :scale="recipeSection.recipeScale"
-                        />
-                      </div>
-                    </v-row>
-                  </v-container>
-                </v-list-item>
-              </div>
-            </div>
+                  <RecipeIngredientListItem
+                    :ingredient="ingredientData.ingredient"
+                    :scale="recipeSection.recipeScale"
+                  />
+                </div>
+              </li>
+            </ul>
           </div>
-        </v-card>
-      </div>
-      <div class="d-flex justify-end mb-4 mt-2">
-        <BaseButtonGroup
-          :buttons="[
-            {
-              icon: $globals.icons.checkboxMultipleBlankOutline,
-              text: $t('shopping-list.uncheck-all-items'),
-              event: 'uncheck',
-            },
-            {
-              icon: $globals.icons.checkboxMultipleMarkedOutline,
-              text: $t('shopping-list.check-all-items'),
-              event: 'check',
-            },
-          ]"
-          @uncheck="bulkCheckIngredients(false)"
-          @check="bulkCheckIngredients(true)"
-        />
+        </section>
       </div>
     </BaseDialog>
   </div>
@@ -245,6 +224,8 @@ import { useShoppingListPreferences } from "~/composables/use-users/preferences"
 import type { RecipeIngredient, ShoppingListAddRecipeParamsBulk, ShoppingListSummary } from "~/lib/api/types/household";
 import type { RecipeOut, RecipeDraft, RecipeSummary } from "~/lib/api/types/recipe";
 import RecipeIngredientListItem from "./RecipeIngredientListItem.vue";
+import RecipePageCheckbox from "./RecipePage/RecipePageParts/RecipePageCheckbox.vue";
+import { stripCheckboxGlyphs } from "~/lib/recipe/ingredient-text";
 
 /** Ingredients are fetched on demand when the caller only has a summary. */
 export type RecipeWithScale = RecipeSummary & {
@@ -545,11 +526,185 @@ async function addRecipesToList() {
 }
 </script>
 
-<style scoped lang="css">
-.ingredient-grid {
+<style scoped>
+/* ---- Pick a list ---- */
+.rp-lists__label,
+.rp-pick__label {
+  margin: 0 0 8px;
+  font-weight: 800;
+  font-size: 0.9375rem;
+  color: var(--sp-ink-muted);
+}
+
+.rp-lists__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.rp-lists__bar .rp-lists__label {
+  margin: 0;
+}
+
+.rp-lists__bar .v-checkbox {
+  flex: none;
+}
+
+.rp-lists__list {
   display: grid;
-  grid-auto-flow: column;
-  grid-template-columns: 1fr 1fr;
-  grid-gap: 0.5rem;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rp-lists__item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 60px;
+  padding: 8px 12px 8px 10px;
+  border: 1px solid var(--sp-line);
+  border-radius: var(--sp-radius-md);
+  background: var(--sp-surface);
+  box-shadow: var(--sp-shadow-xs);
+  color: var(--sp-ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition:
+    transform var(--sp-dur-fast) var(--sp-ease-pop),
+    box-shadow var(--sp-dur) var(--sp-ease-out),
+    border-color var(--sp-dur) var(--sp-ease-out);
+}
+
+@media (hover: hover) {
+  .rp-lists__item:hover {
+    border-color: var(--sp-line-strong);
+    box-shadow: var(--sp-shadow-sm);
+  }
+}
+
+.rp-lists__tile.sp-icon-tile {
+  width: 38px;
+  height: 38px;
+  border-radius: 13px;
+}
+
+.rp-lists__name {
+  flex: 1;
+  min-width: 0;
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.rp-lists__chevron {
+  color: var(--sp-ink-muted);
+}
+
+.rp-lists__new {
+  margin-top: 14px;
+}
+
+.rp-lists__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px 12px;
+  margin-left: auto;
+}
+
+/* ---- Choose the ingredients ---- */
+.rp-pick {
+  max-height: 70vh;
+  overflow-y: auto;
+  padding: 4px 20px 12px;
+}
+
+.rp-pick__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.rp-pick__bar .rp-pick__label {
+  margin: 0;
+}
+
+.rp-pick__bulk {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rp-pick__recipe + .rp-pick__recipe {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 2px dashed var(--sp-line);
+}
+
+.rp-pick__recipe-name {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.rp-pick__note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 2px 0 0;
+  font-size: 0.875rem;
+  color: var(--sp-ink-muted);
+}
+
+.rp-pick__section {
+  margin: 12px 0 2px;
+  font-family: var(--sp-font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.rp-pick__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 0 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rp-pick__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 48px;
+  padding: 10px 2px;
+  border-bottom: 1px dashed var(--sp-line);
+  cursor: pointer;
+}
+
+.rp-pick__item .rp-check {
+  margin-top: 1px;
+}
+
+.rp-pick__text {
+  flex: 1;
+  min-width: 0;
+  transition: opacity var(--sp-dur) var(--sp-ease-out);
+}
+
+.rp-pick__text :deep(.ingredient-item) {
+  font-weight: 500;
+}
+
+.rp-pick__item--off .rp-pick__text {
+  opacity: 0.55;
 }
 </style>

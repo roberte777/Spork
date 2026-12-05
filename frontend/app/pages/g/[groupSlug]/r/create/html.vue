@@ -3,163 +3,154 @@
     ref="domUrlForm"
     @submit.prevent="createFromHtmlOrJson(newRecipeData, importKeywordsAsTags, importCategories, newRecipeUrl)"
   >
-    <div>
-      <v-card-title class="headline">
-        {{ $t('recipe.import-from-html-or-json') }}
-      </v-card-title>
-      <v-card-text>
-        <p>
-          {{ $t("recipe.import-from-html-or-json-description") }}
-        </p>
+    <RecipeCreateForm
+      :title="$t('recipe.import-from-html-or-json')"
+      :lead="$t('recipe.create-html-lead')"
+    >
+      <template #notes>
         <p>
           {{ $t("recipe.json-import-format-description-colon") }}
           <a
             href="https://schema.org/Recipe"
             target="_blank"
-            class="text-primary"
-          >https://schema.org/Recipe</a>
+            rel="noreferrer nofollow"
+          >schema.org/Recipe</a>
         </p>
-        <p v-if="aiEnabled">
-          {{ $t("recipe.import-from-html-or-json-have-ai-read-it") }}
-          <router-link :to="aiImporterTarget" class="text-primary">{{ $t("recipe.import-with-ai") }}</router-link>.
-        </p>
-        <v-switch
+      </template>
+
+      <RecipeJsonEditor
+        v-if="state.isEditJSON"
+        v-model="newRecipeData"
+        height="250px"
+        mode="code"
+        :main-menu-bar="false"
+      />
+      <v-textarea
+        v-else
+        v-model="newRecipeData"
+        :label="$t('new-recipe.recipe-html-or-json')"
+        :prepend-inner-icon="$globals.icons.codeTags"
+        validate-on="blur"
+        autofocus
+        clearable
+        rows="6"
+        auto-grow
+        max-rows="14"
+      />
+      <v-text-field
+        v-model="newRecipeUrl"
+        :label="$t('new-recipe.recipe-url')"
+        :prepend-inner-icon="$globals.icons.link"
+        validate-on="blur"
+        clearable
+        inputmode="url"
+        :rules="[validators.urlOptional]"
+        :hint="$t('new-recipe.copy-and-paste-the-source-url-of-your-data-optional')"
+        persistent-hint
+      />
+
+      <template #options>
+        <RecipeCreateOption
           v-model="state.isEditJSON"
           :label="$t('recipe.json-editor')"
-          color="primary"
-          class="mt-2"
-          @change="handleIsEditJson"
+          :hint="$t('recipe.create-hint-json-editor')"
+          @update:model-value="handleIsEditJson"
         />
-        <v-text-field
-          v-model="newRecipeUrl"
-          :label="$t('new-recipe.recipe-url')"
-          :prepend-inner-icon="$globals.icons.link"
-          validate-on="blur"
-          variant="solo-filled"
-          clearable
-          rounded
-          :rules="[validators.urlOptional]"
-          :hint="$t('new-recipe.copy-and-paste-the-source-url-of-your-data-optional')"
-          persistent-hint
-          class="mt-10 mb-4"
-          style="max-width: 500px"
-        />
-        <RecipeJsonEditor
-          v-if="state.isEditJSON"
-          v-model="newRecipeData"
-          height="250px"
-          mode="code"
-          :main-menu-bar="false"
-        />
-        <v-textarea
-          v-else
-          v-model="newRecipeData"
-          :label="$t('new-recipe.recipe-html-or-json')"
-          :prepend-inner-icon="$globals.icons.codeTags"
-          validate-on="blur"
-          autofocus
-          variant="solo-filled"
-          clearable
-          rounded
-        />
-        <v-checkbox
+        <RecipeCreateOption
           v-model="importKeywordsAsTags"
-          color="primary"
-          hide-details
           :label="$t('recipe.import-original-keywords-as-tags')"
+          :hint="$t('recipe.create-hint-keywords-as-tags')"
         />
-        <v-checkbox
+        <RecipeCreateOption
           v-model="importCategories"
-          color="primary"
-          hide-details
           :label="$t('recipe.import-original-categories')"
+          :hint="$t('recipe.create-hint-original-categories')"
         />
-        <v-checkbox
+        <RecipeCreateOption
           v-model="stayInEditMode"
-          color="primary"
-          hide-details
           :label="$t('recipe.stay-in-edit-mode')"
+          :hint="$t('recipe.create-hint-stay-in-edit-mode')"
         />
-        <v-checkbox
+        <RecipeCreateOption
           v-model="parseRecipe"
-          color="primary"
-          hide-details
           :label="$t('recipe.parse-recipe-ingredients-after-import')"
+          :hint="$t('recipe.create-hint-parse-ingredients')"
         />
-      </v-card-text>
-      <v-card-actions class="justify-center">
-        <div style="width: 100%" class="text-center">
-          <div style="width: 250px; margin: 0 auto">
-            <BaseButton
-              :disabled="!newRecipeData"
-              rounded
-              block
-              type="submit"
-              :loading="state.loading"
-            />
-          </div>
-          <v-card-text class="py-2">
-            <!-- render &nbsp; to maintain layout -->
-            {{ createStatus }}&nbsp;
-          </v-card-text>
-        </div>
-      </v-card-actions>
-      <v-expand-transition>
-        <v-alert
-          v-if="state.error"
-          color="error"
-          class="mt-6 white--text"
-        >
-          <v-card-title class="ma-0 pa-0">
-            <v-icon
-              start
-              color="white"
-              size="x-large"
-            >
-              {{ $globals.icons.robot }}
-            </v-icon>
-            {{ $t("new-recipe.error-title") }}
-          </v-card-title>
-          <v-divider class="my-3 mx-2" />
+      </template>
 
-          <div class="force-url-white">
-            <p>
+      <template #actions>
+        <BaseButton
+          :disabled="!newRecipeData"
+          type="submit"
+          :loading="state.loading"
+        >
+          {{ $t('recipe.import-recipe') }}
+        </BaseButton>
+        <span
+          v-if="createStatus"
+          class="text-medium-emphasis"
+          aria-live="polite"
+        >{{ createStatus }}</span>
+      </template>
+
+      <template
+        v-if="aiEnabled"
+        #links
+      >
+        <router-link :to="aiImporterTarget">
+          {{ $t('recipe.create-link-ai') }}
+          <v-icon
+            :icon="$globals.icons.chevronRight"
+            size="18"
+          />
+        </router-link>
+      </template>
+
+      <template #after>
+        <v-expand-transition>
+          <v-alert
+            v-if="state.error"
+            type="error"
+            variant="tonal"
+            :icon="$globals.icons.robot"
+            :title="$t('new-recipe.error-title')"
+          >
+            <p class="mb-2">
               {{ errorDetails || $t("new-recipe.html-or-json-error-details") }}
             </p>
-          </div>
-          <div class="d-flex row justify-space-around my-3 force-url-white">
-            <a
-              class="text-primary"
-              href="https://developers.google.com/search/docs/data-types/recipe"
-              target="_blank"
-              rel="noreferrer nofollow"
-            >
-              {{ $t("new-recipe.google-ld-json-info") }}
-            </a>
-            <a
-              class="text-primary"
-              href="https://github.com/roberte777/Spork/issues"
-              target="_blank"
-              rel="noreferrer nofollow"
-            >
-              {{ $t("new-recipe.github-issues") }}
-            </a>
-            <a
-              class="text-primary"
-              href="https://schema.org/Recipe"
-              target="_blank"
-              rel="noreferrer nofollow"
-            >
-              {{ $t("new-recipe.recipe-markup-specification") }}
-            </a>
-          </div>
-        </v-alert>
-      </v-expand-transition>
-    </div>
+            <div class="d-flex flex-wrap ga-4">
+              <a
+                href="https://developers.google.com/search/docs/data-types/recipe"
+                target="_blank"
+                rel="noreferrer nofollow"
+              >
+                {{ $t("new-recipe.google-ld-json-info") }}
+              </a>
+              <a
+                href="https://github.com/roberte777/Spork/issues"
+                target="_blank"
+                rel="noreferrer nofollow"
+              >
+                {{ $t("new-recipe.github-issues") }}
+              </a>
+              <a
+                href="https://schema.org/Recipe"
+                target="_blank"
+                rel="noreferrer nofollow"
+              >
+                {{ $t("new-recipe.recipe-markup-specification") }}
+              </a>
+            </div>
+          </v-alert>
+        </v-expand-transition>
+      </template>
+    </RecipeCreateForm>
   </v-form>
 </template>
 
 <script setup lang="ts">
+import RecipeCreateForm from "~/components/Domain/Recipe/RecipeCreateForm.vue";
+import RecipeCreateOption from "~/components/Domain/Recipe/RecipeCreateOption.vue";
 import type { AxiosResponse } from "axios";
 import { useTagStore } from "~/composables/store/use-tag-store";
 import { useUserApi } from "~/composables/api";
@@ -273,9 +264,3 @@ async function createFromHtmlOrJson(htmlOrJsonData: string | object | null, impo
   handleResponse(response, importKeywordsAsTags);
 }
 </script>
-
-<style scoped>
-.force-url-white a {
-  color: white !important;
-}
-</style>

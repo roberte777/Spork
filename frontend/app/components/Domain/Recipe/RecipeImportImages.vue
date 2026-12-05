@@ -1,41 +1,76 @@
 <template>
-  <div>
-    <div class="d-flex flex-wrap ga-2">
-      <AppButtonUpload
-        url="none"
-        file-name="files"
-        :accept="uploadAccept"
-        :text="$t('recipe.import-with-ai-upload-files')"
-        :text-btn="false"
-        :post="false"
-        :multiple="true"
-        :disabled="disabled"
-        @uploaded="handleFilesUploaded"
-      />
-      <v-btn
-        v-if="imagesEnabled"
-        color="primary"
-        :loading="reading"
-        :disabled="disabled"
-        @click="pasteFromClipboard"
-      >
-        <v-icon start>
-          {{ $globals.icons.contentPaste }}
-        </v-icon>
-        {{ $t("general.paste") }}
-      </v-btn>
+  <div class="sp-import-files">
+    <div class="sp-import-files__drop">
+      <span class="sp-icon-tile sp-icon-tile--lavender sp-import-files__tile">
+        <v-icon
+          :icon="$globals.icons.fileImage"
+          size="22"
+        />
+      </span>
+      <div class="sp-import-files__intro">
+        <p class="sp-import-files__hint">
+          {{ $t('recipe.import-with-ai-upload-files-hint') }}
+        </p>
+        <div class="sp-import-files__buttons">
+          <AppButtonUpload
+            url="none"
+            file-name="files"
+            :accept="uploadAccept"
+            :text="$t('recipe.import-with-ai-upload-files')"
+            :text-btn="false"
+            :post="false"
+            :multiple="true"
+            :disabled="disabled"
+            @uploaded="handleFilesUploaded"
+          >
+            <template #default="{ isSelecting, onButtonClick }">
+              <v-btn
+                variant="outlined"
+                class="sp-import-files__quiet"
+                :loading="isSelecting"
+                :disabled="disabled"
+                :prepend-icon="$globals.icons.upload"
+                @click="onButtonClick"
+              >
+                {{ $t('recipe.import-with-ai-upload-files') }}
+              </v-btn>
+            </template>
+          </AppButtonUpload>
+          <v-btn
+            v-if="imagesEnabled"
+            variant="outlined"
+            class="sp-import-files__quiet"
+            :loading="reading"
+            :disabled="disabled"
+            :prepend-icon="$globals.icons.contentPaste"
+            @click="pasteFromClipboard"
+          >
+            {{ $t("general.paste") }}
+          </v-btn>
+        </div>
+      </div>
     </div>
-    <p class="text-caption mt-1">
-      {{ $t('recipe.import-with-ai-upload-files-hint') }}
-    </p>
-    <ul v-if="documents.length" class="mt-2">
-      <li v-for="(file, index) in documents" :key="index">
-        {{ file.name }}
+
+    <ul
+      v-if="documents.length"
+      class="sp-import-files__docs"
+    >
+      <li
+        v-for="(file, index) in documents"
+        :key="index"
+        class="sp-sticker sp-sticker--foam sp-import-files__doc"
+      >
+        <v-icon
+          :icon="$globals.icons.file"
+          size="16"
+        />
+        <span class="sp-import-files__doc-name">{{ file.name }}</span>
         <v-btn
           icon
-          size="x-small"
+          size="small"
           variant="text"
           :disabled="disabled"
+          :aria-label="$t('recipe.remove-named', { name: file.name })"
           @click="removeDocument(index)"
         >
           <v-icon size="small">
@@ -44,44 +79,45 @@
         </v-btn>
       </li>
     </ul>
-    <div v-if="images.length" class="mt-6">
-      <p class="my-2">
+
+    <div
+      v-if="images.length"
+      class="sp-import-files__images"
+    >
+      <p class="sp-import-files__crop-hint">
         {{ $t("recipe.crop-and-rotate-the-image") }}
       </p>
-      <v-row>
-        <v-col
+      <div class="sp-import-files__grid">
+        <div
           v-for="(imageUrl, index) in previewUrls"
           :key="index"
-          cols="12"
-          sm="6"
-          lg="4"
-          xl="3"
+          class="sp-import-files__image"
         >
-          <v-col>
-            <ImageCropper
-              :img="imageUrl"
-              cropper-width="100%"
-              :submitted="disabled"
-              class="mt-4 mb-2"
-              @save="(croppedImage: Blob) => updateImage(index, croppedImage)"
-              @delete="clearImage(index)"
-            />
+          <ImageCropper
+            :img="imageUrl"
+            cropper-width="100%"
+            :submitted="disabled"
+            class="mb-2"
+            @save="(croppedImage: Blob) => updateImage(index, croppedImage)"
+            @delete="clearImage(index)"
+          />
 
-            <v-btn
-              v-if="images.length > 1"
-              :disabled="disabled || index === 0"
-              color="primary"
-              @click="() => setCoverImage(index)"
-            >
-              <v-icon start>
-                {{ index === 0 ? $globals.icons.check : $globals.icons.fileImage }}
-              </v-icon>
+          <v-btn
+            v-if="images.length > 1"
+            :disabled="disabled || index === 0"
+            :variant="index === 0 ? 'tonal' : 'outlined'"
+            :color="index === 0 ? 'secondary' : undefined"
+            class="sp-import-files__cover"
+            @click="() => setCoverImage(index)"
+          >
+            <v-icon start>
+              {{ index === 0 ? $globals.icons.check : $globals.icons.fileImage }}
+            </v-icon>
 
-              {{ index === 0 ? $t("recipe.cover-image") : $t("recipe.set-as-cover-image") }}
-            </v-btn>
-          </v-col>
-        </v-col>
-      </v-row>
+            {{ index === 0 ? $t("recipe.cover-image") : $t("recipe.set-as-cover-image") }}
+          </v-btn>
+        </div>
+      </div>
     </div>
   </div>
 </template>
@@ -220,3 +256,88 @@ onBeforeUnmount(() => {
   previewUrls.value.forEach(url => URL.revokeObjectURL(url));
 });
 </script>
+
+<style scoped>
+.sp-import-files {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Where files go: a dashed panel, like a spot on the counter to put things down */
+.sp-import-files__drop {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: var(--sp-radius-md);
+  border: 2px dashed var(--sp-line-strong);
+}
+
+.sp-import-files__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.sp-import-files__hint {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--sp-ink-muted);
+}
+
+.sp-import-files__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sp-import-files__quiet.v-btn {
+  color: var(--sp-ink);
+  border-color: var(--sp-line-strong);
+}
+
+.sp-import-files__docs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sp-import-files__doc {
+  max-width: 100%;
+  padding-right: 2px;
+}
+
+.sp-import-files__doc-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sp-import-files__crop-hint {
+  margin-bottom: 8px;
+  color: var(--sp-ink-muted);
+}
+
+.sp-import-files__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 18px;
+}
+
+.sp-import-files__image {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+@media (max-width: 599.98px) {
+  .sp-import-files__tile {
+    display: none;
+  }
+}
+</style>

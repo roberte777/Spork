@@ -10,8 +10,8 @@
       @submit="saveSubstitutions"
       @cancel="$emit('cancel')"
     >
-      <v-card-text>
-        <p class="text-body-2 pb-3">
+      <v-card-text class="rp-subs-dialog">
+        <p class="rp-subs-dialog__intro">
           {{ $t("data-pages.foods.substitution-dialog-text", { food: data.name }) }}
         </p>
         <RecipeIngredientSubstitutionEditor
@@ -29,7 +29,8 @@
               :label="reverseLabel(index)"
               density="compact"
               hide-details
-              class="ml-2"
+              color="secondary"
+              class="rp-subs-dialog__reverse"
               @update:model-value="setReverse(index, !!$event)"
             />
           </template>
@@ -185,3 +186,26 @@ function saveSubstitutions() {
   emit("submit", keepSubstitutions, reverseChanges);
 }
 </script>
+
+<style scoped>
+.rp-subs-dialog__intro {
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border-radius: var(--sp-radius-md);
+  background: var(--sp-secondary-soft);
+  color: var(--sp-ink);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.rp-subs-dialog :deep(.rp-sub-edit__row) {
+  padding: 10px 6px 8px 12px;
+  border-left: 0;
+  border-radius: var(--sp-radius-md);
+  background: var(--sp-foam);
+}
+
+.rp-subs-dialog__reverse {
+  margin-top: 2px;
+}
+</style>

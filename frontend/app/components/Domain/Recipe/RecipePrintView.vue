@@ -46,7 +46,7 @@
                 :perform-time-seconds="recipe.performTimeSeconds"
                 small
                 color="white"
-                class="ml-4"
+                class="ml-3"
               />
             </v-row>
 
@@ -224,6 +224,7 @@ import { ImagePosition, useUserPrintPreferences } from "~/composables/use-users/
 import { ingredientSubstitutionSummary, useFoodPlurality, useIngredientTextParser, useNutritionLabels } from "~/composables/recipes";
 import { usePageState } from "~/composables/recipe-page/shared-state";
 import { useScaledAmount } from "~/composables/recipes/use-scaled-amount";
+import { stripCheckboxGlyphs } from "~/lib/recipe/ingredient-text";
 
 type IngredientSection = {
   sectionName: string;
@@ -409,7 +410,7 @@ const stepLinkedIngredients = computed(() => {
 const { parseIngredientText } = useIngredientTextParser();
 
 function parseText(ingredient: RecipeIngredient) {
-  return parseIngredientText(ingredient, props.scale);
+  return stripCheckboxGlyphs(parseIngredientText(ingredient, props.scale));
 }
 
 const { shouldPluralizeFood } = useFoodPlurality();

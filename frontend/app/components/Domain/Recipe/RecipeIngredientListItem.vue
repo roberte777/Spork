@@ -2,32 +2,33 @@
   <div class="text-subtitle-1 dense-markdown ingredient-item">
     <SafeMarkdown
       v-if="parsedIng.quantity"
-      class="d-inline"
+      class="d-inline ingredient-item__qty"
       :source="parsedIng.quantity"
     />
-    <template v-if="parsedIng.unit">
-      {{ parsedIng.unit }}
-    </template>
+    <span
+      v-if="parsedIng.unit"
+      class="ingredient-item__unit"
+    >{{ parsedIng.unit }}</span>
     <template v-if="parsedIng.note && !parsedIng.name">
-      <SafeMarkdown class="text-bold d-inline" :source="parsedIng.note" />
+      <SafeMarkdown class="text-bold d-inline ingredient-item__name ingredient-item__name--plain" :source="parsedIng.note" />
       <RecipeIngredientSubstitutions v-if="showSubstitutions" :ingredient="ingredient" :scale="scale" />
     </template>
     <template v-else-if="parsedIng.recipeLink">
-      <SafeMarkdown class="text-bold d-inline" :source="parsedIng.recipeLink" />
+      <SafeMarkdown class="text-bold d-inline ingredient-item__name" :source="parsedIng.recipeLink" />
       <RecipeIngredientSubstitutions v-if="showSubstitutions" :ingredient="ingredient" :scale="scale" />
-      <SafeMarkdown v-if="parsedIng.note" class="note" :source="parsedIng.note" />
+      <SafeMarkdown v-if="parsedIng.note" class="note ingredient-item__note" :source="parsedIng.note" />
     </template>
     <template v-else>
       <SafeMarkdown
         v-if="parsedIng.name"
-        class="text-bold d-inline"
+        class="text-bold d-inline ingredient-item__name"
         :source="parsedIng.name"
       />
       <!-- sits before the note, which takes a full block row beneath -->
       <RecipeIngredientSubstitutions v-if="showSubstitutions" :ingredient="ingredient" :scale="scale" />
       <SafeMarkdown
         v-if="parsedIng.note"
-        class="note"
+        class="note ingredient-item__note"
         :source="parsedIng.note"
       />
     </template>
@@ -38,6 +39,7 @@
 import type { RecipeIngredient } from "~/lib/api/types/household";
 import { useIngredientTextParser } from "~/composables/recipes";
 import RecipeIngredientSubstitutions from "~/components/Domain/Recipe/RecipeIngredientSubstitutions.vue";
+import { stripCheckboxGlyphs } from "~/lib/recipe/ingredient-text";
 
 interface Props {
   ingredient: RecipeIngredient;
@@ -56,11 +58,16 @@ const groupSlug = computed(() => route.params.groupSlug || auth.user?.value?.gro
 const { useParsedIngredientText } = useIngredientTextParser();
 
 const parsedIng = computed(() => {
-  return useParsedIngredientText(props.ingredient, props.scale, true, groupSlug.value.toString());
+  const parsed = useParsedIngredientText(props.ingredient, props.scale, true, groupSlug.value.toString());
+  return { ...parsed, name: stripCheckboxGlyphs(parsed.name), note: stripCheckboxGlyphs(parsed.note) };
 });
 </script>
 
 <style lang="scss">
+.dense-markdown p {
+  margin: auto !important;
+}
+
 // Ensure continuous inline flow to prevent orphan quantities on line wrap
 .ingredient-item {
   display: block;
@@ -87,6 +94,10 @@ const parsedIng = computed(() => {
     &:not(.text-bold):not(.note)::after {
       content: " ";
     }
+  }
+
+  .ingredient-item__unit::after {
+    content: " ";
   }
 
   .text-bold {

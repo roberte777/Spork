@@ -1,182 +1,159 @@
 <template>
-  <v-card class="ma-0" flat fluid>
-    <v-card-text class="ma-0 pa-0">
-      <VueDraggable
-        v-model="fields"
-        handle=".handle"
-        :delay="250"
-        :delay-on-touch-only="true"
-        v-bind="{
-          animation: 200,
-          group: 'recipe-instructions',
-          ghostClass: 'ghost',
-        }"
-        @start="drag = true"
-        @end="onDragEnd"
+  <div class="sp-qfb">
+    <VueDraggable
+      v-model="fields"
+      handle=".handle"
+      :delay="250"
+      :delay-on-touch-only="true"
+      class="sp-qfb__rules"
+      v-bind="{
+        animation: 200,
+        group: 'recipe-instructions',
+        ghostClass: 'ghost',
+      }"
+      @start="drag = true"
+      @end="onDragEnd"
+    >
+      <div
+        v-for="(field, index) in fields"
+        :key="field.id"
+        class="sp-qfb__rule"
+        :class="{ 'sp-qfb__rule--advanced': showAdvanced }"
       >
-        <v-row
-          v-for="(field, index) in fields"
-          :key="field.id"
-          class="d-flex flex-row flex-wrap mx-auto pb-2"
-          :class="$vuetify.display.xs ? (Math.floor(index / 1) % 2 === 0 ? 'bg-dark' : 'bg-light') : ''"
-          style="max-width: 100%;"
-        >
-          <!-- drag handle -->
-          <v-col
-            :cols="config.items.icon.cols(index)"
-            :sm="config.items.icon.sm(index)"
-            :class="$vuetify.display.smAndDown ? 'd-flex pa-0' : 'd-flex'"
+        <!-- How this rule joins the one before it, and the rule's own handle and remove button -->
+        <div class="sp-qfb__rule-head">
+          <v-btn
+            icon
+            variant="text"
+            size="small"
+            class="handle sp-qfb__handle"
+            :aria-label="$t('search.drag-to-reorder-rule')"
           >
-            <v-icon class="handle my-auto" :size="28" style="cursor: move;">
-              {{ $globals.icons.arrowUpDown }}
-            </v-icon>
-          </v-col>
-
-          <!-- and / or  -->
-          <v-col
-            v-if="index != 0 || $vuetify.display.smAndUp"
-            :cols="config.items.logicalOperator.cols(index)"
-            :sm="config.items.logicalOperator.sm(index)"
-            :class="config.col.class"
-          >
-            <v-select
-              v-if="index"
-              :model-value="field.logicalOperator?.value"
-              :items="[logOps.AND, logOps.OR]"
-              item-title="label"
-              item-value="value"
-              variant="underlined"
-              class="text-center"
-              @update:model-value="setLogicalOperatorValue(field, index, $event as unknown as LogicalOperator)"
+            <v-icon
+              :icon="$globals.icons.arrowUpDown"
+              size="20"
             />
-          </v-col>
+          </v-btn>
+          <v-btn-toggle
+            v-if="index"
+            :model-value="field.logicalOperator?.value"
+            mandatory
+            density="compact"
+            class="sp-qfb__join"
+            :aria-label="$t('search.join-rules')"
+            @update:model-value="setLogicalOperatorValue(field, index, $event as unknown as LogicalOperator)"
+          >
+            <v-btn
+              v-for="op in [logOps.AND, logOps.OR]"
+              :key="op.value"
+              :value="op.value"
+              size="small"
+            >
+              {{ op.label }}
+            </v-btn>
+          </v-btn-toggle>
+          <span
+            v-else
+            class="sp-qfb__where"
+          >{{ $t('search.rule-where') }}</span>
+          <v-btn
+            icon
+            variant="text"
+            size="small"
+            class="sp-qfb__remove"
+            :disabled="fields.length === 1"
+            :aria-label="$t('search.remove-rule', { number: index + 1 })"
+            @click="removeField(index)"
+          >
+            <v-icon
+              :icon="$globals.icons.delete"
+              size="20"
+            />
+          </v-btn>
+        </div>
 
-          <!-- left parenthesis -->
-          <v-col
+        <!-- field / condition / value, with brackets when advanced is on -->
+        <div class="sp-qfb__rule-body">
+          <v-select
             v-if="showAdvanced"
-            :cols="config.items.leftParens.cols(index)"
-            :sm="config.items.leftParens.sm(index)"
-            :class="config.col.class"
-          >
-            <v-select
-              :model-value="field.leftParenthesis"
-              :items="['', '(', '((', '(((']"
-              variant="underlined"
-              class="text-center"
-              @update:model-value="setLeftParenthesisValue(field, index, $event)"
-            />
-          </v-col>
-
-          <!-- field name -->
-          <v-col
-            :cols="config.items.fieldName.cols(index)"
-            :sm="config.items.fieldName.sm(index)"
-            :class="config.col.class"
-          >
-            <v-select
-              :model-value="field.label"
-              :items="fieldDefs"
-              variant="underlined"
-              item-title="label"
-              item-value="label"
-              class="text-center"
-              @update:model-value="setField(index, $event)"
-            />
-          </v-col>
-
-          <!-- relational operator -->
-          <v-col
-            :cols="config.items.relationalOperator.cols(index)"
-            :sm="config.items.relationalOperator.sm(index)"
-            :class="config.col.class"
-          >
-            <v-select
-              v-if="field.type !== 'boolean'"
-              :model-value="field.relationalOperatorValue?.value"
-              :items="field.relationalOperatorChoices"
-              item-title="label"
-              item-value="value"
-              variant="underlined"
-              class="text-center"
-              @update:model-value="updateRelationalOperator(field, $event as unknown as RelationalKeyword | RelationalOperator)"
-            />
-          </v-col>
-
-          <!-- field value -->
-          <v-col
+            :model-value="field.leftParenthesis"
+            :items="['', '(', '((', '(((']"
+            :label="$t('search.open-bracket')"
+            density="comfortable"
+            hide-details
+            class="sp-qfb__paren"
+            @update:model-value="setLeftParenthesisValue(field, index, $event)"
+          />
+          <v-select
+            :model-value="field.label"
+            :items="fieldDefs"
+            item-title="label"
+            item-value="label"
+            :label="$t('search.rule-field')"
+            density="comfortable"
+            hide-details
+            class="sp-qfb__field"
+            @update:model-value="setField(index, $event)"
+          />
+          <v-select
+            v-if="field.type !== 'boolean'"
+            :model-value="field.relationalOperatorValue?.value"
+            :items="field.relationalOperatorChoices"
+            item-title="label"
+            item-value="value"
+            :label="$t('search.rule-condition')"
+            density="comfortable"
+            hide-details
+            class="sp-qfb__op"
+            @update:model-value="updateRelationalOperator(field, $event as unknown as RelationalKeyword | RelationalOperator)"
+          />
+          <div
             v-if="!isNullOperator(field.relationalOperatorValue)"
-            :cols="config.items.fieldValue.cols(index)"
-            :sm="config.items.fieldValue.sm(index)"
-            :class="config.col.class"
+            class="sp-qfb__value"
           >
             <QueryFilterFieldValueInput
               :field="field"
+              variant="filled"
+              :label="$t('search.rule-value')"
+              density="comfortable"
               @update:value="setFieldValue(index, $event)"
               @update:values="setFieldValues(index, $event)"
               @update:organizers="setFieldOrganizers(index, $event)"
             />
-          </v-col>
-
-          <!-- right parenthesis -->
-          <v-col
+          </div>
+          <v-select
             v-if="showAdvanced"
-            :cols="config.items.rightParens.cols(index)"
-            :sm="config.items.rightParens.sm(index)"
-            :class="config.col.class"
-          >
-            <v-select
-              :model-value="field.rightParenthesis"
-              :items="['', ')', '))', ')))']"
-              variant="underlined"
-              class="text-center"
-              @update:model-value="setRightParenthesisValue(field, index, $event)"
-            />
-          </v-col>
+            :model-value="field.rightParenthesis"
+            :items="['', ')', '))', ')))']"
+            :label="$t('search.close-bracket')"
+            density="comfortable"
+            hide-details
+            class="sp-qfb__paren"
+            @update:model-value="setRightParenthesisValue(field, index, $event)"
+          />
+        </div>
+      </div>
+    </VueDraggable>
 
-          <!-- field actions -->
-          <!-- kept on sm rows without a delete button so the columns line up -->
-          <v-col
-            v-if="!$vuetify.display.xs || index === fields.length - 1"
-            :cols="config.items.fieldActions.cols(index)"
-            :sm="config.items.fieldActions.sm(index)"
-            :class="config.col.class"
-          >
-            <BaseButtonGroup
-              v-if="!$vuetify.display.smAndDown || index === fields.length - 1"
-              :buttons="[
-                {
-                  icon: $globals.icons.delete,
-                  text: $t('general.delete'),
-                  event: 'delete',
-                  disabled: fields.length === 1,
-                },
-              ]"
-              class="my-auto"
-              @delete="removeField(index)"
-            />
-          </v-col>
-        </v-row>
-      </VueDraggable>
-    </v-card-text>
-    <v-card-actions>
-      <v-row fluid class="d-flex justify-end ma-2">
-        <v-spacer />
-        <v-checkbox
-          v-model="showAdvanced"
-          hide-details
-          :label="$t('general.show-advanced')"
-          class="my-auto mr-4"
-          color="primary"
-        />
-        <BaseButton
-          create
-          :text="$t('general.add-field')"
-          class="my-auto"
-          @click="addField(fieldDefs[0]!)"
-        />
-      </v-row>
-    </v-card-actions>
-  </v-card>
+    <div class="sp-qfb__footer">
+      <v-switch
+        v-model="showAdvanced"
+        hide-details
+        inset
+        density="compact"
+        color="primary"
+        :label="$t('general.show-advanced')"
+      />
+      <v-btn
+        variant="outlined"
+        class="sp-qfb__add"
+        :prepend-icon="$globals.icons.createAlt"
+        @click="addField(fieldDefs[0]!)"
+      >
+        {{ $t('search.add-rule') }}
+      </v-btn>
+    </div>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -357,72 +334,119 @@ onMounted(async () => {
     initFieldsError(`Error initializing fields: ${(error || "").toString()}`);
   }
 });
-
-const config = computed(() => {
-  const adv = state.showAdvanced;
-
-  return {
-    col: {
-      class: "d-flex justify-center align-end py-0",
-    },
-    items: {
-      icon: {
-        cols: (_index: number) => 2,
-        sm: (_index: number) => "auto",
-        style: "width: fit-content;",
-      },
-      leftParens: {
-        cols: (index: number) => (adv ? (index === 0 ? 2 : 0) : 0),
-        sm: (_index: number) => (adv ? 1 : 0),
-      },
-      logicalOperator: {
-        cols: (_index: number) => 0,
-        // Fills the space left by the auto-width icon column
-        sm: (_index: number) => true,
-      },
-      fieldName: {
-        cols: (index: number) => {
-          if (adv) return index === 0 ? 8 : 12;
-          return index === 0 ? 10 : 12;
-        },
-        sm: (_index: number) => (adv ? 2 : 3),
-      },
-      relationalOperator: {
-        cols: (_index: number) => 12,
-        sm: (_index: number) => 2,
-      },
-      fieldValue: {
-        cols: (index: number) => {
-          const last = index === fields.value.length - 1;
-          if (adv) return last ? 8 : 10;
-          return last ? 10 : 12;
-        },
-        sm: (_index: number) => (adv ? 3 : 4),
-      },
-      rightParens: {
-        cols: (index: number) => (adv ? (index === fields.value.length - 1 ? 2 : 0) : 0),
-        sm: (_index: number) => (adv ? 1 : 0),
-      },
-      fieldActions: {
-        cols: (index: number) => (index === fields.value.length - 1 ? 2 : 0),
-        sm: (_index: number) => 1,
-      },
-    },
-  };
-});
 </script>
 
 <style scoped>
-* {
-  font-size: 1em;
-  --bg-opactity: calc(var(--v-hover-opacity) * var(--v-theme-overlay-multiplier));
+.sp-qfb {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
-.bg-dark {
-  background-color: rgba(0, 0, 0, var(--bg-opactity));
+.sp-qfb__rules {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.bg-light {
-  background-color: rgba(255, 255, 255, var(--bg-opactity));
+/* Each rule is a small card: its join and buttons on top, the field / condition / value below */
+.sp-qfb__rule {
+  padding: 6px 10px 12px;
+  border-radius: var(--sp-radius-md);
+  background: var(--sp-surface);
+  border: 1px solid var(--sp-line);
+  box-shadow: var(--sp-shadow-xs);
+}
+
+.sp-qfb__rule.ghost {
+  opacity: 0.5;
+}
+
+.sp-qfb__rule-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+}
+
+.sp-qfb__handle.v-btn {
+  width: 40px;
+  height: 40px;
+  color: var(--sp-ink-muted);
+  cursor: grab;
+}
+
+.sp-qfb__where {
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: var(--sp-ink-muted);
+}
+
+.sp-qfb__join {
+  height: auto;
+}
+
+.sp-qfb__join .v-btn {
+  height: 30px !important;
+  padding-inline: 12px;
+  font-size: 0.8125rem;
+}
+
+.sp-qfb__remove.v-btn {
+  margin-left: auto;
+  width: 44px;
+  height: 44px;
+  color: var(--sp-ink-muted);
+}
+
+.sp-qfb__rule-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+@media (min-width: 700px) {
+  .sp-qfb__rule-body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1.4fr);
+    align-items: start;
+  }
+
+  .sp-qfb__rule--advanced .sp-qfb__rule-body {
+    grid-template-columns: 86px minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1.4fr) 86px;
+  }
+}
+
+/* Phones: brackets sit side by side above and below the rest */
+@media (max-width: 699.98px) {
+  .sp-qfb__rule--advanced .sp-qfb__paren {
+    max-width: 140px;
+  }
+}
+
+.sp-qfb__value {
+  min-width: 0;
+}
+
+.sp-qfb__value :deep(.v-input__details) {
+  display: none;
+}
+
+.sp-qfb__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.sp-qfb__add.v-btn {
+  height: 42px;
+  color: var(--sp-ink);
+  background: var(--sp-surface);
+  border: 1px solid var(--sp-line-strong);
+}
+
+.sp-qfb__add.v-btn :deep(.v-btn__prepend .v-icon) {
+  color: var(--sp-primary);
 }
 </style>

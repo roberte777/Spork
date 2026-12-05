@@ -1,172 +1,216 @@
 <template>
-  <div>
-    <v-row
+  <div class="sp-rsection">
+    <div
       v-if="!disableToolbar"
-      class="align-center pb-2"
+      class="sp-rsection__bar"
     >
-      <v-icon
-        v-if="title"
-        size="large"
-        start
-      >
-        {{ displayTitleIcon }}
-      </v-icon>
-      <span class="text-headline-small">{{ title }}</span>
-      <v-spacer />
-      <v-btn
-        :icon="$vuetify.display.xs"
-        variant="text"
-        :disabled="recipes.length === 0"
-        @click="navigateRandom"
-      >
-        <v-icon :start="!$vuetify.display.xs">
-          {{ $globals.icons.diceMultiple }}
-        </v-icon>
-        {{ $vuetify.display.xs ? null : $t("general.random") }}
-      </v-btn>
-      <v-menu
-        v-if="!disableSort"
-        offset-y
-        start
-      >
-        <template #activator="{ props: activatorProps }">
-          <v-btn
-            variant="text"
-            :icon="$vuetify.display.xs"
-            v-bind="activatorProps"
-            :loading="sortLoading"
-          >
-            <v-icon :start="!$vuetify.display.xs">
-              {{ sortIcon }}
-            </v-icon>
-            {{ $vuetify.display.xs ? null : $t("general.sort") }}
-          </v-btn>
-        </template>
-        <v-list>
-          <v-list-item @click="sortRecipes(EVENTS.az)">
-            <div class="d-flex align-center flex-nowrap">
-              <v-icon class="mr-2" inline>
-                {{ $globals.icons.orderAlphabeticalAscending }}
-              </v-icon>
-              <v-list-item-title>{{ $t("general.sort-alphabetically") }}</v-list-item-title>
-            </div>
-          </v-list-item>
-          <v-list-item @click="sortRecipes(EVENTS.rating)">
-            <div class="d-flex align-center flex-nowrap">
-              <v-icon class="mr-2" inline>
-                {{ $globals.icons.star }}
-              </v-icon>
-              <v-list-item-title>{{ $t("general.rating") }}</v-list-item-title>
-            </div>
-          </v-list-item>
-          <v-list-item @click="sortRecipes(EVENTS.created)">
-            <div class="d-flex align-center flex-nowrap">
-              <v-icon class="mr-2" inline>
-                {{ $globals.icons.newBox }}
-              </v-icon>
-              <v-list-item-title>{{ $t("general.created") }}</v-list-item-title>
-            </div>
-          </v-list-item>
-          <v-list-item @click="sortRecipes(EVENTS.updated)">
-            <div class="d-flex align-center flex-nowrap">
-              <v-icon class="mr-2" inline>
-                {{ $globals.icons.update }}
-              </v-icon>
-              <v-list-item-title>{{ $t("general.updated") }}</v-list-item-title>
-            </div>
-          </v-list-item>
-          <v-list-item v-if="isOwnGroup" @click="sortRecipes(EVENTS.lastMade)">
-            <div class="d-flex align-center flex-nowrap">
-              <v-icon class="mr-2" inline>
-                {{ $globals.icons.chefHat }}
-              </v-icon>
-              <v-list-item-title>{{ $t("general.last-made") }}</v-list-item-title>
-            </div>
-          </v-list-item>
-          <v-list-item @click="sortRecipes(EVENTS.totalTime)">
-            <div class="d-flex align-center flex-nowrap">
-              <v-icon class="mr-2" inline>
-                {{ $globals.icons.clockOutline }}
-              </v-icon>
-              <v-list-item-title>{{ $t("recipe.total-time") }}</v-list-item-title>
-            </div>
-          </v-list-item>
-          <v-list-item @click="sortRecipes(EVENTS.shuffle)">
-            <div class="d-flex align-center flex-nowrap">
-              <v-icon class="mr-2" inline>
-                {{ $globals.icons.diceMultiple }}
-              </v-icon>
-              <v-list-item-title>{{ $t("general.random") }}</v-list-item-title>
-            </div>
-          </v-list-item>
-        </v-list>
-      </v-menu>
-      <ContextMenu
-        v-if="!$vuetify.display.smAndDown"
-        :items="[
-          {
-            title: $t('general.toggle-view'),
-            icon: $globals.icons.eye,
-            event: 'toggle-dense-view',
-          },
-        ]"
-        @toggle-dense-view="toggleMobileCards()"
-      />
-    </v-row>
-    <div v-if="recipes && ready">
-      <div class="mt-2">
-        <v-row v-if="!useMobileCards">
-          <v-col
-            v-for="recipe in recipes"
-            :key="recipe.id"
-            :sm="6"
-            :md="6"
-            :lg="4"
-            :xl="3"
-          >
-            <RecipeCard
-              :name="recipe.name"
-              :description="recipe.description!"
-              :slug="recipe.slug"
-              :rating="recipe.rating!"
-              :image="recipe.image!"
-              :tags="recipe.tags"
-              :recipe-id="recipe.id"
-              @item-selected="(item, urlPrefix) => emit('itemSelected', item, urlPrefix)"
-            />
-          </v-col>
-        </v-row>
-        <v-row
-          v-else
-          density="comfortable"
+      <div class="sp-rsection__heading">
+        <h2
+          v-if="title"
+          class="sp-rsection__title"
         >
-          <v-col
-            v-for="recipe in recipes"
-            :key="recipe.id"
-            cols="12"
-            :sm="singleColumn ? '12' : '12'"
-            :md="singleColumn ? '12' : '6'"
-            :lg="singleColumn ? '12' : '4'"
-            :xl="singleColumn ? '12' : '3'"
+          <span
+            v-if="icon"
+            class="sp-icon-tile sp-rsection__icon"
           >
-            <RecipeCardMobile
-              :name="recipe.name"
-              :description="recipe.description!"
-              :slug="recipe.slug"
-              :rating="recipe.rating!"
-              :image="recipe.image!"
-              :tags="recipe.tags"
-              :recipe-id="recipe.id"
-              @item-selected="(item, urlPrefix) => emit('itemSelected', item, urlPrefix)"
+            <v-icon
+              size="20"
+              :icon="displayTitleIcon"
             />
-          </v-col>
-        </v-row>
+          </span>
+          {{ title }}
+        </h2>
+        <p
+          v-if="countText"
+          class="sp-rsection__count"
+          aria-live="polite"
+        >
+          {{ countText }}
+        </p>
       </div>
-      <v-card v-intersect="infiniteScroll" variant="flat" />
+      <div class="sp-rsection__tools">
+        <v-btn
+          class="sp-rsection__tool"
+          variant="text"
+          :icon="$vuetify.display.xs"
+          :size="$vuetify.display.xs ? undefined : 'default'"
+          :disabled="recipes.length === 0"
+          :aria-label="$t('recipe.random-recipe')"
+          @click="navigateRandom"
+        >
+          <v-icon
+            :start="!$vuetify.display.xs"
+            :icon="$globals.icons.diceMultiple"
+          />
+          <template v-if="!$vuetify.display.xs">
+            {{ $t("general.random") }}
+          </template>
+        </v-btn>
+        <v-menu
+          v-if="!disableSort"
+          location="bottom end"
+        >
+          <template #activator="{ props: activatorProps }">
+            <v-btn
+              class="sp-rsection__tool"
+              variant="text"
+              :icon="$vuetify.display.xs"
+              v-bind="activatorProps"
+              :loading="sortLoading"
+              :aria-label="$t('general.sort')"
+            >
+              <v-icon
+                :start="!$vuetify.display.xs"
+                :icon="sortIcon"
+              />
+              <template v-if="!$vuetify.display.xs">
+                {{ $t("general.sort") }}
+              </template>
+            </v-btn>
+          </template>
+          <v-list>
+            <v-list-item
+              :prepend-icon="$globals.icons.orderAlphabeticalAscending"
+              :title="$t('general.sort-alphabetically')"
+              @click="sortRecipes(EVENTS.az)"
+            />
+            <v-list-item
+              :prepend-icon="$globals.icons.star"
+              :title="$t('general.rating')"
+              @click="sortRecipes(EVENTS.rating)"
+            />
+            <v-list-item
+              :prepend-icon="$globals.icons.newBox"
+              :title="$t('general.created')"
+              @click="sortRecipes(EVENTS.created)"
+            />
+            <v-list-item
+              :prepend-icon="$globals.icons.update"
+              :title="$t('general.updated')"
+              @click="sortRecipes(EVENTS.updated)"
+            />
+            <v-list-item
+              v-if="isOwnGroup"
+              :prepend-icon="$globals.icons.chefHat"
+              :title="$t('general.last-made')"
+              @click="sortRecipes(EVENTS.lastMade)"
+            />
+            <v-list-item
+              :prepend-icon="$globals.icons.clockOutline"
+              :title="$t('recipe.total-time')"
+              @click="sortRecipes(EVENTS.totalTime)"
+            />
+            <v-list-item
+              :prepend-icon="$globals.icons.diceMultiple"
+              :title="$t('general.random')"
+              @click="sortRecipes(EVENTS.shuffle)"
+            />
+          </v-list>
+        </v-menu>
+        <ContextMenu
+          v-if="!$vuetify.display.smAndDown"
+          :items="[
+            {
+              title: useMobileCards ? $t('recipe.show-as-grid') : $t('recipe.show-as-list'),
+              icon: $globals.icons.eye,
+              event: 'toggle-dense-view',
+            },
+          ]"
+          @toggle-dense-view="toggleMobileCards()"
+        />
+      </div>
+    </div>
+
+    <!-- First load: placeholders in the shape of the cards -->
+    <div
+      v-if="!ready && !hasLoaded"
+      class="sp-rsection__grid"
+      :class="useMobileCards ? 'sp-rsection__grid--rows' : 'sp-rsection__grid--cards'"
+      aria-hidden="true"
+    >
+      <div
+        v-for="n in (useMobileCards ? 4 : 6)"
+        :key="n"
+        class="sp-skeleton"
+        :class="useMobileCards ? 'sp-skeleton--row' : 'sp-skeleton--card'"
+        :style="{ '--i': n - 1 }"
+      >
+        <div class="sp-skeleton__media" />
+        <div class="sp-skeleton__lines">
+          <span class="sp-skeleton__line sp-skeleton__line--title" />
+          <span class="sp-skeleton__line sp-skeleton__line--short" />
+          <span class="sp-skeleton__line sp-skeleton__line--chips" />
+        </div>
+      </div>
+    </div>
+
+    <div
+      v-if="recipes && (ready || hasLoaded)"
+      class="sp-rsection__results"
+      :class="{ 'sp-rsection__results--refreshing': !ready }"
+    >
+      <div
+        v-if="!useMobileCards && recipes.length"
+        class="sp-rsection__grid sp-rsection__grid--cards"
+      >
+        <RecipeCard
+          v-for="(recipe, i) in recipes"
+          :key="recipe.id"
+          v-reveal="revealIndex(i)"
+          :name="recipe.name"
+          :description="recipe.description!"
+          :slug="recipe.slug"
+          :rating="recipe.rating!"
+          :image="recipe.image!"
+          :tags="recipe.tags"
+          :recipe-id="recipe.id"
+          :total-time-seconds="recipe.totalTimeSeconds"
+          :total-time="recipe.totalTime"
+          @item-selected="(item, urlPrefix) => emit('itemSelected', item, urlPrefix)"
+        />
+      </div>
+      <div
+        v-else-if="recipes.length"
+        class="sp-rsection__grid sp-rsection__grid--rows"
+        :class="{ 'sp-rsection__grid--single': singleColumn }"
+      >
+        <RecipeCardMobile
+          v-for="(recipe, i) in recipes"
+          :key="recipe.id"
+          v-reveal="revealIndex(i)"
+          :name="recipe.name"
+          :description="recipe.description!"
+          :slug="recipe.slug"
+          :rating="recipe.rating!"
+          :image="recipe.image!"
+          :tags="recipe.tags"
+          :recipe-id="recipe.id"
+          :total-time-seconds="recipe.totalTimeSeconds"
+          :total-time="recipe.totalTime"
+          @item-selected="(item, urlPrefix) => emit('itemSelected', item, urlPrefix)"
+        />
+      </div>
+      <div
+        v-else-if="ready && !loading"
+        class="sp-rsection__empty"
+      >
+        <slot name="empty">
+          <BaseEmptyState
+            doodle="plate"
+            :title="$t('recipe.no-recipes-here-yet')"
+            :message="$t('recipe.no-recipes-here-yet-message')"
+          />
+        </slot>
+      </div>
+      <div
+        v-intersect="infiniteScroll"
+        class="sp-rsection__sentinel"
+      />
     </div>
     <v-fade-transition>
       <AppLoader
-        v-if="loading"
+        v-if="loading && (ready || hasLoaded)"
+        small
         :loading="loading"
         :waiting-text="$t('general.loading-recipes')"
       />
@@ -267,6 +311,23 @@ const perPage = 32;
 const hasMore = ref(true);
 const ready = ref(false);
 const loading = ref(false);
+// Once results have been shown, a new search keeps them on screen (dimmed) instead of flashing placeholders
+const hasLoaded = ref(false);
+const total = ref<number | null>(null);
+
+const i18n = useI18n();
+const countText = computed(() => {
+  // An empty result explains itself below, so there is no "no recipes" line up here
+  if (total.value === null || !hasLoaded.value || total.value === 0) {
+    return "";
+  }
+  return i18n.t("recipe.recipe-count", { count: total.value }, total.value);
+});
+
+/** Stagger the first screenful; later pages rise in by their place in a row */
+function revealIndex(index: number) {
+  return index < 12 ? index : index % 4;
+}
 
 const { fetchMore, getRandom } = useLazyRecipes(isOwnGroup.value ? null : groupSlug.value);
 let latestRequestId = 0;
@@ -290,7 +351,7 @@ const queryFilter = computed(() => {
   // }
 });
 
-async function fetchRecipes(pageCount = 1) {
+async function fetchRecipes(pageCount = 1, onTotal: ((value: number) => void) | null = null) {
   const orderDir = props.query?.orderDirection || preferences.value.orderDirection;
   const orderBy = effectiveOrderBy.value;
   const orderByNullPosition = props.query?.orderByNullPosition
@@ -308,6 +369,7 @@ async function fetchRecipes(pageCount = 1) {
     localQuery,
     // we use a computed queryFilter to filter out recipes that have a null value for the property we're sorting by
     queryFilter.value,
+    onTotal,
   );
 }
 
@@ -319,7 +381,10 @@ onMounted(async () => {
     const requestId = ++latestRequestId;
     page.value = 1;
     hasMore.value = true;
-    const newRecipes = await fetchRecipes(savedPage);
+    let newTotal: number | null = null;
+    const newRecipes = await fetchRecipes(savedPage, (value) => {
+      newTotal = value;
+    });
     if (requestId !== latestRequestId) {
       loading.value = false;
       return;
@@ -328,8 +393,10 @@ onMounted(async () => {
       hasMore.value = false;
     }
     page.value = savedPage;
+    total.value = newTotal;
     emit(REPLACE_RECIPES_EVENT, newRecipes);
     ready.value = true;
+    hasLoaded.value = true;
     restorePosition(route.path);
   }
   else {
@@ -364,11 +431,15 @@ async function initRecipes() {
 
   // we double-up the first call to avoid a bug with large screens that render
   // the entire first page without scrolling, preventing additional loading
-  const newRecipes = await fetchRecipes(page.value + 1);
+  let newTotal: number | null = null;
+  const newRecipes = await fetchRecipes(page.value + 1, (value) => {
+    newTotal = value;
+  });
   // A newer load can finish first
   if (requestId !== latestRequestId) {
     return;
   }
+  total.value = newTotal;
   if (newRecipes.length < perPage) {
     hasMore.value = false;
   }
@@ -378,6 +449,7 @@ async function initRecipes() {
 
   emit(REPLACE_RECIPES_EVENT, newRecipes);
   ready.value = true;
+  hasLoaded.value = true;
 }
 
 const infiniteScroll = useThrottleFn(async () => {
@@ -525,8 +597,180 @@ function toggleMobileCards() {
 }
 </script>
 
-<style>
-.transparent {
-  opacity: 1;
+<style scoped>
+.sp-rsection__bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 14px;
+}
+
+.sp-rsection__heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.sp-rsection__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--sp-font-display);
+  font-variation-settings: var(--sp-title-variation);
+  font-weight: 600;
+  font-size: 1.45rem;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.sp-rsection__icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+}
+
+/* "12 recipes", in the barista's hand */
+.sp-rsection__count {
+  margin: 0;
+  font-family: var(--sp-font-hand);
+  font-weight: 600;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--sp-ink-muted);
+  transform: rotate(-1.5deg);
+  transform-origin: left center;
+  animation: sp-fade-in var(--sp-dur-slow) var(--sp-ease-out) both;
+}
+
+.sp-rsection__tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.sp-rsection__tool.v-btn {
+  color: var(--sp-ink-muted);
+}
+
+@media (hover: hover) {
+  .sp-rsection__tool.v-btn:hover {
+    color: var(--sp-ink);
+  }
+}
+
+.sp-rsection__tools :deep(.v-btn--icon) {
+  width: 44px;
+  height: 44px;
+}
+
+.sp-rsection__results {
+  transition: opacity var(--sp-dur) var(--sp-ease-out);
+}
+
+.sp-rsection__results--refreshing {
+  opacity: 0.55;
+}
+
+.sp-rsection__grid {
+  display: grid;
+  gap: 20px;
+}
+
+/* About 240px a card: four across at 1400px with the sidebar open, more on wider screens */
+.sp-rsection__grid--cards {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 236px), 1fr));
+}
+
+.sp-rsection__grid--rows {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
+  gap: 14px;
+}
+
+.sp-rsection__grid--single {
+  grid-template-columns: 1fr;
+}
+
+.sp-rsection__sentinel {
+  height: 1px;
+}
+
+/* Placeholders while the first page loads */
+.sp-skeleton {
+  display: flex;
+  gap: 14px;
+  padding: 8px;
+  border-radius: var(--sp-radius-lg);
+  background: var(--sp-surface);
+  border: 1px solid var(--sp-line);
+  box-shadow: var(--sp-shadow-xs);
+  animation: sp-rise-in var(--sp-dur-enter) var(--sp-ease-out) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+.sp-skeleton--card {
+  flex-direction: column;
+}
+
+.sp-skeleton__media,
+.sp-skeleton__line {
+  position: relative;
+  overflow: hidden;
+  background: var(--sp-foam);
+}
+
+.sp-skeleton__media::after,
+.sp-skeleton__line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--sp-surface) 70%, transparent), transparent);
+  animation: sp-shimmer 1.4s var(--sp-ease-in-out) infinite;
+}
+
+.sp-skeleton--card .sp-skeleton__media {
+  aspect-ratio: 4 / 3;
+  border-radius: calc(var(--sp-radius-lg) - 6px);
+}
+
+.sp-skeleton--row .sp-skeleton__media {
+  flex: none;
+  width: 112px;
+  height: 112px;
+  border-radius: var(--sp-radius-md);
+}
+
+.sp-skeleton__lines {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1 1 auto;
+  padding: 10px 8px 8px;
+}
+
+.sp-skeleton__line {
+  display: block;
+  height: 12px;
+  border-radius: var(--sp-radius-pill);
+}
+
+.sp-skeleton__line--title {
+  height: 18px;
+  width: 78%;
+}
+
+.sp-skeleton__line--short {
+  width: 42%;
+}
+
+.sp-skeleton__line--chips {
+  width: 58%;
+  height: 24px;
+  margin-top: 6px;
 }
 </style>

@@ -1,6 +1,6 @@
 <template>
-  <div>
-    <div v-for="substitution, i in substitutions" :key="i" class="mb-2">
+  <div class="rp-sub-edit">
+    <div v-for="substitution, i in substitutions" :key="i" class="rp-sub-edit__row">
       <!-- wraps rather than stacking: on a narrow screen the food takes its own line and the
            note keeps the delete button company, instead of stranding it on a line of its own -->
       <div class="d-flex ga-2 align-center flex-wrap">
@@ -11,6 +11,7 @@
           item-value="id"
           item-title="name"
           :placeholder="$t('recipe.choose-substitute-food')"
+          :aria-label="$t('recipe.choose-substitute-food')"
           :style="$vuetify.display.mdAndDown ? 'flex: 1 1 100%;' : 'flex: 6 0 50px;'"
           :menu-props="{ attach: menuAttachTarget, maxHeight: '250px' }"
           density="compact"
@@ -22,6 +23,7 @@
         <v-text-field
           v-model="substitution.note"
           :placeholder="$t('recipe.note')"
+          :aria-label="$t('recipe.note')"
           :style="$vuetify.display.mdAndDown ? 'flex: 1 1 0;' : 'flex: 4 0 50px;'"
           density="compact"
           variant="filled"
@@ -31,8 +33,9 @@
              the app, and the smaller sizes fall under the 24px accessible minimum -->
         <v-btn
           icon
-          variant="plain"
-          :title="$t('general.delete')"
+          variant="text"
+          class="rp-sub-edit__delete"
+          :aria-label="$t('general.delete')"
           @click="emit('delete', i)"
         >
           <v-icon>{{ $globals.icons.delete }}</v-icon>
@@ -41,8 +44,10 @@
       <slot name="after-row" :substitution="substitution" :index="i" />
     </div>
     <v-btn
-      variant="text"
-      color="primary"
+      variant="tonal"
+      color="secondary"
+      size="small"
+      class="rp-sub-edit__add"
       @click="emit('add')"
     >
       <v-icon start>
@@ -83,3 +88,29 @@ const emit = defineEmits<{
   "food-changed": [index: number];
 }>();
 </script>
+
+<style scoped>
+.rp-sub-edit__row {
+  margin-bottom: 8px;
+  padding: 6px 4px 6px 10px;
+  border-left: 3px solid var(--sp-secondary-soft);
+}
+
+.rp-sub-edit__row :deep(.v-field) {
+  background: var(--sp-surface);
+}
+
+.rp-sub-edit__delete.v-btn {
+  color: var(--sp-ink-muted);
+}
+
+@media (hover: hover) {
+  .rp-sub-edit__delete.v-btn:hover {
+    color: var(--sp-error);
+  }
+}
+
+.rp-sub-edit__add.v-btn {
+  margin-top: 2px;
+}
+</style>

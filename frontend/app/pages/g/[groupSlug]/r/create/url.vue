@@ -1,156 +1,157 @@
 <template>
-  <div>
-    <v-form
-      ref="domUrlForm"
-      @submit.prevent="createByUrl(recipeUrl, importKeywordsAsTags, importCategories)"
+  <v-form
+    ref="domUrlForm"
+    @submit.prevent="createByUrl(recipeUrl, importKeywordsAsTags, importCategories)"
+  >
+    <RecipeCreateForm
+      :title="$t('recipe.import-with-url')"
+      :lead="$t('recipe.create-url-lead')"
     >
-      <div>
-        <v-card-title class="headline">
-          {{ $t('recipe.scrape-recipe') }}
-        </v-card-title>
-        <v-card-text>
-          <v-card-text class="pa-0">
-            <p>{{ $t('recipe.scrape-recipe-description') }}</p>
-            <p v-if="group?.aiProviderSettings?.audioProviderEnabled">
-              {{ $t('recipe.scrape-recipe-description-transcription') }}
-            </p>
-          </v-card-text>
-          <v-card-text class="px-0">
-            <p>
-              {{ $t('recipe.scrape-recipe-have-a-lot-of-recipes') }}
-              <router-link :to="bulkImporterTarget" class="text-primary">{{ $t('recipe.scrape-recipe-suggest-bulk-importer') }}</router-link>.
-            </p>
-            <p>
-              {{ $t('recipe.scrape-recipe-have-raw-html-or-json-data') }}
-              <router-link :to="htmlOrJsonImporterTarget" class="text-primary">{{ $t('recipe.scrape-recipe-you-can-import-from-raw-data-directly') }}</router-link>.
-            </p>
-            <p v-if="aiEnabled">
-              {{ $t('recipe.scrape-recipe-have-ai-read-the-page') }}
-              <router-link :to="aiImporterTarget" class="text-primary">{{ $t('recipe.import-with-ai') }}</router-link>.
-            </p>
-          </v-card-text>
-          <v-text-field
-            v-model="recipeUrl"
-            :label="$t('new-recipe.recipe-url')"
-            :prepend-inner-icon="$globals.icons.link"
-            validate-on="blur"
-            autofocus
-            variant="solo-filled"
-            clearable
-            class="rounded-lg mt-2"
-            rounded
-            :rules="[validators.url]"
-            :hint="$t('new-recipe.url-form-hint')"
-            persistent-hint
-          />
-        </v-card-text>
-        <v-checkbox
-          v-model="importKeywordsAsTags"
-          color="primary"
-          hide-details
-          :label="$t('recipe.import-original-keywords-as-tags')"
-        />
-        <v-checkbox
-          v-model="importCategories"
-          color="primary"
-          hide-details
-          :label="$t('recipe.import-original-categories')"
-        />
-        <v-checkbox
-          v-model="stayInEditMode"
-          color="primary"
-          hide-details
-          :label="$t('recipe.stay-in-edit-mode')"
-        />
-        <v-checkbox
-          v-model="parseRecipe"
-          color="primary"
-          hide-details
-          :label="$t('recipe.parse-recipe-ingredients-after-import')"
-        />
-        <v-card-actions class="justify-center">
-          <div style="width: 100%" class="text-center">
-            <div style="width: 250px; margin: 0 auto">
-              <BaseButton
-                :disabled="recipeUrl === null"
-                rounded
-                block
-                type="submit"
-                :loading="state.loading"
-              />
-            </div>
-            <v-card-text class="py-2">
-              <!-- render &nbsp; to maintain layout -->
-              {{ createStatus }}&nbsp;
-            </v-card-text>
-          </div>
-        </v-card-actions>
-      </div>
-    </v-form>
-    <v-expand-transition>
-      <v-alert
-        v-if="state.error"
-        color="error"
-        class="mt-6 white--text"
+      <template
+        v-if="group?.aiProviderSettings?.audioProviderEnabled"
+        #notes
       >
-        <v-card-title class="ma-0 pa-0">
-          <v-icon
-            start
-            color="white"
-            size="x-large"
-          >
-            {{ $globals.icons.robot }}
-          </v-icon>
-          {{ $t("new-recipe.error-title") }}
-        </v-card-title>
-        <v-divider class="my-3 mx-2" />
+        <p>{{ $t('recipe.scrape-recipe-description-transcription') }}</p>
+      </template>
 
-        <div class="force-url-white">
-          <p>
-            {{ $t("recipe.scrape-recipe-website-being-blocked") }}
-            <router-link :to="htmlOrJsonImporterTarget">{{ $t("recipe.scrape-recipe-try-importing-raw-html-instead") }}</router-link>
-          </p>
-          <p v-if="aiEnabled">
-            {{ $t("recipe.scrape-recipe-have-ai-read-the-page") }}
-            <router-link :to="aiImporterTarget">{{ $t("recipe.import-with-ai") }}</router-link>.
-          </p>
-          <br>
-          <p>
-            {{ $t("new-recipe.error-details") }}
-          </p>
-        </div>
-        <div class="d-flex row justify-space-around my-3 force-url-white">
-          <a
-            class="dark text-primary"
-            href="https://developers.google.com/search/docs/data-types/recipe"
-            target="_blank"
-            rel="noreferrer nofollow"
+      <v-text-field
+        v-model="recipeUrl"
+        :label="$t('new-recipe.recipe-url')"
+        :prepend-inner-icon="$globals.icons.link"
+        validate-on="blur"
+        autofocus
+        clearable
+        inputmode="url"
+        :rules="[validators.url]"
+        :hint="$t('new-recipe.url-form-hint')"
+        persistent-hint
+      />
+
+      <template #options>
+        <RecipeCreateOption
+          v-model="importKeywordsAsTags"
+          :label="$t('recipe.import-original-keywords-as-tags')"
+          :hint="$t('recipe.create-hint-keywords-as-tags')"
+        />
+        <RecipeCreateOption
+          v-model="importCategories"
+          :label="$t('recipe.import-original-categories')"
+          :hint="$t('recipe.create-hint-original-categories')"
+        />
+        <RecipeCreateOption
+          v-model="stayInEditMode"
+          :label="$t('recipe.stay-in-edit-mode')"
+          :hint="$t('recipe.create-hint-stay-in-edit-mode')"
+        />
+        <RecipeCreateOption
+          v-model="parseRecipe"
+          :label="$t('recipe.parse-recipe-ingredients-after-import')"
+          :hint="$t('recipe.create-hint-parse-ingredients')"
+        />
+      </template>
+
+      <template #actions>
+        <BaseButton
+          :disabled="recipeUrl === null"
+          type="submit"
+          :loading="state.loading"
+        >
+          {{ $t('recipe.import-recipe') }}
+        </BaseButton>
+        <span
+          v-if="createStatus"
+          class="text-medium-emphasis"
+          aria-live="polite"
+        >{{ createStatus }}</span>
+      </template>
+
+      <template #links>
+        <router-link :to="bulkImporterTarget">
+          {{ $t('recipe.create-link-bulk') }}
+          <v-icon
+            :icon="$globals.icons.chevronRight"
+            size="18"
+          />
+        </router-link>
+        <router-link :to="htmlOrJsonImporterTarget">
+          {{ $t('recipe.create-link-html') }}
+          <v-icon
+            :icon="$globals.icons.chevronRight"
+            size="18"
+          />
+        </router-link>
+        <router-link
+          v-if="aiEnabled"
+          :to="aiImporterTarget"
+        >
+          {{ $t('recipe.create-link-ai') }}
+          <v-icon
+            :icon="$globals.icons.chevronRight"
+            size="18"
+          />
+        </router-link>
+      </template>
+
+      <template #after>
+        <v-expand-transition>
+          <v-alert
+            v-if="state.error"
+            type="error"
+            variant="tonal"
+            :icon="$globals.icons.robot"
+            :title="$t('new-recipe.error-title')"
           >
-            {{ $t("new-recipe.google-ld-json-info") }}
-          </a>
-          <a
-            class="text-primary"
-            href="https://github.com/roberte777/Spork/issues"
-            target="_blank"
-            rel="noreferrer nofollow"
-          >
-            {{ $t("new-recipe.github-issues") }}
-          </a>
-          <a
-            class="text-primary"
-            href="https://schema.org/Recipe"
-            target="_blank"
-            rel="noreferrer nofollow"
-          >
-            {{ $t("new-recipe.recipe-markup-specification") }}
-          </a>
-        </div>
-      </v-alert>
-    </v-expand-transition>
-  </div>
+            <p class="mb-2">
+              {{ $t("recipe.scrape-recipe-website-being-blocked") }}
+              <router-link :to="htmlOrJsonImporterTarget">
+                {{ $t("recipe.scrape-recipe-try-importing-raw-html-instead") }}
+              </router-link>
+            </p>
+            <p
+              v-if="aiEnabled"
+              class="mb-2"
+            >
+              {{ $t("recipe.scrape-recipe-have-ai-read-the-page") }}
+              <router-link :to="aiImporterTarget">
+                {{ $t("recipe.import-with-ai") }}
+              </router-link>.
+            </p>
+            <p class="mb-2">
+              {{ $t("new-recipe.error-details") }}
+            </p>
+            <div class="d-flex flex-wrap ga-4">
+              <a
+                href="https://developers.google.com/search/docs/data-types/recipe"
+                target="_blank"
+                rel="noreferrer nofollow"
+              >
+                {{ $t("new-recipe.google-ld-json-info") }}
+              </a>
+              <a
+                href="https://github.com/roberte777/Spork/issues"
+                target="_blank"
+                rel="noreferrer nofollow"
+              >
+                {{ $t("new-recipe.github-issues") }}
+              </a>
+              <a
+                href="https://schema.org/Recipe"
+                target="_blank"
+                rel="noreferrer nofollow"
+              >
+                {{ $t("new-recipe.recipe-markup-specification") }}
+              </a>
+            </div>
+          </v-alert>
+        </v-expand-transition>
+      </template>
+    </RecipeCreateForm>
+  </v-form>
 </template>
 
 <script setup lang="ts">
+import RecipeCreateForm from "~/components/Domain/Recipe/RecipeCreateForm.vue";
+import RecipeCreateOption from "~/components/Domain/Recipe/RecipeCreateOption.vue";
 import type { AxiosResponse } from "axios";
 import { useUserApi } from "~/composables/api";
 import { useGroupSelf } from "~/composables/use-groups";
@@ -286,9 +287,3 @@ async function createByUrl(url: string | null, importKeywordsAsTags: boolean, im
   handleResponse(response, importKeywordsAsTags);
 }
 </script>
-
-<style scoped>
-.force-url-white a {
-  color: white !important;
-}
-</style>

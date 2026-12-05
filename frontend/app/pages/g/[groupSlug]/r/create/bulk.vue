@@ -1,161 +1,137 @@
 <template>
-  <div>
-    <div>
-      <v-card-title class="headline">
-        {{ $t('recipe.recipe-bulk-importer') }}
-      </v-card-title>
-      <v-card-text>
-        {{ $t('recipe.recipe-bulk-importer-description') }}
-      </v-card-text>
-      <div class="px-4">
-        <section class="mt-2">
-          <v-row
-            v-for="(_, idx) in bulkUrls"
-            :key="'bulk-url' + idx"
-            class="my-1"
-            density="compact"
+  <RecipeCreateForm
+    :title="$t('recipe.bulk-url-import')"
+    :lead="$t('recipe.create-bulk-lead')"
+  >
+    <ol
+      v-if="bulkUrls.length"
+      class="sp-bulk"
+    >
+      <li
+        v-for="(_, idx) in bulkUrls"
+        :key="'bulk-url' + idx"
+        class="sp-bulk__row"
+      >
+        <span
+          class="sp-bulk__num"
+          aria-hidden="true"
+        >{{ idx + 1 }}</span>
+        <div class="sp-bulk__fields">
+          <v-text-field
+            v-model="bulkUrls[idx].url"
+            :label="$t('new-recipe.recipe-url')"
+            density="comfortable"
+            validate-on="blur"
+            autofocus
+            hide-details
+            clearable
+            inputmode="url"
+            :prepend-inner-icon="$globals.icons.link"
+          />
+          <div
+            v-if="state.showCatTags"
+            class="sp-bulk__organizers"
           >
-            <v-col
-              cols="12"
-              xs="12"
-              sm="12"
-              md="12"
-            >
-              <v-text-field
-                v-model="bulkUrls[idx].url"
-                :label="$t('new-recipe.recipe-url')"
-                density="compact"
-                single-line
-                validate-on="blur"
-                autofocus
-                variant="solo-filled"
-                hide-details
-                clearable
-                :prepend-inner-icon="$globals.icons.link"
-                rounded
-                class="rounded-lg"
-              >
-                <template #append>
-                  <v-btn
-                    style="margin-top: -2px"
-                    icon
-                    size="small"
-                    @click="bulkUrls.splice(idx, 1)"
-                  >
-                    <v-icon>
-                      {{ $globals.icons.delete }}
-                    </v-icon>
-                  </v-btn>
-                </template>
-              </v-text-field>
-            </v-col>
-            <template v-if="state.showCatTags">
-              <v-col
-                cols="12"
-                xs="12"
-                sm="6"
-                class="py-0"
-              >
-                <RecipeOrganizerSelector
-                  v-model="bulkUrls[idx].categories"
-                  selector-type="categories"
-                  :input-attrs="{
-                    variant: 'filled',
-                    singleLine: true,
-                    density: 'compact',
-                    rounded: true,
-                    class: 'rounded-lg',
-                    hideDetails: true,
-                    clearable: true,
-                  }"
-                />
-              </v-col>
-              <v-col
-                cols="12"
-                xs="12"
-                sm="6"
-                class="pt-0 pb-4"
-              >
-                <RecipeOrganizerSelector
-                  v-model="bulkUrls[idx].tags"
-                  selector-type="tags"
-                  :input-attrs="{
-                    variant: 'filled',
-                    singleLine: true,
-                    density: 'compact',
-                    rounded: true,
-                    class: 'rounded-lg',
-                    hideDetails: true,
-                    clearable: true,
-                  }"
-                />
-              </v-col>
-            </template>
-          </v-row>
-          <v-card-actions class="justify-end flex-wrap mt-3 pa-0">
-            <BaseButton
-              class="mt-1 pr-4"
-              delete
-              @click="
-                bulkUrls = [];
-                lockBulkImport = false;
-              "
-            >
-              {{ $t('general.clear') }}
-            </BaseButton>
-            <v-spacer />
-            <BaseButton
-              class="mr-1 mb-1"
-              color="secondary"
-              @click="bulkUrls.push({ url: '', categories: [], tags: [] })"
-            >
-              <template #icon>
-                {{ $globals.icons.createAlt }}
-              </template>
-              {{ $t('general.new') }}
-            </BaseButton>
-            <RecipeDialogBulkAdd
-              v-model="state.bulkDialog"
-              class="mr-1 mr-sm-0 mb-1"
-              @bulk-data="assignUrls"
+            <RecipeOrganizerSelector
+              v-model="bulkUrls[idx].categories"
+              selector-type="categories"
+              :input-attrs="{
+                density: 'comfortable',
+                hideDetails: true,
+                clearable: true,
+              }"
             />
-          </v-card-actions>
-          <div class="px-0">
-            <v-checkbox
-              v-model="state.showCatTags"
-              hide-details
-              :label="$t('recipe.set-categories-and-tags')"
+            <RecipeOrganizerSelector
+              v-model="bulkUrls[idx].tags"
+              selector-type="tags"
+              :input-attrs="{
+                density: 'comfortable',
+                hideDetails: true,
+                clearable: true,
+              }"
             />
           </div>
-          <v-card-actions class="justify-center">
-            <div style="width: 250px">
-              <BaseButton
-                :text="$t('general.create')"
-                :disabled="bulkUrls.length === 0 || lockBulkImport"
-                rounded
-                block
-                @click="bulkCreate"
-              >
-                <template #icon>
-                  {{ $globals.icons.check }}
-                </template>
-              </BaseButton>
-            </div>
-          </v-card-actions>
-        </section>
-        <section class="mt-12">
-          <BaseCardSectionTitle :title="$t('recipe.bulk-imports')" />
-          <ReportTable
-            :items="reports"
-            @delete="deleteReport"
-          />
-        </section>
-      </div>
+        </div>
+        <v-btn
+          icon
+          variant="text"
+          class="sp-bulk__remove"
+          :aria-label="$t('recipe.create-remove-link', { number: idx + 1 })"
+          @click="bulkUrls.splice(idx, 1)"
+        >
+          <v-icon :icon="$globals.icons.delete" />
+        </v-btn>
+      </li>
+    </ol>
+    <p
+      v-else
+      class="sp-bulk__empty"
+    >
+      {{ $t('recipe.create-bulk-empty') }}
+    </p>
+
+    <div class="sp-bulk__tools">
+      <v-btn
+        variant="outlined"
+        class="sp-bulk__quiet"
+        :prepend-icon="$globals.icons.createAlt"
+        @click="bulkUrls.push({ url: '', categories: [], tags: [] })"
+      >
+        {{ $t('recipe.create-add-link') }}
+      </v-btn>
+      <RecipeDialogBulkAdd
+        v-model="state.bulkDialog"
+        @bulk-data="assignUrls"
+      />
+      <v-btn
+        v-if="bulkUrls.length"
+        variant="text"
+        class="sp-bulk__clear"
+        :prepend-icon="$globals.icons.close"
+        @click="
+          bulkUrls = [];
+          lockBulkImport = false;
+        "
+      >
+        {{ $t('general.clear') }}
+      </v-btn>
     </div>
-  </div>
+
+    <template #options>
+      <RecipeCreateOption
+        v-model="state.showCatTags"
+        :label="$t('recipe.set-categories-and-tags')"
+        :hint="$t('recipe.create-hint-set-categories-and-tags')"
+      />
+    </template>
+
+    <template #actions>
+      <BaseButton
+        :disabled="bulkUrls.length === 0 || lockBulkImport"
+        @click="bulkCreate"
+      >
+        <template #icon>
+          {{ $globals.icons.check }}
+        </template>
+        {{ $t('recipe.create-import-all', { count: bulkUrls.length }, bulkUrls.length) }}
+      </BaseButton>
+    </template>
+
+    <template #after>
+      <section class="mt-4">
+        <BaseCardSectionTitle :title="$t('recipe.bulk-imports')" />
+        <ReportTable
+          :items="reports"
+          @delete="deleteReport"
+        />
+      </section>
+    </template>
+  </RecipeCreateForm>
 </template>
 
 <script setup lang="ts">
+import RecipeCreateForm from "~/components/Domain/Recipe/RecipeCreateForm.vue";
+import RecipeCreateOption from "~/components/Domain/Recipe/RecipeCreateOption.vue";
 import { whenever } from "@vueuse/shared";
 import { useUserApi } from "~/composables/api";
 import { alert } from "~/composables/use-toast";
@@ -231,3 +207,86 @@ function assignUrls(urls: string[]) {
   bulkUrls.value = urls.map(url => ({ url, categories: [], tags: [] }));
 }
 </script>
+
+<style scoped>
+.sp-bulk {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sp-bulk__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.sp-bulk__num {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  margin-top: 14px;
+  border-radius: 50%;
+  background: var(--sp-foam);
+  color: var(--sp-ink-muted);
+  font-size: 0.8125rem;
+  font-weight: 800;
+}
+
+.sp-bulk__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sp-bulk__organizers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+@media (min-width: 760px) {
+  .sp-bulk__organizers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.sp-bulk__remove.v-btn {
+  flex: none;
+  margin-top: 4px;
+  color: var(--sp-ink-muted);
+}
+
+.sp-bulk__empty {
+  font-family: var(--sp-font-hand);
+  font-weight: 600;
+  font-size: 1.4rem;
+  color: var(--sp-ink-muted);
+  transform: rotate(-1deg);
+}
+
+.sp-bulk__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sp-bulk__quiet.v-btn {
+  height: 42px;
+  color: var(--sp-ink);
+  background: var(--sp-surface);
+  border: 1px solid var(--sp-line-strong);
+}
+
+.sp-bulk__clear.v-btn {
+  color: var(--sp-ink-muted);
+}
+</style>

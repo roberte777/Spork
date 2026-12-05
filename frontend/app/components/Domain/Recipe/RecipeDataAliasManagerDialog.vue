@@ -10,35 +10,41 @@
       @submit="saveAliases"
       @cancel="$emit('cancel')"
     >
-      <v-card-text>
-        <v-container>
-          <v-row v-for="alias, i in aliases" :key="i">
-            <v-col cols="10">
-              <v-text-field v-model="alias.name" :label="$t('general.name')" :rules="[validators.required]" />
-            </v-col>
-            <v-col cols="2">
-              <BaseButtonGroup
-                :buttons="[
-                  {
-                    icon: $globals.icons.delete,
-                    text: $t('general.delete'),
-                    event: 'delete',
-                  },
-                ]"
-                @delete="deleteAlias(i)"
-              />
-            </v-col>
-          </v-row>
-        </v-container>
-      </v-card-text>
-      <template #custom-card-action>
-        <BaseButton edit @click="createAlias">
+      <v-card-text class="rp-aliases">
+        <div
+          v-for="alias, i in aliases"
+          :key="i"
+          class="rp-aliases__row"
+        >
+          <v-text-field
+            v-model="alias.name"
+            :label="$t('general.name')"
+            :rules="[validators.required]"
+            hide-details="auto"
+          />
+          <BaseButtonGroup
+            :buttons="[
+              {
+                icon: $globals.icons.delete,
+                text: $t('general.delete'),
+                event: 'delete',
+              },
+            ]"
+            @delete="deleteAlias(i)"
+          />
+        </div>
+        <BaseButton
+          class="rp-aliases__add"
+          variant="tonal"
+          color="secondary"
+          @click="createAlias"
+        >
           {{ $t('data-pages.create-alias') }}
           <template #icon>
             {{ $globals.icons.create }}
           </template>
         </BaseButton>
-      </template>
+      </v-card-text>
     </BaseDialog>
   </div>
 </template>
@@ -117,3 +123,21 @@ function saveAliases() {
   emit("submit", keepAliases);
 }
 </script>
+
+<style scoped>
+.rp-aliases__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.rp-aliases__row .v-text-field {
+  flex: 1;
+  min-width: 0;
+}
+
+.rp-aliases__row .sp-btn-group {
+  margin-top: 4px;
+}
+</style>

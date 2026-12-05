@@ -8,23 +8,27 @@
     >
       <template #activator="{ props: menuProps }">
         <v-badge
-          v-memo="[selectedCount]"
+          v-memo="[selectedCount, primary]"
           :model-value="selectedCount > 0"
           size="small"
-          color="primary"
+          :color="primary ? 'secondary' : 'primary'"
           :content="selectedCount"
         >
           <v-btn
-            size="small"
-            color="accent"
-            dark
+            :color="primary ? 'primary' : undefined"
+            :variant="primary ? 'flat' : 'outlined'"
+            class="sp-search-filter__btn"
+            :class="{ 'sp-search-filter__btn--quiet': !primary }"
             v-bind="menuProps"
           >
             <slot />
           </v-btn>
         </v-badge>
       </template>
-      <v-card width="400">
+      <v-card
+        width="400"
+        max-width="calc(100vw - 32px)"
+      >
         <v-card-text>
           <v-text-field
             v-model="searchInput"
@@ -41,8 +45,9 @@
             <v-spacer />
             <v-btn
               size="small"
-              color="accent"
+              variant="text"
               class="my-1"
+              :prepend-icon="$globals.icons.close"
               @click="clearSelection"
             >
               {{ $t("search.clear-selection") }}
@@ -102,6 +107,11 @@ const props = defineProps({
     type: Array as () => ISearchableItem[],
     required: true,
   },
+  /** The page's main action: a rose button instead of a quiet one */
+  primary: {
+    type: Boolean,
+    default: false,
+  },
 });
 
 const modelValue = defineModel<ISearchableItem[]>();
@@ -128,3 +138,21 @@ function clearSelection() {
   searchInput.value = "";
 }
 </script>
+
+<style scoped>
+.sp-search-filter__btn.v-btn {
+  height: 44px;
+  padding-inline: 18px;
+}
+
+.sp-search-filter__btn--quiet.v-btn {
+  color: var(--sp-ink);
+  background: var(--sp-surface);
+  border: 1px solid var(--sp-line-strong);
+  box-shadow: var(--sp-shadow-xs);
+}
+
+.sp-search-filter__btn--quiet.v-btn :deep(.v-icon) {
+  color: var(--sp-ink-muted);
+}
+</style>

@@ -12,7 +12,7 @@
         disable-submit-on-enter
         @submit="createTimelineEvent"
       >
-        <v-card-text>
+        <v-card-text class="rp-made-form">
           <v-form ref="domMadeThisForm">
             <v-textarea
               v-model="newTimelineEvent.eventMessage"
@@ -20,126 +20,117 @@
               :label="$t('recipe.comment')"
               :hint="$t('recipe.how-did-it-turn-out')"
               persistent-hint
-              rows="4"
+              rows="3"
+              auto-grow
             />
-            <div v-if="childRecipes?.length">
-              <v-card-text class="pt-6 pb-0 text-title-medium">
+            <fieldset
+              v-if="childRecipes.length"
+              class="rp-made-form__linked"
+            >
+              <legend class="rp-made-form__legend">
                 {{ $t('recipe.include-linked-recipes') }}
-              </v-card-text>
-              <v-list>
-                <v-list-item
-                  v-for="(childRecipe, i) in childRecipes"
-                  :key="childRecipe.recipeId + i"
-                  density="compact"
-                  class="my-0 py-0"
-                  @click="childRecipe.checked = !childRecipe.checked"
-                >
-                  <v-checkbox
+              </legend>
+              <v-checkbox
+                v-for="(childRecipe, i) in childRecipes"
+                :key="childRecipe.recipeId + i"
+                v-model="childRecipe.checked"
+                hide-details
+                density="compact"
+                :label="childRecipe.name || ''"
+                color="secondary"
+              />
+            </fieldset>
+            <div class="rp-made-form__row">
+              <v-menu
+                v-model="datePickerMenu"
+                :close-on-content-click="false"
+                transition="scale-transition"
+              >
+                <template #activator="{ props: activatorProps }">
+                  <v-text-field
+                    :model-value="$d(newTimelineEventTimestamp)"
+                    :label="$t('general.date')"
+                    :prepend-inner-icon="$globals.icons.calendar"
+                    v-bind="activatorProps"
+                    readonly
                     hide-details
-                    density="compact"
-                    :input-value="childRecipe.checked"
-                    :label="childRecipe.name"
-                    class="my-0 py-0"
+                    class="rp-made-form__date"
+                  />
+                </template>
+                <v-date-picker
+                  v-model="newTimelineEventTimestamp"
+                  hide-header
+                  :first-day-of-week="firstDayOfWeek"
+                  :local="$i18n.locale"
+                  @update:model-value="datePickerMenu = false"
+                />
+              </v-menu>
+              <AppButtonUpload
+                v-if="!newTimelineEventImage"
+                url="none"
+                file-name="image"
+                accept="image/*"
+                :post="false"
+                @uploaded="uploadImage"
+              >
+                <template #default="{ isSelecting, onButtonClick }">
+                  <v-btn
+                    variant="tonal"
                     color="secondary"
-                  />
-                </v-list-item>
-              </v-list>
-            </div>
-            <v-container>
-              <v-row class="mt-4">
-                <v-col cols="5">
-                  <v-menu
-                    v-model="datePickerMenu"
-                    :close-on-content-click="false"
-                    transition="scale-transition"
-                    offset-y
+                    :loading="isSelecting"
+                    :prepend-icon="$globals.icons.upload"
+                    @click="onButtonClick"
                   >
-                    <template #activator="{ props: activatorProps }">
-                      <v-text-field
-                        :model-value="$d(newTimelineEventTimestamp)"
-                        :prepend-icon="$globals.icons.calendar"
-                        v-bind="activatorProps"
-                        readonly
-                        density="compact"
-                        min-width="160"
-                      />
-                    </template>
-                    <v-date-picker
-                      v-model="newTimelineEventTimestamp"
-                      hide-header
-                      :first-day-of-week="firstDayOfWeek"
-                      :local="$i18n.locale"
-                      @update:model-value="datePickerMenu = false"
-                    />
-                  </v-menu>
-                </v-col>
-                <v-spacer />
-                <v-col cols="auto">
-                  <AppButtonUpload
-                    v-if="!newTimelineEventImage"
-                    class="ml-auto"
-                    url="none"
-                    file-name="image"
-                    accept="image/*"
-                    :text="$t('recipe.upload-image')"
-                    :text-btn="false"
-                    :post="false"
-                    @uploaded="uploadImage"
-                  />
-                  <v-btn v-if="!!newTimelineEventImage" color="error" @click="clearImage">
-                    <v-icon start>
-                      {{ $globals.icons.close }}
-                    </v-icon>
-                    {{ $t("recipe.remove-image") }}
+                    {{ $t("recipe.upload-image") }}
                   </v-btn>
-                </v-col>
-              </v-row>
-              <v-row v-if="newTimelineEventImage && newTimelineEventImagePreviewUrl">
-                <v-col cols="12">
-                  <ImageCropper
-                    :img="newTimelineEventImagePreviewUrl"
-                    cropper-width="100%"
-                    @save="updateUploadedImage"
-                  />
-                </v-col>
-              </v-row>
-            </v-container>
+                </template>
+              </AppButtonUpload>
+              <v-btn
+                v-else
+                color="error"
+                variant="tonal"
+                :prepend-icon="$globals.icons.close"
+                @click="clearImage"
+              >
+                {{ $t("recipe.remove-image") }}
+              </v-btn>
+            </div>
+            <ImageCropper
+              v-if="newTimelineEventImage && newTimelineEventImagePreviewUrl"
+              class="mt-4"
+              :img="newTimelineEventImagePreviewUrl"
+              cropper-width="100%"
+              @save="updateUploadedImage"
+            />
           </v-form>
         </v-card-text>
       </BaseDialog>
     </div>
-    <div>
-      <div v-if="lastMadeReady" class="d-flex justify-center flex-wrap">
-        <v-row no-gutters class="d-flex flex-wrap align-center" style="font-size: larger">
-          <v-tooltip location="bottom">
-            <template #activator="{ props: tooltipProps }">
-              <v-btn
-                rounded
-                variant="outlined"
-                size="large"
-                v-bind="tooltipProps"
-                class="font-weight-400"
-                style="border-color: rgb(var(--v-theme-primary));"
-                @click="madeThisDialog = true"
-              >
-                <v-icon start size="large" color="primary">
-                  {{ $globals.icons.calendar }}
-                </v-icon>
-                <span class="opacity-80">
-                  <strong>{{ $t("general.last-made") }}</strong>
-                  <br>
-                  {{ lastMade ? $d(new Date(lastMade)) : $t("general.never") }}
-                </span>
-                <v-icon end size="large" color="primary">
-                  {{ $globals.icons.createAlt }}
-                </v-icon>
-              </v-btn>
-            </template>
-            <span>{{ $t("recipe.made-this") }}</span>
-          </v-tooltip>
-        </v-row>
-      </div>
-    </div>
+    <button
+      v-if="lastMadeReady"
+      type="button"
+      class="rp-made sp-press"
+      :class="{ 'rp-made--never': !lastMade }"
+      @click="madeThisDialog = true"
+    >
+      <span class="rp-made__tile sp-icon-tile sp-icon-tile--caramel">
+        <v-icon
+          :icon="$globals.icons.calendar"
+          size="18"
+        />
+      </span>
+      <span class="rp-made__text">
+        <span class="rp-made__label">{{ $t("recipe-page.last-made") }}</span>
+        <span class="rp-made__date">{{ lastMade ? $d(new Date(lastMade), { month: "short", day: "numeric", year: "numeric" }) : $t("recipe-page.not-made-yet") }}</span>
+      </span>
+      <span class="rp-made__action">
+        <v-icon
+          :icon="$globals.icons.createAlt"
+          size="18"
+        />
+        {{ $t("recipe-page.i-made-this") }}
+      </span>
+    </button>
   </div>
 </template>
 
@@ -189,20 +180,20 @@ onMounted(async () => {
   lastMadeReady.value = true;
 });
 
-const childRecipes = computed(() => {
-  return props.recipe.recipeIngredient?.map((ingredient) => {
-    if (ingredient.referencedRecipe) {
-      return {
-        checked: false, // Default value for checked
-        recipeId: ingredient.referencedRecipe.id || "", // Non-nullable recipeId
-        ...ingredient.referencedRecipe, // Spread the rest of the referencedRecipe properties
-      };
-    }
-    else {
-      return undefined;
-    }
-  }).filter(recipe => recipe !== undefined); // Filter out undefined values
-});
+type ChildRecipe = NonNullable<RecipeOut["recipeIngredient"][number]["referencedRecipe"]> & { checked: boolean; recipeId: string };
+
+// Linked recipes the user can also mark as made. A ref (not a computed) so the checkboxes can
+// change `checked` and see it.
+const childRecipes = ref<ChildRecipe[]>([]);
+watch(
+  () => props.recipe.recipeIngredient,
+  (ingredients) => {
+    childRecipes.value = (ingredients ?? []).flatMap(ingredient => ingredient.referencedRecipe
+      ? [{ ...ingredient.referencedRecipe, checked: false, recipeId: ingredient.referencedRecipe.id || "" }]
+      : []);
+  },
+  { immediate: true },
+);
 
 whenever(
   () => madeThisDialog.value,
@@ -288,7 +279,7 @@ async function createTimelineEvent() {
     }
   }
 
-  for (const childRecipe of childRecipes.value || []) {
+  for (const childRecipe of childRecipes.value) {
     if (!childRecipe.checked) {
       continue;
     }
@@ -348,3 +339,110 @@ async function createTimelineEvent() {
   emit("eventCreated", newEvent);
 }
 </script>
+
+<style scoped>
+.rp-made {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+  min-height: 52px;
+  padding: 6px 6px 6px 8px;
+  border: 1px solid var(--sp-line);
+  border-radius: var(--sp-radius-pill);
+  background: var(--sp-surface);
+  box-shadow: var(--sp-shadow-xs);
+  color: var(--sp-ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition:
+    transform var(--sp-dur-fast) var(--sp-ease-pop),
+    box-shadow var(--sp-dur) var(--sp-ease-out);
+}
+
+@media (hover: hover) {
+  .rp-made:hover {
+    box-shadow: var(--sp-shadow-sm);
+  }
+
+  .rp-made:hover .rp-made__action {
+    background: var(--sp-primary);
+    color: rgb(var(--v-theme-on-primary));
+  }
+}
+
+.rp-made__tile.sp-icon-tile {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  transform: none;
+}
+
+.rp-made__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.rp-made__label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--sp-ink-muted);
+}
+
+.rp-made__date {
+  font-weight: 800;
+  font-size: 0.9375rem;
+}
+
+.rp-made--never .rp-made__date {
+  font-weight: 600;
+  color: var(--sp-ink-muted);
+}
+
+.rp-made__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  height: 40px;
+  padding: 0 16px 0 12px;
+  border-radius: var(--sp-radius-pill);
+  background: var(--sp-primary-soft);
+  color: var(--sp-primary-ink);
+  font-weight: 800;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  transition:
+    background-color var(--sp-dur) var(--sp-ease-out),
+    color var(--sp-dur) var(--sp-ease-out);
+}
+
+.rp-made-form__linked {
+  margin-top: 16px;
+  padding: 10px 14px 6px;
+  border: 1px solid var(--sp-line);
+  border-radius: var(--sp-radius-md);
+}
+
+.rp-made-form__legend {
+  padding: 0 6px;
+  font-weight: 700;
+  font-size: 0.9375rem;
+}
+
+.rp-made-form__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.rp-made-form__date {
+  flex: 1 1 180px;
+  max-width: 240px;
+}
+</style>

@@ -1,113 +1,127 @@
 <template>
-  <div v-if="model.length > 0 || edit">
-    <v-card class="mt-4">
-      <v-list-item class="pr-2 pl-0">
-        <v-card-title>
-          {{ $t("asset.assets") }}
-        </v-card-title>
-        <template #append>
-          <v-btn
-            v-if="edit"
-            variant="plain"
-            :icon="$globals.icons.create"
-            @click="state.newAssetDialog = true"
-          />
-        </template>
-      </v-list-item>
-      <v-divider class="mx-2" />
-      <v-list
-        v-if="model.length > 0"
-        lines="two"
-        :flat="!edit"
+  <div
+    v-if="model.length > 0 || edit"
+    class="rp-assets"
+    :class="{ 'sp-paper': !edit, 'rp-assets--edit': edit }"
+  >
+    <header class="rp-assets__head">
+      <h2 class="rp-assets__title">
+        {{ $t("asset.assets") }}
+      </h2>
+      <v-btn
+        v-if="edit"
+        color="secondary"
+        variant="tonal"
+        size="small"
+        :prepend-icon="$globals.icons.create"
+        @click="state.newAssetDialog = true"
       >
-        <v-list-item
-          v-for="(item, i) in model"
-          :key="i"
+        {{ $t("asset.new-asset") }}
+      </v-btn>
+    </header>
+    <ul
+      v-if="model.length > 0"
+      class="rp-assets__list"
+    >
+      <li
+        v-for="(item, i) in model"
+        :key="i"
+        class="rp-asset"
+      >
+        <component
+          :is="!edit && !isImage(item.fileName) ? 'a' : 'button'"
+          class="rp-asset__main"
+          :type="!edit && !isImage(item.fileName) ? undefined : 'button'"
           :href="!edit && !isImage(item.fileName) ? assetURL(item.fileName ?? '') : undefined"
           :target="!edit && !isImage(item.fileName) ? '_blank' : undefined"
-          class="pr-2"
+          :disabled="edit && !isImage(item.fileName) ? true : undefined"
           @click="handleRowClick($event, item)"
         >
-          <template #prepend>
-            <v-avatar size="48" rounded="lg" class="elevation-1">
-              <v-img
-                v-if="isImage(item.fileName)"
-                :src="assetURL(item.fileName ?? '')"
-                :alt="item.name"
-                loading="lazy"
-                cover
-              />
-              <v-icon v-else size="large">
-                {{ getIconDefinition(item.icon).icon }}
-              </v-icon>
-            </v-avatar>
-          </template>
-
-          <v-list-item-title>
-            {{ item.name }}
-          </v-list-item-title>
-          <template #append>
-            <v-menu v-if="edit" location="bottom end">
-              <template #activator="{ props: menuProps }">
-                <v-btn
-                  v-bind="menuProps"
-                  icon
-                  variant="plain"
-                >
-                  <v-icon :icon="$globals.icons.dotsVertical" />
-                </v-btn>
-              </template>
-              <v-list density="compact" min-width="220">
-                <v-list-item
-                  :href="!isImage(item.fileName) ? assetURL(item.fileName ?? '') : undefined"
-                  :target="!isImage(item.fileName) ? '_blank' : undefined"
-                  :prepend-icon="$globals.icons.eye"
-                  :title="$t('general.view')"
-                  @click="handleViewClick($event, item)"
-                />
-                <v-list-item
-                  :href="assetURL(item.fileName ?? '')"
-                  :prepend-icon="$globals.icons.download"
-                  :title="$t('general.download')"
-                  download
-                  @click.stop
-                />
-                <v-list-item
-                  v-if="edit"
-                  :prepend-icon="$globals.icons.contentCopy"
-                  :title="$t('general.copy')"
-                  @click="copyText(assetEmbed(item.fileName ?? ''))"
-                />
-                <v-list-item
-                  v-if="edit"
-                  :prepend-icon="$globals.icons.delete"
-                  :title="$t('general.delete')"
-                  @click="model.splice(i, 1)"
-                />
-              </v-list>
-            </v-menu>
-            <v-btn
-              v-if="!edit"
-              icon
-              variant="plain"
-              :href="assetURL(item.fileName ?? '')"
-              download
-              @click.stop
+          <span
+            v-if="isImage(item.fileName)"
+            class="rp-asset__thumb"
+          >
+            <img
+              :src="assetURL(item.fileName ?? '')"
+              :alt="item.name"
+              loading="lazy"
             >
-              <v-icon> {{ $globals.icons.download }} </v-icon>
+          </span>
+          <span
+            v-else
+            class="sp-icon-tile sp-icon-tile--lavender rp-asset__tile"
+          >
+            <v-icon
+              :icon="getIconDefinition(item.icon).icon"
+              size="20"
+            />
+          </span>
+          <span class="rp-asset__name">{{ item.name }}</span>
+        </component>
+        <v-menu
+          v-if="edit"
+          location="bottom end"
+        >
+          <template #activator="{ props: menuProps }">
+            <v-btn
+              v-bind="menuProps"
+              icon
+              variant="text"
+              :aria-label="$t('general.menu')"
+            >
+              <v-icon :icon="$globals.icons.dotsVertical" />
             </v-btn>
           </template>
-        </v-list-item>
-      </v-list>
-    </v-card>
+          <v-list
+            density="compact"
+            min-width="220"
+          >
+            <v-list-item
+              :href="!isImage(item.fileName) ? assetURL(item.fileName ?? '') : undefined"
+              :target="!isImage(item.fileName) ? '_blank' : undefined"
+              :prepend-icon="$globals.icons.eye"
+              :title="$t('general.view')"
+              @click="handleViewClick($event, item)"
+            />
+            <v-list-item
+              :href="assetURL(item.fileName ?? '')"
+              :prepend-icon="$globals.icons.download"
+              :title="$t('general.download')"
+              download
+              @click.stop
+            />
+            <v-list-item
+              :prepend-icon="$globals.icons.contentCopy"
+              :title="$t('general.copy')"
+              @click="copyText(assetEmbed(item.fileName ?? ''))"
+            />
+            <v-list-item
+              :prepend-icon="$globals.icons.delete"
+              :title="$t('general.delete')"
+              @click="model.splice(i, 1)"
+            />
+          </v-list>
+        </v-menu>
+        <v-btn
+          v-else
+          icon
+          variant="text"
+          :href="assetURL(item.fileName ?? '')"
+          download
+          :aria-label="$t('recipe-page.download-asset', { name: item.name })"
+          @click.stop
+        >
+          <v-icon :icon="$globals.icons.download" />
+        </v-btn>
+      </li>
+    </ul>
     <RecipeImageLightbox
       v-if="lightbox.open"
       v-model="lightbox.open"
       v-model:index="lightbox.index"
       :items="lightboxItems"
     />
-    <div class="d-flex ml-auto mt-2">
-      <v-spacer />
+    <div>
       <BaseDialog
         v-model="state.newAssetDialog"
         :title="$t('asset.new-asset')"
@@ -317,3 +331,99 @@ async function addAsset() {
   state.fileObject = {} as File;
 }
 </script>
+
+<style scoped>
+.rp-assets:not(.rp-assets--edit) {
+  padding: 18px 16px 12px 22px;
+}
+
+.rp-assets--edit {
+  padding: 14px 14px 10px;
+  border-radius: var(--sp-radius-md);
+  background: var(--sp-foam);
+  border: 1px solid var(--sp-line);
+}
+
+.rp-assets__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.rp-assets__title {
+  margin: 0;
+  font-family: var(--sp-font-display);
+  font-variation-settings: var(--sp-title-variation);
+  font-weight: 650;
+  font-size: 1.45rem;
+  line-height: 1.15;
+}
+
+.rp-assets__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rp-asset {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-bottom: 1px dashed var(--sp-line);
+}
+
+.rp-asset:last-child {
+  border-bottom: 0;
+}
+
+.rp-asset__main {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+  min-width: 0;
+  min-height: 56px;
+  padding: 8px 6px 8px 0;
+  border: 0;
+  background: none;
+  color: var(--sp-ink);
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.rp-asset__main:disabled {
+  cursor: default;
+}
+
+.rp-asset__thumb {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: var(--sp-shadow-xs);
+  transform: rotate(-3deg);
+}
+
+.rp-asset__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rp-asset__name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 700;
+}
+
+@media (hover: hover) {
+  .rp-asset__main:not(:disabled):hover .rp-asset__name {
+    color: var(--sp-primary);
+  }
+}
+</style>

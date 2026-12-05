@@ -4,8 +4,8 @@
       <template #activator="{ props: menuProps }">
         <v-btn
           v-bind="menuProps"
-          size="small"
-          color="accent"
+          variant="outlined"
+          class="filter-add"
           :prepend-icon="$globals.icons.filter"
         >
           {{ $t("search.add-filter") }}
@@ -44,16 +44,15 @@
         <template #activator="{ props: tooltipProps }">
           <v-chip
             v-bind="tooltipProps"
-            color="accent"
-            variant="tonal"
-            density="comfortable"
+            class="sp-sticker sp-sticker--lavender filter-sticker"
             closable
+            close-label="search.remove-filter"
             :prepend-icon="$globals.icons.filter"
             @click="openAdvanced"
             @click:close="fields = []"
           >
-            <span class="font-weight-bold text-high-emphasis">{{ $t("search.custom-filter") }}</span>
-            <span class="ml-1 text-medium-emphasis">({{ fields.length }})</span>
+            <span class="font-weight-bold">{{ $t("search.custom-filter") }}</span>
+            <span class="ml-1 filter-sticker__muted">({{ fields.length }})</span>
           </v-chip>
         </template>
         <QueryFilterSummary
@@ -199,11 +198,40 @@ async function saveAdvanced() {
   min-width: 0;
 }
 
+/* A quiet pill: ink on the page, never the rose of the main action */
+.filter-add.v-btn {
+  height: 42px;
+  padding-inline: 16px;
+  color: var(--sp-ink);
+  background: var(--sp-surface);
+  border: 1px solid var(--sp-line-strong);
+  box-shadow: var(--sp-shadow-xs);
+}
+
+.filter-add.v-btn :deep(.v-btn__prepend .v-icon) {
+  color: var(--sp-ink-muted);
+}
+
+@media (hover: hover) {
+  .filter-add.v-btn:hover {
+    border-color: color-mix(in srgb, var(--sp-ink) 30%, transparent);
+  }
+}
+
+.filter-sticker__muted {
+  opacity: 0.75;
+}
+
 /* On phones the chips get their own line below the buttons */
 @media (max-width: 599.98px) {
   .filter-chips {
     order: 1;
     flex-basis: 100%;
+  }
+
+  .filter-add.v-btn {
+    height: 44px;
+    padding-inline: 14px;
   }
 }
 </style>

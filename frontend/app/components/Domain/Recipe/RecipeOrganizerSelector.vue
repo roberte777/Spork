@@ -24,12 +24,11 @@
     <template #chip="{ item, index }">
       <v-chip
         :key="index"
-        class="ma-1"
-        color="accent"
-        variant="flat"
-        label
+        class="sp-sticker sp-org-select__chip"
+        :class="tintClass(item.name)"
         :text="item.name"
         closable
+        close-label="general.remove"
         @click:close="removeByIndex(index)"
       />
     </template>
@@ -70,6 +69,13 @@
 import { Organizer, type RecipeOrganizer } from "~/lib/api/types/non-generated";
 import { useOrganizerStores } from "~/composables/store";
 import { normalizeFilter } from "~/composables/use-utils";
+import { stickerTint } from "~/lib/recipe/sticker-tint";
+
+/** Picked organizers look like the stickers they become on recipe cards */
+function tintClass(name: string) {
+  const tint = stickerTint(name);
+  return tint === "blush" ? "" : `sp-sticker--${tint}`;
+}
 
 interface Props {
   selectorType: RecipeOrganizer;

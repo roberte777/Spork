@@ -1,5 +1,5 @@
 <template>
-  <div v-if="header" class="d-flex pt-2 align-center">
+  <div v-if="header" class="d-flex align-center ga-1">
     <slot name="dragHandle" />
     <slot v-if="!$vuetify.display.mdAndDown" name="form" />
     <slot name="contextMenu" />

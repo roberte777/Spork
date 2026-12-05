@@ -33,28 +33,13 @@ function mountIngredients(value: RecipeIngredient[], storageKey = "recipe-ingred
       stubs: {
         AppButtonCopy: true,
         RecipeIngredientListItem: true,
-        VCheckbox: {
-          props: ["modelValue"],
-          emits: ["update:modelValue"],
-          template: `
-            <button
-              class="checkbox"
-              type="button"
-              :aria-pressed="modelValue ? 'true' : 'false'"
-              @click="$emit('update:modelValue', !modelValue)"
-            />
-          `,
-        },
-        VDivider: true,
-        VListItem: {
-          template: "<div class=\"list-item\" @click=\"$emit('click', $event)\"><slot name=\"prepend\" /><slot /></div>",
-        },
-        VListItemTitle: {
-          template: "<div><slot /></div>",
-        },
       },
     },
   });
+}
+
+function checkboxes(wrapper: ReturnType<typeof mountIngredients>) {
+  return wrapper.findAll<HTMLInputElement>("input[type='checkbox']");
 }
 
 describe("RecipeIngredients", () => {
@@ -68,16 +53,27 @@ describe("RecipeIngredients", () => {
 
   test("restores checked ingredients from session storage by reference id", async () => {
     const firstWrapper = mountIngredients([ingredients.curryPaste, ingredients.coconutMilk]);
-    await firstWrapper.findAll(".checkbox")[0].trigger("click");
+    await checkboxes(firstWrapper)[0]!.setValue(true);
     await nextTick();
 
-    expect(firstWrapper.findAll(".checkbox")[0].attributes("aria-pressed")).toBe("true");
+    expect(checkboxes(firstWrapper)[0]!.element.checked).toBe(true);
     firstWrapper.unmount();
 
     const secondWrapper = mountIngredients([ingredients.coconutMilk, ingredients.curryPaste]);
 
-    expect(secondWrapper.findAll(".checkbox")[0].attributes("aria-pressed")).toBe("false");
-    expect(secondWrapper.findAll(".checkbox")[1].attributes("aria-pressed")).toBe("true");
+    expect(checkboxes(secondWrapper)[0]!.element.checked).toBe(false);
+    expect(checkboxes(secondWrapper)[1]!.element.checked).toBe(true);
+  });
+
+  test("renders exactly one checkbox per ingredient and ticks it from a tap on the row", async () => {
+    const wrapper = mountIngredients([ingredients.curryPaste, ingredients.coconutMilk]);
+
+    expect(checkboxes(wrapper)).toHaveLength(2);
+
+    await wrapper.findAll(".rp-ing")[1]!.trigger("click");
+    await nextTick();
+
+    expect(checkboxes(wrapper)[1]!.element.checked).toBe(true);
   });
 
   test("gives each ingredient checkbox the ingredient text as its accessible name", () => {
@@ -97,5 +93,14 @@ describe("RecipeIngredients", () => {
 
     const labels = wrapper.findAll("input[type='checkbox']").map(input => input.attributes("aria-label"));
     expect(labels).toEqual(["2 cups flour", "salt to taste"]);
+  });
+
+  test("leaves out the box glyph a recipe site printed in front of the ingredient", () => {
+    const wrapper = mount(RecipeIngredients, {
+      props: { value: [{ quantity: 0, note: "▢ 2 tablespoons cane sugar" }] },
+      global: { stubs: { AppButtonCopy: true, RecipeIngredientListItem: true } },
+    });
+
+    expect(wrapper.find("input[type='checkbox']").attributes("aria-label")).toBe("2 tablespoons cane sugar");
   });
 });

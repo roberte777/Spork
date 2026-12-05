@@ -1,5 +1,8 @@
 <template>
-  <div>
+  <div
+    class="rp"
+    :class="{ 'rp--cook': isCookMode, 'rp--edit': isEditMode }"
+  >
     <BaseDialog
       v-model="discardDialog"
       bottom-sheet
@@ -21,10 +24,14 @@
       @update:model-value="toggleIsParsing"
       @save="saveParsedIngredients"
     />
-    <v-container v-show="!isCookMode" key="recipe-page" class="px-0" :class="{ 'pa-0': $vuetify.display.smAndDown }">
-      <v-card flat class="d-print-none">
+
+    <div
+      v-show="!isCookMode"
+      key="recipe-page"
+      class="rp-page"
+    >
+      <div class="d-print-none">
         <RecipePageHeader
-          ref="recipeToolbar"
           :recipe="recipe"
           :recipe-scale="scale"
           :landscape="landscape"
@@ -32,202 +39,289 @@
           @delete="deleteRecipe"
           @close="closeEditor"
         />
+
+        <!--
+          Most of the page is rendered by the parts below. Some of them keep state for both edit and
+          view mode, which is why some have explicit v-if statements and others read the shared page
+          state themselves.
+
+          The recipe object is shared down the tree and _is_ mutated by child components. That goes
+          against the usual Vue data flow, but it saves a great deal of prop plumbing.
+        -->
         <RecipeJsonEditor
           v-if="isEditJSON"
           v-model="recipe"
-          class="mt-10"
+          class="rp-json sp-paper"
           mode="text"
           :main-menu-bar="false"
         />
-        <v-card-text v-else>
-          <!--
-            This is where most of the main content is rendered. Some components include state for both Edit and View modes
-            which is why some have explicit v-if statements and others use the composition API to determine and manage
-            the shared state internally.
 
-            The global recipe object is shared down the tree of components and _is_ mutated by child components. This is
-            some-what of a hack of the system and goes against the principles of Vue, but it _does_ seem to work and streamline
-            a significant amount of prop management. When we move to Vue 3 and have access to some of the newer API's the plan to update this
-            data management and mutation system we're using.
-          -->
-          <div>
-            <RecipePageInfoEditor v-if="isEditMode" v-model="recipe" />
-          </div>
-          <div>
-            <RecipePageEditorToolbar v-if="isEditForm" v-model="recipe" />
-          </div>
-          <div>
-            <RecipePageIngredientEditor v-if="isEditForm" v-model="recipe" />
-          </div>
-          <div>
-            <RecipePageScale v-model="scale" :recipe="recipe" />
-          </div>
+        <!-- Edit mode: one calm form, in paper cards -->
+        <div
+          v-else-if="isEditForm"
+          class="rp-edit"
+        >
+          <RecipePageEditSection
+            :icon="$globals.icons.textBox"
+            :title="$t('recipe-page.edit-basics')"
+            :hint="$t('recipe-page.edit-basics-hint')"
+          >
+            <RecipePageInfoEditor v-model="recipe" />
+          </RecipePageEditSection>
 
-          <!--
-            This section contains the 2 column layout for the recipe steps and other content.
-          -->
-          <v-row>
-            <!--
-              The left column is conditionally rendered based on cook mode.
-            -->
-            <v-col
-              v-if="!isCookMode || isEditForm"
-              cols="12"
-              sm="12"
-              md="4"
-              :class="$vuetify.display.mdAndUp ? 'border-e-thin' : null"
+          <RecipePageEditSection
+            :icon="$globals.icons.fileImage"
+            :title="$t('recipe-page.edit-photo')"
+            :hint="$t('recipe-page.edit-photo-hint')"
+            tint="caramel"
+          >
+            <RecipePageEditorToolbar v-model="recipe" />
+          </RecipePageEditSection>
+
+          <RecipePageEditSection
+            :icon="$globals.icons.foods"
+            :title="$t('recipe.ingredients')"
+            :hint="$t('recipe-page.edit-ingredients-hint')"
+            tint="matcha"
+          >
+            <RecipePageIngredientEditor v-model="recipe" />
+          </RecipePageEditSection>
+
+          <RecipePageEditSection
+            :icon="$globals.icons.formatListCheck"
+            :title="$t('recipe.instructions')"
+            :hint="$t('recipe-page.edit-instructions-hint')"
+            tint="lavender"
+          >
+            <v-form
+              ref="instructionForm"
+              @submit.prevent
             >
-              <RecipePageIngredientToolsView
-                v-if="!isEditForm"
+              <RecipePageInstructions
+                v-model="recipe.recipeInstructions"
+                v-model:assets="recipe.assets"
                 :recipe="displayedRecipe"
                 :scale="scale"
                 :ingredient-storage-key="ingredientStorageKey"
-                class="pr-2"
               />
-              <RecipePageOrganizers v-if="$vuetify.display.mdAndUp" v-model="recipe" class="pr-2" @item-selected="chipClicked" />
-            </v-col>
-            <!--
-              the right column is always rendered, but it's layout width is determined by where the left column is
-              rendered.
-            -->
-            <v-col cols="12" sm="12" :md="8 + (isCookMode ? 1 : 0) * 4">
-              <v-form ref="instructionForm" @submit.prevent>
-                <RecipePageInstructions
-                  v-model="recipe.recipeInstructions"
-                  v-model:assets="recipe.assets"
-                  :recipe="displayedRecipe"
-                  :scale="scale"
-                  :ingredient-storage-key="ingredientStorageKey"
-                />
-              </v-form>
-              <div v-if="isEditForm" class="d-flex">
-                <RecipeDialogBulkAdd class="ml-auto my-2 mr-1" @bulk-data="addStep" />
-                <BaseButton class="my-2" @click="addStep()">
-                  {{ $t("general.add") }}
-                </BaseButton>
-              </div>
-              <div v-if="!$vuetify.display.mdAndUp">
-                <RecipePageOrganizers v-model="recipe" />
-              </div>
-              <RecipeNotes v-model="recipe.notes" :edit="isEditForm" />
-            </v-col>
-          </v-row>
+            </v-form>
+            <div class="rp-edit__add">
+              <RecipeDialogBulkAdd @bulk-data="addStep" />
+              <v-btn
+                color="secondary"
+                variant="tonal"
+                :prepend-icon="$globals.icons.createAlt"
+                @click="addStep()"
+              >
+                {{ $t("recipe-page.add-step") }}
+              </v-btn>
+            </div>
+          </RecipePageEditSection>
+
+          <RecipePageEditSection
+            :icon="$globals.icons.tags"
+            :title="$t('recipe-page.edit-organize')"
+            :hint="$t('recipe-page.edit-organize-hint')"
+            tint="matcha"
+          >
+            <RecipePageOrganizers v-model="recipe" />
+          </RecipePageEditSection>
+
+          <RecipePageEditSection
+            :icon="$globals.icons.noteTextOutline"
+            :title="$t('recipe.notes')"
+            :hint="$t('recipe-page.edit-notes-hint')"
+            tint="caramel"
+          >
+            <RecipeNotes
+              v-model="recipe.notes"
+              edit
+            />
+          </RecipePageEditSection>
+
+          <RecipePageEditSection
+            :icon="$globals.icons.link"
+            :title="$t('recipe-page.edit-source')"
+            tint="foam"
+          >
+            <RecipePageFooter v-model="recipe" />
+          </RecipePageEditSection>
+        </div>
+
+        <!-- View mode -->
+        <div
+          v-else
+          class="rp-view"
+        >
+          <div
+            class="rp-columns"
+            :class="{ 'rp-columns--single': singleColumn }"
+          >
+            <aside
+              v-if="hasSide"
+              ref="sideEl"
+              class="rp-columns__side"
+              :class="{ 'rp-columns__side--sticky': stickySide }"
+            >
+              <RecipePageIngredientToolsView
+                :recipe="displayedRecipe"
+                :scale="scale"
+                :ingredient-storage-key="ingredientStorageKey"
+                class="rp-columns__card"
+              >
+                <template #controls>
+                  <RecipePageScale
+                    v-model="scale"
+                    :recipe="recipe"
+                  />
+                </template>
+              </RecipePageIngredientToolsView>
+            </aside>
+            <div class="rp-columns__main">
+              <RecipePageInstructions
+                v-model="recipe.recipeInstructions"
+                v-model:assets="recipe.assets"
+                :recipe="displayedRecipe"
+                :scale="scale"
+                :ingredient-storage-key="ingredientStorageKey"
+              />
+              <WakelockSwitch
+                v-if="!isCookMode"
+                class="rp-wake"
+                with-hint
+              />
+              <RecipeNotes
+                v-model="recipe.notes"
+                :edit="false"
+              />
+            </div>
+          </div>
+          <RecipePageOrganizers
+            v-model="recipe"
+            @item-selected="chipClicked"
+          />
           <RecipePageFooter v-model="recipe" />
-        </v-card-text>
-      </v-card>
-      <WakelockSwitch />
+        </div>
+      </div>
       <RecipePageComments
         v-if="!disableComments && !isEditForm && !isCookMode"
         v-model="recipe"
-        class="px-1 my-4 d-print-none"
+        class="d-print-none"
       />
-      <RecipePrintContainer :recipe="displayedRecipe" :scale="scale" />
-    </v-container>
-    <!-- Floating save button when toolbar scrolls out of view -->
-    <v-fab
-      v-if="isEditMode && !toolbarVisible"
-      color="success"
-      location="bottom end"
-      size="large"
-      app
-      appear
-      class="d-print-none"
-      @click="saveRecipe"
-    >
-      <v-icon>{{ $globals.icons.save }}</v-icon>
-      <v-tooltip activator="parent" location="left">
-        {{ $t("general.save") }}
-      </v-tooltip>
-    </v-fab>
-    <!-- Cook mode displays two columns with ingredients and instructions side by side, each being scrolled individually, allowing to view both at the same time -->
-    <!-- The calc is to account for the navabar height (48px) -->
-    <v-sheet
-      v-show="isCookMode && !hasLinkedIngredients"
+      <RecipePrintContainer
+        :recipe="displayedRecipe"
+        :scale="scale"
+      />
+    </div>
+
+    <!-- Cook mode: big type, ingredients and steps side by side, the screen kept awake on request -->
+    <div
+      v-show="isCookMode"
       key="cookmode"
-      :height="$vuetify.display.smAndUp ? 'calc(100vh - 48px)' : 'auto'"
-      class-name="overflow-hidden"
+      class="rp-cook d-print-none"
     >
-      <!-- the calc is to account for the toolbar a more dynamic solution could be needed  -->
-      <v-row style="height: 100%" no-gutters class="overflow-hidden">
-        <v-col cols="12" sm="5" class="overflow-y-auto pl-4 pr-3 py-2" style="height: 100%">
-          <div class="d-flex align-center">
-            <RecipePageScale v-model="scale" :recipe="recipe" />
-          </div>
+      <header
+        class="rp-cook__bar"
+        :class="{ 'rp-cook__bar--compact': cookBarCompact }"
+      >
+        <div class="rp-cook__title">
+          <span class="sp-eyebrow">{{ $t("recipe-page.cook-mode-eyebrow") }}</span>
+          <h1 class="rp-cook__name">
+            {{ recipe.name }}
+          </h1>
+        </div>
+        <WakelockSwitch
+          v-if="isCookMode"
+          class="rp-cook__wake"
+          with-hint
+          :compact="cookBarCompact"
+        />
+        <v-btn
+          class="rp-cook__exit"
+          color="primary"
+          variant="flat"
+          size="large"
+          :prepend-icon="$globals.icons.close"
+          :aria-label="$t('recipe-page.exit-cook-mode')"
+          @click="toggleCookMode()"
+        >
+          <span class="rp-cook__exit-label">{{ $t("recipe-page.exit-cook-mode") }}</span>
+        </v-btn>
+      </header>
+
+      <div
+        v-if="!hasLinkedIngredients"
+        class="rp-cook__panes"
+      >
+        <aside class="rp-cook__side">
           <RecipePageIngredientToolsView
-            v-if="!isEditForm"
             :recipe="displayedRecipe"
             :scale="scale"
             :is-cook-mode="isCookMode"
             :ingredient-storage-key="ingredientStorageKey"
-          />
-          <v-divider />
-        </v-col>
-        <v-col
-          class="overflow-y-auto"
-          :class="$vuetify.display.smAndDown ? 'py-2': 'py-6'"
-          style="height: 100%"
-          cols="12"
-          sm="7"
-        >
-          <h2 class="text-h5 px-4 font-weight-medium opacity-80">
-            {{ $t('recipe.instructions') }}
-          </h2>
+          >
+            <template #controls>
+              <RecipePageScale
+                v-model="scale"
+                :recipe="recipe"
+              />
+            </template>
+          </RecipePageIngredientToolsView>
+        </aside>
+        <section class="rp-cook__main">
           <RecipePageInstructions
             v-model="recipe.recipeInstructions"
             v-model:assets="recipe.assets"
-            class="overflow-y-hidden px-4"
             :recipe="displayedRecipe"
             :scale="scale"
             :ingredient-storage-key="ingredientStorageKey"
           />
-        </v-col>
-      </v-row>
-    </v-sheet>
-    <v-sheet v-show="isCookMode && hasLinkedIngredients">
-      <div class="mt-2 px-2 px-md-4">
-        <RecipePageScale v-model="scale" :recipe="recipe" />
+        </section>
       </div>
-      <RecipePageInstructions
-        v-model="recipe.recipeInstructions"
-        v-model:assets="recipe.assets"
-        class="overflow-y-hidden mt-n5 px-2 px-md-4"
-        :recipe="displayedRecipe"
-        :scale="scale"
-        :ingredient-storage-key="ingredientStorageKey"
-      />
+      <div
+        v-else
+        class="rp-cook__linked"
+      >
+        <div class="rp-cook__scale">
+          <RecipePageScale
+            v-model="scale"
+            :recipe="recipe"
+          />
+        </div>
+        <RecipePageInstructions
+          v-model="recipe.recipeInstructions"
+          v-model:assets="recipe.assets"
+          :recipe="displayedRecipe"
+          :scale="scale"
+          :ingredient-storage-key="ingredientStorageKey"
+        />
 
-      <div v-if="notLinkedIngredients.length > 0" class="px-2 px-md-4 pb-4">
-        <v-divider />
-        <v-card flat>
-          <v-card-title>{{ $t("recipe.not-linked-ingredients") }}</v-card-title>
+        <section
+          v-if="notLinkedIngredients.length > 0"
+          class="rp-cook__extra sp-paper"
+        >
+          <h2 class="rp-cook__extra-title">
+            {{ $t("recipe.not-linked-ingredients") }}
+          </h2>
           <RecipeIngredients
             :value="notLinkedIngredients"
             :scale="scale"
             :is-cook-mode="isCookMode"
             :storage-key="ingredientStorageKey"
           />
-        </v-card>
+        </section>
       </div>
-    </v-sheet>
-    <v-btn
-      v-if="isCookMode"
-      icon
-      color="primary"
-      style="position: fixed; right: 12px; top: 60px"
-      @click="toggleCookMode()"
-    >
-      <v-icon>{{ $globals.icons.close }}</v-icon>
-    </v-btn>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import type { ComponentPublicInstance } from "vue";
 import type { VForm } from "~/types/auto-forms";
-import { invoke, until } from "@vueuse/core";
+import { invoke, until, useElementSize, useWindowScroll, useWindowSize } from "@vueuse/core";
 import type { RouteLocationNormalized } from "vue-router";
 import RecipeIngredients from "../RecipeIngredients.vue";
 import RecipePageEditorToolbar from "./RecipePageParts/RecipePageEditorToolbar.vue";
+import RecipePageEditSection from "./RecipePageParts/RecipePageEditSection.vue";
 import RecipePageFooter from "./RecipePageParts/RecipePageFooter.vue";
 import RecipePageHeader from "./RecipePageParts/RecipePageHeader.vue";
 import RecipePageIngredientEditor from "./RecipePageParts/RecipePageIngredientEditor.vue";
@@ -256,6 +350,7 @@ import { useLoggedInState } from "~/composables/use-logged-in-state";
 import { useNavigationWarning } from "~/composables/use-navigation-warning";
 import { useUnitConversion, useUnitSystem } from "~/composables/recipes";
 import { useHouseholdSelf } from "~/composables/use-households";
+import { useImmersiveMode } from "~/composables/use-immersive-mode";
 
 const recipe = defineModel<RecipeOut>({ required: true });
 
@@ -316,24 +411,36 @@ const notLinkedIngredients = computed(() => {
 });
 
 /** =============================================================
- * Floating save button — track toolbar visibility
+ * Cooking and editing take the whole phone screen: the shell hides its tab bar. Once the cook
+ * header has scrolled a little it folds to one row (name, screen switch, exit) on phones.
  */
-const recipeToolbar = ref<ComponentPublicInstance | null>(null);
-const toolbarVisible = ref(true);
-let toolbarObserver: IntersectionObserver | undefined;
+useImmersiveMode(() => isCookMode.value || isEditMode.value);
 
-onMounted(async () => {
-  await nextTick();
-  const el = recipeToolbar.value?.$el as HTMLElement | undefined;
-  if (!el) return;
-  toolbarObserver = new IntersectionObserver(
-    ([entry]) => { toolbarVisible.value = entry.isIntersecting; },
-    { threshold: 0 },
-  );
-  toolbarObserver.observe(el);
+const { y: scrollY } = useWindowScroll();
+const scrolledPastCookHeader = ref(false);
+// a gap between the two thresholds keeps the header from flickering as it changes height
+watch(scrollY, (y) => {
+  if (y > 80) {
+    scrolledPastCookHeader.value = true;
+  }
+  else if (y < 24) {
+    scrolledPastCookHeader.value = false;
+  }
 });
+const cookBarCompact = computed(() => isCookMode.value && scrolledPastCookHeader.value && !display.mdAndUp.value);
 
-onUnmounted(() => toolbarObserver?.disconnect());
+/** =============================================================
+ * The ingredient card stays in view while the steps scroll, but only when it fits on screen:
+ * a taller card would hide its own end (and the tools beneath) until the page ran out.
+ */
+const sideEl = ref<HTMLElement | null>(null);
+
+// Ingredients beside the steps only when there are both; otherwise one column, not an empty one
+const hasSide = computed(() => displayedRecipe.value.recipeIngredient.length > 0 || (displayedRecipe.value.tools?.length ?? 0) > 0);
+const singleColumn = computed(() => !hasSide.value || recipe.value.recipeInstructions.length === 0);
+const { height: sideHeight } = useElementSize(sideEl);
+const { height: windowHeight } = useWindowSize();
+const stickySide = computed(() => !singleColumn.value && sideHeight.value > 0 && sideHeight.value < windowHeight.value - 104);
 
 /** =============================================================
  * Recipe Snapshot on Mount
@@ -439,6 +546,13 @@ onMounted(() => {
   }
 
   hydrateCookMode();
+});
+
+// Entering or leaving cook mode starts the reader at the top of the new layout
+watch(isCookMode, () => {
+  if (import.meta.client) {
+    window.scrollTo({ top: 0 });
+  }
 });
 
 // When set, the isEditMode watcher skips its URL cleanup because saveRecipe
@@ -565,10 +679,239 @@ function chipClicked(item: TagOut | CategoryOut | ToolOut, itemType: string) {
   }
   router.push(`/g/${groupSlug.value}?${itemType}=${item.id}`);
 }
-
-// expose to template
-// (all variables used in template are top-level in <script setup>)
 </script>
+
+<style scoped>
+/*
+ * The recipe page sizes itself to the space it has (the sidebar can be open or closed), so the
+ * two-column layouts below switch on the page's own width rather than the viewport's.
+ */
+.rp {
+  container: rp / inline-size;
+}
+
+.rp-page {
+  max-width: 1180px;
+  margin-inline: auto;
+  padding: 8px var(--sp-gutter) calc(var(--sp-bottom-inset) + 40px);
+}
+
+.rp--edit .rp-page {
+  /* room for the floating editor bar */
+  padding-bottom: calc(var(--sp-bottom-inset) + 112px);
+}
+
+/* ---- View ---- */
+.rp-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  margin-top: 36px;
+}
+
+/* A lone ingredient card doesn't need the page's full width */
+.rp-columns--single .rp-columns__side {
+  max-width: 720px;
+}
+
+@container rp (min-width: 860px) {
+  .rp-columns:not(.rp-columns--single) {
+    grid-template-columns: minmax(300px, 5fr) minmax(0, 7fr);
+    gap: 32px;
+    align-items: start;
+  }
+
+  /* The ingredient list stays in view while the steps scroll (set from script when it fits) */
+  .rp-columns__side--sticky {
+    position: sticky;
+    top: calc(var(--sp-topbar-height) + 16px);
+  }
+}
+
+.rp-wake {
+  margin-top: 20px;
+}
+
+/* ---- Edit ---- */
+.rp-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.rp-edit__add {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.rp-json {
+  margin-top: 20px;
+  padding: 12px;
+  overflow: hidden;
+}
+
+/* ---- Cook mode ---- */
+.rp-cook {
+  max-width: 1320px;
+  margin-inline: auto;
+  padding: 0 var(--sp-gutter) calc(var(--sp-bottom-inset) + 32px);
+}
+
+/* Stays at the top while cooking, so exit and the screen switch are always one tap away */
+.rp-cook__bar {
+  position: sticky;
+  top: var(--sp-topbar-height);
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin: 0 calc(-1 * var(--sp-gutter));
+  padding: 14px var(--sp-gutter);
+  background: var(--sp-glass);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom: 1px solid var(--sp-line);
+}
+
+.rp-cook__title {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1 1 260px;
+}
+
+.rp-cook__title .sp-eyebrow {
+  font-size: 1.25rem;
+}
+
+.rp-cook__name {
+  margin: 0;
+  font-family: var(--sp-font-display);
+  font-variation-settings: var(--sp-display-variation);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.1rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.rp-cook__wake {
+  flex: 1 1 280px;
+  max-width: 420px;
+}
+
+.rp-cook__exit {
+  flex: none;
+}
+
+/* Phones: name and exit on one line, the screen switch beneath */
+@container rp (max-width: 599.98px) {
+  .rp-cook__bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+  }
+
+  .rp-cook__wake {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    max-width: none;
+  }
+
+  .rp-cook__exit.v-btn {
+    align-self: start;
+    height: 44px;
+    padding-inline: 14px 16px;
+  }
+
+  /* Scrolled: one row of name, switch and a round exit button */
+  .rp-cook__bar--compact {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 8px;
+    padding-block: 8px;
+  }
+
+  .rp-cook__bar--compact .sp-eyebrow {
+    display: none;
+  }
+
+  .rp-cook__bar--compact .rp-cook__name {
+    font-size: 1.2rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .rp-cook__bar--compact .rp-cook__wake {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .rp-cook__bar--compact .rp-cook__exit.v-btn {
+    align-self: center;
+    width: 44px;
+    min-width: 44px;
+    padding: 0;
+  }
+
+  .rp-cook__bar--compact .rp-cook__exit.v-btn :deep(.v-btn__prepend) {
+    margin: 0;
+  }
+
+  .rp-cook__bar--compact .rp-cook__exit-label {
+    display: none;
+  }
+}
+
+.rp-cook__panes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  padding-top: 20px;
+}
+
+@container rp (min-width: 860px) {
+  .rp-cook__panes {
+    grid-template-columns: minmax(320px, 5fr) minmax(0, 7fr);
+    gap: 32px;
+    align-items: start;
+  }
+
+  /* Ingredients and steps scroll separately, so both stay in view */
+  .rp-cook__side {
+    position: sticky;
+    top: calc(var(--sp-topbar-height) + 112px);
+    max-height: calc(100dvh - var(--sp-topbar-height) - 132px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    border-radius: var(--sp-radius-lg);
+  }
+}
+
+.rp-cook__linked {
+  padding-top: 16px;
+}
+
+.rp-cook__scale {
+  margin-bottom: 8px;
+}
+
+.rp-cook__extra {
+  margin-top: 28px;
+  padding: 20px 22px;
+}
+
+.rp-cook__extra-title {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+}
+</style>
 
 <style lang="css">
 .flip-list-move {

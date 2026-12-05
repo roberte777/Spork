@@ -17,9 +17,12 @@
             :rules="[rules.required]"
             autofocus
           />
-          <v-checkbox
+          <v-switch
             v-if="itemType === Organizer.Tool"
             v-model="onHand"
+            color="primary"
+            inset
+            hide-details
             :label="$t('tool.on-hand')"
           />
         </v-card-text>

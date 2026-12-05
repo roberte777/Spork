@@ -23,6 +23,10 @@ vi.mock("~/composables/use-users/preferences", () => ({
   useUserSortPreferences: () => mocks.preferences,
 }));
 
+vi.mock("~/composables/use-users", () => ({
+  useUserSelfRatings: () => ({ userRatings: ref([]) }),
+}));
+
 const tag = { id: "t0000000-0000-4000-8000-000000000001", name: "Dinner", slug: "dinner", groupId: "g1" };
 const recipes = [{ id: "1", name: "Soup", slug: "soup", description: "", rating: 0, image: "", tags: [tag] }];
 
@@ -51,6 +55,8 @@ async function mountSection() {
         VHover: { template: "<div><slot :is-hovering=\"false\" :props=\"{}\" /></div>" },
         VChip: { template: "<button class=\"tag-chip\" type=\"button\"><slot /></button>" },
         RecipeCardImage: true,
+        NuxtLink: { template: "<a><slot /></a>" },
+        BaseEmptyState: true,
         RecipeCardRating: true,
         RecipeFavoriteBadge: true,
         RecipeContextMenu: true,
@@ -58,7 +64,7 @@ async function mountSection() {
         AppLoader: true,
         AppScrollToTop: true,
       },
-      directives: { intersect: {} },
+      directives: { intersect: {}, reveal: {} },
     },
   });
   wrappers.push(wrapper);

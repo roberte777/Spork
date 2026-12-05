@@ -1,47 +1,37 @@
 <template>
-  <div>
-    <v-card-title class="headline">
-      {{ $t('recipe.create-recipe') }}
-    </v-card-title>
-    <v-card-text>
-      {{ $t('recipe.create-a-recipe-by-providing-the-name-all-recipes-must-have-unique-names') }}
-      <v-form
-        ref="domCreateByName"
-        @submit.prevent
-      >
-        <v-text-field
-          v-model="newRecipeName"
-          :label="$t('recipe.recipe-name')"
-          :prepend-inner-icon="$globals.icons.primary"
-          validate-on="blur"
-          autofocus
-          variant="solo-filled"
-          clearable
-          class="rounded-lg mt-2"
-          color="primary"
-          rounded
-          :rules="[validators.required]"
-          :hint="$t('recipe.new-recipe-names-must-be-unique')"
-          persistent-hint
-          @keyup.enter="createByName(newRecipeName)"
-        />
-      </v-form>
-    </v-card-text>
-    <v-card-actions class="justify-center">
-      <div style="width: 250px">
+  <v-form
+    ref="domCreateByName"
+    @submit.prevent="createByName(newRecipeName)"
+  >
+    <RecipeCreateForm
+      :title="$t('recipe.create-recipe')"
+      :lead="$t('recipe.create-new-lead')"
+    >
+      <v-text-field
+        v-model="newRecipeName"
+        :label="$t('recipe.recipe-name')"
+        :prepend-inner-icon="$globals.icons.primary"
+        validate-on="blur"
+        autofocus
+        clearable
+        :rules="[validators.required]"
+        :hint="$t('recipe.new-recipe-names-must-be-unique')"
+        persistent-hint
+      />
+
+      <template #actions>
         <BaseButton
           :disabled="newRecipeName.trim() === ''"
-          rounded
-          block
+          type="submit"
           :loading="state.loading"
-          @click="createByName(newRecipeName)"
         />
-      </div>
-    </v-card-actions>
-  </div>
+      </template>
+    </RecipeCreateForm>
+  </v-form>
 </template>
 
 <script setup lang="ts">
+import RecipeCreateForm from "~/components/Domain/Recipe/RecipeCreateForm.vue";
 import type { AxiosResponse } from "axios";
 import { useUserApi } from "~/composables/api";
 import { validators } from "~/composables/use-validators";

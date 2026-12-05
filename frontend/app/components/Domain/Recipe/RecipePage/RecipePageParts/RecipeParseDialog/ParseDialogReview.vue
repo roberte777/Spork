@@ -8,10 +8,15 @@
       @parse="$emit('parse')"
     />
     <div>
-      <v-card-title class="text-center pt-0 pb-8">
-        {{ $t("recipe.parser.review-parsed-ingredients") }}
-      </v-card-title>
-      <v-card-text>
+      <header class="rp-parse-review__head">
+        <h3 class="rp-parse-review__title">
+          {{ $t("recipe.parser.review-parsed-ingredients") }}
+        </h3>
+        <p class="rp-parse-review__hint">
+          {{ $t("recipe-page.parse-review-hint") }}
+        </p>
+      </header>
+      <v-card-text class="rp-parse-review__list">
         <VueDraggable
           v-model="parsedIngs"
           handle=".handle"
@@ -33,13 +38,13 @@
                 enable-drag-handle
                 enable-context-menu
                 :delete-disabled="parsedIngs.length <= 1"
-                class="mb-5"
+                class="mb-3"
                 @delete="parsedIngs.splice(index, 1)"
                 @insert-above="insertNewIngredient(index)"
                 @insert-below="insertNewIngredient(index + 1)"
               >
                 <template #before-divider>
-                  <p v-if="ingredient.input" class="py-0 my-0 text-caption">
+                  <p v-if="ingredient.input" class="rp-parse-review__original">
                     {{ $t("recipe.original-text-with-value", { originalText: ingredient.input }) }}
                   </p>
                 </template>
@@ -88,3 +93,33 @@ function insertNewIngredient(index: number) {
   parsedIngs.value.splice(index, 0, ing);
 }
 </script>
+
+<style scoped>
+.rp-parse-review__head {
+  padding: 4px 16px 0;
+}
+
+.rp-parse-review__title {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.rp-parse-review__hint {
+  margin-top: 2px;
+  font-size: 0.9375rem;
+  color: var(--sp-ink-muted);
+}
+
+.rp-parse-review__list {
+  padding-top: 8px;
+}
+
+.rp-parse-review__original {
+  margin: 4px 0 2px;
+  padding: 4px 10px;
+  border-left: 3px solid var(--sp-primary-soft);
+  font-size: 0.8125rem;
+  font-style: italic;
+  color: var(--sp-ink-muted);
+}
+</style>

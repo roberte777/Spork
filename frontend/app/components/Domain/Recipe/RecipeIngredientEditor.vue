@@ -1,21 +1,28 @@
 <template>
-  <div>
+  <div
+    class="rp-ing-edit"
+    :class="{ 'rp-ing-edit--card': enableDragHandle || enableContextMenu }"
+  >
     <v-text-field
       v-if="titleVisible"
       v-model="model.title"
-      density="compact"
-      variant="underlined"
+      density="comfortable"
       hide-details
-      class="mx-1 mt-3 mb-4"
-      :placeholder="$t('recipe.section-title')"
-      style="max-width: 500px"
+      class="rp-ing-edit__title"
+      :label="$t('recipe.section-title')"
       @click="$emit('clickIngredientField', 'title')"
     />
     <RecipeIngredientEditorLayout :header="enableDragHandle || enableContextMenu">
       <template v-if="enableDragHandle" #dragHandle>
-        <v-icon class="ma-2 handle" size="large">
-          {{ $globals.icons.arrowUpDown }}
-        </v-icon>
+        <span
+          class="rp-ing-edit__handle handle"
+          :title="$t('recipe-page.drag-to-reorder')"
+        >
+          <v-icon
+            :icon="$globals.icons.arrowUpDown"
+            size="24"
+          />
+        </span>
       </template>
       <template v-if="enableContextMenu" #contextMenu>
         <BaseButtonGroup
@@ -33,7 +40,7 @@
       </template>
       <template #form>
         <div class="flex-grow-1">
-          <div class="d-flex ga-2 py-2" :class="$vuetify.display.mdAndDown ? 'flex-column' : ''">
+          <div class="rp-ing-edit__fields" :class="$vuetify.display.mdAndDown ? 'rp-ing-edit__fields--stacked' : ''">
             <v-number-input
               v-model="model.quantity"
               variant="filled"
@@ -44,6 +51,7 @@
               density="compact"
               :style="$vuetify.display.mdAndDown ? '' : 'flex: 3 0 50px;'"
               :placeholder="$t('recipe.quantity')"
+              :aria-label="$t('recipe.quantity')"
               :autofocus="autofocusQuantity"
               @keypress="quantityFilter"
               @update:focused="onQuantityFocused"
@@ -62,6 +70,7 @@
               :custom-filter="() => true"
               item-title="name"
               :placeholder="$t('recipe.choose-unit')"
+              :aria-label="$t('recipe.choose-unit')"
               clearable
               :menu-props="{ attach: props.menuAttachTarget, maxHeight: '250px' }"
               @keyup.enter="handleUnitEnter"
@@ -114,6 +123,7 @@
               :custom-filter="() => true"
               item-title="name"
               :placeholder="$t('recipe.choose-food')"
+              :aria-label="$t('recipe.choose-food')"
               clearable
               :menu-props="{ attach: props.menuAttachTarget, maxHeight: '250px' }"
               @keyup.enter="handleFoodEnter"
@@ -176,20 +186,21 @@
               :style="$vuetify.display.mdAndDown ? '' : 'flex: 7 0 50px;'"
               variant="filled"
               :placeholder="$t('recipe.notes')"
-              class=""
+              :aria-label="$t('recipe.notes')"
               @click="$emit('clickIngredientField', 'note')"
             />
           </div>
         </div>
       </template>
     </RecipeIngredientEditorLayout>
-    <div class="px-2" :class="{ 'ml-10': !$vuetify.display.mdAndDown }">
+    <div class="rp-ing-edit__subs" :class="{ 'rp-ing-edit__subs--indented': !$vuetify.display.mdAndDown && enableDragHandle }">
       <!-- shown whenever the ingredient carries substitutions, so the toggle can't hide saved data -->
       <div v-if="substitutionsVisible" class="py-2">
-        <div class="d-flex align-center text-caption mb-1">
-          <v-icon size="small" class="mr-1">
-            {{ $globals.icons.swapHorizontal }}
-          </v-icon>
+        <div class="rp-ing-edit__subs-label">
+          <v-icon
+            :icon="$globals.icons.swapHorizontal"
+            size="18"
+          />
           {{ $t("recipe.substitutions") }}
         </div>
         <RecipeIngredientSubstitutionEditor
@@ -482,3 +493,80 @@ function quantityFilter(e: KeyboardEvent) {
   }
 }
 </script>
+
+<style scoped>
+.rp-ing-edit--card {
+  margin-bottom: 10px;
+  padding: 6px 8px 8px;
+  border-radius: var(--sp-radius-md);
+  background: var(--sp-foam);
+  border: 1px solid var(--sp-line);
+}
+
+.rp-ing-edit--card :deep(.v-field--variant-filled) {
+  background: var(--sp-surface);
+}
+
+.rp-ing-edit__title {
+  margin: 6px 4px 8px;
+  max-width: 520px;
+}
+
+.rp-ing-edit__title :deep(input) {
+  font-family: var(--sp-font-display);
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.rp-ing-edit__handle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 44px;
+  border-radius: var(--sp-radius-sm);
+  color: var(--sp-ink-muted);
+  touch-action: none;
+}
+
+@media (hover: hover) {
+  .rp-ing-edit__handle:hover {
+    background: color-mix(in srgb, var(--sp-ink) 6%, transparent);
+    color: var(--sp-ink);
+  }
+}
+
+.rp-ing-edit__fields {
+  display: flex;
+  gap: 8px;
+  padding: 4px 0;
+}
+
+/* Narrow screens: amount and unit share a row, food and note get their own */
+.rp-ing-edit__fields--stacked {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+}
+
+.rp-ing-edit__fields--stacked > :nth-child(n + 3) {
+  grid-column: 1 / -1;
+}
+
+.rp-ing-edit__subs {
+  padding: 0 8px;
+}
+
+.rp-ing-edit__subs-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  font-weight: 800;
+  font-size: 0.875rem;
+  color: var(--sp-secondary-ink);
+}
+
+.rp-ing-edit__subs--indented {
+  margin-left: 40px;
+}
+</style>

@@ -16,17 +16,20 @@
       <template #activator="{ props: activatorProps }">
         <v-btn
           icon
-          :variant="fab ? 'flat' : undefined"
+          :variant="fab ? 'flat' : 'text'"
           :rounded="fab ? 'circle' : undefined"
           :size="fab ? 'small' : undefined"
-          :color="fab ? 'info' : 'secondary'"
+          :color="fab ? 'info' : undefined"
           :fab="fab"
+          class="sp-recipe-menu-btn"
+          :class="{ 'sp-recipe-menu-btn--quiet': !fab }"
+          :aria-label="$t('recipe.options-for-recipe', { name })"
           v-bind="activatorProps"
-          @click.prevent
+          @click.prevent.stop
         >
           <v-icon
             :size="!fab ? undefined : 'x-large'"
-            :color="fab ? 'white' : 'secondary'"
+            :color="fab ? 'white' : undefined"
           >
             {{ icon }}
           </v-icon>
@@ -128,3 +131,15 @@ const RecipeContextMenuContent = defineAsyncComponent(
   () => import("./RecipeContextMenuContent.vue"),
 );
 </script>
+
+<style scoped>
+.sp-recipe-menu-btn--quiet.v-btn {
+  color: var(--sp-ink-muted);
+}
+
+@media (hover: hover) {
+  .sp-recipe-menu-btn--quiet.v-btn:hover {
+    color: var(--sp-ink);
+  }
+}
+</style>

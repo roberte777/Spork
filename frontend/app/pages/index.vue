@@ -1,5 +1,11 @@
 <template>
-  <div />
+  <div class="sp-landing">
+    <!-- Shown for a moment while we work out where to send you -->
+    <AppLoader
+      large
+      :waiting-text="$t('general.loading')"
+    />
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -53,3 +59,13 @@ useAsyncData(useAsyncKey(), async () => {
   }
 });
 </script>
+
+<style scoped>
+.sp-landing {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 24px;
+}
+</style>

@@ -1,39 +1,33 @@
 <template>
   <v-menu
     :disabled="!hasConvertibleIngredients"
-    offset-y
-    top
-    nudge-top="6"
+    location="bottom end"
+    offset="8"
   >
     <template #activator="{ props: activatorProps }">
-      <v-tooltip
-        size="small"
-        location="top"
-        color="secondary-darken-1"
+      <v-btn
+        class="rp-units"
+        variant="text"
+        :disabled="!hasConvertibleIngredients"
+        :append-icon="$globals.icons.chevronDown"
+        :aria-label="`${$t('recipe-page.units')}: ${activeLabel}`"
+        v-bind="activatorProps"
       >
-        <template #activator="{ props: tooltipProps }">
-          <v-card
-            class="pa-1 px-2"
-            dark
-            color="secondary-darken-1"
-            size="small"
-            :disabled="!hasConvertibleIngredients"
-            v-bind="{ ...activatorProps, ...tooltipProps }"
-          >
-            <v-icon size="small" class="mr-2">
-              {{ $globals.icons.units }}
-            </v-icon>
-            <span>{{ activeLabel }}</span>
-          </v-card>
-        </template>
-        <span>{{ $t("general.units") }}</span>
-      </v-tooltip>
+        <v-icon
+          :icon="$globals.icons.units"
+          size="18"
+          start
+        />
+        <span class="rp-units__label">{{ $t("recipe-page.units") }}</span>
+        <span class="rp-units__value">{{ activeLabel }}</span>
+      </v-btn>
     </template>
     <v-list density="compact">
       <v-list-item
         v-for="option in options"
         :key="option.key"
         :active="option.value === unitSystem"
+        color="primary"
         @click="unitSystem = option.value"
       >
         <v-list-item-title>{{ option.text }}</v-list-item-title>
@@ -81,3 +75,38 @@ const hasConvertibleIngredients = computed(() =>
   props.recipe.recipeIngredient.some(canConvertIngredient),
 );
 </script>
+
+<style scoped>
+.rp-units.v-btn {
+  height: 40px;
+  padding: 0 12px;
+  color: var(--sp-ink);
+  font-weight: 700;
+  font-size: 0.9375rem;
+}
+
+.rp-units__label {
+  margin-inline-end: 6px;
+  font-weight: 600;
+  color: var(--sp-ink-muted);
+}
+
+.rp-units__value {
+  font-weight: 800;
+}
+
+/* Phones: the ruler icon says "units" well enough; keeps the row on one line */
+@media (max-width: 599.98px) {
+  .rp-units__label {
+    display: none;
+  }
+
+  .rp-units.v-btn {
+    padding: 0 6px 0 8px;
+  }
+
+  .rp-units.v-btn :deep(.v-btn__append) {
+    margin-inline-start: 2px;
+  }
+}
+</style>
