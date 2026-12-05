@@ -132,7 +132,6 @@ just docker-prod                    # Build and run production Docker compose
    - Fixtures in `tests/fixtures/`
    - Use `api_client` fixture for integration tests
    - Follow existing patterns in `tests/integration_tests/` and `tests/unit_tests/`
-   - Never hardcode non-English translated strings in assertions; translations can change at any time. Read the expected value with `get_all_translations(key)[locale]` (`spork/lang/providers.py`) and assert it differs from the English string
 
 ### Frontend
 
@@ -150,7 +149,7 @@ just docker-prod                    # Build and run production Docker compose
 
 5. **Composables for shared logic:** Prefer composables in `composables/` over inline code duplication
 
-6. **Translations:** Add new translation strings to the `en-US` locale files
+6. **Text:** Spork is English only. Add UI strings to the `en-US` files in `frontend/app/lang/messages` and `spork/lang/messages`
 
 ### Cross-Cutting Concerns
 
@@ -210,8 +209,8 @@ Read `CONTRIBUTING.md` first. Its "Writing Style" section sets the rules for PR 
 - Are composables used for shared frontend logic instead of duplication?
 - Does every feature and piece of information work without hover? Tooltips and hover-only controls can supplement the UI but must never be the only way to reach something (see "Tooltips and Hover" in `CONTRIBUTING.md`).
 
-**Translations:**
-- Were new strings added to `en-US`?
+**Text:**
+- Were new UI strings added to the `en-US` files instead of hardcoded?
 
 **Database Changes:**
 - Are Alembic migrations included for schema changes?
@@ -230,7 +229,7 @@ Read `CONTRIBUTING.md` first. Its "Writing Style" section sets the rules for PR 
 - **Repository context:** Repos are group/household-scoped - passing wrong IDs causes 404s
 - **Session handling:** Don't create sessions manually, use dependency injection or `session_context()`
 - **Schema changes require codegen:** After changing Pydantic models, run `just generate`
-- **Translation files:** Add new strings to `en-US` first
+- **UI text:** English only; strings live in the `en-US` files
 - **Dev shell:** Tools come from `flake.nix`; don't install them with another tool manager
 - **Task commands:** Use `just` recipes instead of direct tool invocation for consistency
 

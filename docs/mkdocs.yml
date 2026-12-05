@@ -101,7 +101,6 @@ nav:
 
   - Contributors Guide:
       - Non-Code: "contributors/non-coders.md"
-      - Translating: "contributors/translating.md"
       - Developers Guide:
           - Building Packages: "contributors/developers-guide/building-packages.md"
           - Code Contributions: "contributors/developers-guide/code-contributions.md"

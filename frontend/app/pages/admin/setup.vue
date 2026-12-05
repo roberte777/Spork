@@ -109,19 +109,6 @@
               </v-btn>
             </v-container>
 
-            <v-card-actions class="justify-center flex-column py-8">
-              <BaseButton
-                size="large"
-                color="primary"
-                class="px-10"
-                rounded
-                :icon="$globals.icons.translate"
-                @click="langDialog = true"
-              >
-                {{ $t('language-dialog.choose-language') }}
-              </BaseButton>
-            </v-card-actions>
-
             <v-stepper-actions
               class="justify-end"
               :disabled="isSubmitting"
@@ -298,7 +285,6 @@
       </v-stepper>
 
       <!-- Dialog Language -->
-      <LanguageDialog v-model="langDialog" />
     </v-card>
   </v-container>
 </template>
@@ -368,7 +354,6 @@ async function handleDeleteProvider(id: string) {
 const { locale } = useLocales();
 const router = useRouter();
 const isSubmitting = ref(false);
-const langDialog = ref(false);
 const isDark = useDark();
 
 useSeoMeta({

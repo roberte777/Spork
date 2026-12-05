@@ -1,7 +1,6 @@
 <template>
   <v-navigation-drawer v-model="modelValue" class="d-flex flex-column d-print-none position-fixed" touchless>
     <AnnouncementDialog v-model="showAnnouncementsDialog" />
-    <LanguageDialog v-model="state.languageDialog" />
     <!-- User Profile -->
     <template v-if="loggedIn && sessionUser">
       <v-list-item lines="two" :to="userProfileLink" exact>
@@ -148,7 +147,6 @@
             <v-list-item v-bind="hoverProps" :prepend-icon="$globals.icons.cog" :title="$t('general.settings')" />
           </template>
           <v-list density="comfortable" color="primary">
-            <v-list-item :prepend-icon="$globals.icons.translate" :title="$t('sidebar.language')" @click="state.languageDialog=true" />
             <v-list-item :prepend-icon="$vuetify.theme.current.dark ? $globals.icons.weatherSunny : $globals.icons.weatherNight" :title="$vuetify.theme.current.dark ? $t('settings.theme.light-mode') : $t('settings.theme.dark-mode')" @click="toggleDark" />
             <v-divider v-if="loggedIn" class="my-2" />
             <v-list-item v-if="loggedIn" :prepend-icon="$globals.icons.cog" :title="$t('profile.user-settings')" to="/user/profile" />
@@ -213,7 +211,6 @@ const state = reactive({
   dropDowns: {} as Record<string, boolean>,
   secondarySelected: null as string[] | null,
   bottomSelected: null as string[] | null,
-  languageDialog: false as boolean,
 });
 
 const allLinks = computed(() => [...props.topLink, ...(props.secondaryLinks || [])]);

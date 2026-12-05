@@ -288,17 +288,8 @@
         >
           {{ $t("user.login") }}
         </v-btn>
-        <BaseButton
-          size="large"
-          color="primary"
-          :icon="$globals.icons.translate"
-          @click="langDialog = true"
-        >
-          {{ $t("language-dialog.choose-language") }}
-        </BaseButton>
       </v-card-actions>
     </v-card>
-    <LanguageDialog v-model="langDialog" />
   </v-container>
 </template>
 
@@ -434,7 +425,6 @@ async function accountDetailsNext() {
 
 // Locale
 const { locale } = useLocales();
-const langDialog = ref(false);
 
 // Confirmation
 const confirmationData = computed(() => {

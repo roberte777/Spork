@@ -52,15 +52,17 @@ Now you're ready to start the servers. You'll need two shells open, One for the 
     just ui
     ```
 
-## Internationalization
+## UI Text
+
+Spork ships in English only, but its text still lives in message files rather than in code.
 
 ### Frontend
 
-We use vue-i18n package for internationalization. Translations are stored in json format located in [frontend/app/lang/messages](https://github.com/roberte777/Spork/tree/main/frontend/app/lang/messages).
+We use the vue-i18n package. Strings are stored in json format located in [frontend/app/lang/messages](https://github.com/roberte777/Spork/tree/main/frontend/app/lang/messages).
 
 ### Backend
 
-Translations are stored in json format located in [spork/lang/messages](https://github.com/roberte777/Spork/tree/main/spork/lang/messages).
+Strings are stored in json format located in [spork/lang/messages](https://github.com/roberte777/Spork/tree/main/spork/lang/messages).
 
 ### Quick frontend localization with VS Code
 

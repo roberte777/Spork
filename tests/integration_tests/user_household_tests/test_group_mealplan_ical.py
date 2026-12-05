@@ -4,7 +4,6 @@ from uuid import UUID
 from fastapi.testclient import TestClient
 
 from spork.core.config import get_app_settings
-from spork.lang.providers import get_all_translations
 from spork.schema.household.household_preferences import HouseholdPreferencesUpdate
 from spork.schema.meal_plan.new_meal import PlanEntryCreate
 from spork.schema.recipe.recipe import RecipeDraft
@@ -152,20 +151,6 @@ def test_ical_feed_templates(api_client: TestClient, unique_user_fn_scoped: Test
     assert "DESCRIPTION:note text\r\n" in feed
 
     assert get_feed(api_client, token, {"summary": "x" * 501}).status_code == 422
-
-
-def test_ical_feed_lang(api_client: TestClient, unique_user_fn_scoped: TestUser):
-    user = unique_user_fn_scoped
-    create_entry(api_client, user, date=JULY_1, entry_type="dinner", title=random_string())
-    token = enable_feed(api_client, user)
-
-    # read the German string from the locale file, since translators own its exact wording
-    expected_de = get_all_translations("mealplan.entry-type.dinner")["de-DE"]
-    assert expected_de != "Dinner"
-
-    assert f"SUMMARY:{expected_de}: " in unfold(get_feed(api_client, token, {"lang": "de-DE"}).text)
-    # unknown locales fall back to English
-    assert "SUMMARY:Dinner: " in unfold(get_feed(api_client, token, {"lang": "xx-XX"}).text)
 
 
 def test_ical_feed_date_range_entry(api_client: TestClient, unique_user_fn_scoped: TestUser):

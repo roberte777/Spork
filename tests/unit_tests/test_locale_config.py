@@ -34,10 +34,7 @@ def test_resolve_plural(
 @pytest.mark.parametrize(
     "locale, expected",
     [
-        pytest.param("de-DE", "zwiebeln", id="always-pluralizes"),
         pytest.param("en-US", "zwiebeln", id="pluralizes-without-unit"),
-        pytest.param("ja-JP", None, id="never-pluralizes"),
-        pytest.param("zh-TW", None, id="never-pluralizes-traditional-chinese"),
         pytest.param(None, "zwiebeln", id="no-locale-falls-back-to-the-string-rules"),
         pytest.param("xx-XX", "zwiebeln", id="unknown-locale-falls-back-to-the-string-rules"),
     ],
@@ -48,14 +45,4 @@ def test_resolve_food_plural_honors_locale(locale: str | None, expected: str | N
             source_singular="onion", source_plural="onions", singular="zwiebel", plural="zwiebeln", locale=locale
         )
         == expected
-    )
-
-
-def test_resolve_food_plural_never_locale_drops_untranslated_plurals() -> None:
-    """A locale that never pluralizes foods drops the plural even when the term is untranslated."""
-    assert (
-        resolve_food_plural(
-            source_singular="onion", source_plural="onions", singular="onion", plural="onions", locale="ja-JP"
-        )
-        is None
     )

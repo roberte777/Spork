@@ -29,7 +29,6 @@ import type HelpIcon from "@/components/global/HelpIcon.vue";
 import type ImageCropper from "@/components/global/ImageCropper.vue";
 import type InputColor from "@/components/global/InputColor.vue";
 import type InputLabelType from "@/components/global/InputLabelType.vue";
-import type LanguageDialog from "@/components/global/LanguageDialog.vue";
 import type MarkdownEditor from "@/components/global/MarkdownEditor.vue";
 import type RecipeJsonEditor from "@/components/global/RecipeJsonEditor.vue";
 import type ReportTable from "@/components/global/ReportTable.vue";
@@ -73,7 +72,6 @@ declare module "vue" {
     ImageCropper: typeof ImageCropper;
     InputColor: typeof InputColor;
     InputLabelType: typeof InputLabelType;
-    LanguageDialog: typeof LanguageDialog;
     MarkdownEditor: typeof MarkdownEditor;
     RecipeJsonEditor: typeof RecipeJsonEditor;
     ReportTable: typeof ReportTable;

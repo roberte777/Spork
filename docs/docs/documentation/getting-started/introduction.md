@@ -13,7 +13,6 @@ Spork is a self hosted recipe manager and meal planner with a RestAPI backend an
 - 🏠 Separate Users into Households and share Recipes
 - 🐳 Easy setup with Docker
 - 🎨 Customize your interface with color themed layouts
-- 🌍 localized in many languages
 - ➕ Plus tons more!
   - Flexible API
     - Custom key/value pairs for recipes

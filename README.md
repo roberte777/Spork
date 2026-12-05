@@ -45,7 +45,6 @@ Spork is a self hosted recipe manager, meal planner and shopping list with a Res
 - Shopping List: Put the necessary ingredients on your **Shopping List**, organised into sections of your local supermarket
 - Cookbooks: Group recipes into **Cookbooks** based on your own criteria
 - Docker: Easy **Docker** deployment
-- Localisation: **Translations** for 35+ languages
 
 <!-- CONTRIBUTING -->
 ## Contributing
@@ -55,9 +54,9 @@ Contributions are what make the open source community such an amazing place to l
 - See the [Contributors Guide](https://roberte777.github.io/Spork/contributors/developers-guide/code-contributions/) for help getting started.
 - A [Nix](https://nixos.org) flake provides the development tools; run `nix develop` to get started.
 
-### Translations
+### Language
 
-Translation files live in `frontend/app/lang/messages` and `spork/lang/messages`. See the [translation guide](https://roberte777.github.io/Spork/contributors/translating/).
+Spork ships in English only. UI text lives in `frontend/app/lang/messages/en-US.json` and `spork/lang/messages/en-US.json`.
 
 <!-- LICENSE -->
 ## License
