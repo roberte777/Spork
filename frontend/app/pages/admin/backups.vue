@@ -352,8 +352,8 @@ async function uploadBackup(files: File[] | null) {
     await refreshBackups();
   }
   catch (error) {
+    // The axios interceptor already reports the failure
     console.error(error);
-    alert.error(i18n.t("settings.backup.upload-failed"));
   }
   finally {
     uploading.value = false;

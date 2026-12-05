@@ -4,10 +4,13 @@
     :title="$t('profile.get-invite-link')"
     :icon="$globals.icons.accountPlusOutline"
     color="primary"
+    :loading="loading"
+    disable-submit-on-enter
   >
     <v-form
+      ref="inviteForm"
       class="sp-invite"
-      @submit.prevent="validEmail && !loading ? sendInvite() : undefined"
+      @submit.prevent="submitInvite"
     >
       <template v-if="(groups && groups.length) || (households && households.length)">
         <v-select
@@ -92,6 +95,7 @@ import AppButtonCopy from "~/components/global/AppButtonCopy.vue";
 import BaseButton from "~/components/global/BaseButton.vue";
 import { validators } from "~/composables/use-validators";
 import { alert } from "~/composables/use-toast";
+import type { VForm } from "~/types/auto-forms";
 import type { GroupOut } from "~/lib/api/types/user";
 import type { HouseholdOut } from "~/lib/api/types/household";
 import { useGroups } from "~/composables/use-groups";
@@ -172,6 +176,16 @@ const validEmail = computed(() => {
   const valid = validators.email(sendTo.value);
   return valid === true;
 });
+
+// Enter sends only when the whole form is valid, so an admin can't skip the group and household
+const inviteForm = ref<VForm | null>(null);
+
+async function submitInvite() {
+  if (!validEmail.value || loading.value) return;
+  const validation = await inviteForm.value?.validate();
+  if (validation && !validation.valid) return;
+  await sendInvite();
+}
 
 // Watchers (replacing options API watchers)
 watch(inviteDialog, (val) => {
