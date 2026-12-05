@@ -8,38 +8,44 @@
     can-confirm
     @confirm="addRecipeToPlan"
   >
-    <v-card-text>
-      <MealPlanDatePicker v-model="pickerModel" :multiple="pickerMultiple" :entry-type="newMealType" />
-      <!-- the dates are part of the label, so they stay with the switch instead of floating above the next field -->
-      <v-switch
-        v-if="mealPlanPreferences.mode === 'weeks'"
-        v-model="isWeekEntry"
-        color="primary"
-        hide-details
-        class="mb-2"
-      >
-        <template #label>
-          <div>
-            <div>{{ $t("meal-plan.plan-for-the-whole-week") }}</div>
-            <div v-if="isWeekEntry" class="text-caption text-medium-emphasis">
-              {{ $d(weekRange.start, "short") }} - {{ $d(weekRange.end, "short") }}
+    <v-card-text class="mp-add-recipe">
+      <section>
+        <h3 class="mp-add-recipe__heading">
+          {{ $t("meal-plan.dialog-meal") }}
+        </h3>
+        <MealPlanTypePicker v-model="newMealType" />
+      </section>
+      <section>
+        <h3 class="mp-add-recipe__heading">
+          {{ $t("meal-plan.dialog-when") }}
+        </h3>
+        <div class="mp-add-recipe__calendar">
+          <MealPlanDatePicker v-model="pickerModel" :multiple="pickerMultiple" :entry-type="newMealType" />
+        </div>
+        <!-- the dates are part of the label, so they stay with the switch instead of floating above the next field -->
+        <v-switch
+          v-if="mealPlanPreferences.mode === 'weeks'"
+          v-model="isWeekEntry"
+          color="primary"
+          hide-details
+        >
+          <template #label>
+            <div>
+              <div>{{ $t("meal-plan.plan-for-the-whole-week") }}</div>
+              <div v-if="isWeekEntry" class="text-caption text-medium-emphasis">
+                {{ $d(weekRange.start, "short") }} - {{ $d(weekRange.end, "short") }}
+              </div>
             </div>
-          </div>
-        </template>
-      </v-switch>
-      <v-select
-        v-model="newMealType"
-        :return-object="false"
-        :items="planTypeOptions"
-        :label="$t('recipe.entry-type')"
-        item-title="text"
-        item-value="value"
-      />
+          </template>
+        </v-switch>
+      </section>
     </v-card-text>
   </BaseDialog>
 </template>
 
 <script setup lang="ts">
+import MealPlanDatePicker from "./MealPlanDatePicker.vue";
+import MealPlanTypePicker from "./MealPlanTypePicker.vue";
 import { useUserApi } from "~/composables/api";
 import { useMealPlanEntryDates } from "~/composables/use-group-mealplan";
 import { alert } from "~/composables/use-toast";
@@ -59,7 +65,6 @@ const mealplannerDialog = defineModel<boolean>({
 
 const i18n = useI18n();
 const api = useUserApi();
-const planTypeOptions = usePlanTypeOptions();
 const router = useRouter();
 
 const mealPlanPreferences = useUserMealPlanPreferences();
@@ -89,3 +94,30 @@ async function addRecipeToPlan() {
   }
 }
 </script>
+
+<style scoped>
+.mp-add-recipe {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.mp-add-recipe__heading {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+
+.mp-add-recipe__calendar {
+  border-radius: var(--sp-radius-lg);
+  background: var(--sp-foam);
+  padding: 4px;
+}
+
+.mp-add-recipe__calendar :deep(.v-picker) {
+  background: transparent;
+}
+
+.mp-add-recipe__calendar :deep(.v-date-picker) {
+  width: 100%;
+}
+</style>

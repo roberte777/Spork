@@ -1,7 +1,7 @@
 <template>
   <v-container
     v-if="shoppingListChoices && ready"
-    class="narrow-container"
+    class="sl-index"
   >
     <BaseDialog
       v-model="state.createDialog"
@@ -55,76 +55,135 @@
     >
       <v-card-text>{{ $t('shopping-list.are-you-sure-you-want-to-delete-this-item') }}</v-card-text>
     </BaseDialog>
-    <BasePageTitle divider>
-      <template #header>
-        <v-img
-          width="100%"
-          max-height="100"
-          max-width="100"
-          src="/svgs/shopping-cart.svg"
+    <header class="sl-index__head">
+      <div class="sl-index__heading">
+        <BasePageTitle
+          align="start"
+          class="mt-0"
+          :eyebrow="$t('shopping-list.eyebrow-lists')"
+          :title="$t('shopping-list.shopping-lists')"
+          :squiggle-width="96"
         />
-      </template>
-      <template #title>
-        {{ $t('shopping-list.shopping-lists') }}
-      </template>
-    </BasePageTitle>
-
-    <v-container class="d-flex align-center justify-end px-0 pt-0 pb-4">
-      <v-checkbox
-        v-model="preferences.viewAllLists"
-        hide-details
-        :label="$t('general.show-all')"
-        class="my-0 mr-4"
-      />
-      <BaseButton
-        create
-        class="my-0"
+        <BaseDoodle
+          name="tote"
+          :size="$vuetify.display.xs ? 52 : 72"
+          animation="bob"
+          class="sl-index__doodle"
+        />
+      </div>
+      <v-btn
+        class="sl-index__new"
+        color="primary"
+        :size="$vuetify.display.xs ? 'large' : 'default'"
+        :prepend-icon="$globals.icons.createAlt"
         @click="state.createDialog = true"
-      />
-    </v-container>
-
-    <v-container v-if="!shoppingListChoices.length">
-      <BasePageTitle>
-        <template #title>
-          {{ $t('shopping-list.no-shopping-lists-found') }}
-        </template>
-      </BasePageTitle>
-    </v-container>
-
-    <section>
-      <v-card
-        v-for="list in shoppingListChoices"
-        :key="list.id"
-        class="my-2 left-border"
-        :to="`/shopping-lists/${list.id}`"
       >
-        <v-card-title class="d-flex align-center">
-          <v-icon class="mr-2">
-            {{ $globals.icons.cartCheck }}
-          </v-icon>
-          <span class="flex-grow-1 text-truncate">
+        {{ $t("shopping-list.new-list") }}
+      </v-btn>
+    </header>
+
+    <div class="sl-index__bar">
+      <v-switch
+        v-model="preferences.viewAllLists"
+        color="primary"
+        density="compact"
+        hide-details
+        :label="$t('shopping-list.show-everyones-lists')"
+      />
+    </div>
+
+    <BaseEmptyState
+      v-if="!shoppingListChoices.length"
+      doodle="tote"
+      :title="$t('shopping-list.no-lists-title')"
+      :message="$t('shopping-list.no-lists-message')"
+    >
+      <template #actions>
+        <v-btn
+          color="primary"
+          :prepend-icon="$globals.icons.createAlt"
+          @click="state.createDialog = true"
+        >
+          {{ $t("shopping-list.new-list") }}
+        </v-btn>
+      </template>
+    </BaseEmptyState>
+
+    <section class="sl-index__grid">
+      <article
+        v-for="(list, i) in shoppingListChoices"
+        :key="list.id"
+        class="sl-card sp-stagger-item"
+        :style="{ '--i': i }"
+      >
+        <span
+          class="sp-icon-tile sl-card__tile"
+          :class="TILE_TINTS[i % TILE_TINTS.length]"
+          aria-hidden="true"
+        >
+          <BaseDoodle
+            :name="i % 2 ? 'list' : 'tote'"
+            :size="34"
+            tint="none"
+          />
+        </span>
+        <div class="sl-card__body">
+          <NuxtLink
+            :to="`/shopping-lists/${list.id}`"
+            class="sl-card__name"
+          >
             {{ list.name }}
-          </span>
-          <v-btn
-            icon
-            variant="plain"
-            @click.prevent="toggleOwnerDialog(list)"
-          >
-            <v-icon>
-              {{ $globals.icons.user }}
-            </v-icon>
-          </v-btn>
-          <v-btn
-            icon
-            variant="plain"
-            @click.prevent="openDelete(list.id)"
-          >
-            <v-icon>
-              {{ $globals.icons.delete }}
-            </v-icon>
-          </v-btn>
-        </v-card-title>
-      </v-card>
+          </NuxtLink>
+          <Transition name="sl-count">
+            <div
+              v-if="hasCount(list.id)"
+              class="sl-card__progress"
+            >
+              <p class="sl-card__status">
+                <template v-if="countFor(list.id).total">
+                  {{ $t("shopping-list.progress-picked-up", countFor(list.id)) }}
+                </template>
+                <template v-else>
+                  {{ $t("shopping-list.empty-for-now") }}
+                </template>
+              </p>
+              <div
+                v-if="countFor(list.id).total"
+                class="sl-card__bar"
+                aria-hidden="true"
+              >
+                <span :style="{ transform: `scaleX(${countFor(list.id).checked / countFor(list.id).total})` }" />
+              </div>
+            </div>
+          </Transition>
+        </div>
+        <v-menu location="bottom end">
+          <template #activator="{ props: menuProps }">
+            <v-btn
+              class="sl-card__menu"
+              :icon="$globals.icons.dotsVertical"
+              variant="text"
+              :aria-label="$t('shopping-list.list-options', { name: list.name })"
+              v-bind="menuProps"
+            />
+          </template>
+          <v-list density="compact">
+            <v-list-item
+              :prepend-icon="$globals.icons.user"
+              @click="toggleOwnerDialog(list)"
+            >
+              <v-list-item-title>{{ $t("shopping-list.change-owner") }}</v-list-item-title>
+            </v-list-item>
+            <v-list-item
+              :prepend-icon="$globals.icons.delete"
+              class="text-error"
+              @click="openDelete(list.id)"
+            >
+              <v-list-item-title>{{ $t("general.delete") }}</v-list-item-title>
+            </v-list-item>
+          </v-list>
+        </v-menu>
+      </article>
     </section>
   </v-container>
 </template>
@@ -167,6 +226,46 @@ const isCreateNameValid = computed(() => state.createName.trim().length > 0);
 const { data: shoppingLists } = useAsyncData(useAsyncKey(), async () => {
   return await fetchShoppingLists();
 });
+
+const TILE_TINTS = ["", "sp-icon-tile--matcha", "sp-icon-tile--caramel", "sp-icon-tile--lavender"];
+
+// How far along each list is. The list payload has no items or counts, so ask the items endpoint for
+// each list's total and ticked count with one-row pages (only the totals are read), a few lists at a time.
+// The cards show straight away; each one's progress appears when its counts arrive.
+const COUNT_CONCURRENCY = 4;
+const counts = ref(new Map<string, { checked: number; total: number }>());
+
+async function countItems(listId: string, onlyChecked: boolean) {
+  const filter = `shopping_list_id="${listId}"${onlyChecked ? " AND checked=true" : ""}`;
+  const { data } = await userApi.shopping.items.getAll(1, 1, { queryFilter: filter });
+  return data?.total ?? null;
+}
+
+async function fetchCounts() {
+  const ids = (shoppingLists.value ?? []).map(list => list.id);
+  let next = 0;
+  async function worker() {
+    while (next < ids.length) {
+      const id = ids[next++]!;
+      const [total, checked] = await Promise.all([countItems(id, false), countItems(id, true)]);
+      if (total !== null && checked !== null) {
+        counts.value = new Map(counts.value).set(id, { checked, total });
+      }
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(COUNT_CONCURRENCY, ids.length) }, worker));
+}
+watch(shoppingLists, (lists) => {
+  if (lists?.length) fetchCounts();
+}, { immediate: true });
+
+function hasCount(id: string) {
+  return counts.value.has(id);
+}
+
+function countFor(id: string) {
+  return counts.value.get(id) ?? { checked: 0, total: 0 };
+}
 
 const shoppingListChoices = computed(() => {
   if (!shoppingLists.value) {
@@ -282,3 +381,169 @@ async function deleteOne() {
   }
 }
 </script>
+
+<style scoped>
+.sl-index {
+  max-width: 860px;
+  padding-bottom: 48px;
+}
+
+.sl-index__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px 24px;
+  margin-top: 16px;
+}
+
+.sl-index__heading {
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+  min-width: 0;
+}
+
+.sl-index__doodle {
+  flex: none;
+  margin-bottom: 6px;
+  color: var(--sp-ink);
+}
+
+.sl-index__new {
+  margin-inline-start: auto;
+  margin-bottom: 10px;
+}
+
+.sl-index__bar {
+  display: flex;
+  align-items: center;
+  margin: 14px 0 14px;
+}
+
+/* phones: the title and its doodle share a row, "New list" goes full width underneath */
+@media (max-width: 599.98px) {
+  .sl-index__heading {
+    flex: 1 1 100%;
+    justify-content: space-between;
+  }
+
+  .sl-index__new {
+    flex: 1 1 100%;
+    margin: 0;
+  }
+}
+
+.sl-index__bar .v-switch {
+  flex: 0 1 auto;
+}
+
+.sl-index__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 14px;
+}
+
+.sl-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 96px;
+  padding: 16px 8px 16px 18px;
+  background: var(--sp-surface);
+  border: 1px solid var(--sp-line);
+  border-radius: var(--sp-radius-lg);
+  box-shadow: var(--sp-shadow-sm);
+  transition:
+    transform var(--sp-dur) var(--sp-ease-out),
+    box-shadow var(--sp-dur) var(--sp-ease-out);
+}
+
+@media (hover: hover) {
+  .sl-card:hover {
+    transform: translateY(var(--sp-lift)) rotate(var(--sp-tilt));
+    box-shadow: var(--sp-shadow-lg);
+  }
+
+  .sl-card:hover .sl-card__tile {
+    transform: rotate(4deg) scale(1.06);
+  }
+}
+
+.sl-card:has(.sl-card__name:active) {
+  transform: scale(0.98);
+}
+
+.sl-card:has(.sl-card__name:focus-visible) {
+  box-shadow: var(--sp-focus-ring);
+}
+
+.sl-card__tile {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+}
+
+.sl-card__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sl-card__name {
+  display: block;
+  font-family: var(--sp-font-display);
+  font-variation-settings: var(--sp-title-variation);
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--sp-ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  outline: none;
+}
+
+/* the whole card opens the list */
+.sl-card__name::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.sl-card__status {
+  margin-top: 4px;
+  font-size: 0.9375rem;
+  color: var(--sp-ink-muted);
+}
+
+.sl-card__bar {
+  position: relative;
+  height: 6px;
+  margin-top: 8px;
+  max-width: 220px;
+  overflow: hidden;
+  border-radius: var(--sp-radius-pill);
+  background: var(--sp-foam);
+}
+
+.sl-card__bar > span {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--sp-secondary);
+  transform-origin: left center;
+  transition: transform var(--sp-dur-slow) var(--sp-ease-out);
+}
+
+.sl-count-enter-active {
+  animation: sp-fade-in var(--sp-dur-slow) var(--sp-ease-out);
+}
+
+.sl-card__menu {
+  position: relative;
+  z-index: 1;
+  align-self: flex-start;
+  color: var(--sp-ink-muted);
+}
+</style>

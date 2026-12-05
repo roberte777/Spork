@@ -5,10 +5,7 @@
     :query-filter="props.queryFilter"
   />
   <div v-else>
-    <div
-      class="d-md-flex"
-      style="gap: 10px"
-    >
+    <div class="mp-rule-form__selects">
       <v-select
         v-model="day"
         :items="MEAL_DAY_OPTIONS"
@@ -32,14 +29,20 @@
     </div>
 
     <!-- TODO: proper pluralization of inputDay -->
-    {{ $t("meal-plan.this-rule-will-apply", {
-      dayCriteria: day === "unset"
-        ? $t("meal-plan.to-all-days")
-        : $t("meal-plan.on-days", [$t("general." + day)]),
-      mealTypeCriteria: entryType === "unset"
-        ? $t("meal-plan.for-all-meal-types")
-        : $t("meal-plan.for-type-meal-types", [$t("meal-plan." + entryType)]),
-    }) }}
+    <p class="mp-rule-form__summary">
+      <v-icon
+        :icon="$globals.icons.informationOutline"
+        size="18"
+      />
+      {{ $t("meal-plan.this-rule-will-apply", {
+        dayCriteria: day === "unset"
+          ? $t("meal-plan.to-all-days")
+          : $t("meal-plan.on-days", [$t("general." + day)]),
+        mealTypeCriteria: entryType === "unset"
+          ? $t("meal-plan.for-all-meal-types")
+          : $t("meal-plan.for-type-meal-types", [$t("meal-plan." + entryType)]),
+      }) }}
+    </p>
   </div>
 </template>
 
@@ -94,3 +97,28 @@ function handleQueryFilterInput(value: string | undefined) {
 
 const fieldDefs = useRecipeFilterFields();
 </script>
+
+<style scoped>
+.mp-rule-form__selects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 4px 12px;
+}
+
+.mp-rule-form__summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: var(--sp-radius-md);
+  background: var(--sp-info-soft);
+  color: color-mix(in srgb, var(--sp-info) var(--sp-ink-mix), var(--sp-ink));
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.mp-rule-form__summary .v-icon {
+  margin-top: 1px;
+}
+</style>

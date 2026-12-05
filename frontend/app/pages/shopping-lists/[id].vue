@@ -1,7 +1,8 @@
 <template>
   <v-container
     v-if="shoppingList"
-    class="md-container"
+    class="sl-page"
+    :class="{ 'sl-page--docked': !isWide }"
   >
     <BaseDialog
       v-model="state.checkAllDialog"
@@ -70,89 +71,159 @@
       </v-card>
     </BaseDialog>
 
-    <BasePageTitle divider :squiggle="false" class="shopping-list-title">
-      <template #header>
-        <v-container class="px-0">
-          <v-row no-gutters>
-            <ButtonLink
-              :to="`/shopping-lists?disableRedirect=true`"
-              :text="$t('shopping-list.all-lists')"
-              :icon="$globals.icons.backArrow"
+    <header class="sl-head">
+      <v-btn
+        class="sl-head__back"
+        variant="text"
+        :prepend-icon="$globals.icons.chevronLeft"
+        to="/shopping-lists?disableRedirect=true"
+      >
+        {{ $t("shopping-list.all-lists") }}
+      </v-btn>
+
+      <div class="sl-head__row">
+        <div class="sl-head__title">
+          <h1 class="sl-head__name">
+            {{ shoppingList.name }}
+          </h1>
+          <BaseSquiggle
+            :width="104"
+            class="sl-head__squiggle"
+          />
+        </div>
+
+        <!-- The search toggle stays while the field is open, so a list that shrinks to the
+             threshold mid-search can still close it. "Check all" would also check items the
+             search is hiding, so it is disabled while searching. -->
+        <div class="sl-head__tools">
+          <template v-if="canSearch || isSearchOpen">
+            <v-btn
+              v-if="isWide"
+              :variant="isSearchOpen ? 'tonal' : 'text'"
+              :color="isSearchOpen ? 'primary' : undefined"
+              :prepend-icon="$globals.icons.search"
+              :aria-pressed="isSearchOpen"
+              @click="toggleSearch"
+            >
+              {{ $t("search.search") }}
+            </v-btn>
+            <v-btn
+              v-else
+              :variant="isSearchOpen ? 'tonal' : 'text'"
+              :color="isSearchOpen ? 'primary' : undefined"
+              :icon="$globals.icons.search"
+              :aria-label="$t('search.search')"
+              :aria-pressed="isSearchOpen"
+              @click="toggleSearch"
             />
-            <v-spacer />
-            <h2 v-if="smAndUp" class="text-h5">
-              {{ shoppingList.name }}
-            </h2>
-            <v-spacer />
-            <!-- The search toggle stays while the field is open, so a list that shrinks to the
-                 threshold mid-search can still close it. "Check all" would also check items the
-                 search is hiding, so it is disabled while searching. -->
-            <BaseButtonGroup
-              class="d-flex"
-              :buttons="[
-                ...(canSearch || isSearchOpen ? [{
-                  icon: $globals.icons.search,
-                  text: $t('search.search'),
-                  event: 'search',
-                  color: isSearchOpen ? 'primary' : undefined,
-                }] : []),
-                {
-                  icon: $globals.icons.contentCopy,
-                  text: '',
-                  event: 'edit',
-                  children: [
-                    {
-                      icon: $globals.icons.contentCopy,
-                      text: $t('shopping-list.copy-as-text'),
-                      event: 'copy-plain',
-                    },
-                    {
-                      icon: $globals.icons.contentCopy,
-                      text: $t('shopping-list.copy-as-markdown'),
-                      event: 'copy-markdown',
-                    },
-                  ],
-                },
-                {
-                  icon: $globals.icons.checkboxMultipleMarkedOutline,
-                  text: $t('shopping-list.check-all-items'),
-                  event: 'check',
-                  disabled: isSearching,
-                },
-                {
-                  icon: $globals.icons.dotsVertical,
-                  text: '',
-                  event: 'three-dot',
-                  children: [
-                    {
-                      icon: $globals.icons.tags,
-                      text: $t('shopping-list.reorder-labels'),
-                      event: 'reorder-labels',
-                    },
-                    {
-                      icon: $globals.icons.tags,
-                      text: $t('shopping-list.manage-labels'),
-                      event: 'manage-labels',
-                    },
-                  ],
-                },
-              ]"
-              @search="toggleSearch"
-              @edit="edit = true"
-              @three-dot="threeDot = true"
-              @check="openCheckAll"
-              @copy-plain="copyListItems('plain')"
-              @copy-markdown="copyListItems('markdown')"
-              @reorder-labels="toggleReorderLabelsDialog()"
-              @manage-labels="$router.push(`/group/data/labels`)"
-            />
-          </v-row>
-        </v-container>
-      </template>
-      <template #title>
-        {{ smAndUp ? "" : shoppingList.name }}
-      </template>
-    </BasePageTitle>
+          </template>
+          <template v-if="isWide">
+            <v-menu location="bottom end">
+              <template #activator="{ props: copyProps }">
+                <v-btn
+                  variant="text"
+                  :prepend-icon="$globals.icons.contentCopy"
+                  :append-icon="$globals.icons.chevronDown"
+                  v-bind="copyProps"
+                >
+                  {{ $t("general.copy") }}
+                </v-btn>
+              </template>
+              <v-list density="compact">
+                <v-list-item
+                  :prepend-icon="$globals.icons.contentCopy"
+                  @click="copyListItems('plain')"
+                >
+                  <v-list-item-title>{{ $t("shopping-list.copy-as-text") }}</v-list-item-title>
+                </v-list-item>
+                <v-list-item
+                  :prepend-icon="$globals.icons.contentCopy"
+                  @click="copyListItems('markdown')"
+                >
+                  <v-list-item-title>{{ $t("shopping-list.copy-as-markdown") }}</v-list-item-title>
+                </v-list-item>
+              </v-list>
+            </v-menu>
+            <v-btn
+              variant="text"
+              :prepend-icon="$globals.icons.checkboxMultipleMarkedOutline"
+              :disabled="isSearching || !listItems.unchecked.length"
+              @click="openCheckAll"
+            >
+              {{ $t("shopping-list.check-all-items") }}
+            </v-btn>
+          </template>
+          <v-menu location="bottom end">
+            <template #activator="{ props: moreProps }">
+              <v-btn
+                :icon="$globals.icons.dotsVertical"
+                variant="text"
+                :aria-label="$t('shopping-list.list-actions')"
+                v-bind="moreProps"
+              />
+            </template>
+            <v-list density="compact">
+              <template v-if="!isWide">
+                <v-list-item
+                  :prepend-icon="$globals.icons.contentCopy"
+                  @click="copyListItems('plain')"
+                >
+                  <v-list-item-title>{{ $t("shopping-list.copy-as-text") }}</v-list-item-title>
+                </v-list-item>
+                <v-list-item
+                  :prepend-icon="$globals.icons.contentCopy"
+                  @click="copyListItems('markdown')"
+                >
+                  <v-list-item-title>{{ $t("shopping-list.copy-as-markdown") }}</v-list-item-title>
+                </v-list-item>
+                <v-list-item
+                  :prepend-icon="$globals.icons.checkboxMultipleMarkedOutline"
+                  :disabled="isSearching || !listItems.unchecked.length"
+                  @click="openCheckAll"
+                >
+                  <v-list-item-title>{{ $t("shopping-list.check-all-items") }}</v-list-item-title>
+                </v-list-item>
+              </template>
+              <v-list-item
+                :prepend-icon="$globals.icons.checkboxMultipleBlankOutline"
+                :disabled="isSearching || !listItems.checked.length"
+                @click="openUncheckAll"
+              >
+                <v-list-item-title>{{ $t("shopping-list.uncheck-all-items") }}</v-list-item-title>
+              </v-list-item>
+              <v-list-item
+                :prepend-icon="$globals.icons.delete"
+                :disabled="isSearching || !listItems.checked.length"
+                @click="openDeleteChecked"
+              >
+                <v-list-item-title>{{ $t("shopping-list.delete-checked") }}</v-list-item-title>
+              </v-list-item>
+              <v-divider class="my-1" />
+              <v-list-item
+                :prepend-icon="$globals.icons.tagArrowUp"
+                @click="toggleReorderLabelsDialog()"
+              >
+                <v-list-item-title>{{ $t("shopping-list.reorder-labels") }}</v-list-item-title>
+              </v-list-item>
+              <v-list-item
+                :prepend-icon="$globals.icons.tags"
+                @click="$router.push(`/group/data/labels`)"
+              >
+                <v-list-item-title>{{ $t("shopping-list.manage-labels") }}</v-list-item-title>
+              </v-list-item>
+            </v-list>
+          </v-menu>
+        </div>
+      </div>
+
+      <ShoppingListProgress
+        v-if="totalCount"
+        class="sl-head__progress"
+        :checked="listItems.checked.length"
+        :total="totalCount"
+      />
+    </header>
+
     <BannerWarning
       v-if="isOffline"
       :title="$t('shopping-list.you-are-offline')"
@@ -162,7 +233,7 @@
     <!-- Viewer -->
     <section
       v-if="!edit"
-      class="py-2 d-flex flex-column ga-1 shopping-list-view"
+      class="sl-view"
     >
       <!-- Search, toggled from the page title -->
       <v-text-field
@@ -173,19 +244,18 @@
         autofocus
         clearable
         hide-details
-        density="compact"
         variant="solo"
-        flat
+        rounded
         single-line
+        class="sl-view__search"
         @update:model-value="value => search = value ?? ''"
         @click:clear="clearSearch"
       />
 
-      <!-- Create Item -->
+      <!-- Create Item: docked at the bottom on phones, inline at the top on desktop -->
       <ShoppingListAddItemForm
-        v-if="$vuetify.display.smAndDown"
+        v-if="!isWide"
         v-model="createListItemData"
-        class="my-4"
         :labels="allLabels || []"
         :units="allUnits || []"
         :foods="allFoods || []"
@@ -195,116 +265,162 @@
       <ShoppingListQuickAdd
         v-else
         v-model="createListItemData"
-        class="mb-3"
+        class="sl-view__add"
         :foods="allFoods || []"
         :labels="allLabels || []"
         :units="allUnits || []"
         @save="createListItem"
       />
 
-      <TransitionGroup name="scroll-x-transition">
-        <template v-for="(value, key) in itemsByLabel" :key="key">
-          <BaseExpansionPanels v-if="hasMatches(value)" :v-model="0" start-open>
-            <v-expansion-panel class="shopping-list-section">
-              <!-- the label colour fills the header bar; an uncoloured (or unlabelled) header is muted instead -->
-              <v-expansion-panel-title
-                :color="getLabelColor(key)"
-                class="body-1 section-title"
-                :class="getLabelColor(key) ? '' : 'text-medium-emphasis'"
-              >
-                {{ key }}
-              </v-expansion-panel-title>
-              <v-expansion-panel-text eager>
-                <VueDraggable
-                  :model-value="value"
-                  handle=".handle"
-                  :delay="250"
-                  :delay-on-touch-only="true"
-                  :disabled="isSearching"
-                  @start="loadingCounter += 1"
-                  @end="loadingCounter -= 1"
-                  @update:model-value="updateIndexUncheckedByLabel(key.toString(), $event)"
+      <BaseEmptyState
+        v-if="!totalCount"
+        doodle="list"
+        tint="matcha"
+        :title="$t('shopping-list.empty-list-title')"
+        :message="$t('shopping-list.empty-list-message')"
+      />
+
+      <div
+        v-else-if="!listItems.unchecked.length && !isSearching"
+        class="sl-view__done"
+      >
+        <div class="sl-view__done-art">
+          <BaseDoodle
+            name="tote"
+            :size="64"
+            animation="bob"
+          />
+          <BaseDoodle
+            name="sparkle"
+            :size="22"
+            tint="none"
+            animation="twinkle"
+            class="sl-view__done-sparkle"
+          />
+        </div>
+        <div>
+          <p class="sp-hand sl-view__done-hand">
+            {{ $t("shopping-list.all-done") }}
+          </p>
+          <p class="sl-view__done-text">
+            {{ $t("shopping-list.all-done-message") }}
+          </p>
+        </div>
+      </div>
+
+      <TransitionGroup
+        name="sl-group"
+        tag="div"
+        class="sl-view__groups"
+      >
+        <template
+          v-for="(value, key, groupIndex) in itemsByLabel"
+          :key="key"
+        >
+          <ShoppingListSection
+            v-if="hasMatches(value)"
+            class="sp-stagger-item"
+            :style="{ '--i': groupIndex }"
+            :title="String(key)"
+            :count="countMatches(value)"
+            :color="getLabelColor(String(key))"
+          >
+            <VueDraggable
+              :model-value="value"
+              handle=".handle"
+              :delay="250"
+              :delay-on-touch-only="true"
+              :animation="180"
+              ghost-class="sl-drag-ghost"
+              :disabled="isSearching"
+              @start="loadingCounter += 1"
+              @end="loadingCounter -= 1"
+              @update:model-value="updateIndexUncheckedByLabel(key.toString(), $event)"
+            >
+              <TransitionGroup name="sl-row">
+                <template
+                  v-for="(item, index) in value"
+                  :key="item.id"
                 >
-                  <TransitionGroup name="scroll-x-transition">
-                    <template v-for="(item, index) in value" :key="item.id">
-                      <ShoppingListItem
-                        v-if="matchesSearch(item)"
-                        v-model="value[index]"
-                        class="my-2 w-auto shopping-list-item-row"
-                        :edit="editingItem === item.id"
-                        :labels="allLabels || []"
-                        :units="allUnits || []"
-                        :foods="allFoods || []"
-                        :recipes="recipeMap"
-                        @checked="(item) => {
-                          saveListItem(item);
-                          itemCheckedToast(item);
-                        }"
-                        @save="(item) => {
-                          editingItem = undefined;
-                          saveListItem(item);
-                        }"
-                        @delete="deleteListItem(item)"
-                        @view="editingItem = undefined"
-                        @edit="editingItem = item.id"
-                      />
-                    </template>
-                  </TransitionGroup>
-                </VueDraggable>
-              </v-expansion-panel-text>
-            </v-expansion-panel>
-          </BaseExpansionPanels>
+                  <ShoppingListItem
+                    v-if="matchesSearch(item)"
+                    v-model="value[index]"
+                    class="shopping-list-item-row"
+                    :edit="editingItem === item.id"
+                    :draggable="!isSearching"
+                    :labels="allLabels || []"
+                    :units="allUnits || []"
+                    :foods="allFoods || []"
+                    :recipes="recipeMap"
+                    @checked="(item) => {
+                      saveListItem(item);
+                      itemCheckedToast(item);
+                    }"
+                    @save="(item) => {
+                      editingItem = undefined;
+                      saveListItem(item);
+                    }"
+                    @delete="deleteListItem(item)"
+                    @view="editingItem = undefined"
+                    @edit="editingItem = item.id"
+                  />
+                </template>
+              </TransitionGroup>
+            </VueDraggable>
+          </ShoppingListSection>
         </template>
       </TransitionGroup>
+
       <!-- Checked Items -->
-      <v-expansion-panels v-model="checkedPanel" flat rounded>
-        <v-expansion-panel v-if="listItems.checked && hasMatches(listItems.checked)">
-          <v-expansion-panel-title class="border-solid border-thin py-1">
-            <div class="d-flex align-center flex-0-1-100">
-              <div class="flex-1-0">
-                {{ $t('shopping-list.items-checked-count', visibleCheckedCount) }}
-              </div>
-              <div class="justify-end">
-                <!-- both act on every checked item, including any the search is hiding -->
-                <BaseButtonGroup
-                  :buttons="[
-                    {
-                      icon: $globals.icons.checkboxMultipleBlankOutline,
-                      text: $t('shopping-list.uncheck-all-items'),
-                      event: 'uncheck',
-                      disabled: isSearching,
-                    },
-                    {
-                      icon: $globals.icons.delete,
-                      text: $t('shopping-list.delete-checked'),
-                      event: 'delete',
-                      disabled: isSearching,
-                    },
-                  ]"
-                  @uncheck="openUncheckAll"
-                  @delete="openDeleteChecked"
-                />
-              </div>
-            </div>
-          </v-expansion-panel-title>
-          <v-expansion-panel-text eager>
-            <TransitionGroup name="scroll-x-transition">
-              <div v-for="(item, idx) in listItems.checked" v-show="matchesSearch(item)" :key="item.id">
-                <ShoppingListItem
-                  v-model="listItems.checked[idx]"
-                  class="strike-through-note shopping-list-item-row"
-                  :labels="allLabels || []"
-                  :units="allUnits || []"
-                  :foods="allFoods || []"
-                  @checked="saveListItem"
-                  @save="saveListItem"
-                  @delete="deleteListItem(item)"
-                />
-              </div>
-            </TransitionGroup>
-          </v-expansion-panel-text>
-        </v-expansion-panel>
-      </v-expansion-panels>
+      <ShoppingListSection
+        v-if="listItems.checked && hasMatches(listItems.checked)"
+        v-model:open="checkedOpen"
+        bag
+        class="sl-view__bag"
+        :title="$t('shopping-list.in-the-bag')"
+        :count="visibleCheckedCount"
+      >
+        <template #actions>
+          <!-- both act on every checked item, including any the search is hiding -->
+          <v-btn
+            variant="text"
+            size="small"
+            :prepend-icon="$globals.icons.checkboxMultipleBlankOutline"
+            :disabled="isSearching"
+            @click="openUncheckAll"
+          >
+            {{ $t("shopping-list.uncheck-all-items") }}
+          </v-btn>
+          <v-btn
+            variant="text"
+            size="small"
+            color="error"
+            :prepend-icon="$globals.icons.delete"
+            :disabled="isSearching"
+            @click="openDeleteChecked"
+          >
+            {{ $t("shopping-list.delete-checked") }}
+          </v-btn>
+        </template>
+        <TransitionGroup name="sl-row">
+          <div
+            v-for="(item, idx) in listItems.checked"
+            v-show="matchesSearch(item)"
+            :key="item.id"
+          >
+            <ShoppingListItem
+              v-model="listItems.checked[idx]"
+              class="shopping-list-item-row"
+              :labels="allLabels || []"
+              :units="allUnits || []"
+              :foods="allFoods || []"
+              @checked="saveListItem"
+              @save="saveListItem"
+              @delete="deleteListItem(item)"
+            />
+          </div>
+        </TransitionGroup>
+      </ShoppingListSection>
 
       <v-alert
         v-if="!hasSearchResults"
@@ -317,77 +433,32 @@
     </section>
 
     <!-- Recipe References -->
-    <v-lazy
+    <ShoppingListRecipes
       v-if="shoppingList.recipeReferences && shoppingList.recipeReferences.length > 0"
-      class="mt-6"
-    >
-      <section>
-        <div>
-          <span>
-            <v-icon start class="mb-1">
-              {{ $globals.icons.silverwareForkKnife }}
-            </v-icon>
-          </span>
-          {{ $t('shopping-list.linked-recipes-count', shoppingList.recipeReferences
-            ? shoppingList.recipeReferences.length
-            : 0) }}
-        </div>
-        <v-divider />
-        <RecipeList
-          :recipes="recipeList"
-          show-description
-          :disabled="isOffline"
-        >
-          <template
-            v-for="(recipe, index) in recipeList"
-            #[`actions-${recipe.id}`]
-            :key="'item-actions-decrease' + recipe.id"
-          >
-            <v-list-item-action>
-              <v-btn
-                v-if="recipe"
-                icon
-                flat
-                class="bg-transparent"
-                :disabled="isOffline"
-                @click.prevent="removeRecipeReferenceToList(recipe.id)"
-              >
-                <v-icon color="grey-lighten-1">
-                  {{ $globals.icons.minus }}
-                </v-icon>
-              </v-btn>
-            </v-list-item-action>
-            <div class="pl-3">
-              {{ shoppingList.recipeReferences[index].recipeQuantity }}
-            </div>
-            <v-list-item-action>
-              <v-btn
-                icon
-                :disabled="isOffline"
-                flat
-                class="bg-transparent"
-                @click.prevent="addRecipeReferenceToList(recipe.id)"
-              >
-                <v-icon color="grey-lighten-1">
-                  {{ $globals.icons.createAlt }}
-                </v-icon>
-              </v-btn>
-            </v-list-item-action>
-          </template>
-        </RecipeList>
-      </section>
-    </v-lazy>
-    <WakelockSwitch />
+      class="sl-page__recipes"
+      :references="shoppingList.recipeReferences"
+      :disabled="isOffline"
+      @add="addRecipeReferenceToList"
+      @remove="removeRecipeReferenceToList"
+    />
+
+    <div class="sl-page__awake">
+      <ShoppingListWakeSwitch />
+    </div>
   </v-container>
 </template>
 
 <script setup lang="ts">
 import { VueDraggable } from "vue-draggable-plus";
-import RecipeList from "~/components/Domain/Recipe/RecipeList.vue";
 import MultiPurposeLabelSection from "~/components/Domain/ShoppingList/MultiPurposeLabelSection.vue";
 import ShoppingListAddItemForm from "~/components/Domain/ShoppingList/ShoppingListAddItemForm.vue";
 import ShoppingListQuickAdd from "~/components/Domain/ShoppingList/ShoppingListQuickAdd.vue";
 import ShoppingListItem from "~/components/Domain/ShoppingList/ShoppingListItem.vue";
+import ShoppingListProgress from "~/components/Domain/ShoppingList/ShoppingListProgress.vue";
+import ShoppingListRecipes from "~/components/Domain/ShoppingList/ShoppingListRecipes.vue";
+import ShoppingListSection from "~/components/Domain/ShoppingList/ShoppingListSection.vue";
+import ShoppingListWakeSwitch from "~/components/Domain/ShoppingList/ShoppingListWakeSwitch.vue";
+import { useIsDesktopShell } from "~/composables/use-app-navigation";
 import { useShoppingListPage } from "~/composables/shopping-list-page/use-shopping-list-page";
 import { useLabelStore, useUnitStore, useFoodStore } from "~/composables/store";
 import { alert } from "~/composables/use-toast";
@@ -397,8 +468,9 @@ definePageMeta({
   middleware: ["auth"],
 });
 
-const { smAndUp } = useDisplay();
 const i18n = useI18n();
+// labelled toolbar and an inline add field on desktop; icons, an overflow and a docked add field on phones
+const isWide = useIsDesktopShell();
 
 useSeoMeta({
   title: i18n.t("shopping-list.shopping-list"),
@@ -444,7 +516,6 @@ const {
   cancelLabelOrder,
   updateLabelOrder,
   edit,
-  threeDot,
   openCheckAll,
   copyListItems,
   toggleReorderLabelsDialog,
@@ -461,7 +532,6 @@ const {
   listItems,
   openUncheckAll,
   openDeleteChecked,
-  recipeList,
   removeRecipeReferenceToList,
   addRecipeReferenceToList,
   search,
@@ -471,6 +541,7 @@ const {
   toggleSearch,
   matchesSearch,
   hasMatches,
+  countMatches,
   clearSearch,
   visibleCheckedCount,
   hasSearchResults,
@@ -483,114 +554,165 @@ watch(shoppingListPage.hasFailedWrites, (failed) => {
   }
 });
 
-// Expand the checked section while searching, so an item that has already been
-// checked off can be found and unchecked without expanding the section by hand.
-const checkedPanel = ref<number | undefined>(undefined);
+const totalCount = computed(() => shoppingList.value?.listItems?.length ?? 0);
+
+// Open the checked section while searching, so an item that has already been
+// checked off can be found and unchecked without opening the section by hand.
+const checkedOpen = ref(false);
 watch(isSearching, (searching) => {
-  checkedPanel.value = searching ? 0 : undefined;
+  checkedOpen.value = searching;
 });
 </script>
 
-<style>
-.number-input-container {
-  max-width: 50px;
+<style scoped>
+.sl-page {
+  max-width: 920px;
+  padding-bottom: 48px;
 }
 
-/* The page header reserves room for an icon row, a subtitle and generous margins; pull
-   those in so the list starts near the top of the screen */
-.shopping-list-title {
-  margin-top: 0 !important;
-
-  .v-container {
-    padding-top: 4px;
-    padding-bottom: 0;
-  }
-
-  h2 {
-    font-size: 1.1rem !important;
-    line-height: 1.4;
-  }
-
-  h3 {
-    display: none;
-  }
-
-  .v-divider {
-    margin-top: 6px !important;
-    margin-bottom: 2px !important;
-  }
+/* room for the docked add field above the tab bar */
+.sl-page--docked {
+  padding-bottom: 104px;
 }
 
-/* Strip most of the vertical padding so more items fit on a phone screen, and lean on
-   indentation (label header flush left, items inset) to keep sections readable */
-.shopping-list-view {
-  /* slim header: a low bar with bold text, keeping the label colour as its fill */
-  .shopping-list-section .section-title {
-    min-height: 30px !important;
-    padding: 2px 10px;
-    font-size: 0.9rem;
-    font-weight: 700;
-  }
+.sl-head__back.v-btn {
+  margin-inline-start: -12px;
+  color: var(--sp-ink-muted);
+}
 
-  .shopping-list-section .v-expansion-panel-text__wrapper,
-  .v-expansion-panel-text__wrapper {
-    padding: 2px 0 2px 12px;
-  }
+.sl-head__row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: 2px;
+}
 
-  .v-expansion-panel-title {
-    min-height: 32px;
-    padding-top: 2px;
-    padding-bottom: 2px;
-  }
+.sl-head__title {
+  min-width: 0;
+}
 
-  /* each item row */
-  .shopping-list-item-row {
-    margin-top: 3px !important;
-    margin-bottom: 3px !important;
-  }
+.sl-head__name {
+  margin: 0;
+  font-family: var(--sp-font-display);
+  font-variation-settings: var(--sp-display-variation);
+  font-weight: 600;
+  font-size: clamp(1.6rem, 1.25rem + 1.4vw, 2.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  animation: sp-rise-in var(--sp-dur-enter) var(--sp-ease-out) both;
+}
 
-  .shopping-list-item-row .v-container {
-    margin-left: 0 !important;
-  }
+.sl-head__squiggle {
+  margin-top: 2px;
+  color: var(--sp-primary);
+}
 
-  .shopping-list-item-row .v-selection-control {
-    --v-selection-control-size: 28px;
-    min-height: 28px;
-  }
+.sl-head__tools {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-top: 4px;
+}
 
-  .shopping-list-item-row .v-selection-control__wrapper,
-  .shopping-list-item-row .v-selection-control__input {
-    width: 28px;
-    height: 28px;
-  }
+.sl-head__progress {
+  margin-top: 16px;
+}
 
-  .shopping-list-item-row .v-btn--icon.v-btn--size-small {
-    width: 32px;
-    height: 32px;
-    margin-left: 0 !important;
-  }
+.sl-view {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 22px;
+}
 
-  /* the row's action icons are secondary to the item text, so they sit back until used */
-  .shopping-list-item-row .v-btn--size-small .v-icon {
-    opacity: 0.55;
-  }
+.sl-view__groups {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
 
-  .shopping-list-item-row .v-btn--size-small:hover .v-icon,
-  .shopping-list-item-row .v-btn--size-small:focus-visible .v-icon {
-    opacity: 1;
-  }
+.sl-view__done {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 22px;
+  border-radius: var(--sp-radius-lg);
+  background: var(--sp-secondary-soft);
+  animation: sp-pop-in var(--sp-dur-slow) var(--sp-ease-out);
+}
 
-  .shopping-list-item-row .mb-2 {
-    margin-bottom: 0 !important;
-  }
+.sl-view__done-art {
+  position: relative;
+  flex: none;
+  color: var(--sp-ink);
+}
 
-  /* no border and no shadow around a group: the coloured header is what marks it */
-  .shopping-list-section {
-    border: none;
-  }
+.sl-view__done-sparkle {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  color: var(--sp-primary);
+}
 
-  .shopping-list-section .v-expansion-panel__shadow {
-    box-shadow: none;
+.sl-view__done-hand {
+  font-size: 1.7rem;
+  line-height: 1;
+  color: var(--sp-secondary-ink);
+  transform: rotate(-2deg);
+  transform-origin: left bottom;
+}
+
+.sl-view__done-text {
+  margin-top: 4px;
+  font-weight: 600;
+  color: var(--sp-ink);
+}
+
+.sl-page__recipes {
+  margin-top: 36px;
+}
+
+.sl-page__awake {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+/* a row that's been ticked fades and slides down out of its group */
+.sl-row-leave-active {
+  transition:
+    opacity var(--sp-dur-slow) var(--sp-ease-out),
+    transform var(--sp-dur-slow) var(--sp-ease-out);
+}
+
+.sl-row-leave-to {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.sl-row-enter-active {
+  animation: sp-rise-in var(--sp-dur-slow) var(--sp-ease-out);
+}
+
+.sl-group-leave-active {
+  transition: opacity var(--sp-dur) var(--sp-ease-out);
+}
+
+.sl-group-leave-to {
+  opacity: 0;
+}
+
+:deep(.sl-drag-ghost) {
+  opacity: 0.5;
+  background: var(--sp-primary-soft);
+}
+
+@media (max-width: 959.98px) {
+  .sl-page__awake {
+    justify-content: center;
   }
 }
 </style>

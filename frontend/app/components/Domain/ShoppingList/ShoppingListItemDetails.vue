@@ -51,7 +51,6 @@
       style="flex-grow: 0"
       @click="assignLabelToFood"
     />
-    <v-spacer />
   </div>
 </template>
 

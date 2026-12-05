@@ -1,30 +1,99 @@
 <template>
-  <v-row>
-    <!-- weeks span the full row, so each week's days start on a new row below it -->
-    <v-col
-      v-for="(plan, index) in mealplans"
-      :key="index"
-      v-bind="plan.endDate ? WEEK_COLS : DAY_COLS"
-      class="col-borders my-1 d-flex flex-column"
-      :class="{ 'week-section': plan.endDate, 'mt-6': plan.endDate && index > 0 }"
-    >
-      <slot v-bind="{ plan, index, day: getDay(plan) }" />
-    </v-col>
-  </v-row>
+  <div class="mp-layout">
+    <div class="mp-layout__grid">
+      <template
+        v-for="cell in cells"
+        :key="cell.key"
+      >
+        <h2
+          v-if="cell.kind === 'divider'"
+          class="mp-layout__divider"
+          :style="cell.style"
+        >
+          <span class="sp-hand">{{ cell.label }}</span>
+        </h2>
+        <div
+          v-else
+          :id="cell.id"
+          class="mp-layout__cell sp-stagger-item"
+          :class="{ 'mp-layout__cell--week': cell.plan.endDate }"
+          :style="cell.style"
+        >
+          <slot v-bind="{ plan: cell.plan, index: cell.index, day: getDay(cell.plan) }" />
+        </div>
+      </template>
+    </div>
+  </div>
 </template>
 
 <script setup lang="ts">
 import { getScaledRecipes } from "~/composables/use-group-mealplan";
 import type { DaySection, Days, MealsByDate } from "~/composables/use-group-mealplan";
 import { useGlobalI18n } from "~/composables/use-global-i18n";
+import { getDayElementId, useMealPlanDateFormat } from "~/composables/use-mealplan-dates";
 
-defineProps<{
+const props = defineProps<{
   mealplans: MealsByDate[];
 }>();
 const i18n = useGlobalI18n();
+const { monthDay } = useMealPlanDateFormat();
 
-const DAY_COLS = { cols: 12, sm: 12, md: 12, lg: 6, xl: 4, xxl: 4 };
-const WEEK_COLS = { cols: 12 };
+type Cell
+  = | { kind: "divider"; key: string; label: string; style: Record<string, string | number> }
+    | { kind: "plan"; key: string; id?: string; plan: MealsByDate; index: number; style: Record<string, string | number> };
+
+/**
+ * Lays the plans out as a grid of cards. In weeks mode the planner passes each week's days followed by the
+ * week itself, so the whole-week card comes after the seven days (the 8th slot of a four-column grid). With
+ * more than one week on screen, each week gets a heading.
+ */
+const cells = computed<Cell[]>(() => {
+  const weekCount = props.mealplans.filter(plan => plan.endDate).length;
+  const result: Cell[] = [];
+  let week = 0;
+  let position = 0;
+  let needsDivider = weekCount > 1;
+
+  props.mealplans.forEach((plan, index) => {
+    const base = week * 100;
+    if (needsDivider) {
+      const weekPlan = props.mealplans.slice(index).find(p => p.endDate);
+      if (weekPlan) {
+        result.push({
+          kind: "divider",
+          key: `divider-${index}`,
+          label: i18n.t("meal-plan.week-of", { date: monthDay(weekPlan.date) }),
+          style: { order: base },
+        });
+      }
+      needsDivider = false;
+    }
+
+    if (plan.endDate) {
+      result.push({
+        kind: "plan",
+        key: `week-${plan.date.toISOString()}`,
+        plan,
+        index,
+        style: { "order": base + 99, "--i": position++ },
+      });
+      week += 1;
+      needsDivider = weekCount > 1;
+    }
+    else {
+      result.push({
+        kind: "plan",
+        key: `day-${plan.date.toISOString()}`,
+        id: getDayElementId(plan.date),
+        plan,
+        index,
+        style: { "order": base + 2 + index, "--i": position++ },
+      });
+    }
+  });
+
+  return result;
+});
 
 function getDay(day: MealsByDate): Days {
   // Group only adjacent types so headings never change the saved meal order.
@@ -48,16 +117,63 @@ function getDay(day: MealsByDate): Days {
 </script>
 
 <style scoped>
-/* a light tint of the week header's color, so the whole week reads as one block apart from the days */
-.week-section {
-  background-color: rgba(var(--v-theme-primary), 0.08);
-  border-radius: 4px;
+.mp-layout {
+  container-type: inline-size;
 }
 
-/* a week spans the full row, so its meals are laid out side by side instead of in one long column */
-:deep(.week-meals) {
+.mp-layout__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-  column-gap: 8px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.mp-layout__cell,
+.mp-layout__divider {
+  min-width: 0;
+}
+
+.mp-layout__cell {
+  /* clear the top bar and the day strip when a day is scrolled to */
+  scroll-margin-top: calc(var(--sp-topbar-height) + 116px);
+}
+
+.mp-layout__divider {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0 -4px;
+  font-family: var(--sp-font-hand);
+  font-weight: 600;
+  font-size: 1.5rem;
+  color: var(--sp-primary);
+}
+
+.mp-layout__divider:first-child {
+  margin-top: 0;
+}
+
+.mp-layout__divider::after {
+  content: "";
+  flex: 1 1 auto;
+  border-top: 2px dashed var(--sp-line-strong);
+}
+
+@container (min-width: 600px) {
+  .mp-layout__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 760px) {
+  .mp-layout__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 920px) {
+  .mp-layout__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 </style>

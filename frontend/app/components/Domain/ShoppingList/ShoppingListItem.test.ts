@@ -49,4 +49,32 @@ describe("ShoppingListItem", () => {
 
     expect(wrapper.find("input[type='checkbox']").attributes("aria-label")).toBe("3 apples");
   });
+
+  test("shows one checkbox, without the box glyph scraped recipes print before an ingredient", () => {
+    const item = {
+      id: "item-2",
+      shoppingListId: "list-1",
+      checked: false,
+      position: 0,
+      quantity: 0,
+      unit: null,
+      food: null,
+      note: "\u25A2 2 tablespoons cane sugar",
+      display: "\u25A2 2 tablespoons cane sugar",
+      recipeReferences: [],
+    } as unknown as ShoppingListItemOut;
+
+    const wrapper = mount(ShoppingListItem, {
+      props: { modelValue: item, labels: [], units: [], foods: [] },
+      global: {
+        plugins: [vuetify],
+        mocks: { $globals: { icons: new Proxy({}, { get: (_, name) => String(name) }) } },
+        stubs: { ShoppingListItemEditor: true, RecipeList: true },
+      },
+    });
+
+    expect(wrapper.findAll("input[type='checkbox']")).toHaveLength(1);
+    expect(wrapper.find(".sl-item__name").text()).toBe("2 tablespoons cane sugar");
+    expect(wrapper.find("input[type='checkbox']").attributes("aria-label")).toBe("2 tablespoons cane sugar");
+  });
 });
