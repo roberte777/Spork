@@ -1,4 +1,4 @@
-from mealie.schema.user import PrivateUser
+from spork.schema.user import PrivateUser
 from tests.utils.fixture_schemas import TestUser
 
 

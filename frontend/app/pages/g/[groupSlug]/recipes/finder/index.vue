@@ -385,7 +385,7 @@ interface RecipeSuggestions {
 
 const display = useDisplay();
 const i18n = useI18n();
-const auth = useMealieAuth();
+const auth = useSporkAuth();
 const route = useRoute();
 
 useSeoMeta({

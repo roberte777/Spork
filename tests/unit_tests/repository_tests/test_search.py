@@ -3,13 +3,13 @@ from datetime import UTC, datetime
 import pytest
 from sqlalchemy.orm import Session
 
-from mealie.db.models._model_base import SqlAlchemyBase
-from mealie.repos.all_repositories import get_repositories
-from mealie.repos.repository_factory import AllRepositories
-from mealie.schema.recipe.recipe_ingredient import IngredientUnitOut, IngredientUnitSave
-from mealie.schema.response.pagination import OrderDirection, PaginationQuery
-from mealie.schema.response.query_search import SearchFilter
-from mealie.schema.user.user import GroupBase
+from spork.db.models._model_base import SqlAlchemyBase
+from spork.repos.all_repositories import get_repositories
+from spork.repos.repository_factory import AllRepositories
+from spork.schema.recipe.recipe_ingredient import IngredientUnitOut, IngredientUnitSave
+from spork.schema.response.pagination import OrderDirection, PaginationQuery
+from spork.schema.response.query_search import SearchFilter
+from spork.schema.user.user import GroupBase
 from tests.utils.factories import random_int, random_string
 
 

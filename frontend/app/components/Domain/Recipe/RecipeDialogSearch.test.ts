@@ -115,7 +115,7 @@ describe("RecipeDialogSearch", () => {
       data: ref(recipes),
     });
 
-    vi.stubGlobal("useMealieAuth", () => ({
+    vi.stubGlobal("useSporkAuth", () => ({
       user: ref({ groupSlug: "family" }),
     }));
     vi.stubGlobal("useRoute", () => reactive({ params: { groupSlug: "family" } }));

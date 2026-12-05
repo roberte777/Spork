@@ -42,7 +42,7 @@
     "event-delete-confirmation": "你确定要删除这个事件？",
     "event-deleted": "事件已删除",
     "event-updated": "事件已更新",
-    "new-notification-form-description": "Mealie使用Apprise库生成通知。Apprise适配了多种通知服务方式，若想了解如何为你所使用的通知服务创建URL，可以通过Apprise仓库的维基页面获得详细指南，其中有些通知服务可能包含额外功能。",
+    "new-notification-form-description": "Spork使用Apprise库生成通知。Apprise适配了多种通知服务方式，若想了解如何为你所使用的通知服务创建URL，可以通过Apprise仓库的维基页面获得详细指南，其中有些通知服务可能包含额外功能。",
     "something-went-wrong": "出错了\t#",
     "test-message-sent": "测试消息已发送",
     "message-sent": "已发送消息",
@@ -269,7 +269,7 @@
     },
     "ai-prompts": {
       "ai-prompts": "AI Prompts",
-      "ai-prompts-description": "Customize the instructions Mealie gives your AI provider for each task. Mealie's prompts are written in English, but that doesn't change the language of your recipes: they keep the language of their source unless you choose to translate them. You can write your own instructions in any language.",
+      "ai-prompts-description": "Customize the instructions Spork gives your AI provider for each task. Spork's prompts are written in English, but that doesn't change the language of your recipes: they keep the language of their source unless you choose to translate them. You can write your own instructions in any language.",
       "global-instructions": "Instructions for All Prompts",
       "global-instructions-description": "Added to every prompt that produces recipe data, such as building recipes, parsing ingredients, and translating. System prompts aren't affected.",
       "global-instructions-placeholder": "e.g. Always use metric units.",
@@ -281,9 +281,9 @@
       "mode-default": "Default",
       "mode-append": "Append",
       "mode-override": "Override",
-      "append-description": "These instructions are added to Mealie's prompt, and take priority wherever the two conflict.",
-      "override-description": "Your prompt replaces Mealie's prompt entirely, so future updates to Mealie's prompt won't apply to it. Any data the task needs, such as your list of units, is still added after your prompt.",
-      "default-changed": "Mealie's prompt has changed since you overrode it. Compare it with yours, or switch back to the default to use the new version.",
+      "append-description": "These instructions are added to Spork's prompt, and take priority wherever the two conflict.",
+      "override-description": "Your prompt replaces Spork's prompt entirely, so future updates to Spork's prompt won't apply to it. Any data the task needs, such as your list of units, is still added after your prompt.",
+      "default-changed": "Spork's prompt has changed since you overrode it. Compare it with yours, or switch back to the default to use the new version.",
       "view-default-prompt": "View Default Prompt",
       "hide-default-prompt": "Hide Default Prompt",
       "default-prompt": "Default Prompt",
@@ -415,7 +415,7 @@
     "recipe-migration": "食谱迁移",
     "chowdown": {
       "description": "从Chowdown迁移数据",
-      "description-long": "Mealie原生支持chowdown格式，只需将代码仓库打包成zip文件，并在下方上传。",
+      "description-long": "Spork原生支持chowdown格式，只需将代码仓库打包成zip文件，并在下方上传。",
       "title": "Chowdown"
     },
     "nextcloud": {
@@ -424,11 +424,11 @@
       "title": "Nextcloud 食谱"
     },
     "copymethat": {
-      "description-long": "Mealie 可以从 Copy Mee That导入食谱。将您的食谱以HTML 格式导出，然后在下面上传 .zip压缩包",
+      "description-long": "Spork 可以从 Copy Mee That导入食谱。将您的食谱以HTML 格式导出，然后在下面上传 .zip压缩包",
       "title": "Copy Me That 食谱管理器"
     },
     "paprika": {
-      "description-long": "Mealie 可以从 Paprika 导入食谱。请从paprika 导出食谱，重命名并压缩导出文件成.zip格式后，在下方上传",
+      "description-long": "Spork 可以从 Paprika 导入食谱。请从paprika 导出食谱，重命名并压缩导出文件成.zip格式后，在下方上传",
       "title": "Paprika食谱管理器"
     },
     "mealie-pre-v1": {
@@ -436,15 +436,15 @@
       "title": "Mealie Pre v1.0"
     },
     "tandoor": {
-      "description-long": "Mealie支持从Tandoor中导入食谱。在Tandoor中以“默认”格式导出数据，并在下方上传zip文件。",
+      "description-long": "Spork支持从Tandoor中导入食谱。在Tandoor中以“默认”格式导出数据，并在下方上传zip文件。",
       "title": "Tandoor食谱"
     },
     "cookn": {
-      "description-long": "Mealie 可以从 DVO Cook'n X3 导入配方。 以 Cook'n' 格式导出一个 cookbook 或菜单，重命名导出的文件为 .zip，然后在下方上传 .zip 文件。",
+      "description-long": "Spork 可以从 DVO Cook'n X3 导入配方。 以 Cook'n' 格式导出一个 cookbook 或菜单，重命名导出的文件为 .zip，然后在下方上传 .zip 文件。",
       "title": "DVO Cook'n X3"
     },
     "recipe-data-migrations": "食谱数据迁移",
-    "recipe-data-migrations-explanation": "Recipes can be migrated from another supported application to Mealie. This is a great way to get started with Mealie. Moving data between Mealie instances, or restoring an earlier Mealie backup, is done with the backup and restore tools instead.",
+    "recipe-data-migrations-explanation": "Recipes can be migrated from another supported application to Spork. This is a great way to get started with Spork. Moving data between Spork instances, or restoring an earlier Spork backup, is done with the backup and restore tools instead.",
     "migration-description": "Coming from another application, or a version of Mealie older than v1.0? Check out migrations and see if your data can be imported.",
     "choose-migration-type": "选择迁移类型",
     "tag-all-recipes": "用{tag-name} 标签标记所有食谱",
@@ -452,24 +452,24 @@
     "recipe-2": "食谱 2",
     "plantoeat": {
       "title": "Plan to Eat",
-      "description-long": "Mealie支持从 Plan to Eat 中导入食谱。"
+      "description-long": "Spork支持从 Plan to Eat 中导入食谱。"
     },
     "myrecipebox": {
       "title": "My Recipe Box",
-      "description-long": "Mealie可以从“My Recipe Box\"导入食谱。把你的食谱导出为CSV模式，然后在下面上传.csv文件。"
+      "description-long": "Spork可以从“My Recipe Box\"导入食谱。把你的食谱导出为CSV模式，然后在下面上传.csv文件。"
     },
     "recipekeeper": {
       "title": "食谱保存者",
-      "description-long": "Mealie 可从 Recipe Keeper 导入食谱。请将您的食谱导出为 zip 格式，再上传下方的 .zip 文件。"
+      "description-long": "Spork 可从 Recipe Keeper 导入食谱。请将您的食谱导出为 zip 格式，再上传下方的 .zip 文件。"
     }
   },
   "new-recipe": {
     "bulk-add": "批量添加",
-    "error-details": "只有包含ld+json或微观数据的网站可以被Mealie导入。大多数主要配方网站支持此数据结构。 如果您的网站不能被导入，但日志里有json数据，请提交一个 github 问题与 URL 和数据。",
+    "error-details": "只有包含ld+json或微观数据的网站可以被Spork导入。大多数主要配方网站支持此数据结构。 如果您的网站不能被导入，但日志里有json数据，请提交一个 github 问题与 URL 和数据。",
     "error-title": "看起来我们没找到任何内容",
     "github-issues": "Github问题报告",
     "google-ld-json-info": "Google ld+json 信息",
-    "html-or-json-error-details": "Mealie 未能在您提供的数据中找到菜谱。只能导入包含 schema.org Recipe 的 ld+json 或微数据microdata。如果您正在粘贴 JSON，请确保其中同时声明了 \"@context\": \"[https://schema.org/]https://schema.org/\" 和 \"@type\": \"Recipe\"。",
+    "html-or-json-error-details": "Spork 未能在您提供的数据中找到菜谱。只能导入包含 schema.org Recipe 的 ld+json 或微数据microdata。如果您正在粘贴 JSON，请确保其中同时声明了 \"@context\": \"[https://schema.org/]https://schema.org/\" 和 \"@type\": \"Recipe\"。",
     "paste-in-your-recipe-data-each-line-will-be-treated-as-an-item-in-a-list": "请粘贴您的食谱资料。每行将被视为列表中的一项。",
     "recipe-markup-specification": "食谱标记规范",
     "recipe-url": "食谱网址",
@@ -612,7 +612,7 @@
     "failed-to-add-to-timeline": "未能添加到时间轴",
     "failed-to-update-recipe": "更新配方失败",
     "added-to-timeline-but-failed-to-add-image": "已添加到时间轴，但未能添加图像",
-    "api-extras-description": "食谱扩展是Mealie API的关键功能之一。它允许你在食谱中添加自定义JSON键值对，以供第三方程序使用。你可以利用这些键提供信息，实现更多功能，例如触发自动化，或转发自定义信息到指定的设备上。",
+    "api-extras-description": "食谱扩展是Spork API的关键功能之一。它允许你在食谱中添加自定义JSON键值对，以供第三方程序使用。你可以利用这些键提供信息，实现更多功能，例如触发自动化，或转发自定义信息到指定的设备上。",
     "message-key": "键名",
     "parse": "自动解析",
     "ingredients-not-parsed-description": "看起来你的食材还没有被解析。点击下面的“{parse}”按钮，将您的配料解析为结构化食品。",
@@ -630,12 +630,12 @@
     "import-with-ai": "用 AI 导入",
     "import-with-ai-description": "Create a recipe from just about anything using AI. Give it a link, upload photos of a recipe or a document, paste a recipe as text, HTML, or JSON, or use any combination of these. Everything you provide is read together as a single recipe.",
     "import-with-ai-subtitle": "从文本，照片或链接导入",
-    "import-with-ai-video-description": "你也可以从 Instagram、YouTube 等平台的视频中导入食谱。粘贴视频链接，Mealie 会将视频转录成食谱，并一并处理你提供的其他内容。",
+    "import-with-ai-video-description": "你也可以从 Instagram、YouTube 等平台的视频中导入食谱。粘贴视频链接，Spork 会将视频转录成食谱，并一并处理你提供的其他内容。",
     "import-with-ai-without-ai-question": "想要不使用 AI创建食谱吗？",
     "import-with-ai-use-url-import": "使用URL导入器",
     "import-with-ai-url-hint": "简体中文： 可选。保存为食谱来源。视频会被转录；其他页面将读取其内容。",
     "import-with-ai-content": "配方文本，HTML，JSON，或便笺",
-    "import-with-ai-content-hint": "可选。粘贴食谱，或 Mealie 无法访问的页面内容。这会与您提供的其他内容结合，因此您也可以用于备注，例如食谱名称或需要修正的细节。",
+    "import-with-ai-content-hint": "可选。粘贴食谱，或 Spork 无法访问的页面内容。这会与您提供的其他内容结合，因此您也可以用于备注，例如食谱名称或需要修正的细节。",
     "import-with-ai-provider-required": "若要使用 AI导入配方，请在您的群组的 AI 设置中配置默认提供者。",
     "import-with-ai-image-provider-required": "要从照片中创建配方，请在您的群组的 AI 设置中配置图像提供者。",
     "import-with-ai-error-details": "AI 无法从您提供的内容创建一个配方。请检查您提供的内容是否包含配方，然后重试。",
@@ -656,8 +656,8 @@
     "create-a-recipe-by-providing-the-name-all-recipes-must-have-unique-names": "通过名称创建食谱，食谱不可重名。",
     "new-recipe-names-must-be-unique": "新食谱名必须唯一",
     "scrape-recipe": "刮削食谱",
-    "scrape-recipe-description": "通过URL采集食谱。提供你想要采集网址的URL，Mealie会尝试从该网采集食谱并添加到你的收藏中。",
-    "scrape-recipe-description-transcription": "您也可以提供一个视频地址，Mealie 将尝试将其导入为食谱。",
+    "scrape-recipe-description": "通过URL采集食谱。提供你想要采集网址的URL，Spork会尝试从该网采集食谱并添加到你的收藏中。",
+    "scrape-recipe-description-transcription": "您也可以提供一个视频地址，Spork 将尝试将其导入为食谱。",
     "scrape-recipe-have-a-lot-of-recipes": "你想要一次刮削多个食谱吗？",
     "scrape-recipe-suggest-bulk-importer": "试试批量导入器",
     "scrape-recipe-have-ai-read-the-page": "想要使用 AI 阅读页面吗？",
@@ -671,21 +671,21 @@
     "stay-in-edit-mode": "留在编辑模式",
     "parse-recipe-ingredients-after-import": "导入后解析食材",
     "import-from-zip": "从Zip压缩包导入",
-    "import-from-zip-description": "导入从另一个Mealie应用导出的单个食谱。",
+    "import-from-zip-description": "导入从另一个Spork应用导出的单个食谱。",
     "import-from-html-or-json": "从 HTML 或 JSON 导入",
-    "import-from-html-or-json-description": "从原始 HTML 或 JSON 导入单个食谱。如果您有来自 Mealie 无法正常抓取的网站的食谱，或来自其他外部来源的食谱，此功能会很有用。",
+    "import-from-html-or-json-description": "从原始 HTML 或 JSON 导入单个食谱。如果您有来自 Spork 无法正常抓取的网站的食谱，或来自其他外部来源的食谱，此功能会很有用。",
     "json-import-format-description-colon": "若要通过 JSON 导入，文件必须采用有效的格式：",
     "json-editor": "JSON 编辑器",
-    "zip-files-must-have-been-exported-from-mealie": "必须是由Mealie导出的zip文件才有效",
+    "zip-files-must-have-been-exported-from-spork": "必须是由Spork导出的zip文件才有效",
     "recipe-bulk-importer": "食谱批量导入器",
-    "recipe-bulk-importer-description": "食谱批量导入器可以在后台创建网址队列、依次执行导入任务，从而一次性导入多个食谱。这在你刚上手Mealie做数据迁移，或是导入大量食谱时都非常有用。",
+    "recipe-bulk-importer-description": "食谱批量导入器可以在后台创建网址队列、依次执行导入任务，从而一次性导入多个食谱。这在你刚上手Spork做数据迁移，或是导入大量食谱时都非常有用。",
     "set-categories-and-tags": "设置分类和标签",
     "bulk-imports": "批量导入",
     "bulk-import-process-has-started": "批量导入开始",
     "bulk-import-process-has-failed": "批量导入失败",
     "report-deletion-failed": "删除报告失败",
     "recipe-debugger": "食谱调试器",
-    "recipe-debugger-description": "抓取你想要的食谱的URL并粘贴在此。食谱刮削器将尝试刮削该URL并显示结果。如果你没看到任何返回数据，则说明对应的网站不支持Mealie或它的刮削库。",
+    "recipe-debugger-description": "抓取你想要的食谱的URL并粘贴在此。食谱刮削器将尝试刮削该URL并显示结果。如果你没看到任何返回数据，则说明对应的网站不支持Spork或它的刮削库。",
     "use-ai": "Use AI",
     "recipe-debugger-use-ai-description": "Use AI to parse the results instead of relying on the scraper library. When creating a recipe via URL, this is done automatically if the scraper library fails, but you may test it manually here.",
     "debug": "调试",
@@ -788,7 +788,7 @@
       "create-heading": "创建备份",
       "delete-backup": "删除备份",
       "error-creating-backup-see-log-file": "创建备份时出错。请查看日志文件",
-      "experimental-description": "备份是网站数据库和数据目录的共同快照。它必须包含全部数据，不能排除任何数据。你可以把它视为Mealie在某个时刻的快照。这些备份作为一种与数据库无关的方式，用于导入和导出数据，或将站点备份到外部位置。",
+      "experimental-description": "备份是网站数据库和数据目录的共同快照。它必须包含全部数据，不能排除任何数据。你可以把它视为Spork在某个时刻的快照。这些备份作为一种与数据库无关的方式，用于导入和导出数据，或将站点备份到外部位置。",
       "backup-restore": "备份恢复",
       "back-restore-description": "恢复该备份将覆盖当前数据库和数据文件夹的数据。 {cannot-be-undone} 若恢复成功，你需要重新登录。",
       "cannot-be-undone": "该操作无法撤销，请谨慎使用！",
@@ -843,7 +843,7 @@
     "general-about": "关于",
     "application-version": "软件版本",
     "application-version-error-text": "您当前的版本 ({0}) 与最新版本不匹配。请考虑更新到最新版本 ({1})。",
-    "mealie-is-up-to-date": "Mealie 是最新版",
+    "spork-is-up-to-date": "Spork 是最新版",
     "secure-site": "安全站点",
     "secure-site-error-text": "运行于本机或受https保护，剪切板和一些浏览器API可能无法正常工作。",
     "secure-site-success-text": "本站点经由本机或https协议访问",
@@ -984,7 +984,7 @@
     "user-details": "用户详情",
     "user-name": "用户名",
     "authentication-method": "验证方式",
-    "authentication-method-hint": "指定用户将如何使用Mealie进行身份验证。如果你不确定，选择“Mealie”。",
+    "authentication-method-hint": "指定用户将如何使用Spork进行身份验证。如果你不确定，选择“Spork”。",
     "permissions": "权限",
     "administrator": "管理员",
     "administrator-hint": "Full access across every group and household on this instance.",
@@ -1010,7 +1010,7 @@
   "language-dialog": {
     "translated": "已翻译",
     "choose-language": "选择语言",
-    "select-description": "选择Mealie UI的语言。该设置仅对你生效，不会影响其他用户。",
+    "select-description": "选择Spork UI的语言。该设置仅对你生效，不会影响其他用户。",
     "how-to-contribute-description": "是否存在未翻译、错翻译的地方，或是列表根本没有你的语言？{read-the-docs-link} 了解如何贡献翻译！",
     "read-the-docs": "阅读文档"
   },
@@ -1173,7 +1173,7 @@
     "group-details": "群组详情",
     "group-details-description": "在你创建账户之前，需要先创建一个群组。此时群组将只包含你自己，但稍后你便可邀请其他人。 你的群组成员可以分享食谱、饮食计划、购物清单等！",
     "use-seed-data": "使用初始数据",
-    "use-seed-data-description": "Mealie提供了一个食品、单位和标签的集合，可以用有用的数据填充您的组，以便组织您的食谱。这些将被翻译成您当前选择的语言。您可以随时添加或修改这些数据。",
+    "use-seed-data-description": "Spork提供了一个食品、单位和标签的集合，可以用有用的数据填充您的组，以便组织您的食谱。这些将被翻译成您当前选择的语言。您可以随时添加或修改这些数据。",
     "account-details": "账户详情"
   },
   "validation": {
@@ -1241,7 +1241,7 @@
       "actions-title": "操作"
     },
     "ingredients-natural-language-processor": "食材条目自然语言处理器",
-    "ingredients-natural-language-processor-explanation": "Mealie用条件随机场(CRFs) 算法解析食材。模型的数据集则基于纽约时报编写的一个包含十万多种食材的数据库。注意该模型仅采用英文数据训练，因此用于其他语言时未必有好的效果。本页面用于测试模型效果。",
+    "ingredients-natural-language-processor-explanation": "Spork用条件随机场(CRFs) 算法解析食材。模型的数据集则基于纽约时报编写的一个包含十万多种食材的数据库。注意该模型仅采用英文数据训练，因此用于其他语言时未必有好的效果。本页面用于测试模型效果。",
     "ingredients-natural-language-processor-explanation-2": "它不完美，但通常来说结果还不错。推荐用它上手来把食材手动解析成独立字段。或者，你也可以选择“Brute解析器“，它使用一种模式匹配技术来识别食材。",
     "nlp": "自然语言处理",
     "brute": "Brute",
@@ -1253,13 +1253,13 @@
     "parser": "解析器",
     "setup": {
       "first-time-setup": "初始配置",
-      "welcome-to-mealie-get-started": "欢迎来到Mealie！让我们开始吧！",
-      "previous-mealie-instance": "您之前有使用过 Mealie 实例吗？",
+      "welcome-to-spork-get-started": "欢迎来到Spork！让我们开始吧！",
+      "previous-spork-instance": "您之前有使用过 Spork 实例吗？",
       "already-set-up-bring-to-homepage": "我已经配置好了，直接跳转到主页",
       "common-settings-for-new-sites": "这有一些新站点的常见设置",
       "setup-complete": "配置完成！",
-      "here-are-a-few-things-to-help-you-get-started": "以下这些可以帮助你开始使用Mealie",
-      "restore-from-v1-backup": "有之前Mealie v1实例的备份数据？你可以在这里恢复它们。",
+      "here-are-a-few-things-to-help-you-get-started": "以下这些可以帮助你开始使用Spork",
+      "restore-from-v1-backup": "有之前Spork v1实例的备份数据？你可以在这里恢复它们。",
       "manage-profile-or-get-invite-link": "管理你自己的个人资料，或者获取邀请链接分享给其他人。"
     },
     "debug-ai-providers": "Debug AI Providers",
@@ -1277,7 +1277,7 @@
     "account-summary": "账户概况",
     "account-summary-description": "以下是你群组信息的摘要。",
     "household-statistics": "家庭统计",
-    "household-statistics-description": "您的家庭数据统计提供了一些如何使用Mealie的见解。",
+    "household-statistics-description": "您的家庭数据统计提供了一些如何使用Spork的见解。",
     "personal": "个人",
     "personal-description": "这些是你的个人设置。此处的更改不影响同组其他用户。",
     "user-settings": "个人资料",
@@ -1296,9 +1296,9 @@
     "notifiers": "通知方案",
     "notifiers-description": "设置基于特定事件触发的邮件提醒和通知推送。",
     "manage-data": "数据库",
-    "manage-data-description": "管理Mealie数据，包括食物种类、计量单位、分类、标签等",
+    "manage-data-description": "管理Spork数据，包括食物种类、计量单位、分类、标签等",
     "data-migrations": "数据迁移",
-    "data-migrations-description": "将其他应用（如Nextcloud Recipes、Chowdown等）的现有数据迁移至Mealie。",
+    "data-migrations-description": "将其他应用（如Nextcloud Recipes、Chowdown等）的现有数据迁移至Spork。",
     "email-sent": "邮件已发送",
     "error-sending-email": "发送邮件出错",
     "personal-information": "个人信息",
@@ -1320,7 +1320,7 @@
     "hide-cookbooks-from-other-households": "隐藏其他家庭的合集",
     "hide-cookbooks-from-other-households-description": "启用后，侧边栏上只会出现你家庭的合集",
     "public-cookbook": "公开食谱合集",
-    "public-cookbook-description": "公开食谱合集可以分享和非Mealie用户，同时也会显示在你的群组页面上。",
+    "public-cookbook-description": "公开食谱合集可以分享和非Spork用户，同时也会显示在你的群组页面上。",
     "cookbook-name": "食谱名称",
     "household-cookbook-name": "{0} 合集 {1}",
     "create-a-cookbook": "创建一个食谱合集",
@@ -1368,7 +1368,7 @@
     "announcements": "公告",
     "all-announcements": "公告",
     "mark-all-as-read": "全部标记为已读",
-    "show-announcements-from-mealie": "显示来自Mealie的公告",
-    "show-announcements-setting-description": "是否允许用户查看来自Mealie的公告。 如果启用，用户仍然可以在其用户设置中选择退出查看"
+    "show-announcements-from-spork": "显示来自Spork的公告",
+    "show-announcements-setting-description": "是否允许用户查看来自Spork的公告。 如果启用，用户仍然可以在其用户设置中选择退出查看"
   }
 }

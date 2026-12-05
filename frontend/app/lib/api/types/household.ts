@@ -807,7 +807,7 @@ export interface WebhookSave {
   groupId: string;
   householdId: string;
 }
-export interface MealieOutModel {}
+export interface SporkOutModel {}
 export interface RecipeIngredientBase {
   quantity?: number | null;
   unit?: IngredientUnitOut | IngredientUnitCreate | null;

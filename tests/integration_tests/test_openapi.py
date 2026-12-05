@@ -1,7 +1,7 @@
 from fastapi.testclient import TestClient
 
-from mealie.schema.household.household import HouseholdRecipeSummary
-from mealie.schema.recipe.recipe import RecipeOut, RecipeSummary
+from spork.schema.household.household import HouseholdRecipeSummary
+from spork.schema.recipe.recipe import RecipeOut, RecipeSummary
 
 
 def test_openapi_returns_json(api_client: TestClient):

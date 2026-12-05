@@ -3,9 +3,9 @@ from unittest.mock import Mock
 import pytest
 import yt_dlp
 
-import mealie.services.openai.transcription as transcription_module
-from mealie.services.openai import transcription
-from mealie.services.recipe.import_workflow.compilers.transcription import TranscriptionCompiler
+import spork.services.openai.transcription as transcription_module
+from spork.services.openai import transcription
+from spork.services.recipe.import_workflow.compilers.transcription import TranscriptionCompiler
 
 
 @pytest.mark.parametrize(

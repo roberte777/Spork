@@ -1,16 +1,16 @@
 # Contributing with Translations
 Translations can be a great way **for non-coders** to contribute to project.
-We use **[Crowdin](https://crowdin.com/project/mealie)** to allow several contributors to work on translating Mealie.
-You can simply help by voting for your preferred translations, or even by completely translating Mealie into a new language.
 
-Translations are regularly pulled from Crowdin and included in each new release.
+Translation files are kept in the repository:
 
-Please use Crowdin as much as possible if you have any question/issue regarding a particular string. You can take a look at [Crowdin Knowledge base](https://support.crowdin.com/for-volunteer-translators/) if you want to know more about how to use this tool.
+- `frontend/app/lang/messages` for the web interface
+- `spork/lang/messages` for server messages
+- `spork/repos/seed/resources` for seed data
 
-## My language is missing in Mealie
-Once your language is translated on Crowdin, we need to manually add it in Mealie. If you believe your language is ready for use, please create an issue on GitHub.
+Edit the file for your language and open a pull request.
 
-## I can't find a particular text in Crowdin
-There can be several reasons:
-- The text you're looking for is outdated: someone has already changed it or it will be removed/changed in the next release.
-- It is possible some texts are not translatable (yet) for technical reasons. If you spot one, please reach out to us on [Discord](https://discord.gg/QuStdQGSGK) or raise an issue on GitHub.
+## My language is missing in Spork
+Please create an issue on GitHub.
+
+## I can't find a particular text
+The text may not be translatable (yet) for technical reasons. If you spot one, please raise an issue on GitHub.

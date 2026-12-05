@@ -1,4 +1,4 @@
-from mealie.pkgs.i18n import JsonProvider, ProviderFactory
+from spork.pkgs.i18n import JsonProvider, ProviderFactory
 from tests.data import locale_dir
 
 

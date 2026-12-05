@@ -1,5 +1,5 @@
 export default defineNuxtRouteMiddleware(() => {
-  const { user } = useMealieAuth();
+  const { user } = useSporkAuth();
   // If the user is not an admin redirect to the home page
   if (!user.value?.admin) {
     return navigateTo("/");

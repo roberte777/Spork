@@ -130,4 +130,4 @@ export interface Migrations {
   type: string;
   files?: MigrationFile[];
 }
-export interface MealieOutModel {}
+export interface SporkOutModel {}

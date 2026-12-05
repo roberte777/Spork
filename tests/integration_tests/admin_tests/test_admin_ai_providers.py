@@ -4,8 +4,8 @@ Integration tests for admin AI provider management across groups.
 
 from fastapi.testclient import TestClient
 
-from mealie.schema.group.ai_providers import AIProviderCreate
-from mealie.services.openai import OpenAIService
+from spork.schema.group.ai_providers import AIProviderCreate
+from spork.services.openai import OpenAIService
 from tests.utils import api_routes
 from tests.utils.factories import random_string
 from tests.utils.fixture_schemas import TestUser

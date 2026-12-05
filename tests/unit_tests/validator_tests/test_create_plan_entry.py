@@ -3,7 +3,7 @@ from uuid import uuid4
 
 import pytest
 
-from mealie.schema.meal_plan.new_meal import PlanEntryCreate
+from spork.schema.meal_plan.new_meal import PlanEntryCreate
 
 
 def test_create_plan_with_title():

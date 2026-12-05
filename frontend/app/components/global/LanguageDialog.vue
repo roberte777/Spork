@@ -33,7 +33,7 @@
       <i18n-t keypath="language-dialog.how-to-contribute-description">
         <template #read-the-docs-link>
           <a
-            href="https://docs.mealie.io/contributors/translating/"
+            href="https://roberte777.github.io/Spork/contributors/translating/"
             target="_blank"
             class="text-primary"
           >

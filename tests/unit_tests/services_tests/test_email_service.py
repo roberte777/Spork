@@ -3,15 +3,15 @@ import hmac
 
 import pytest
 
-from mealie.core.config import get_app_settings
-from mealie.services.email import EmailService
-from mealie.services.email.email_senders import ABCEmailSender, UTF8AuthSMTP
+from spork.core.config import get_app_settings
+from spork.services.email import EmailService
+from spork.services.email.email_senders import ABCEmailSender, UTF8AuthSMTP
 
 FAKE_ADDRESS = "my_secret_email@example.com"
 
-SUBJECTS = {"Mealie Forgot Password", "Invitation to join Mealie", "Mealie Test Email"}
+SUBJECTS = {"Spork Forgot Password", "Invitation to join Spork", "Spork Test Email"}
 
-NON_ASCII_USER = "jürgen@mealie.io"
+NON_ASCII_USER = "jürgen@example.com"
 NON_ASCII_PASSWORD = "pa€ssword"
 
 
@@ -52,13 +52,13 @@ def b64(value: str | bytes) -> str:
 
 
 def patch_env(monkeypatch):
-    monkeypatch.setenv("SMTP_HOST", "email.mealie.io")
+    monkeypatch.setenv("SMTP_HOST", "email.example.com")
     monkeypatch.setenv("SMTP_PORT", "587")
     monkeypatch.setenv("SMTP_AUTH_STRATEGY", "TLS")
-    monkeypatch.setenv("SMTP_FROM_NAME", "Mealie")
-    monkeypatch.setenv("SMTP_FROM_EMAIL", "mealie@mealie.io")
-    monkeypatch.setenv("SMTP_USER", "mealie@mealie.io")
-    monkeypatch.setenv("SMTP_PASSWORD", "mealie-password")
+    monkeypatch.setenv("SMTP_FROM_NAME", "Spork")
+    monkeypatch.setenv("SMTP_FROM_EMAIL", "spork@example.com")
+    monkeypatch.setenv("SMTP_USER", "spork@example.com")
+    monkeypatch.setenv("SMTP_PASSWORD", "spork-password")
 
 
 @pytest.fixture()
@@ -116,7 +116,7 @@ def test_smtp_login_login_non_ascii_credentials():
 
 
 def test_smtp_login_cram_md5_non_ascii_credentials():
-    challenge = b"<1896.697170952@mealie.io>"
+    challenge = b"<1896.697170952@example.com>"
     server = FakeSMTPServer(
         "CRAM-MD5",
         replies=[(334, b64(challenge).encode()), (235, b"Authentication successful")],

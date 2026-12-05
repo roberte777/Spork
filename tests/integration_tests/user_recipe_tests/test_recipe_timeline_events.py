@@ -4,16 +4,16 @@ from uuid import uuid4
 import pytest
 from fastapi.testclient import TestClient
 
-from mealie.lang.providers import get_all_translations
-from mealie.schema.recipe.recipe import RecipeDraft, RecipeOut
-from mealie.schema.recipe.recipe_timeline_events import (
+from spork.lang.providers import get_all_translations
+from spork.schema.recipe.recipe import RecipeDraft, RecipeOut
+from spork.schema.recipe.recipe_timeline_events import (
     RecipeTimelineEventOut,
     RecipeTimelineEventPagination,
     TimelineEventImage,
     TimelineEventType,
 )
-from mealie.schema.recipe.request_helpers import UpdateImageResponse
-from mealie.services.recipe.recipe_service import RECIPE_CREATED_EVENT_SUBJECT
+from spork.schema.recipe.request_helpers import UpdateImageResponse
+from spork.services.recipe.recipe_service import RECIPE_CREATED_EVENT_SUBJECT
 from tests.utils import api_routes
 from tests.utils.factories import random_string
 from tests.utils.fixture_schemas import TestUser
@@ -431,7 +431,7 @@ def test_recipe_created_system_event_is_translated(
     recipe = recipes[0]
     params = {"queryFilter": f"recipe_id={recipe.id}"}
 
-    # read the French string from the locale file, since Crowdin owns its exact wording
+    # read the French string from the locale file, since translators own its exact wording
     expected_fr = get_all_translations(RECIPE_CREATED_EVENT_SUBJECT)["fr-FR"]
     assert expected_fr != "Recipe Created"
 

@@ -3,9 +3,9 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from mealie.core.config import get_app_settings
-from mealie.core.settings.static import APP_VERSION
-from mealie.repos.repository_factory import AllRepositories
+from spork.core.config import get_app_settings
+from spork.core.settings.static import APP_VERSION
+from spork.repos.repository_factory import AllRepositories
 from tests.utils import api_routes
 from tests.utils.fixture_schemas import TestUser
 
@@ -95,13 +95,13 @@ def reset_branding_settings():
 
 def test_public_about_get_app_info_branding_defaults(api_client: TestClient, reset_branding_settings):
     branding = reset_branding_settings
-    branding.name = "Mealie"
+    branding.name = "Spork"
     branding.logo_path = None
 
     response = api_client.get(api_routes.app_about)
     as_dict = response.json()
 
-    assert as_dict["brandingName"] == "Mealie"
+    assert as_dict["brandingName"] == "Spork"
     assert as_dict["brandingLogoUrl"] is None
 
     assert api_client.get(api_routes.app_about_branding_logo).status_code == 404

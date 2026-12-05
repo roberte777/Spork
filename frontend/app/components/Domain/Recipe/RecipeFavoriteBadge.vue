@@ -52,7 +52,7 @@ const isFavorite = computed(() => {
 
 async function toggleFavorite() {
   const api = useUserApi();
-  const auth = useMealieAuth();
+  const auth = useSporkAuth();
 
   if (!auth.user.value) return;
   if (!isFavorite.value) {

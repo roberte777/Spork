@@ -2,8 +2,8 @@ import pytest
 import sqlalchemy
 from pydantic import UUID4
 
-from mealie.db.models.household.shopping_list import ShoppingList
-from mealie.schema.household.group_shopping_list import ShoppingListItemCreate, ShoppingListOut, ShoppingListSave
+from spork.db.models.household.shopping_list import ShoppingList
+from spork.schema.household.group_shopping_list import ShoppingListItemCreate, ShoppingListOut, ShoppingListSave
 from tests.utils.factories import random_string
 from tests.utils.fixture_schemas import TestUser
 

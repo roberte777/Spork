@@ -10,9 +10,9 @@ import httpx
 import openai
 import pytest
 
-from mealie.schema.group.ai_providers import AIPromptMode, AIPromptOverrideOut, AIProviderOut
-from mealie.schema.openai._base import OpenAIBase
-from mealie.services.openai.openai import GLOBAL_PROMPT_NAME, OpenAIDataInjection, OpenAIService
+from spork.schema.group.ai_providers import AIPromptMode, AIPromptOverrideOut, AIProviderOut
+from spork.schema.openai._base import OpenAIBase
+from spork.services.openai.openai import GLOBAL_PROMPT_NAME, OpenAIDataInjection, OpenAIService
 
 
 def _make_mock_repos() -> MagicMock:

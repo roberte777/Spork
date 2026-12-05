@@ -99,7 +99,7 @@ const newUserData = ref({
   canManage: false,
   canOrganize: false,
   password: "",
-  authMethod: "Mealie",
+  authMethod: "Spork",
 });
 
 const disabledFields = computed(() => {

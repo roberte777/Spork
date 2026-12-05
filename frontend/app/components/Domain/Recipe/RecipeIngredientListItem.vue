@@ -51,7 +51,7 @@ const props = withDefaults(defineProps<Props>(), {
   showSubstitutions: false,
 });
 const route = useRoute();
-const auth = useMealieAuth();
+const auth = useSporkAuth();
 const groupSlug = computed(() => route.params.groupSlug || auth.user?.value?.groupSlug || "");
 const { useParsedIngredientText } = useIngredientTextParser();
 

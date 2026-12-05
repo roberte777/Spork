@@ -36,4 +36,4 @@ export interface MultiPurposeLabelUpdate {
   groupId: string;
   id: string;
 }
-export interface MealieOutModel {}
+export interface SporkOutModel {}

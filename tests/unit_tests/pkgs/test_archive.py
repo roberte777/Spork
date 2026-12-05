@@ -5,7 +5,7 @@ from zipfile import ZipFile
 
 import pytest
 
-from mealie.pkgs.archive import ArchiveBudget, ArchiveTooLargeError
+from spork.pkgs.archive import ArchiveBudget, ArchiveTooLargeError
 
 
 def _zip(files: dict[str, bytes]) -> ZipFile:

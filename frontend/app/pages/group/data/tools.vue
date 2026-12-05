@@ -136,7 +136,7 @@ import type { ToolOut, ToolCreate } from "~/lib/api/types/recipe";
 import type { TableHeaders, TableConfig } from "~/components/global/CrudTable.vue";
 
 const i18n = useI18n();
-const auth = useMealieAuth();
+const auth = useSporkAuth();
 const groupSlug = computed(() => auth.user.value?.groupSlug || "");
 const userApi = useUserApi();
 

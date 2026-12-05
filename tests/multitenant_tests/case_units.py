@@ -1,6 +1,6 @@
 from requests import Response
 
-from mealie.schema.recipe.recipe_ingredient import IngredientUnitOut, IngredientUnitSave
+from spork.schema.recipe.recipe_ingredient import IngredientUnitOut, IngredientUnitSave
 from tests import utils
 from tests.multitenant_tests.case_abc import ABCMultiTenantTestCase
 from tests.utils import api_routes

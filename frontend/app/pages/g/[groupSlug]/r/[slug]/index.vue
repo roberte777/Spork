@@ -16,7 +16,7 @@ import { usePublicExploreApi } from "~/composables/api/api-client";
 import { useRecipe } from "~/composables/recipes";
 import type { RecipeOut } from "~/lib/api/types/recipe";
 
-const auth = useMealieAuth();
+const auth = useSporkAuth();
 const { isOwnGroup } = useLoggedInState();
 const route = useRoute();
 const title = ref(route.meta?.title as string || "");

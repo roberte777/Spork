@@ -1,6 +1,6 @@
 from fastapi.testclient import TestClient
 
-from mealie.schema.household.household_preferences import HouseholdPreferencesUpdate
+from spork.schema.household.household_preferences import HouseholdPreferencesUpdate
 from tests.utils import api_routes
 from tests.utils.assertion_helpers import assert_ignore_keys
 from tests.utils.factories import random_bool

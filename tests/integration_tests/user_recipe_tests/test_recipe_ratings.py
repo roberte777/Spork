@@ -4,8 +4,8 @@ from collections.abc import Generator
 import pytest
 from fastapi.testclient import TestClient
 
-from mealie.schema.recipe.recipe import RecipeDraft, RecipeOut
-from mealie.schema.user.user import UserRatingUpdate
+from spork.schema.recipe.recipe import RecipeDraft, RecipeOut
+from spork.schema.user.user import UserRatingUpdate
 from tests.utils import api_routes
 from tests.utils.factories import random_bool, random_int, random_string
 from tests.utils.fixture_schemas import TestUser

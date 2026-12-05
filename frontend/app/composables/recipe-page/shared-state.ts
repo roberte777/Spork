@@ -170,7 +170,7 @@ export function clearPageState(slug: string) {
  * object with all properties set to their zero value is returned.
  */
 export function usePageUser(): { user: UserOut } {
-  const auth = useMealieAuth();
+  const auth = useSporkAuth();
 
   if (!auth.user.value) {
     return {
@@ -179,7 +179,7 @@ export function usePageUser(): { user: UserOut } {
         username: null,
         fullName: null,
         email: "",
-        authMethod: "Mealie",
+        authMethod: "Spork",
         admin: false,
         group: "",
         household: "",

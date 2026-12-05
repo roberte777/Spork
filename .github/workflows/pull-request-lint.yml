@@ -5,7 +5,7 @@ on:
   pull_request:
     types: [edited, reopened] # This captures the PR title/body changing
     branches:
-      - mealie-next
+      - main
 
 jobs:
   validate-title:

@@ -14,7 +14,7 @@ Please do not open public issues for security reports.
 
 ## Intended Behavior
 
-The following behavior is by design and is not treated as a vulnerability. See the [security documentation](https://docs.mealie.io/documentation/getting-started/installation/security/) for details and the settings that control it.
+The following behavior is by design and is not treated as a vulnerability. See the [security documentation](https://roberte777.github.io/Spork/documentation/getting-started/installation/security/) for details and the settings that control it.
 
 ### Notifiers can reach internal hosts
 
@@ -34,7 +34,7 @@ Requests to non-public addresses are blocked, but the API is not rate limited. U
 
 ### Notifier requests are blind
 
-Mealie does not return the response from a notification service to the user, so a notifier that reaches an internal host cannot read data from it. A report about notifiers must show impact beyond the server sending the request.
+Spork does not return the response from a notification service to the user, so a notifier that reaches an internal host cannot read data from it. A report about notifiers must show impact beyond the server sending the request.
 
 ### Recipe media is served to anyone with its URL
 

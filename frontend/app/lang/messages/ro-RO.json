@@ -42,7 +42,7 @@
     "event-delete-confirmation": "Ești sigur(ă) că vrei să ștergi acest eveniment?",
     "event-deleted": "Eveniment șters",
     "event-updated": "Eveniment actualizat",
-    "new-notification-form-description": "Mealie folosește librăria Apprise pentru a genera notificări. Acestea oferă nenumărate opțiuni de integrare cu servicii pentru notificări. Consultați wiki-ul pentru un ghid cuprinzător despre cum să creați URL-ul pentru serviciul dvs. Dacă este disponibil, selectarea tipului de notificare poate include caracteristici suplimentare.",
+    "new-notification-form-description": "Spork folosește librăria Apprise pentru a genera notificări. Acestea oferă nenumărate opțiuni de integrare cu servicii pentru notificări. Consultați wiki-ul pentru un ghid cuprinzător despre cum să creați URL-ul pentru serviciul dvs. Dacă este disponibil, selectarea tipului de notificare poate include caracteristici suplimentare.",
     "something-went-wrong": "Ceva nu a funcţionat corect!",
     "test-message-sent": "Mesaj de test trimis",
     "message-sent": "Mesaj trimis",
@@ -269,7 +269,7 @@
     },
     "ai-prompts": {
       "ai-prompts": "AI Prompts",
-      "ai-prompts-description": "Customize the instructions Mealie gives your AI provider for each task. Mealie's prompts are written in English, but that doesn't change the language of your recipes: they keep the language of their source unless you choose to translate them. You can write your own instructions in any language.",
+      "ai-prompts-description": "Customize the instructions Spork gives your AI provider for each task. Spork's prompts are written in English, but that doesn't change the language of your recipes: they keep the language of their source unless you choose to translate them. You can write your own instructions in any language.",
       "global-instructions": "Instructions for All Prompts",
       "global-instructions-description": "Added to every prompt that produces recipe data, such as building recipes, parsing ingredients, and translating. System prompts aren't affected.",
       "global-instructions-placeholder": "e.g. Always use metric units.",
@@ -281,9 +281,9 @@
       "mode-default": "Default",
       "mode-append": "Append",
       "mode-override": "Override",
-      "append-description": "These instructions are added to Mealie's prompt, and take priority wherever the two conflict.",
-      "override-description": "Your prompt replaces Mealie's prompt entirely, so future updates to Mealie's prompt won't apply to it. Any data the task needs, such as your list of units, is still added after your prompt.",
-      "default-changed": "Mealie's prompt has changed since you overrode it. Compare it with yours, or switch back to the default to use the new version.",
+      "append-description": "These instructions are added to Spork's prompt, and take priority wherever the two conflict.",
+      "override-description": "Your prompt replaces Spork's prompt entirely, so future updates to Spork's prompt won't apply to it. Any data the task needs, such as your list of units, is still added after your prompt.",
+      "default-changed": "Spork's prompt has changed since you overrode it. Compare it with yours, or switch back to the default to use the new version.",
       "view-default-prompt": "View Default Prompt",
       "hide-default-prompt": "Hide Default Prompt",
       "default-prompt": "Default Prompt",
@@ -415,7 +415,7 @@
     "recipe-migration": "Migrare rețeta",
     "chowdown": {
       "description": "Migrează datele din Chowdown",
-      "description-long": "Mealie acceptă nativ formatul repo-ului Chowdown. Descărcați repository-ul de cod ca fișier \".zip\" și încărcați-l mai jos.",
+      "description-long": "Spork acceptă nativ formatul repo-ului Chowdown. Descărcați repository-ul de cod ca fișier \".zip\" și încărcați-l mai jos.",
       "title": "Chowdown"
     },
     "nextcloud": {
@@ -424,11 +424,11 @@
       "title": "Nextcloud Cookbook"
     },
     "copymethat": {
-      "description-long": "Mealie poate importa rețete din Copy Me That. Exportă rețetele în format HTML, apoi încarcă fișierul de tip \".ZIP\" folosind câmpul de mai jos.",
+      "description-long": "Spork poate importa rețete din Copy Me That. Exportă rețetele în format HTML, apoi încarcă fișierul de tip \".ZIP\" folosind câmpul de mai jos.",
       "title": "Copy Me That Recipe Manager"
     },
     "paprika": {
-      "description-long": "Mealie poate importa rețete din aplicația Paprika. Exportă rețetele din Paprika, redenumește extensia de export în \".ZIP\" și încarcă-o folosind câmpul de mai jos.",
+      "description-long": "Spork poate importa rețete din aplicația Paprika. Exportă rețetele din Paprika, redenumește extensia de export în \".ZIP\" și încarcă-o folosind câmpul de mai jos.",
       "title": "Paprika Recipe Manager"
     },
     "mealie-pre-v1": {
@@ -436,15 +436,15 @@
       "title": "Mealie Pre v1.0"
     },
     "tandoor": {
-      "description-long": "Mealie poate importa rețete din Tandoor. Exportă datele în formatul \"Implicit\", apoi încarcă fișierul de tip \".ZIP\" folosind câmpul de mai jos.",
+      "description-long": "Spork poate importa rețete din Tandoor. Exportă datele în formatul \"Implicit\", apoi încarcă fișierul de tip \".ZIP\" folosind câmpul de mai jos.",
       "title": "Rețete Tandoor"
     },
     "cookn": {
-      "description-long": "Mealie poate importa rețete din DVO Cook'n X3. Exportă o carte de bucate sau un meniu în formatul \"Cook'n\", redenumește extensia de export în .zip, apoi încarcă fișierul .zip mai jos.",
+      "description-long": "Spork poate importa rețete din DVO Cook'n X3. Exportă o carte de bucate sau un meniu în formatul \"Cook'n\", redenumește extensia de export în .zip, apoi încarcă fișierul .zip mai jos.",
       "title": "DVO Cook'n X3"
     },
     "recipe-data-migrations": "Migrarea datelor rețetelor",
-    "recipe-data-migrations-explanation": "Recipes can be migrated from another supported application to Mealie. This is a great way to get started with Mealie. Moving data between Mealie instances, or restoring an earlier Mealie backup, is done with the backup and restore tools instead.",
+    "recipe-data-migrations-explanation": "Recipes can be migrated from another supported application to Spork. This is a great way to get started with Spork. Moving data between Spork instances, or restoring an earlier Spork backup, is done with the backup and restore tools instead.",
     "migration-description": "Coming from another application, or a version of Mealie older than v1.0? Check out migrations and see if your data can be imported.",
     "choose-migration-type": "Alegeți tipul de migrare",
     "tag-all-recipes": "Etichetați toate rețetele cu eticheta {tag-name}",
@@ -452,24 +452,24 @@
     "recipe-2": "Rețeta 2",
     "plantoeat": {
       "title": "Planifică să Mănânci",
-      "description-long": "Mealie poate importa rețete din Planul de Masă."
+      "description-long": "Spork poate importa rețete din Planul de Masă."
     },
     "myrecipebox": {
       "title": "Cutia mea de rețete",
-      "description-long": "Mealie poate importa rețete din Cutia mea de rețete. Exportă rețetele în format CSV, apoi încarcă fișierul .csv de mai jos."
+      "description-long": "Spork poate importa rețete din Cutia mea de rețete. Exportă rețetele în format CSV, apoi încarcă fișierul .csv de mai jos."
     },
     "recipekeeper": {
       "title": "Oraganizator de rețete",
-      "description-long": "Mealie poate importa rețete din \"Recipe Keeper\". Exportă rețetele tale în format ZIP, apoi încarcă fișierul .zip mai jos."
+      "description-long": "Spork poate importa rețete din \"Recipe Keeper\". Exportă rețetele tale în format ZIP, apoi încarcă fișierul .zip mai jos."
     }
   },
   "new-recipe": {
     "bulk-add": "Adăugare în masă",
-    "error-details": "Mealie poate importa doar site-uri web care conțin ld+json sau microdata. Majoritatea site-urilor web majore cu rețete susțin această structură de date. Dacă site-ul dvs. nu poate fi importat, dar există date json în loguri, vă rugăm să creați un github issue cu adresa URL și datele.",
+    "error-details": "Spork poate importa doar site-uri web care conțin ld+json sau microdata. Majoritatea site-urilor web majore cu rețete susțin această structură de date. Dacă site-ul dvs. nu poate fi importat, dar există date json în loguri, vă rugăm să creați un github issue cu adresa URL și datele.",
     "error-title": "Se pare că nu am găsit nimic",
     "github-issues": "GitHub Issues",
     "google-ld-json-info": "Google ld+json Info",
-    "html-or-json-error-details": "Mealie could not find a recipe in the data you provided. Only ld+json or microdata containing a schema.org Recipe can be imported. If you're pasting JSON, make sure it declares both \"@context\": \"https://schema.org/\" and \"@type\": \"Recipe\".",
+    "html-or-json-error-details": "Spork could not find a recipe in the data you provided. Only ld+json or microdata containing a schema.org Recipe can be imported. If you're pasting JSON, make sure it declares both \"@context\": \"https://schema.org/\" and \"@type\": \"Recipe\".",
     "paste-in-your-recipe-data-each-line-will-be-treated-as-an-item-in-a-list": "Introduceți datele rețetei. Fiecare linie va fi tratată ca un element într-o listă",
     "recipe-markup-specification": "Specificație Markup rețetă",
     "recipe-url": "URL rețetă",
@@ -612,7 +612,7 @@
     "failed-to-add-to-timeline": "Eroare la adăugarea în cronologie",
     "failed-to-update-recipe": "Eroare la actualizarea rețetei",
     "added-to-timeline-but-failed-to-add-image": "Adăugat la cronologie, dar nu s-a putut adăuga imaginea",
-    "api-extras-description": "Recipes extras sunt o caracteristică cheie a API-ului Mealie. Îți permit să creezi perechi personalizate de cheie/valoare JSON într-o rețetă, ca să faci referire la aplicații terțe. Puteți utiliza aceste chei pentru a furniza informații, de exemplu pentru a declanșa automatizări sau mesaje personalizate pentru a transmite dispozitivul dorit.",
+    "api-extras-description": "Recipes extras sunt o caracteristică cheie a API-ului Spork. Îți permit să creezi perechi personalizate de cheie/valoare JSON într-o rețetă, ca să faci referire la aplicații terțe. Puteți utiliza aceste chei pentru a furniza informații, de exemplu pentru a declanșa automatizări sau mesaje personalizate pentru a transmite dispozitivul dorit.",
     "message-key": "Cheie mesaj",
     "parse": "Parsează",
     "ingredients-not-parsed-description": "Se pare că ingredientele tale nu sunt încă analizate. Apăsați butonul \"{parse}\" de mai jos pentru a analiza ingredientele în alimente structurate.",
@@ -630,12 +630,12 @@
     "import-with-ai": "Import with AI",
     "import-with-ai-description": "Create a recipe from just about anything using AI. Give it a link, upload photos of a recipe or a document, paste a recipe as text, HTML, or JSON, or use any combination of these. Everything you provide is read together as a single recipe.",
     "import-with-ai-subtitle": "Import from text, photos, or URL",
-    "import-with-ai-video-description": "You can import from videos too, like those on Instagram or YouTube. Paste the video's URL and Mealie will transcribe it, along with anything else you provide.",
+    "import-with-ai-video-description": "You can import from videos too, like those on Instagram or YouTube. Paste the video's URL and Spork will transcribe it, along with anything else you provide.",
     "import-with-ai-without-ai-question": "Want to create a recipe without using AI?",
     "import-with-ai-use-url-import": "Use the URL importer",
     "import-with-ai-url-hint": "Optional. Saved as the recipe's source. Videos are transcribed; other pages are read for their content.",
     "import-with-ai-content": "Recipe text, HTML, JSON, or notes",
-    "import-with-ai-content-hint": "Optional. Paste a recipe, or the contents of a page Mealie can't reach. Combined with anything else you provide, so you can also use it for notes, like what to name the recipe or a detail to correct.",
+    "import-with-ai-content-hint": "Optional. Paste a recipe, or the contents of a page Spork can't reach. Combined with anything else you provide, so you can also use it for notes, like what to name the recipe or a detail to correct.",
     "import-with-ai-provider-required": "To import recipes with AI, configure a default provider in your group's AI settings.",
     "import-with-ai-image-provider-required": "To create recipes from photos, configure an image provider in your group's AI settings.",
     "import-with-ai-error-details": "AI was unable to create a recipe from what you provided. Check that it contains a recipe, and try again.",
@@ -656,8 +656,8 @@
     "create-a-recipe-by-providing-the-name-all-recipes-must-have-unique-names": "Creează o rețetă furnizând numele. Toate rețetele trebuie să aibă nume unice.",
     "new-recipe-names-must-be-unique": "Numele rețetei trebuie să fie unic",
     "scrape-recipe": "Importare rețetă",
-    "scrape-recipe-description": "Extrage o rețetă după url. Introdu url-ul site-ului din care vrei să extragi rețeta, iar Mealie va încerca să o importe și să o adauge în colecția ta.",
-    "scrape-recipe-description-transcription": "Poți introduce și URL-ul unui videoclip, iar Mealie va încerca să îl transcrie într-o rețetă.",
+    "scrape-recipe-description": "Extrage o rețetă după url. Introdu url-ul site-ului din care vrei să extragi rețeta, iar Spork va încerca să o importe și să o adauge în colecția ta.",
+    "scrape-recipe-description-transcription": "Poți introduce și URL-ul unui videoclip, iar Spork va încerca să îl transcrie într-o rețetă.",
     "scrape-recipe-have-a-lot-of-recipes": "Ai mai multe rețete pe care vrei să le imporți simultan?",
     "scrape-recipe-suggest-bulk-importer": "Încearcă importatorul în bulk",
     "scrape-recipe-have-ai-read-the-page": "Want AI to read the page instead?",
@@ -671,21 +671,21 @@
     "stay-in-edit-mode": "Rămâi în modul Editare",
     "parse-recipe-ingredients-after-import": "Analizează ingredientele rețetei după import",
     "import-from-zip": "Importă din zip",
-    "import-from-zip-description": "Importă o rețetă care a fost exportată dintr-o altă instanță a Mealie.",
+    "import-from-zip-description": "Importă o rețetă care a fost exportată dintr-o altă instanță a Spork.",
     "import-from-html-or-json": "Importă din HTML sau JSON",
-    "import-from-html-or-json-description": "Importă o singură rețetă din HTML sau JSON. Acest lucru este util dacă ai o reţetă de la un site pe care Mealie nu îl poate procesa normal, sau de la o altă sursă externă.",
+    "import-from-html-or-json-description": "Importă o singură rețetă din HTML sau JSON. Acest lucru este util dacă ai o reţetă de la un site pe care Spork nu îl poate procesa normal, sau de la o altă sursă externă.",
     "json-import-format-description-colon": "Pentru a importa prin JSON, trebuie să fie în format valid:",
     "json-editor": "Editor JSON",
-    "zip-files-must-have-been-exported-from-mealie": "Fișierele .zip trebuie să fi fost exportate din Mealie",
+    "zip-files-must-have-been-exported-from-spork": "Fișierele .zip trebuie să fi fost exportate din Spork",
     "recipe-bulk-importer": "Importator în masa de rețete",
-    "recipe-bulk-importer-description": "Importatorul de rețete in masă vă permite să importați simultan mai multe rețete prin ordonarea in coada site-urilor in backend și prin derularea sarcinii în fundal. Acest lucru poate fi util atunci când migrați la Mealie, sau când doriți să importați un număr mare de rețete.",
+    "recipe-bulk-importer-description": "Importatorul de rețete in masă vă permite să importați simultan mai multe rețete prin ordonarea in coada site-urilor in backend și prin derularea sarcinii în fundal. Acest lucru poate fi util atunci când migrați la Spork, sau când doriți să importați un număr mare de rețete.",
     "set-categories-and-tags": "Setează Categorii și Etichete",
     "bulk-imports": "Importuri în masă",
     "bulk-import-process-has-started": "Procesul de Import în masă a început",
     "bulk-import-process-has-failed": "Procesul de import în masă a eșuat",
     "report-deletion-failed": "Ștergerea raportului a eșuat",
     "recipe-debugger": "Depanare rețetă",
-    "recipe-debugger-description": "Copiază URL-ul rețetei pe care vrei să o depanezi și lipește-l aici. URL-ul va fi importat și rezultatele vor fi afișate ulterior. Dacă nu vedeți date returnate, site-ul pe care încerci să îl procesezi nu este suportat de Mealie sau biblioteca sa de import.",
+    "recipe-debugger-description": "Copiază URL-ul rețetei pe care vrei să o depanezi și lipește-l aici. URL-ul va fi importat și rezultatele vor fi afișate ulterior. Dacă nu vedeți date returnate, site-ul pe care încerci să îl procesezi nu este suportat de Spork sau biblioteca sa de import.",
     "use-ai": "Use AI",
     "recipe-debugger-use-ai-description": "Use AI to parse the results instead of relying on the scraper library. When creating a recipe via URL, this is done automatically if the scraper library fails, but you may test it manually here.",
     "debug": "Depanare",
@@ -788,7 +788,7 @@
       "create-heading": "Create a Backup",
       "delete-backup": "Șterge Backup",
       "error-creating-backup-see-log-file": "Eroare la crearea backup-ului. Vezi fişierul log",
-      "experimental-description": "Backup-ul este un instantaneu total al bazei de date și al dosarului de date al site-ului. Acesta include toate datele și nu poate fi setat pentru a exclude subseturi de date. Vă puteţi gândi la asta ca la un instantaneu al Mealie la un anumit moment. Acesta serveşte ca o modalitatea a bazei de date pentru a exporta şi importa date, sau de a face o copie de rezervă a site-ului la o locaţie externă.",
+      "experimental-description": "Backup-ul este un instantaneu total al bazei de date și al dosarului de date al site-ului. Acesta include toate datele și nu poate fi setat pentru a exclude subseturi de date. Vă puteţi gândi la asta ca la un instantaneu al Spork la un anumit moment. Acesta serveşte ca o modalitatea a bazei de date pentru a exporta şi importa date, sau de a face o copie de rezervă a site-ului la o locaţie externă.",
       "backup-restore": "Restaurare backup",
       "back-restore-description": "Restaurarea acestui backup va suprascrie toate datele curente din baza de date și din folderul de date și le va înlocui cu conținutul acestei copii de rezervă. {cannot-be-undone} Dacă restaurarea are succes, vei fi deconectat.",
       "cannot-be-undone": "Această acțiune nu poate fi anulată - utilizează cu prudență.",
@@ -843,7 +843,7 @@
     "general-about": "General despre",
     "application-version": "Versiunea aplicaţiei",
     "application-version-error-text": "Versiunea dvs. curentă ({0}) nu se potrivește cu cea mai recentă versiune. Luați în considerare actualizarea la ultima versiune ({1}).",
-    "mealie-is-up-to-date": "Mealie este la zi",
+    "spork-is-up-to-date": "Spork este la zi",
     "secure-site": "Site securizat",
     "secure-site-error-text": "Distribuie conținutul prin localhost sau securizează cu https. Este posibil ca API-urile adiționale si Clipboard sa nu functioneze.",
     "secure-site-success-text": "Site-ul este accesat prin localhost sau https",
@@ -984,7 +984,7 @@
     "user-details": "Detalii Utilizator",
     "user-name": "Nume Utilizator",
     "authentication-method": "Metodă de autentificare",
-    "authentication-method-hint": "This specifies how a user will authenticate with Mealie. If you're not sure, choose 'Mealie",
+    "authentication-method-hint": "This specifies how a user will authenticate with Spork. If you're not sure, choose 'Spork",
     "permissions": "Permisiuni",
     "administrator": "Administrator",
     "administrator-hint": "Full access across every group and household on this instance.",
@@ -1010,7 +1010,7 @@
   "language-dialog": {
     "translated": "tradus",
     "choose-language": "Alege Limba",
-    "select-description": "Alegeți limba pentru interfața Mealie. Setarea se aplică doar în cazul dvs., nu și în cazul altor utilizatori.",
+    "select-description": "Alegeți limba pentru interfața Spork. Setarea se aplică doar în cazul dvs., nu și în cazul altor utilizatori.",
     "how-to-contribute-description": "Ceva nu este tradus încă, este greșit sau limba ta lipsită din listă? {read-the-docs-link} despre cum să contribui!",
     "read-the-docs": "Citește documentația"
   },
@@ -1173,7 +1173,7 @@
     "group-details": "Detalii grup",
     "group-details-description": "Înainte de a crea un cont, va trebui să creezi un grup. Grupul tău va conține inițial doar pe tine, dar vei putea invita și alte persoane ulterior. Membrii din grupul tău vor putea să partajeze planuri de mese, liste de cumpărături, rețete și multe altele!",
     "use-seed-data": "Utilizează setul de date a populării",
-    "use-seed-data-description": "Mealie este livrată cu o colecție de alimente, unități și etichete care pot fi folosite pentru a popula grupul tău cu date utile pentru organizarea rețetelor. Acestea sunt traduse în limba pe care ai selectat-o în prezent. Puteți oricând adăuga sau modifica aceste date mai târziu.",
+    "use-seed-data-description": "Spork este livrată cu o colecție de alimente, unități și etichete care pot fi folosite pentru a popula grupul tău cu date utile pentru organizarea rețetelor. Acestea sunt traduse în limba pe care ai selectat-o în prezent. Puteți oricând adăuga sau modifica aceste date mai târziu.",
     "account-details": "Detalii Cont"
   },
   "validation": {
@@ -1241,7 +1241,7 @@
       "actions-title": "Acțiuni"
     },
     "ingredients-natural-language-processor": "Procesor de limbaj natural pentru ingrediente",
-    "ingredients-natural-language-processor-explanation": "Mealie utilizează Conditional Random Fields (CRFs) pentru a analiza și procesa ingredientele. Modelul folosit pentru ingrediente se bazează pe un set de date care conține peste 100.000 de ingrediente, compilat de New York Times. Rețineți că, deoarece modelul a fost antrenat doar în limba engleză, rezultatele pot varia atunci când este utilizat în alte limbi. Această pagină este un spațiu de testare pentru experimentarea cu modelul.",
+    "ingredients-natural-language-processor-explanation": "Spork utilizează Conditional Random Fields (CRFs) pentru a analiza și procesa ingredientele. Modelul folosit pentru ingrediente se bazează pe un set de date care conține peste 100.000 de ingrediente, compilat de New York Times. Rețineți că, deoarece modelul a fost antrenat doar în limba engleză, rezultatele pot varia atunci când este utilizat în alte limbi. Această pagină este un spațiu de testare pentru experimentarea cu modelul.",
     "ingredients-natural-language-processor-explanation-2": "Nu este perfect, dar în general oferă rezultate foarte bune și reprezintă un punct de plecare solid pentru a analiza manual ingredientele în câmpuri individuale. Alternativ, puteți utiliza procesorul \"Brute\" care folosește o tehnică de potrivire a modelelor pentru a identifica ingredientele.",
     "nlp": "NLP",
     "brute": "Brute",
@@ -1253,13 +1253,13 @@
     "parser": "Analizator",
     "setup": {
       "first-time-setup": "Configurare pentru prima dată",
-      "welcome-to-mealie-get-started": "Bine ai venit la Mealie! Să începem",
-      "previous-mealie-instance": "Ai avut o instanţă anterioară cu Mealie?",
+      "welcome-to-spork-get-started": "Bine ai venit la Spork! Să începem",
+      "previous-spork-instance": "Ai avut o instanţă anterioară cu Spork?",
       "already-set-up-bring-to-homepage": "Sunt deja configurat, du-mă direct la pagina principală",
       "common-settings-for-new-sites": "Aici sunt câteva setări comune pentru noile site-uri",
       "setup-complete": "Configurare finalizată!",
-      "here-are-a-few-things-to-help-you-get-started": "Aici sunt câteva lucruri care te ajută să începi cu Mealie",
-      "restore-from-v1-backup": "Aveţi o copie de rezervă dintr-o instanţă anterioară a lui Mealie v1? O puteţi restaura aici.",
+      "here-are-a-few-things-to-help-you-get-started": "Aici sunt câteva lucruri care te ajută să începi cu Spork",
+      "restore-from-v1-backup": "Aveţi o copie de rezervă dintr-o instanţă anterioară a lui Spork v1? O puteţi restaura aici.",
       "manage-profile-or-get-invite-link": "Gestionează-ți propriul profil, sau apasă un link de invitație pentru a distribui cu alții."
     },
     "debug-ai-providers": "Debug AI Providers",
@@ -1277,7 +1277,7 @@
     "account-summary": "Sumar Cont",
     "account-summary-description": "Iată un rezumat al informaţiilor grupului tău.",
     "household-statistics": "Statistici Gospodărie",
-    "household-statistics-description": "Statisticile tale pentru gospodării oferă o perspectivă despre cum folosești Mealie.",
+    "household-statistics-description": "Statisticile tale pentru gospodării oferă o perspectivă despre cum folosești Spork.",
     "personal": "Personal",
     "personal-description": "Acestea sunt setări personale pentru tine. Modificările de aici nu vor afecta alţi utilizatori.",
     "user-settings": "Setări utilizator",
@@ -1296,7 +1296,7 @@
     "notifiers": "Notificatori",
     "notifiers-description": "Configurați notificările de e-mail și push care declanșează evenimente specifice.",
     "manage-data": "Gestionează Datele",
-    "manage-data-description": "Gestionează-ți datele Mealie; Alimente, Unități, Categorii, Etichete și multe altele.",
+    "manage-data-description": "Gestionează-ți datele Spork; Alimente, Unități, Categorii, Etichete și multe altele.",
     "data-migrations": "Migrări de date",
     "data-migrations-description": "Migrați datele existente din alte aplicații, cum ar fi rețetele Nextcloud și Chowdown.",
     "email-sent": "E-mail trimis",
@@ -1320,7 +1320,7 @@
     "hide-cookbooks-from-other-households": "Ascunde cărţile de bucate din alte gospodării",
     "hide-cookbooks-from-other-households-description": "Când este activată, vor apărea doar cărți de bucate de la gospodăria ta pe bara laterală",
     "public-cookbook": "Carte de bucate publică",
-    "public-cookbook-description": "Cărțile de bucate publice pot fi partajate cu utilizatorii care nu sunt pe mealie și vor fi afișate pe pagina grupurilor dvs.",
+    "public-cookbook-description": "Cărțile de bucate publice pot fi partajate cu utilizatorii care nu sunt pe spork și vor fi afișate pe pagina grupurilor dvs.",
     "cookbook-name": "Numele Cărţii de bucate",
     "household-cookbook-name": "{0} carte de bucate {1}",
     "create-a-cookbook": "Creează o carte de bucate",
@@ -1368,7 +1368,7 @@
     "announcements": "Anunțuri",
     "all-announcements": "Toate anunțurile",
     "mark-all-as-read": "Marchează toate ca citite",
-    "show-announcements-from-mealie": "Afișează anunțurile de la Mealie",
-    "show-announcements-setting-description": "Stabilește dacă utilizatorii pot vedea anunțuri de la Mealie. Când opțiunea este activată, utilizatorii pot alege în continuare să nu le vadă în setările personale"
+    "show-announcements-from-spork": "Afișează anunțurile de la Spork",
+    "show-announcements-setting-description": "Stabilește dacă utilizatorii pot vedea anunțuri de la Spork. Când opțiunea este activată, utilizatorii pot alege în continuare să nu le vadă în setările personale"
   }
 }

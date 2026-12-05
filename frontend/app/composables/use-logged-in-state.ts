@@ -1,5 +1,5 @@
 export const useLoggedInState = function () {
-  const auth = useMealieAuth();
+  const auth = useSporkAuth();
   const route = useRoute();
 
   const loggedIn = computed(() => auth.loggedIn.value);

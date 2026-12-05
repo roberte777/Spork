@@ -3,7 +3,7 @@ from collections.abc import Generator
 import pytest
 from fastapi.testclient import TestClient
 
-from mealie.schema.recipe.recipe_ingredient import IngredientFoodCreate
+from spork.schema.recipe.recipe_ingredient import IngredientFoodCreate
 from tests import utils
 from tests.utils import api_routes
 from tests.utils.factories import random_string

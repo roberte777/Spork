@@ -9,7 +9,7 @@ describe("auth middleware", () => {
     vi.resetModules();
     navigateTo.mockClear();
     vi.stubGlobal("defineNuxtRouteMiddleware", (fn: unknown) => fn);
-    vi.stubGlobal("useMealieAuth", () => ({ loggedIn }));
+    vi.stubGlobal("useSporkAuth", () => ({ loggedIn }));
     vi.stubGlobal("navigateTo", navigateTo);
   });
 

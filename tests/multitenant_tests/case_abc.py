@@ -3,7 +3,7 @@ from abc import ABC, abstractmethod
 from fastapi import Response
 from fastapi.testclient import TestClient
 
-from mealie.repos.repository_factory import AllRepositories
+from spork.repos.repository_factory import AllRepositories
 
 
 class ABCMultiTenantTestCase(ABC):

@@ -62,7 +62,7 @@ const props = defineProps({
 
 const error = ref(false);
 
-const auth = useMealieAuth();
+const auth = useSporkAuth();
 const { store: users } = useUserStore();
 const user = computed(() => {
   return users.value.find(user => user.id === props.userId);

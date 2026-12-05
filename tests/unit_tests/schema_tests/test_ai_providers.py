@@ -3,7 +3,7 @@ from uuid import uuid4
 import pytest
 from pydantic import ValidationError
 
-from mealie.schema.group.ai_providers import (
+from spork.schema.group.ai_providers import (
     AIProviderCreate,
     AIProviderSettingsOut,
     AIProviderSummary,

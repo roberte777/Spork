@@ -30,13 +30,13 @@ jobs:
 
       - name: Configure Git
         run: |
-          git config user.name "mealie-commit-bot[bot]"
-          git config user.email "mealie-commit-bot[bot]@users.noreply.github.com"
+          git config user.name "spork-commit-bot[bot]"
+          git config user.email "spork-commit-bot[bot]@users.noreply.github.com"
 
       - name: Update all version strings
         run: |
           sed -i 's/^version = "[^"]*"/version = "${{ env.VERSION_NUM }}"/' pyproject.toml
-          sed -i '/^name = "mealie"$/,/^version = / s/^version = "[^"]*"/version = "${{ env.VERSION_NUM }}"/' uv.lock
+          sed -i '/^name = "spork"$/,/^version = / s/^version = "[^"]*"/version = "${{ env.VERSION_NUM }}"/' uv.lock
           sed -i '0,/"version": "/{s/\("version": "\)[^"]*"/\1${{ env.VERSION_NUM }}"/}' frontend/package.json
           sed -i 's/:v[0-9]*\.[0-9]*\.[0-9]*/:v${{ env.VERSION_NUM }}/' docs/docs/documentation/getting-started/installation/installation-checklist.md
           sed -i 's/:v[0-9]*\.[0-9]*\.[0-9]*/:v${{ env.VERSION_NUM }}/' docs/docs/documentation/getting-started/installation/sqlite.md
@@ -84,11 +84,6 @@ jobs:
     permissions:
       contents: read
       packages: write
-      # The id-token write permission is needed to connect to Depot.dev
-      # as part of the partial-builder.yml action. It needs to be declared
-      # in the parent action, as noted here:
-      # https://github.com/orgs/community/discussions/76409#discussioncomment-8131390
-      id-token: write
     name: Build Tagged Release
     uses: ./.github/workflows/publish.yml
     needs:
@@ -100,11 +95,7 @@ jobs:
       ref: ${{ needs.commit-version-bump.outputs.commit-sha }}
       tag: ${{ github.event.release.tag_name }}
       tags: |
-          hkotel/mealie:latest
-          ghcr.io/${{ github.repository }}:latest
-    secrets:
-      DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
-      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+          ghcr.io/roberte777/spork:latest
 
   rollback-on-failure:
     name: Rollback version commit if deployment fails
@@ -131,8 +122,8 @@ jobs:
 
       - name: Configure Git
         run: |
-          git config user.name "mealie-commit-bot[bot]"
-          git config user.email "mealie-commit-bot[bot]@users.noreply.github.com"
+          git config user.name "spork-commit-bot[bot]"
+          git config user.email "spork-commit-bot[bot]@users.noreply.github.com"
 
       - name: Delete release tag
         run: |
@@ -142,17 +133,3 @@ jobs:
         run: |
           git revert --no-edit ${{ needs.commit-version-bump.outputs.commit-sha }}
           git push origin HEAD:${{ github.event.repository.default_branch }}
-
-  notify-discord:
-    name: Notify Discord
-    needs:
-      - publish
-    if: success()
-    runs-on: ubuntu-latest
-    steps:
-      - name: Discord notification
-        env:
-          DISCORD_WEBHOOK: ${{ secrets.DISCORD_RELEASE_WEBHOOK }}
-        uses: Ilshidur/action-discord@d2594079a10f1d6739ee50a2471f0ca57418b554 # 0.4.0
-        with:
-          args: "🚀  Version {{ EVENT_PAYLOAD.release.tag_name }} of Mealie has been released. See the release notes https://github.com/mealie-recipes/mealie/releases/tag/{{ EVENT_PAYLOAD.release.tag_name }}"

@@ -1,10 +1,10 @@
 import pytest
 from pytest import MonkeyPatch
 
-from mealie.core.config import get_app_settings
-from mealie.core.security.providers.reverse_proxy_provider import ReverseProxyProvider
-from mealie.db.models.users.users import AuthMethod
-from mealie.repos.all_repositories import get_repositories
+from spork.core.config import get_app_settings
+from spork.core.security.providers.reverse_proxy_provider import ReverseProxyProvider
+from spork.db.models.users.users import AuthMethod
+from spork.repos.all_repositories import get_repositories
 from tests.utils.factories import random_string
 from tests.utils.fixture_schemas import TestUser
 

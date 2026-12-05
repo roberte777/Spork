@@ -138,7 +138,7 @@
             </a>
             <a
               class="text-primary"
-              href="https://github.com/mealie-recipes/mealie/issues"
+              href="https://github.com/roberte777/Spork/issues"
               target="_blank"
               rel="noreferrer nofollow"
             >
@@ -180,7 +180,7 @@ const genericErrors = ["BAD_RECIPE_DATA", "NO_RECIPE_DATA", "CONNECTION_ERROR", 
 const errorDetails = computed(() =>
   state.errorMessage && !genericErrors.includes(state.errorMessage) ? state.errorMessage : null,
 );
-const auth = useMealieAuth();
+const auth = useSporkAuth();
 const route = useRoute();
 const groupSlug = computed(() => route.params.groupSlug as string || auth.user.value?.groupSlug || "");
 const domUrlForm = ref<VForm | null>(null);

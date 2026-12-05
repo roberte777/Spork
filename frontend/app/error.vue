@@ -58,7 +58,7 @@ const props = defineProps({
 });
 
 const i18n = useGlobalI18n();
-const auth = useMealieAuth();
+const auth = useSporkAuth();
 const { $globals } = useNuxtApp();
 const ready = ref(false);
 

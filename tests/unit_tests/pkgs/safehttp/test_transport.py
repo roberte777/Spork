@@ -7,9 +7,9 @@ import httpx
 import pytest
 from curl_cffi import CurlOpt
 
-from mealie.pkgs import safehttp
-from mealie.pkgs.safehttp import transport as safehttp_transport
-from mealie.pkgs.safehttp.transport import (
+from spork.pkgs import safehttp
+from spork.pkgs.safehttp import transport as safehttp_transport
+from spork.pkgs.safehttp.transport import (
     AsyncSafeTransport,
     InvalidDomainError,
     SafeTransport,

@@ -113,7 +113,7 @@ useHead({
 
 const api = useAdminApi();
 const inviteDialog = ref();
-const auth = useMealieAuth();
+const auth = useSporkAuth();
 
 const user = computed(() => auth.user.value);
 

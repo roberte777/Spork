@@ -230,7 +230,7 @@ const EVENTS = {
 // recipes without a value can't be ranked by these, so they always go to the end regardless of direction
 const NULLS_LAST_ORDER_BY = ["total_time_seconds"];
 
-const auth = useMealieAuth();
+const auth = useSporkAuth();
 const { $globals } = useNuxtApp();
 const { isOwnGroup } = useLoggedInState();
 const useMobileCards = computed(() => {

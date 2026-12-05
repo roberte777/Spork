@@ -5,14 +5,14 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import select
 
-from mealie.core.config import get_app_settings
-from mealie.db.db_setup import session_context
-from mealie.db.models.users.password_reset import PasswordResetModel
-from mealie.db.models.users.users import User
-from mealie.repos.all_repositories import get_repositories
-from mealie.schema.user.user import PrivateUser
-from mealie.services.email import EmailService
-from mealie.services.user_services.password_reset_service import PasswordResetService
+from spork.core.config import get_app_settings
+from spork.db.db_setup import session_context
+from spork.db.models.users.password_reset import PasswordResetModel
+from spork.db.models.users.users import User
+from spork.repos.all_repositories import get_repositories
+from spork.schema.user.user import PrivateUser
+from spork.services.email import EmailService
+from spork.services.user_services.password_reset_service import PasswordResetService
 from tests.utils import api_routes
 from tests.utils.factories import random_string
 from tests.utils.fixture_schemas import TestUser

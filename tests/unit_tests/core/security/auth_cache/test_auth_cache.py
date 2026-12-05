@@ -4,7 +4,7 @@ from unittest.mock import patch
 
 import pytest
 
-from mealie.routes.auth.auth_cache import AuthCache
+from spork.routes.auth.auth_cache import AuthCache
 
 
 @pytest.fixture
@@ -87,7 +87,7 @@ async def test_expiration_with_default_timeout(cache: AuthCache):
     await cache.set(key, value)
     assert await cache.has(key) is True
 
-    with patch("mealie.routes.auth.auth_cache.time") as mock_time:
+    with patch("spork.routes.auth.auth_cache.time") as mock_time:
         current_time = time.time()
         expired_time = current_time + cache.default_timeout + 1
         mock_time.time.return_value = expired_time
@@ -192,7 +192,7 @@ async def test_cache_stores_complex_objects(cache: AuthCache):
             "sub": "user123",
             "email": "user@example.com",
             "preferred_username": "testuser",
-            "groups": ["mealie_user"],
+            "groups": ["spork_user"],
         },
         "token_type": "Bearer",
         "expires_in": 3600,
@@ -204,7 +204,7 @@ async def test_cache_stores_complex_objects(cache: AuthCache):
     retrieved = await cache.get(key)
     assert retrieved == token_data
     assert retrieved["userinfo"]["email"] == "user@example.com"
-    assert "mealie_user" in retrieved["userinfo"]["groups"]
+    assert "spork_user" in retrieved["userinfo"]["groups"]
 
 
 @pytest.mark.asyncio

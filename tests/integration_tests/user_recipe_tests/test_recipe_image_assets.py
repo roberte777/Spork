@@ -6,7 +6,7 @@ from fastapi.testclient import TestClient
 from PIL import Image
 from slugify import slugify
 
-from mealie.schema.recipe.recipe import RecipeOut
+from spork.schema.recipe.recipe import RecipeOut
 from tests import data
 from tests.utils import api_routes
 from tests.utils.factories import random_string
@@ -157,7 +157,7 @@ def test_recipe_asset_served_as_attachment(
     api_client: TestClient, unique_user: TestUser, recipe_ingredient_only: RecipeOut
 ):
     """Assets must be served as downloads with MIME sniffing disabled so uploaded files cannot
-    execute as active content in Mealie's origin."""
+    execute as active content in Spork's origin."""
     recipe = recipe_ingredient_only
     payload = {"name": random_string(10), "icon": "mdi-file", "extension": "txt"}
     file_payload = {"file": b"<script>alert(1)</script>"}

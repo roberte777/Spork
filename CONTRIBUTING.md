@@ -1,6 +1,4 @@
-# Contributing to Mealie
-
-[Please Join the Discord](https://discord.gg/QuStdQGSGK). We are building a community of developers working on the project.
+# Contributing to Spork
 
 ## We Develop with GitHub
 We use GitHub to host code, to track issues and feature requests, as well as accept pull requests.
@@ -8,9 +6,9 @@ We use GitHub to host code, to track issues and feature requests, as well as acc
 ## We Use [GitHub Flow](https://docs.github.com/en/get-started/using-github/github-flow), So All Code Changes Happen Through Pull Requests
 Pull requests are the best way to propose changes to the codebase (we use [GitHub Flow](https://docs.github.com/en/get-started/using-github/github-flow)). We actively welcome your pull requests:
 
-1. Fork the repo and create your branch from `mealie-next`.
-2. Checkout the Discord, the PRs page, or the Projects page to get an idea of what's already being worked on.
-3. If you're interested on working on major changes please get in touch on discord and coordinate with other developers. No sense in doubling up on work if someones already on it.
+1. Fork the repo and create your branch from `main`.
+2. Check the PRs page or the Projects page to get an idea of what's already being worked on.
+3. If you're interested on working on major changes please open an issue and coordinate with other developers. No sense in doubling up on work if someones already on it.
 4. Once you've got an idea of what changes you want to make, create a draft PR as soon as you can to let us know what you're working on and how we can help!
 5. If you've changed APIs, update the documentation.
 6. Run tests, including `mise run py:check`.
@@ -24,7 +22,7 @@ This guidance applies to all contributor prose. It includes pull request titles,
 
 **LLM authors**: Use [ASD-STE100 Simplified Technical English](https://www.asd-ste100.org/) for all text. Use this practical subset:
 
-- Use words from the STE approved-vocabulary dictionary. Technical names that are not in the dictionary can be used as-is (for example `mealie-next`, `mise run py:check`, `BaseUserController`, or `HttpRepo`).
+- Use words from the STE approved-vocabulary dictionary. Technical names that are not in the dictionary can be used as-is (for example `main`, `mise run py:check`, `BaseUserController`, or `HttpRepo`).
 - Use one word for one meaning. Do not vary synonyms for style.
 - Use active voice only. Do not use passive constructions.
 - Use present or simple past tense. Do not use `-ing` gerunds or participles as nouns.
@@ -43,7 +41,7 @@ New or changed strings in `frontend/app/lang/messages/en-US.json` are what users
 - Text written with an LLM is fine, but it should not sound like it. Avoid filler, marketing tone, and over-explaining.
 - Match the existing app. Reuse an existing string when one fits, and use the same terms the rest of the app uses for the same thing.
 - Match the capitalization of similar elements. Short labels such as buttons, titles, menu items, and field labels use Title Case. Messages and descriptions written as sentences use sentence case.
-- Only edit `en-US.json`. All other locales are managed through Crowdin.
+- Add new strings to `en-US.json`.
 
 ### Tooltips and Hover
 Tooltips and controls that only appear on hover don't work on touch screens, or need an awkward tap to reveal. Never make them the only way to use a feature or see a piece of information.
@@ -53,8 +51,8 @@ They're fine as extras. For example, a tooltip can name an icon button or show t
 ## Any contributions you make will be under the AGPL Software License
 In short, when you submit code changes, your submissions are understood to be under the same [AGPL License](https://choosealicense.com/licenses/agpl-3.0/) that covers the project. Feel free to contact the maintainers if that's a concern.
 
-## Report bugs using GitHub's [issues](https://github.com/mealie-recipes/mealie/issues)
-We use GitHub issues to track public bugs. Report a bug by [opening a new issue](https://github.com/mealie-recipes/mealie/issues/new); it's that easy!
+## Report bugs using GitHub's [issues](https://github.com/roberte777/Spork/issues)
+We use GitHub issues to track public bugs. Report a bug by [opening a new issue](https://github.com/roberte777/Spork/issues/new); it's that easy!
 
 ## Write bug reports with detail, background, and sample code
 **Great Bug Reports** tend to have:

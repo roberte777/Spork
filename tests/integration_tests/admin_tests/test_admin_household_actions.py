@@ -1,6 +1,6 @@
 from fastapi.testclient import TestClient
 
-from mealie.repos.repository_factory import AllRepositories
+from spork.repos.repository_factory import AllRepositories
 from tests.utils import api_routes
 from tests.utils.assertion_helpers import assert_ignore_keys
 from tests.utils.factories import random_bool, random_string

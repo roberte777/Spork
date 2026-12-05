@@ -7,7 +7,7 @@ import pytest
 from fastapi.testclient import TestClient
 from pydantic import UUID4
 
-from mealie.schema.cookbook.cookbook import CookBookOut, CookBookSave
+from spork.schema.cookbook.cookbook import CookBookOut, CookBookSave
 from tests import utils
 from tests.utils import api_routes
 from tests.utils.factories import random_string

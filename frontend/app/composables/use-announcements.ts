@@ -43,7 +43,7 @@ function isWelcomeAnnouncement(key: string) {
 }
 
 export function useAnnouncements() {
-  const auth = useMealieAuth();
+  const auth = useSporkAuth();
   const api = useUserApi();
   const { household } = useHouseholdSelf();
   const { group } = useGroupSelf();

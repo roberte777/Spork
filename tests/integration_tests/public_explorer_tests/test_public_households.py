@@ -3,9 +3,9 @@ from uuid import UUID
 import pytest
 from fastapi.testclient import TestClient
 
-from mealie.schema.household.household import HouseholdCreate
-from mealie.schema.household.household_preferences import HouseholdPreferencesCreate
-from mealie.services.household_services.household_service import HouseholdService
+from spork.schema.household.household import HouseholdCreate
+from spork.schema.household.household_preferences import HouseholdPreferencesCreate
+from spork.services.household_services.household_service import HouseholdService
 from tests.utils import api_routes
 from tests.utils.factories import random_string
 from tests.utils.fixture_schemas import TestUser

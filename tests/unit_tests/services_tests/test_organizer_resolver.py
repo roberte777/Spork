@@ -1,8 +1,8 @@
 import pytest
 from slugify import slugify
 
-from mealie.schema.recipe.recipe_organizers import CategorySave, TagSave, ToolSave
-from mealie.services.recipe.organizer_resolver import OrganizerResolver
+from spork.schema.recipe.recipe_organizers import CategorySave, TagSave, ToolSave
+from spork.services.recipe.organizer_resolver import OrganizerResolver
 from tests.utils.factories import random_string
 from tests.utils.fixture_schemas import TestUser
 

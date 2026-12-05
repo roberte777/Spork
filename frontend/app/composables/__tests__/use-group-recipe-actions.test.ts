@@ -72,7 +72,7 @@ describe("execute", () => {
     openedTab = { location: { href: "" }, focus: vi.fn(), close: vi.fn() };
     vi.spyOn(window, "open").mockReturnValue(openedTab as unknown as Window);
     vi.stubGlobal("useRoute", () => ({ params: { groupSlug: "home" } }));
-    vi.stubGlobal("useMealieAuth", () => ({ user: ref({ groupSlug: "home" }) }));
+    vi.stubGlobal("useSporkAuth", () => ({ user: ref({ groupSlug: "home" }) }));
   });
 
   afterEach(() => {

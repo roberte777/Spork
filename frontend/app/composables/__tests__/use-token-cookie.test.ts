@@ -117,27 +117,27 @@ describe("getTokenExpiry", () => {
 
 describe("readTokenCookie", () => {
   afterEach(() => {
-    document.cookie = "mealie.access_token=; max-age=0";
+    document.cookie = "spork.access_token=; max-age=0";
     document.cookie = "other=; max-age=0";
   });
 
   test("reads the named cookie", () => {
-    document.cookie = "mealie.access_token=abc123";
-    expect(readTokenCookie("mealie.access_token")).toBe("abc123");
+    document.cookie = "spork.access_token=abc123";
+    expect(readTokenCookie("spork.access_token")).toBe("abc123");
   });
 
   test("does not match a different cookie whose name merely ends the same way", () => {
     document.cookie = "other=nope";
-    expect(readTokenCookie("mealie.access_token")).toBeNull();
+    expect(readTokenCookie("spork.access_token")).toBeNull();
   });
 
   test("url-decodes the value", () => {
-    document.cookie = `mealie.access_token=${encodeURIComponent("a.b+c/d")}`;
-    expect(readTokenCookie("mealie.access_token")).toBe("a.b+c/d");
+    document.cookie = `spork.access_token=${encodeURIComponent("a.b+c/d")}`;
+    expect(readTokenCookie("spork.access_token")).toBe("a.b+c/d");
   });
 
   test("returns null when the cookie is absent", () => {
-    expect(readTokenCookie("mealie.access_token")).toBeNull();
+    expect(readTokenCookie("spork.access_token")).toBeNull();
   });
 });
 

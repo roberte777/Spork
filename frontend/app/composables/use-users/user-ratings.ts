@@ -12,7 +12,7 @@ export function resetUserSelfRatings() {
 }
 
 export const useUserSelfRatings = function () {
-  const auth = useMealieAuth();
+  const auth = useSporkAuth();
 
   async function refreshUserRatings() {
     if (!auth.user.value || loading.value) {

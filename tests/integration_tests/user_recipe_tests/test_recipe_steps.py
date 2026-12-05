@@ -3,8 +3,8 @@ import random
 
 from fastapi.testclient import TestClient
 
-from mealie.schema.recipe.recipe import RecipeOut
-from mealie.schema.recipe.recipe_step import IngredientReferences
+from spork.schema.recipe.recipe import RecipeOut
+from spork.schema.recipe.recipe_step import IngredientReferences
 from tests.utils import api_routes, jsonify
 from tests.utils.fixture_schemas import TestUser
 

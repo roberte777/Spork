@@ -32,7 +32,7 @@
         hide-details
         density="compact"
         color="primary"
-        :label="$t('announcements.show-announcements-from-mealie')"
+        :label="$t('announcements.show-announcements-from-spork')"
       />
       <div class="ml-8">
         <p class="text-subtitle-2 my-0 py-0">

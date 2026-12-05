@@ -24,7 +24,7 @@ definePageMeta({
   middleware: ["auth", "group-only"],
 });
 
-const auth = useMealieAuth();
+const auth = useSporkAuth();
 const toolStore = useToolStore();
 const i18n = useI18n();
 

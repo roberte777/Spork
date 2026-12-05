@@ -42,7 +42,7 @@
     "event-delete-confirmation": "Jeste li sigurni da želite izbrisati ovaj događaj?",
     "event-deleted": "Događaj je Izbrisan",
     "event-updated": "Događaj je Ažuriran",
-    "new-notification-form-description": "Mealie koristi biblioteku Apprise za generiranje obavijesti. Apprise nudi mnogo opcija za usluge koje se mogu koristiti za obavijesti. Za sveobuhvatni vodič o tome kako stvoriti URL za vašu uslugu, pogledajte njihovu wiki stranicu. Ako je dostupno, odabir vrste vaše obavijesti može uključiti dodatne značajke.",
+    "new-notification-form-description": "Spork koristi biblioteku Apprise za generiranje obavijesti. Apprise nudi mnogo opcija za usluge koje se mogu koristiti za obavijesti. Za sveobuhvatni vodič o tome kako stvoriti URL za vašu uslugu, pogledajte njihovu wiki stranicu. Ako je dostupno, odabir vrste vaše obavijesti može uključiti dodatne značajke.",
     "something-went-wrong": "Nešto nije bilo u redu!",
     "test-message-sent": "Testna Poruka je Poslana",
     "message-sent": "Poruka je poslana",
@@ -269,7 +269,7 @@
     },
     "ai-prompts": {
       "ai-prompts": "AI Prompts",
-      "ai-prompts-description": "Customize the instructions Mealie gives your AI provider for each task. Mealie's prompts are written in English, but that doesn't change the language of your recipes: they keep the language of their source unless you choose to translate them. You can write your own instructions in any language.",
+      "ai-prompts-description": "Customize the instructions Spork gives your AI provider for each task. Spork's prompts are written in English, but that doesn't change the language of your recipes: they keep the language of their source unless you choose to translate them. You can write your own instructions in any language.",
       "global-instructions": "Instructions for All Prompts",
       "global-instructions-description": "Added to every prompt that produces recipe data, such as building recipes, parsing ingredients, and translating. System prompts aren't affected.",
       "global-instructions-placeholder": "e.g. Always use metric units.",
@@ -281,9 +281,9 @@
       "mode-default": "Default",
       "mode-append": "Append",
       "mode-override": "Override",
-      "append-description": "These instructions are added to Mealie's prompt, and take priority wherever the two conflict.",
-      "override-description": "Your prompt replaces Mealie's prompt entirely, so future updates to Mealie's prompt won't apply to it. Any data the task needs, such as your list of units, is still added after your prompt.",
-      "default-changed": "Mealie's prompt has changed since you overrode it. Compare it with yours, or switch back to the default to use the new version.",
+      "append-description": "These instructions are added to Spork's prompt, and take priority wherever the two conflict.",
+      "override-description": "Your prompt replaces Spork's prompt entirely, so future updates to Spork's prompt won't apply to it. Any data the task needs, such as your list of units, is still added after your prompt.",
+      "default-changed": "Spork's prompt has changed since you overrode it. Compare it with yours, or switch back to the default to use the new version.",
       "view-default-prompt": "View Default Prompt",
       "hide-default-prompt": "Hide Default Prompt",
       "default-prompt": "Default Prompt",
@@ -415,7 +415,7 @@
     "recipe-migration": "Migracije Recepata",
     "chowdown": {
       "description": "Migriraj podatke s platforme Chowdown",
-      "description-long": "Mealie podržava nativno format repozitorija platforme Chowdown. Preuzmite repozitorij kao .zip datoteku i prenesite je u nastavku.",
+      "description-long": "Spork podržava nativno format repozitorija platforme Chowdown. Preuzmite repozitorij kao .zip datoteku i prenesite je u nastavku.",
       "title": "Chowdown"
     },
     "nextcloud": {
@@ -424,11 +424,11 @@
       "title": "Nextcloud Kuharica"
     },
     "copymethat": {
-      "description-long": "Mealie može inportirati recepte iz \"Copy Me That\" platforme. Eksportirajte vaše recepte u HTML format, pa učitajte .zip ispod.",
+      "description-long": "Spork može inportirati recepte iz \"Copy Me That\" platforme. Eksportirajte vaše recepte u HTML format, pa učitajte .zip ispod.",
       "title": "Copy Me That platforma za Recepte"
     },
     "paprika": {
-      "description-long": "Mealie može inportirati recepte iz \"Paprika\" aplikacije. Eksportirajte vaše recepte iz Paprika alikacije, preimenujte ekstenziju u .zip i zada možete učitati .zip ispod.",
+      "description-long": "Spork može inportirati recepte iz \"Paprika\" aplikacije. Eksportirajte vaše recepte iz Paprika alikacije, preimenujte ekstenziju u .zip i zada možete učitati .zip ispod.",
       "title": "Paprika aplikacija"
     },
     "mealie-pre-v1": {
@@ -436,15 +436,15 @@
       "title": "Mealie aplikacije iz verzije prije 1.0"
     },
     "tandoor": {
-      "description-long": "Mealie može inportirati recepte iz Tandoor-a. Izvezite Vaše recepte u uobičajnom formatu, pa učitajte .zip ispod.",
+      "description-long": "Spork može inportirati recepte iz Tandoor-a. Izvezite Vaše recepte u uobičajnom formatu, pa učitajte .zip ispod.",
       "title": "Tandoor Recepti"
     },
     "cookn": {
-      "description-long": "Mealie can import recipes from DVO Cook'n X3. Export a cookbook or menu in the \"Cook'n\" format, rename the export extension to .zip, then upload the .zip below.",
+      "description-long": "Spork can import recipes from DVO Cook'n X3. Export a cookbook or menu in the \"Cook'n\" format, rename the export extension to .zip, then upload the .zip below.",
       "title": "DVO Cook'n X3"
     },
     "recipe-data-migrations": "Migracije Podataka Recepata",
-    "recipe-data-migrations-explanation": "Recipes can be migrated from another supported application to Mealie. This is a great way to get started with Mealie. Moving data between Mealie instances, or restoring an earlier Mealie backup, is done with the backup and restore tools instead.",
+    "recipe-data-migrations-explanation": "Recipes can be migrated from another supported application to Spork. This is a great way to get started with Spork. Moving data between Spork instances, or restoring an earlier Spork backup, is done with the backup and restore tools instead.",
     "migration-description": "Coming from another application, or a version of Mealie older than v1.0? Check out migrations and see if your data can be imported.",
     "choose-migration-type": "Odaberi Vrstu Migracije",
     "tag-all-recipes": "Označi sve recepte s oznakom {tag-name}",
@@ -452,24 +452,24 @@
     "recipe-2": "Recept 2",
     "plantoeat": {
       "title": "Plan to Eat",
-      "description-long": "Mealie can import recipies from Plan to Eat."
+      "description-long": "Spork can import recipies from Plan to Eat."
     },
     "myrecipebox": {
       "title": "My Recipe Box",
-      "description-long": "Mealie can import recipes from My Recipe Box. Export your recipes in CSV format, then upload the .csv file below."
+      "description-long": "Spork can import recipes from My Recipe Box. Export your recipes in CSV format, then upload the .csv file below."
     },
     "recipekeeper": {
       "title": "Recipe Keeper",
-      "description-long": "Mealie can import recipes from Recipe Keeper. Export your recipes in zip format, then upload the .zip file below."
+      "description-long": "Spork can import recipes from Recipe Keeper. Export your recipes in zip format, then upload the .zip file below."
     }
   },
   "new-recipe": {
     "bulk-add": "Dodajte više recepata odjednom",
-    "error-details": "Samo web stranice koje sadrže ld+json ili mikrodatoteke mogu se uvesti u Mealie. Većina glavnih web stranica s receptima podržava ovu strukturu podataka. Ako se vaša stranica ne može uvesti, ali u zapisu postoje JSON podaci, molimo podnesite problem na GitHubu s URL-om i podacima.",
+    "error-details": "Samo web stranice koje sadrže ld+json ili mikrodatoteke mogu se uvesti u Spork. Većina glavnih web stranica s receptima podržava ovu strukturu podataka. Ako se vaša stranica ne može uvesti, ali u zapisu postoje JSON podaci, molimo podnesite problem na GitHubu s URL-om i podacima.",
     "error-title": "Izgleda da nismo pronašli ništa",
     "github-issues": "GitHub Problemi",
     "google-ld-json-info": "Google ld+json Info",
-    "html-or-json-error-details": "Mealie could not find a recipe in the data you provided. Only ld+json or microdata containing a schema.org Recipe can be imported. If you're pasting JSON, make sure it declares both \"@context\": \"https://schema.org/\" and \"@type\": \"Recipe\".",
+    "html-or-json-error-details": "Spork could not find a recipe in the data you provided. Only ld+json or microdata containing a schema.org Recipe can be imported. If you're pasting JSON, make sure it declares both \"@context\": \"https://schema.org/\" and \"@type\": \"Recipe\".",
     "paste-in-your-recipe-data-each-line-will-be-treated-as-an-item-in-a-list": "Zalijepite podatke svog recepta. Svaka linija će se tretirati kao stavka u popisu",
     "recipe-markup-specification": "Specifikacije Maekup Recepta",
     "recipe-url": "URL Recepta",
@@ -612,7 +612,7 @@
     "failed-to-add-to-timeline": "Neuspješno dodavanje na vremensku crtu",
     "failed-to-update-recipe": "Neuspješno ažuriranje recepta",
     "added-to-timeline-but-failed-to-add-image": "Dodano na vremensku crtu, no nije uspjelo dodavanje fotografije",
-    "api-extras-description": "Dodatci recepata su ključna značajka Mealie API-ja. Omogućuju vam stvaranje prilagođenih JSON ključ/vrijednost parova unutar recepata kako biste ih mogli koristiti iz aplikacija trećih strana. Možete koristiti ove ključeve kako biste prenijeli informacije koje će pokrenuti automatizaciju ili prilagođene poruke koje će biti prenesene na željeni uređaj.",
+    "api-extras-description": "Dodatci recepata su ključna značajka Spork API-ja. Omogućuju vam stvaranje prilagođenih JSON ključ/vrijednost parova unutar recepata kako biste ih mogli koristiti iz aplikacija trećih strana. Možete koristiti ove ključeve kako biste prenijeli informacije koje će pokrenuti automatizaciju ili prilagođene poruke koje će biti prenesene na željeni uređaj.",
     "message-key": "Ključ poruke",
     "parse": "Razluči (parsiraj)",
     "ingredients-not-parsed-description": "It looks like your ingredients aren't parsed yet. Click the \"{parse}\" button below to parse your ingredients into structured foods.",
@@ -630,12 +630,12 @@
     "import-with-ai": "Import with AI",
     "import-with-ai-description": "Create a recipe from just about anything using AI. Give it a link, upload photos of a recipe or a document, paste a recipe as text, HTML, or JSON, or use any combination of these. Everything you provide is read together as a single recipe.",
     "import-with-ai-subtitle": "Import from text, photos, or URL",
-    "import-with-ai-video-description": "You can import from videos too, like those on Instagram or YouTube. Paste the video's URL and Mealie will transcribe it, along with anything else you provide.",
+    "import-with-ai-video-description": "You can import from videos too, like those on Instagram or YouTube. Paste the video's URL and Spork will transcribe it, along with anything else you provide.",
     "import-with-ai-without-ai-question": "Want to create a recipe without using AI?",
     "import-with-ai-use-url-import": "Use the URL importer",
     "import-with-ai-url-hint": "Optional. Saved as the recipe's source. Videos are transcribed; other pages are read for their content.",
     "import-with-ai-content": "Recipe text, HTML, JSON, or notes",
-    "import-with-ai-content-hint": "Optional. Paste a recipe, or the contents of a page Mealie can't reach. Combined with anything else you provide, so you can also use it for notes, like what to name the recipe or a detail to correct.",
+    "import-with-ai-content-hint": "Optional. Paste a recipe, or the contents of a page Spork can't reach. Combined with anything else you provide, so you can also use it for notes, like what to name the recipe or a detail to correct.",
     "import-with-ai-provider-required": "To import recipes with AI, configure a default provider in your group's AI settings.",
     "import-with-ai-image-provider-required": "To create recipes from photos, configure an image provider in your group's AI settings.",
     "import-with-ai-error-details": "AI was unable to create a recipe from what you provided. Check that it contains a recipe, and try again.",
@@ -656,8 +656,8 @@
     "create-a-recipe-by-providing-the-name-all-recipes-must-have-unique-names": "Kreirajte recept pružajući naziv. Svi recepti moraju imati jedinstvena imena.",
     "new-recipe-names-must-be-unique": "Naziv novog recepta mora imati jedinstveno ime",
     "scrape-recipe": "Prikupi (skraperaj) recept",
-    "scrape-recipe-description": "Scrape a recipe by url. Provide the url for the site you want to scrape, and Mealie will attempt to scrape the recipe from that site and add it to your collection.",
-    "scrape-recipe-description-transcription": "You can also provide the url to a video and Mealie will attempt to transcribe it into a recipe.",
+    "scrape-recipe-description": "Scrape a recipe by url. Provide the url for the site you want to scrape, and Spork will attempt to scrape the recipe from that site and add it to your collection.",
+    "scrape-recipe-description-transcription": "You can also provide the url to a video and Spork will attempt to transcribe it into a recipe.",
     "scrape-recipe-have-a-lot-of-recipes": "Imate puno recepata koje želite odjednom preuzeti?",
     "scrape-recipe-suggest-bulk-importer": "Isprobajte masovni uvoz",
     "scrape-recipe-have-ai-read-the-page": "Want AI to read the page instead?",
@@ -671,21 +671,21 @@
     "stay-in-edit-mode": "Ostanite u načinu uređivanja",
     "parse-recipe-ingredients-after-import": "Parsiranje sastojaka recepta nakon uvoza",
     "import-from-zip": "Uvoz iz Zip-a",
-    "import-from-zip-description": "Uvezi pojedinačni recept koji je izvezen iz druge instance Mealie aplikacije.",
+    "import-from-zip-description": "Uvezi pojedinačni recept koji je izvezen iz druge instance Spork aplikacije.",
     "import-from-html-or-json": "Uvoz iz HTML-a ili JSON-a",
-    "import-from-html-or-json-description": "Uvezite jedan recept iz neobrađenog HTML-a ili JSON-a. Ovo je korisno ako imate recept s web-stranice koju Mealie ne može normalno preuzeti ili iz nekog drugog vanjskog izvora.",
+    "import-from-html-or-json-description": "Uvezite jedan recept iz neobrađenog HTML-a ili JSON-a. Ovo je korisno ako imate recept s web-stranice koju Spork ne može normalno preuzeti ili iz nekog drugog vanjskog izvora.",
     "json-import-format-description-colon": "Kako biste uveli JSON, mora biti u ispravnom obliku:",
     "json-editor": "JSON uređivač",
-    "zip-files-must-have-been-exported-from-mealie": ".zip datoteke moraju biti izvezeni iz Mealie-a",
+    "zip-files-must-have-been-exported-from-spork": ".zip datoteke moraju biti izvezeni iz Spork-a",
     "recipe-bulk-importer": "Uvoz većeg broja recepata",
-    "recipe-bulk-importer-description": "Uvoz više recepata omogućuje vam da odjednom uvezete više recepata tako što ćete ih staviti u red na pozadini i pokrenuti zadatak u pozadini. Ovo može biti korisno prilikom prvog migriranja na Mealie ili kada želite uvesti veliki broj recepata.",
+    "recipe-bulk-importer-description": "Uvoz više recepata omogućuje vam da odjednom uvezete više recepata tako što ćete ih staviti u red na pozadini i pokrenuti zadatak u pozadini. Ovo može biti korisno prilikom prvog migriranja na Spork ili kada želite uvesti veliki broj recepata.",
     "set-categories-and-tags": "Postavi Kategorije i Oznake",
     "bulk-imports": "Uvoz više Recepata",
     "bulk-import-process-has-started": "Proces uvoza većeg broja recepata je započeo",
     "bulk-import-process-has-failed": "Uvoz većeg broja recepata nije uspio",
     "report-deletion-failed": "Brisanje nije uspjelo",
     "recipe-debugger": "Ispravljač Pogrešaka Recepta",
-    "recipe-debugger-description": "Preuzmite URL recepta koji želite ispraviti i zalijepite ga ovdje. URL će biti obrađen od strane scraper-a za recepte i rezultati će biti prikazani. Ako ne vidite nikakve povratne podatke, to znači da web stranica koju pokušavate obraditi nije podržana od strane Mealie-a ili njegove biblioteke za scraper-e.",
+    "recipe-debugger-description": "Preuzmite URL recepta koji želite ispraviti i zalijepite ga ovdje. URL će biti obrađen od strane scraper-a za recepte i rezultati će biti prikazani. Ako ne vidite nikakve povratne podatke, to znači da web stranica koju pokušavate obraditi nije podržana od strane Spork-a ili njegove biblioteke za scraper-e.",
     "use-ai": "Use AI",
     "recipe-debugger-use-ai-description": "Use AI to parse the results instead of relying on the scraper library. When creating a recipe via URL, this is done automatically if the scraper library fails, but you may test it manually here.",
     "debug": "Ispravljanje grešaka",
@@ -788,7 +788,7 @@
       "create-heading": "Kreiraj sigurnosnu kopiju",
       "delete-backup": "Izbriši sigurnosnu kopiju",
       "error-creating-backup-see-log-file": "Pogreška pri stvaranju sigurnosne kopije. Pogledajte datoteku zapisnika",
-      "experimental-description": "Backups are total snapshots of the database and data directory of the site. This includes all data and cannot be set to exclude subsets of data. You can think of this as a snapshot of Mealie at a specific time. These serve as a database agnostic way to export and import data, or back up the site to an external location.",
+      "experimental-description": "Backups are total snapshots of the database and data directory of the site. This includes all data and cannot be set to exclude subsets of data. You can think of this as a snapshot of Spork at a specific time. These serve as a database agnostic way to export and import data, or back up the site to an external location.",
       "backup-restore": "Sigurnosno kopiranje/vraćanje",
       "back-restore-description": "Vraćanje ove sigurnosne kopije će prepisati sve trenutne podatke u vašoj bazi podataka i direktoriju podataka i zamijeniti ih sadržajem ove sigurnosne kopije. Ova radnja je {cannot-be-undone}. Ako se vraćanje uspješno izvrši, bit ćete odjavljeni iz sustava.",
       "cannot-be-undone": "Ova radnja ne može se poništiti - koristite je oprezno.",
@@ -843,7 +843,7 @@
     "general-about": "Općenito o tome",
     "application-version": "Verzija Aplikacije",
     "application-version-error-text": "Vaša trenutna verzija ({0}) ne odgovara najnovijem izdanju. Razmotrite ažuriranje na najnoviju verziju ({1}).",
-    "mealie-is-up-to-date": "Mealie je ažuriran na najnoviju verziju",
+    "spork-is-up-to-date": "Spork je ažuriran na najnoviju verziju",
     "secure-site": "Sigurna web Stranica",
     "secure-site-error-text": "Poslužite putem \"localhost\" ili osigurajte s HTTPS-om. Kopiranje u međuspremnik i dodatni API-ji preglednika možda neće raditi.",
     "secure-site-success-text": "Pristup web stranici vrši se putem lokalnog poslužitelja (localhost) ili HTTPS protokola",
@@ -984,7 +984,7 @@
     "user-details": "Podaci o Korisniku",
     "user-name": "Korisničko Ime",
     "authentication-method": "Metoda provjere Autentičnosti",
-    "authentication-method-hint": "Ovo određuje način autentifikacije korisnika u Mealie sustavu. Ako niste sigurni, odaberite 'Mealie",
+    "authentication-method-hint": "Ovo određuje način autentifikacije korisnika u Spork sustavu. Ako niste sigurni, odaberite 'Spork",
     "permissions": "Dozvole",
     "administrator": "Administrator",
     "administrator-hint": "Full access across every group and household on this instance.",
@@ -1010,7 +1010,7 @@
   "language-dialog": {
     "translated": "prevedeno",
     "choose-language": "Odaberite jezik",
-    "select-description": "Odaberite jezik za Mealie korisničko sučelje. Ova postavka se primjenjuje samo na vas, a ne na druge korisnike.",
+    "select-description": "Odaberite jezik za Spork korisničko sučelje. Ova postavka se primjenjuje samo na vas, a ne na druge korisnike.",
     "how-to-contribute-description": "Ako nešto nije još prevedeno ili je krivo prevedeno i/ili vaš jezik nedostaje na popisu? Pogledajte {read-the-docs-link} kako biste saznali kako sudjelovati i doprinijeti!",
     "read-the-docs": "Pročitajte dokumentaciju"
   },
@@ -1173,7 +1173,7 @@
     "group-details": "Detalji o Grupi",
     "group-details-description": "Prije nego što kreirate korisnički račun, morat ćete stvoriti grupu. Vaša grupa će sadržavati samo vas, ali kasnije ćete moći pozvati druge članove. Članovi vaše grupe mogu dijeliti planove obroka, popise za kupovinu, recepte i još mnogo toga!",
     "use-seed-data": "Koristi Pridržane Podatke",
-    "use-seed-data-description": "Mealie ships with a collection of Foods, Units, and Labels that can be used to populate your group with helpful data for organizing your recipes. These are translated into the language you currently have selected. You can always add to or modify this data later.",
+    "use-seed-data-description": "Spork ships with a collection of Foods, Units, and Labels that can be used to populate your group with helpful data for organizing your recipes. These are translated into the language you currently have selected. You can always add to or modify this data later.",
     "account-details": "Detalji Računa"
   },
   "validation": {
@@ -1241,7 +1241,7 @@
       "actions-title": "Radnje"
     },
     "ingredients-natural-language-processor": "Procesor prirodnog jezika za sastojke",
-    "ingredients-natural-language-processor-explanation": "Mealie koristi kondicionirana slučajna polja (CRFs) za parsiranje i obradu sastojaka. Model koji se koristi za sastojke temelji se na skupu podataka od preko 100.000 sastojaka iz zbirke podataka koju je sastavio New York Times. Napomena: Budući da je model treniran samo na engleskom jeziku, rezultati mogu varirati prilikom korištenja modela na drugim jezicima. Ova stranica je poligon za testiranje NLP modela.",
+    "ingredients-natural-language-processor-explanation": "Spork koristi kondicionirana slučajna polja (CRFs) za parsiranje i obradu sastojaka. Model koji se koristi za sastojke temelji se na skupu podataka od preko 100.000 sastojaka iz zbirke podataka koju je sastavio New York Times. Napomena: Budući da je model treniran samo na engleskom jeziku, rezultati mogu varirati prilikom korištenja modela na drugim jezicima. Ova stranica je poligon za testiranje NLP modela.",
     "ingredients-natural-language-processor-explanation-2": "Nije savršen, ali općenito daje odlične rezultate i dobra je polazna točka za ručno parsiranje sastojaka u pojedinačna polja. Alternativno, možete koristiti \"Brute\" procesor koji koristi tehniku usklađivanja uzoraka za identifikaciju sastojaka.",
     "nlp": "NLP",
     "brute": "Brute",
@@ -1253,13 +1253,13 @@
     "parser": "Parser",
     "setup": {
       "first-time-setup": "First Time Setup",
-      "welcome-to-mealie-get-started": "Welcome to Mealie! Let's get started",
-      "previous-mealie-instance": "Did you have a previous Mealie instance?",
+      "welcome-to-spork-get-started": "Welcome to Spork! Let's get started",
+      "previous-spork-instance": "Did you have a previous Spork instance?",
       "already-set-up-bring-to-homepage": "I'm already set up, just bring me to the homepage",
       "common-settings-for-new-sites": "Here are some common settings for new sites",
       "setup-complete": "Setup Complete!",
-      "here-are-a-few-things-to-help-you-get-started": "Here are a few things to help you get started with Mealie",
-      "restore-from-v1-backup": "Have a backup from a previous instance of Mealie v1? You can restore it here.",
+      "here-are-a-few-things-to-help-you-get-started": "Here are a few things to help you get started with Spork",
+      "restore-from-v1-backup": "Have a backup from a previous instance of Spork v1? You can restore it here.",
       "manage-profile-or-get-invite-link": "Manage your own profile, or grab an invite link to share with others."
     },
     "debug-ai-providers": "Debug AI Providers",
@@ -1277,7 +1277,7 @@
     "account-summary": "Zbirni Prikaz Računa",
     "account-summary-description": "Here's a summary of your group's information.",
     "household-statistics": "Household Statistics",
-    "household-statistics-description": "Your Household Statistics provide some insight how you're using Mealie.",
+    "household-statistics-description": "Your Household Statistics provide some insight how you're using Spork.",
     "personal": "Osobno",
     "personal-description": "These are settings that are personal to you. Changes here won't affect other users.",
     "user-settings": "Korisničke Postavke",
@@ -1296,7 +1296,7 @@
     "notifiers": "Obavještavači (Notifiers)",
     "notifiers-description": "Postavi obavijesti putem e-pošte i push obavijesti koje se aktiviraju na određene događaje.",
     "manage-data": "Upravljaj podacima",
-    "manage-data-description": "Manage your Mealie data; Foods, Units, Categories, Tags and more.",
+    "manage-data-description": "Manage your Spork data; Foods, Units, Categories, Tags and more.",
     "data-migrations": "Migracija podataka",
     "data-migrations-description": "Migrate your existing data from other applications like Nextcloud Recipes and Chowdown.",
     "email-sent": "E-pošta poslana",
@@ -1320,7 +1320,7 @@
     "hide-cookbooks-from-other-households": "Hide Cookbooks from Other Households",
     "hide-cookbooks-from-other-households-description": "When enabled, only cookbooks from your household will appear on the sidebar",
     "public-cookbook": "Javna zbirka recepata",
-    "public-cookbook-description": "Javne zbirke recepata mogu se dijeliti s korisnicima koji nisu Mealie korisnici i bit će prikazane na stranici vaše grupe.",
+    "public-cookbook-description": "Javne zbirke recepata mogu se dijeliti s korisnicima koji nisu Spork korisnici i bit će prikazane na stranici vaše grupe.",
     "cookbook-name": "Naziv Zbirke recepata",
     "household-cookbook-name": "{0} Cookbook {1}",
     "create-a-cookbook": "Create a Cookbook",
@@ -1368,7 +1368,7 @@
     "announcements": "Announcements",
     "all-announcements": "All announcements",
     "mark-all-as-read": "Mark All as Read",
-    "show-announcements-from-mealie": "Show announcements from Mealie",
-    "show-announcements-setting-description": "Whether or not you want to allow users to see announcements from Mealie. When enabled users can still opt-out from seeing them in their user settings"
+    "show-announcements-from-spork": "Show announcements from Spork",
+    "show-announcements-setting-description": "Whether or not you want to allow users to see announcements from Spork. When enabled users can still opt-out from seeing them in their user settings"
   }
 }

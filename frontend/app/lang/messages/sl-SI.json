@@ -42,7 +42,7 @@
     "event-delete-confirmation": "Ali ste prepričani, da želite izbrisati ta dogodek?",
     "event-deleted": "Dogodek izbrisan",
     "event-updated": "Dogodek posodobljen",
-    "new-notification-form-description": "Mealie uporablja Apprise knjižnico za kreiranje obvestil. Omogoča več različnih servisov za uporabo obvestil. Preglejte njihovo wiki stran, za bolj natančen vodič, kako izdelati URL za vaš servis. Če je na voljo, so za vaš izbran servis obvestil, na voljo tudi dodane možnosti.",
+    "new-notification-form-description": "Spork uporablja Apprise knjižnico za kreiranje obvestil. Omogoča več različnih servisov za uporabo obvestil. Preglejte njihovo wiki stran, za bolj natančen vodič, kako izdelati URL za vaš servis. Če je na voljo, so za vaš izbran servis obvestil, na voljo tudi dodane možnosti.",
     "something-went-wrong": "Nekaj je šlo narobe!",
     "test-message-sent": "Testno sporočilo je bilo poslano",
     "message-sent": "Sporočilo poslano",
@@ -269,7 +269,7 @@
     },
     "ai-prompts": {
       "ai-prompts": "Pozivi za umetno inteligenco",
-      "ai-prompts-description": "Za vsako opravilo lahko prilagodite navodila, ki jih Mealie posreduje vašemu ponudniku umetne inteligence. Navodila (t. i. »prompti«) v aplikaciji Mealie so napisana v angleščini, vendar to ne vpliva na jezik vaših receptov – ti ohranijo jezik izvirnika, razen če se odločite za prevod. Svoja navodila lahko napišete v katerem koli jeziku.",
+      "ai-prompts-description": "Za vsako opravilo lahko prilagodite navodila, ki jih Spork posreduje vašemu ponudniku umetne inteligence. Navodila (t. i. »prompti«) v aplikaciji Spork so napisana v angleščini, vendar to ne vpliva na jezik vaših receptov – ti ohranijo jezik izvirnika, razen če se odločite za prevod. Svoja navodila lahko napišete v katerem koli jeziku.",
       "global-instructions": "Navodila za vse pozive",
       "global-instructions-description": "Doda se vsakemu pozivu, ki ustvarja podatke o receptih, kot so sestavljanje receptov, razčlenjevanje sestavin in prevajanje. Sistemski pozivi pri tem niso vključeni.",
       "global-instructions-placeholder": "npr. Vedno uporabljajte metrične enote.",
@@ -281,9 +281,9 @@
       "mode-default": "Privzeto",
       "mode-append": "Dodaj",
       "mode-override": "Preglasitev",
-      "append-description": "Ta navodila so dodana Mealiejvemu pozivu in imajo prednost v vseh primerih, ko pride do nasprotja med njimi.",
-      "override-description": "Vaš poziv v celoti nadomesti Mealiejev poziv, zato prihodnje posodobitve Mealiejevega poziva zanj ne bodo veljale. Vsi podatki, ki jih opravilo potrebuje – na primer vaš seznam enot – se še vedno dodajo za vašim pozivom.",
-      "default-changed": "Mealiejev poziv se je spremenil, odkar ste ga preglasili. Primerjajte ga s svojim ali pa preklopite nazaj na privzeto nastavitev, da boste uporabljali novo različico.",
+      "append-description": "Ta navodila so dodana Sporkjvemu pozivu in imajo prednost v vseh primerih, ko pride do nasprotja med njimi.",
+      "override-description": "Vaš poziv v celoti nadomesti Sporkjev poziv, zato prihodnje posodobitve Sporkjevega poziva zanj ne bodo veljale. Vsi podatki, ki jih opravilo potrebuje – na primer vaš seznam enot – se še vedno dodajo za vašim pozivom.",
+      "default-changed": "Sporkjev poziv se je spremenil, odkar ste ga preglasili. Primerjajte ga s svojim ali pa preklopite nazaj na privzeto nastavitev, da boste uporabljali novo različico.",
       "view-default-prompt": "Prikaži privzeti poziv",
       "hide-default-prompt": "Skrij privzeti poziv",
       "default-prompt": "Privzeti poziv",
@@ -415,7 +415,7 @@
     "recipe-migration": "Migracija recepta",
     "chowdown": {
       "description": "Migriraj podatke iz Chowdown-a",
-      "description-long": "Mealie podpira chowdown format shrambe podatkov. Prenesi shrambo podatkov kot .zip datoteko in jo naloži spodaj.",
+      "description-long": "Spork podpira chowdown format shrambe podatkov. Prenesi shrambo podatkov kot .zip datoteko in jo naloži spodaj.",
       "title": "Prehranjevanje"
     },
     "nextcloud": {
@@ -424,11 +424,11 @@
       "title": "Kuharska knjiga Nextcloud"
     },
     "copymethat": {
-      "description-long": "Mealie lahko uvozi recepte iz aplikacije Copy Me That. Izvozi recepte v HTML format in spodaj naloži .zip datoteko.",
+      "description-long": "Spork lahko uvozi recepte iz aplikacije Copy Me That. Izvozi recepte v HTML format in spodaj naloži .zip datoteko.",
       "title": "Copy Me That upravitelj receptov"
     },
     "paprika": {
-      "description-long": "Mealie lahko uvozi recepte iz aplikacije Paprika. Izvozi recepte iz aplikacije Paprika, preimenuj končnico datoteke v .zip in jo naloži spodaj.",
+      "description-long": "Spork lahko uvozi recepte iz aplikacije Paprika. Izvozi recepte iz aplikacije Paprika, preimenuj končnico datoteke v .zip in jo naloži spodaj.",
       "title": "Urejevalnik receptov Paprika"
     },
     "mealie-pre-v1": {
@@ -436,15 +436,15 @@
       "title": "Mealie pred v1.0"
     },
     "tandoor": {
-      "description-long": "Mealie lahko uvozi recepte iz aplikacije Tandoor. Izvozi podatke v \"Default\" formatu, nato spodaj naloži .zip datoteko.",
+      "description-long": "Spork lahko uvozi recepte iz aplikacije Tandoor. Izvozi podatke v \"Default\" formatu, nato spodaj naloži .zip datoteko.",
       "title": "Tandoor recepti"
     },
     "cookn": {
-      "description-long": "Mealie lahko uvozi recepte iz DVO Cook'n X3. Izvozite kuharsko knjigo ali jedilnik v formatu »Cook'n«, preimenujte izvozno končnico v .zip in nato naložite spodnjo datoteko .zip.",
+      "description-long": "Spork lahko uvozi recepte iz DVO Cook'n X3. Izvozite kuharsko knjigo ali jedilnik v formatu »Cook'n«, preimenujte izvozno končnico v .zip in nato naložite spodnjo datoteko .zip.",
       "title": "DVO Cook'n X3"
     },
     "recipe-data-migrations": "Migracije receptov",
-    "recipe-data-migrations-explanation": "Recepte je mogoče prenesti v Mealie iz druge podprte aplikacije. To je odličen način za začetek uporabe programa Mealie. Za prenos podatkov med različnimi namestitvami programa Mealie ali za obnovitev prejšnje varnostne kopije pa se namesto tega uporabljajo orodja za varnostno kopiranje in obnovitev.",
+    "recipe-data-migrations-explanation": "Recepte je mogoče prenesti v Spork iz druge podprte aplikacije. To je odličen način za začetek uporabe programa Spork. Za prenos podatkov med različnimi namestitvami programa Spork ali za obnovitev prejšnje varnostne kopije pa se namesto tega uporabljajo orodja za varnostno kopiranje in obnovitev.",
     "migration-description": "Prihajate iz druge aplikacije ali različice programa Mealie, starejše od v1.0? Preverite možnosti migracije in poglejte, ali je mogoče uvoziti vaše podatke.",
     "choose-migration-type": "Izberi tip migracije",
     "tag-all-recipes": "Označi vse recepte z {tag-name} značko",
@@ -452,24 +452,24 @@
     "recipe-2": "Recept 2",
     "plantoeat": {
       "title": "Načrt za pojesti",
-      "description-long": "Mealie lahko uvozi recepte iz aplikacije Plan to Eat. Naložite ZIP arhiv, CSV ali TXT datoteko, izvoženo iz Plan to Eat."
+      "description-long": "Spork lahko uvozi recepte iz aplikacije Plan to Eat. Naložite ZIP arhiv, CSV ali TXT datoteko, izvoženo iz Plan to Eat."
     },
     "myrecipebox": {
       "title": "Moj zaboj z recepti",
-      "description-long": "Mealie lahko uvozi recepte iz aplikacije My Recipe Box. Izvozi recepte v CSV formatu, nato pa .csv datoteko naloži spodaj."
+      "description-long": "Spork lahko uvozi recepte iz aplikacije My Recipe Box. Izvozi recepte v CSV formatu, nato pa .csv datoteko naloži spodaj."
     },
     "recipekeeper": {
       "title": "Hranilec receptov",
-      "description-long": "Mealie lahko uvozi recepte iz Recipe Keeper. Izvozi svoje recepte v .zip formatu, nato spodaj naloži .zip datoteko."
+      "description-long": "Spork lahko uvozi recepte iz Recipe Keeper. Izvozi svoje recepte v .zip formatu, nato spodaj naloži .zip datoteko."
     }
   },
   "new-recipe": {
     "bulk-add": "Množično dodajanje",
-    "error-details": "Samo spletne strani, ki vsebujejo Id+json ali mikro podatke, se lahko uvozijo v Mealie. Večina večjih spletnih strani z recepti že podpirajo to podatkovno strukturo. Če se vaša stran ne uvozi, v log datoteki pa so json podatki, prosim odprite težavo na github-u z URL naslovom in podatki.",
+    "error-details": "Samo spletne strani, ki vsebujejo Id+json ali mikro podatke, se lahko uvozijo v Spork. Večina večjih spletnih strani z recepti že podpirajo to podatkovno strukturo. Če se vaša stran ne uvozi, v log datoteki pa so json podatki, prosim odprite težavo na github-u z URL naslovom in podatki.",
     "error-title": "Kot kaže nisem ničesar našel",
     "github-issues": "GitHub težave",
     "google-ld-json-info": "Google Id+json podatki",
-    "html-or-json-error-details": "Mealie v podatkih, ki ste jih posredovali, ni našla recepta. Uvoziti je mogoče samo ld+json ali mikropodatke, ki vsebujejo recept s schema.org. Če lepite JSON, se prepričajte, da je deklariran tako \"@context\": \"https://schema.org/\" kot \"@type\": \"Recipe\".",
+    "html-or-json-error-details": "Spork v podatkih, ki ste jih posredovali, ni našla recepta. Uvoziti je mogoče samo ld+json ali mikropodatke, ki vsebujejo recept s schema.org. Če lepite JSON, se prepričajte, da je deklariran tako \"@context\": \"https://schema.org/\" kot \"@type\": \"Recipe\".",
     "paste-in-your-recipe-data-each-line-will-be-treated-as-an-item-in-a-list": "Prilepi podatke recepta. Vsaka vrsta bo obravnavana kot element v seznamu",
     "recipe-markup-specification": "Markup specifikacija recepta",
     "recipe-url": "URL recepta",
@@ -612,7 +612,7 @@
     "failed-to-add-to-timeline": "Dodajanje na časovnico ni uspelo",
     "failed-to-update-recipe": "Posodobitev recepta ni uspela",
     "added-to-timeline-but-failed-to-add-image": "Dodano na časovnico, vendar slike ni bilo mogoče dodati",
-    "api-extras-description": "Dodatni podatki za recepte so ključna funkcionalnost Mealie APIja. Omogočajo ustvarjanje lastnih JSON ključ / vrednost parov v okviru recepta, da lahko do njih dostopajo zunanje aplikacije. Te ključe lahko uporabiš za posredovanje informacij, na primer za sprožanje avtomatike ali sporočanje prilagojenih sporočil na poljubno napravo.",
+    "api-extras-description": "Dodatni podatki za recepte so ključna funkcionalnost Spork APIja. Omogočajo ustvarjanje lastnih JSON ključ / vrednost parov v okviru recepta, da lahko do njih dostopajo zunanje aplikacije. Te ključe lahko uporabiš za posredovanje informacij, na primer za sprožanje avtomatike ali sporočanje prilagojenih sporočil na poljubno napravo.",
     "message-key": "Ključ sporočila",
     "parse": "Razloči",
     "ingredients-not-parsed-description": "Zdi se, da vaše sestavine še niso razčlenjene. Kliknite spodnji gumb »{parse}«, da jih razčlenite v strukturirana živila.",
@@ -630,12 +630,12 @@
     "import-with-ai": "Uvoz z umetno inteligenco",
     "import-with-ai-description": "Create a recipe from just about anything using AI. Give it a link, upload photos of a recipe or a document, paste a recipe as text, HTML, or JSON, or use any combination of these. Everything you provide is read together as a single recipe.",
     "import-with-ai-subtitle": "Uvozi iz besedila, fotografij ali URL-ja",
-    "import-with-ai-video-description": "Uvoziš lahko tudi iz video posnetkov, na primer iz Instagrama ali YouTube-a. Prilepi URL videoposnetka in Mealie ga bo prepisal skupaj z vsem ostalim posredovanim.",
+    "import-with-ai-video-description": "Uvoziš lahko tudi iz video posnetkov, na primer iz Instagrama ali YouTube-a. Prilepi URL videoposnetka in Spork ga bo prepisal skupaj z vsem ostalim posredovanim.",
     "import-with-ai-without-ai-question": "Želite ustvariti recept brez uporabe umetne inteligence?",
     "import-with-ai-use-url-import": "Uporabite uvoznik URL-jev",
     "import-with-ai-url-hint": "Neobvezno. Shranjeno kot vir recepta. Videoposnetki so prepisani; druge strani so prebrane zaradi njihove vsebine.",
     "import-with-ai-content": "Besedilo recepta, HTML, JSON ali opombe",
-    "import-with-ai-content-hint": "Neobvezno. Prilepite recept ali vsebino strani, do katere Mealie ne more dostopati. V kombinaciji z vsem drugim, kar navedete, ga lahko uporabite tudi za opombe, na primer kako poimenovati recept ali podrobnost, ki jo je treba popraviti.",
+    "import-with-ai-content-hint": "Neobvezno. Prilepite recept ali vsebino strani, do katere Spork ne more dostopati. V kombinaciji z vsem drugim, kar navedete, ga lahko uporabite tudi za opombe, na primer kako poimenovati recept ali podrobnost, ki jo je treba popraviti.",
     "import-with-ai-provider-required": "Če želite uvoziti recepte z umetno inteligenco, konfigurirajte privzetega ponudnika v nastavitvah umetne inteligence vaše skupine.",
     "import-with-ai-image-provider-required": "Če želite ustvariti recepte iz fotografij, konfigurirajte ponudnika slik v nastavitvah umetne inteligence vaše skupine.",
     "import-with-ai-error-details": "Umetna inteligenca ni mogla ustvariti recepta iz vnesenih podatkov. Preverite, ali vsebuje recept, in poskusite znova.",
@@ -656,8 +656,8 @@
     "create-a-recipe-by-providing-the-name-all-recipes-must-have-unique-names": "Ustvari recept z izbranim imenom. Vsi recepti morajo imeti unikatna imena.",
     "new-recipe-names-must-be-unique": "Ime recepta mora biti unikatno",
     "scrape-recipe": "Postrgaj recept",
-    "scrape-recipe-description": "Strganje recepta po URL-ju. Navedite URL spletnega mesta, s katerega želite strgati, in Mealie bo poskušal strgati recept s tega spletnega mesta in ga dodati v vašo zbirko.",
-    "scrape-recipe-description-transcription": "Lahko pa navedete tudi URL videoposnetka in Mealie ga bo poskušal prepisati v recept.",
+    "scrape-recipe-description": "Strganje recepta po URL-ju. Navedite URL spletnega mesta, s katerega želite strgati, in Spork bo poskušal strgati recept s tega spletnega mesta in ga dodati v vašo zbirko.",
+    "scrape-recipe-description-transcription": "Lahko pa navedete tudi URL videoposnetka in Spork ga bo poskušal prepisati v recept.",
     "scrape-recipe-have-a-lot-of-recipes": "Imaš veliko receptov, ki jih želiš naenkrat postrgati s spleta?",
     "scrape-recipe-suggest-bulk-importer": "Preizkusi masovni uvoz",
     "scrape-recipe-have-ai-read-the-page": "Želite, da stran namesto tega prebere umetna inteligenca?",
@@ -671,21 +671,21 @@
     "stay-in-edit-mode": "Urejaj naprej",
     "parse-recipe-ingredients-after-import": "Razčlenitev sestavin recepta po uvozu",
     "import-from-zip": "Uvozi z Zip",
-    "import-from-zip-description": "Uvozi posamezen recept, ki je bil izvožen iz druge instance Mealie aplikacije.",
+    "import-from-zip-description": "Uvozi posamezen recept, ki je bil izvožen iz druge instance Spork aplikacije.",
     "import-from-html-or-json": "Uvozi iz HTML ali JSON",
-    "import-from-html-or-json-description": "Uvozi posamezen recept iz surovega HTML ali JSON. To je uporabno, če je recept iz spletne strani, ki jo Mealie ne more normalno postrgati, ali pa iz ostalih zunanjih virov.",
+    "import-from-html-or-json-description": "Uvozi posamezen recept iz surovega HTML ali JSON. To je uporabno, če je recept iz spletne strani, ki jo Spork ne more normalno postrgati, ali pa iz ostalih zunanjih virov.",
     "json-import-format-description-colon": "Za uvoz preko JSON je zahtevan veljaven format:",
     "json-editor": "JSON urejevalnik",
-    "zip-files-must-have-been-exported-from-mealie": ".zip datoteka mora biti izvožena iz Mealie aplikacije",
+    "zip-files-must-have-been-exported-from-spork": ".zip datoteka mora biti izvožena iz Spork aplikacije",
     "recipe-bulk-importer": "Masovni uvoz receptov",
-    "recipe-bulk-importer-description": "Masovni uvoz receptov ti omogoča uvoz večih receptov hkrati z uvrščanjem spletnih strani v čakalno vrsto in izvajanjem nalog v ozadju. To je dobrodošlo ob začetni migraciji na Mealie ali ko želiš uvoziti večjo količino receptov.",
+    "recipe-bulk-importer-description": "Masovni uvoz receptov ti omogoča uvoz večih receptov hkrati z uvrščanjem spletnih strani v čakalno vrsto in izvajanjem nalog v ozadju. To je dobrodošlo ob začetni migraciji na Spork ali ko želiš uvoziti večjo količino receptov.",
     "set-categories-and-tags": "Nastavi kategorije in značke",
     "bulk-imports": "Masovni uvoz",
     "bulk-import-process-has-started": "Masovni uvoz se je pričel",
     "bulk-import-process-has-failed": "Masovni uvoz ni uspel",
     "report-deletion-failed": "Brisanje poročila ni bilo uspešno",
     "recipe-debugger": "Odpravljanje težav v strganju recepta",
-    "recipe-debugger-description": "Prilepi povezavo do recepta, ki ga želiš postrgati. Strgalnik receptov bo postrgal spletno stran in prikazal rezultate. Če ne vidiš nobenih podatkov, potem spletna stran, ki jo želiš strgati ni podprta v Mealie oz. v strgalniku, ki ga uporablja.",
+    "recipe-debugger-description": "Prilepi povezavo do recepta, ki ga želiš postrgati. Strgalnik receptov bo postrgal spletno stran in prikazal rezultate. Če ne vidiš nobenih podatkov, potem spletna stran, ki jo želiš strgati ni podprta v Spork oz. v strgalniku, ki ga uporablja.",
     "use-ai": "Uporabite umetno inteligenco",
     "recipe-debugger-use-ai-description": "Za razčlenjevanje rezultatov uporabite umetno inteligenco, namesto da se zanašate na knjižnico za zajemanje podatkov (scraper). Pri ustvarjanju recepta prek URL-naslova se to izvede samodejno, če knjižnica za zajemanje podatkov ne deluje, vendar lahko postopek tukaj preizkusite tudi ročno.",
     "debug": "Razhroščevanje",
@@ -788,7 +788,7 @@
       "create-heading": "Izdelaj varnostno kopijo",
       "delete-backup": "Izbriši varnostno kopijo",
       "error-creating-backup-see-log-file": "Napaka pri izdelovanju varnostni kopije. Preveri strežniške datoteke",
-      "experimental-description": "Varnostne kopije so popolni posnetki podatkovne zbirke in podatkovne mape. To vključuje vse podatke in ni mogoče izključiti posameznih sklopov podatkov. Varnostno kopijo si lahko predstavljaš kot posnetek Mealie aplikacije v danem trenutku. To služi kot možnost za shranjevanje varnostne kopije na drugo lokacijo ali kot način za izvoz in uvoz podatkov, ki ni odvisen od tipa podatkovne baze.",
+      "experimental-description": "Varnostne kopije so popolni posnetki podatkovne zbirke in podatkovne mape. To vključuje vse podatke in ni mogoče izključiti posameznih sklopov podatkov. Varnostno kopijo si lahko predstavljaš kot posnetek Spork aplikacije v danem trenutku. To služi kot možnost za shranjevanje varnostne kopije na drugo lokacijo ali kot način za izvoz in uvoz podatkov, ki ni odvisen od tipa podatkovne baze.",
       "backup-restore": "Obnovitev varnostne kopije",
       "back-restore-description": "Obnavljanje varnostne kopije bo prepisalo trenutne podatke v podatkovni zbirki in v podatkovni mapi in jih zamenjalo s podatki v tej varnostni kopiji. {cannot-be-undone} Če je obnavljanje varnostne kopije uspešno, te bo sistem na koncu izpisal iz tvojega uporabniškega računa.",
       "cannot-be-undone": "Te akcije ni mogoče razveljaviti - uporabljaj previdno.",
@@ -843,7 +843,7 @@
     "general-about": "Splošne informacije",
     "application-version": "Verzija aplikacije",
     "application-version-error-text": "Tvoja trenutna verzija ({0}) se ne ujema z najnovejšo verzijo. Priporočamo nadgradnjo na najnovejšo verzijo ({1}).",
-    "mealie-is-up-to-date": "Mealie je v najnovejši različici",
+    "spork-is-up-to-date": "Spork je v najnovejši različici",
     "secure-site": "Varna stran",
     "secure-site-error-text": "Serviraj preko localhost ali na varen način preko https. Odložišče in dodatni APIji brskalnika mogoče ne bodo delovali.",
     "secure-site-success-text": "Spletna stran je dosegljiva preko localhost ali https",
@@ -984,7 +984,7 @@
     "user-details": "Podatki o uporabniku",
     "user-name": "Uporabniško ime",
     "authentication-method": "Izberi način avtentikacije",
-    "authentication-method-hint": "This specifies how a user will authenticate with Mealie. If you're not sure, choose 'Mealie",
+    "authentication-method-hint": "This specifies how a user will authenticate with Spork. If you're not sure, choose 'Spork",
     "permissions": "Dovoljenja",
     "administrator": "Skrbnik",
     "administrator-hint": "Popoln dostop v vseh skupinah in gospodinjstvih na tej instanci.",
@@ -1173,7 +1173,7 @@
     "group-details": "Detajli skupine",
     "group-details-description": "Preden kreirate račun, morate kreirati skupino. V skupini boste sprva samo vi, vendar imate možnost povabiti še ostale člane. Člani v vaši skupini lahko delijo načrte obrokov, nakupovalne sezname, recepte in še več!",
     "use-seed-data": "Uporabi privzete podatke",
-    "use-seed-data-description": "Mealie ima na voljo zbirko živil, enot in oznak, ki jih lahko uporabite za dopolnitev vaše skupine s koristnimi podatki za organizacijo receptov. Ti so prevedeni v jezik, ki ste ga trenutno izbrali. Te podatke lahko kadar koli pozneje dodate ali spremenite.",
+    "use-seed-data-description": "Spork ima na voljo zbirko živil, enot in oznak, ki jih lahko uporabite za dopolnitev vaše skupine s koristnimi podatki za organizacijo receptov. Ti so prevedeni v jezik, ki ste ga trenutno izbrali. Te podatke lahko kadar koli pozneje dodate ali spremenite.",
     "account-details": "Podatki o računu"
   },
   "validation": {
@@ -1241,7 +1241,7 @@
       "actions-title": "Opravila"
     },
     "ingredients-natural-language-processor": "Sestavine - naravni jezikovni procesor",
-    "ingredients-natural-language-processor-explanation": "Mealie uporablja Conditional Random Fields (CRFs) za razčlenjevanje in procesiranje sestavin. Ta model je osnovan na podatkih čez 100000 sestavin iz zbirke podatkov New York Times. Upoštevaj, da je model treniran na angleškem besedilu, zato lahko v drugih jezikih pričakuješ slabše rezultate. Ta stran služi igranju z omenjenim modelom.",
+    "ingredients-natural-language-processor-explanation": "Spork uporablja Conditional Random Fields (CRFs) za razčlenjevanje in procesiranje sestavin. Ta model je osnovan na podatkih čez 100000 sestavin iz zbirke podatkov New York Times. Upoštevaj, da je model treniran na angleškem besedilu, zato lahko v drugih jezikih pričakuješ slabše rezultate. Ta stran služi igranju z omenjenim modelom.",
     "ingredients-natural-language-processor-explanation-2": "Rezultati niso popolni, ampak so v splošnem uporabni in služijo kot dobro izhodišče za ročno urejanje sestavin v posamezna polja. Kot alternativo lahko uporabiš \"Brute\" procesor, ki deluje na osnovi ujemanja vzorcev za identifikacijo sestavin.",
     "nlp": "NLP",
     "brute": "Brute",
@@ -1253,13 +1253,13 @@
     "parser": "Razčlenjevalnik",
     "setup": {
       "first-time-setup": "Prva namestitev",
-      "welcome-to-mealie-get-started": "Dobrodošli v Mealie! Pa začnimo",
-      "previous-mealie-instance": "Ste že imeli primerek Mealie?",
+      "welcome-to-spork-get-started": "Dobrodošli v Spork! Pa začnimo",
+      "previous-spork-instance": "Ste že imeli primerek Spork?",
       "already-set-up-bring-to-homepage": "Vse imam že nastavljeno, odpri glavno stran",
       "common-settings-for-new-sites": "Tule je par pogostih nastavitev za nove spletne strani",
       "setup-complete": "Namestitev je zaključena!",
-      "here-are-a-few-things-to-help-you-get-started": "Par stvari, ki to bodo pomagale začeti z Mealie",
-      "restore-from-v1-backup": "Imaš varnostno kopijo iz predhodnje instance Mealie v1? Obnoviš jo lahko tule.",
+      "here-are-a-few-things-to-help-you-get-started": "Par stvari, ki to bodo pomagale začeti z Spork",
+      "restore-from-v1-backup": "Imaš varnostno kopijo iz predhodnje instance Spork v1? Obnoviš jo lahko tule.",
       "manage-profile-or-get-invite-link": "Upravljaj s svojim profilom ali skopiraj povezavo z vabilom in jo deli z drugimi."
     },
     "debug-ai-providers": "Ponudniki umetne inteligence za odpravljanje napak",
@@ -1277,7 +1277,7 @@
     "account-summary": "Pregled uporabniškega računa",
     "account-summary-description": "Tule je povzetek informacij o tvoji skupini.",
     "household-statistics": "Statistika gospodinjstva",
-    "household-statistics-description": "Vaši gospodinjski statistični podatki ponujajo nekaj vpogleda v to, kako uporabljate Mealie.",
+    "household-statistics-description": "Vaši gospodinjski statistični podatki ponujajo nekaj vpogleda v to, kako uporabljate Spork.",
     "personal": "Osebno",
     "personal-description": "Te nastavitve veljajo samo zate. Spremembe ne bodo vplivale na druge uporabnike.",
     "user-settings": "Uporabniške nastavitve",
@@ -1296,7 +1296,7 @@
     "notifiers": "Obveščevalci",
     "notifiers-description": "Setup email and push notifications that trigger on specific events.",
     "manage-data": "Upravljaj s podatki",
-    "manage-data-description": "Urejaj svoje Mealie podatke: živila, enote, kategorije, značke in še več.",
+    "manage-data-description": "Urejaj svoje Spork podatke: živila, enote, kategorije, značke in še več.",
     "data-migrations": "Migracije podatkov",
     "data-migrations-description": "Migriraj podatke iz drugih aplikacij, kot npr. Nextcloud Recipes ali Chowdown.",
     "email-sent": "Email poslan",
@@ -1368,7 +1368,7 @@
     "announcements": "Obvestila",
     "all-announcements": "Vsa obvestila",
     "mark-all-as-read": "Označi vse kot prebrano",
-    "show-announcements-from-mealie": "Prikaži obvestila od Mealie",
-    "show-announcements-setting-description": "Ali želite uporabnikom dovoliti ogled obvestil Mealie. Ko je to omogočeno, se lahko uporabniki v nastavitvah uporabnika še vedno odjavijo od njihovega prikaza"
+    "show-announcements-from-spork": "Prikaži obvestila od Spork",
+    "show-announcements-setting-description": "Ali želite uporabnikom dovoliti ogled obvestil Spork. Ko je to omogočeno, se lahko uporabniki v nastavitvah uporabnika še vedno odjavijo od njihovega prikaza"
   }
 }

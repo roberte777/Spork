@@ -3,14 +3,14 @@ Regression tests for SPAStaticFiles.get_response status code behaviour.
 
 Prior to the fix, StaticFiles(html=True) served 404.html (the SPA shell) with
 status_code=404, which caused reverse proxies that intercept 4xx to replace the
-Mealie UI with a generic error page on every client-side route refresh.
+Spork UI with a generic error page on every client-side route refresh.
 
 See: https://github.com/mealie-recipes/mealie/issues/7512
 """
 
 import pytest
 
-from mealie.routes.spa import SPAStaticFiles
+from spork.routes.spa import SPAStaticFiles
 
 # Minimal ASGI scope for StaticFiles.get_response.
 # StaticFiles checks scope["method"] for 405 guard and passes scope to
@@ -112,7 +112,7 @@ async def test_directory_redirect_is_not_protocol_relative(spa_dir_with_login):
         "type": "http",
         "method": "GET",
         "path": "//login",
-        "headers": [(b"host", b"mealie.example")],
+        "headers": [(b"host", b"spork.example")],
     }
     spa = SPAStaticFiles(directory=str(spa_dir_with_login), html=True)
     response = await spa.get_response("login", scope)

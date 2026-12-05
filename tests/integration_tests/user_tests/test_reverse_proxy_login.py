@@ -2,8 +2,8 @@ import pytest
 from fastapi.testclient import TestClient
 from pytest import MonkeyPatch
 
-from mealie.core.config import get_app_settings
-from mealie.routes.auth import auth as auth_routes
+from spork.core.config import get_app_settings
+from spork.routes.auth import auth as auth_routes
 from tests.utils import api_routes
 from tests.utils.factories import random_string
 from tests.utils.fixture_schemas import TestUser
@@ -91,7 +91,7 @@ def test_reverse_proxy_login_wrong_secret_returns_401(
 
     response = api_client.get(
         api_routes.auth_reverse_proxy,
-        headers={"X-Forwarded-User": unique_user.username, "X-Mealie-Reverse-Proxy-Secret": "wrong-secret"},
+        headers={"X-Forwarded-User": unique_user.username, "X-Spork-Reverse-Proxy-Secret": "wrong-secret"},
     )
     assert response.status_code == 401
 
@@ -104,6 +104,6 @@ def test_reverse_proxy_login_correct_secret_allows_login(
 
     response = api_client.get(
         api_routes.auth_reverse_proxy,
-        headers={"X-Forwarded-User": unique_user.username, "X-Mealie-Reverse-Proxy-Secret": "correct-secret"},
+        headers={"X-Forwarded-User": unique_user.username, "X-Spork-Reverse-Proxy-Secret": "correct-secret"},
     )
     assert response.status_code == 200

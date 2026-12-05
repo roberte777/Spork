@@ -7,17 +7,17 @@ import pytest
 from pydantic import UUID4
 from sqlalchemy.orm import Session
 
-from mealie.db.models._model_base import SqlAlchemyBase
-from mealie.repos._utils import NOT_SET, NotSet
-from mealie.repos.all_repositories import get_repositories
-from mealie.repos.repository_generic import GroupRepositoryGeneric, HouseholdRepositoryGeneric, RepositoryGeneric
-from mealie.schema._mealie.mealie_model import MealieModel
-from mealie.schema.household.group_shopping_list import ShoppingListCreate
-from mealie.schema.household.webhook import WebhookSave
-from mealie.schema.recipe.recipe import RecipeDraft
-from mealie.schema.recipe.recipe_ingredient import IngredientFoodSave
-from mealie.schema.response.pagination import PaginationQuery
-from mealie.services.household_services.shopping_lists import ShoppingListService
+from spork.db.models._model_base import SqlAlchemyBase
+from spork.repos._utils import NOT_SET, NotSet
+from spork.repos.all_repositories import get_repositories
+from spork.repos.repository_generic import GroupRepositoryGeneric, HouseholdRepositoryGeneric, RepositoryGeneric
+from spork.schema._spork.spork_model import SporkModel
+from spork.schema.household.group_shopping_list import ShoppingListCreate
+from spork.schema.household.webhook import WebhookSave
+from spork.schema.recipe.recipe import RecipeDraft
+from spork.schema.recipe.recipe_ingredient import IngredientFoodSave
+from spork.schema.response.pagination import PaginationQuery
+from spork.services.household_services.shopping_lists import ShoppingListService
 from tests.utils.factories import random_email, random_string
 
 
@@ -44,11 +44,11 @@ def test_get_repositories_sets_ids(
 
 
 def test_repository_generic_constructor(session: Session):
-    RepositoryGeneric(session, "id", MealieModel, SqlAlchemyBase)
+    RepositoryGeneric(session, "id", SporkModel, SqlAlchemyBase)
 
 
 def test_repository_group_constructor(session: Session):
-    BASE_ARGS = (session, "id", MealieModel, SqlAlchemyBase)
+    BASE_ARGS = (session, "id", SporkModel, SqlAlchemyBase)
 
     with pytest.raises(ValueError):
         GroupRepositoryGeneric(*BASE_ARGS, group_id=NOT_SET)
@@ -58,7 +58,7 @@ def test_repository_group_constructor(session: Session):
 
 
 def test_repository_household_constructor(session: Session):
-    BASE_ARGS = (session, "id", MealieModel, SqlAlchemyBase)
+    BASE_ARGS = (session, "id", SporkModel, SqlAlchemyBase)
 
     with pytest.raises(ValueError):
         HouseholdRepositoryGeneric(*BASE_ARGS, group_id=NOT_SET, household_id=NOT_SET)

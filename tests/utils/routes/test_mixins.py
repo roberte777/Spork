@@ -5,7 +5,7 @@ from unittest.mock import Mock, patch
 import pytest
 import sqlalchemy.exc
 
-from mealie.routes._base.mixins import is_unique_violation
+from spork.routes._base.mixins import is_unique_violation
 
 
 def make_postgres_integrity_error(pgcode: str) -> sqlalchemy.exc.IntegrityError:
@@ -16,7 +16,7 @@ def make_postgres_integrity_error(pgcode: str) -> sqlalchemy.exc.IntegrityError:
     return sqlalchemy.exc.IntegrityError(None, None, orig)
 
 
-@patch("mealie.routes._base.mixins.get_app_settings")
+@patch("spork.routes._base.mixins.get_app_settings")
 @pytest.mark.parametrize(
     ("pgcode", "expected"),
     [
@@ -38,7 +38,7 @@ def make_sqlite_integrity_error(sqlite_errorcode: int) -> sqlalchemy.exc.Integri
     return sqlalchemy.exc.IntegrityError(None, None, orig)
 
 
-@patch("mealie.routes._base.mixins.get_app_settings")
+@patch("spork.routes._base.mixins.get_app_settings")
 @pytest.mark.parametrize(
     ("sqlite_errorcode", "expected"),
     [

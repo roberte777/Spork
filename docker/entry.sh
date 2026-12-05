@@ -28,11 +28,11 @@ change_user() {
 }
 
 init() {
-    # $MEALIE_HOME directory
+    # $SPORK_HOME directory
     cd /app
 
     # Activate our virtual environment here
-    . /opt/mealie/bin/activate
+    . /opt/spork/bin/activate
 }
 
 load_secrets() {
@@ -92,4 +92,4 @@ init
 load_secrets || exit 1
 
 # Preserve HOST_IP from the environment. AppSettings supplies the default when unset.
-exec mealie
+exec spork

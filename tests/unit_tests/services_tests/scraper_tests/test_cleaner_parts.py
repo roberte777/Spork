@@ -4,8 +4,8 @@ from typing import Any
 
 import pytest
 
-from mealie.lang.providers import get_locale_provider
-from mealie.services.scraper import cleaner
+from spork.lang.providers import get_locale_provider
+from spork.services.scraper import cleaner
 
 
 @dataclass(slots=True)

@@ -1,10 +1,10 @@
 from fastapi.testclient import TestClient
 
-from mealie.schema.cookbook.cookbook import CookBookSave
-from mealie.schema.recipe.recipe import RecipeDraft, RecipeOut
-from mealie.schema.recipe.recipe_ingredient import RecipeIngredient
-from mealie.schema.recipe.recipe_notes import RecipeNote
-from mealie.schema.recipe.recipe_step import RecipeStep
+from spork.schema.cookbook.cookbook import CookBookSave
+from spork.schema.recipe.recipe import RecipeDraft, RecipeOut
+from spork.schema.recipe.recipe_ingredient import RecipeIngredient
+from spork.schema.recipe.recipe_notes import RecipeNote
+from spork.schema.recipe.recipe_step import RecipeStep
 from tests import data
 from tests.utils import api_routes
 from tests.utils.factories import random_string

@@ -3,7 +3,7 @@ from uuid import uuid4
 import pytest
 from pydantic import ValidationError
 
-from mealie.schema.recipe.recipe_ingredient import (
+from spork.schema.recipe.recipe_ingredient import (
     IngredientFoodCreate,
     IngredientFoodSummary,
     RecipeIngredient,

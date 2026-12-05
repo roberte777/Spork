@@ -652,7 +652,7 @@ export interface UnitFoodBase {
 export interface UpdateImageResponse {
   image: string;
 }
-export interface MealieOutModel {}
+export interface SporkOutModel {}
 export interface RequestQuery {
   orderBy?: string | null;
   orderByNullPosition?: OrderByNullPosition | null;

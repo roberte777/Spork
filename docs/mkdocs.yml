@@ -1,11 +1,11 @@
-site_name: Mealie
-site_url: https://docs.mealie.io
+site_name: Spork
+site_url: https://roberte777.github.io/Spork
 use_directory_urls: true
 theme:
   palette:
     # Light mode
     - media: "(prefers-color-scheme: light)"
-      scheme: mealie
+      scheme: spork
       toggle:
         icon: material/weather-night
         name: Switch to dark mode
@@ -56,15 +56,13 @@ markdown_extensions:
   - pymdownx.snippets:
       base_path: [".."]
       check_paths: true
-extra:
-  demo_url: https://demo.mealie.io
 extra_css:
   - assets/stylesheets/custom.css
 extra_javascript:
   - assets/js/extra.js
-repo_url: https://github.com/mealie-recipes/mealie/
-repo_name: mealie-recipes/mealie
-edit_uri: edit/mealie-next/docs/docs/
+repo_url: https://github.com/roberte777/Spork/
+repo_name: roberte777/Spork
+edit_uri: edit/main/docs/docs/
 
 nav:
   - Home: "index.md"
@@ -101,8 +99,6 @@ nav:
           - Import Bookmarklet: "documentation/community-guide/import-recipe-bookmarklet.md"
           - iOS Shortcut: "documentation/community-guide/ios-shortcut.md"
           - Reverse Proxy (SWAG): "documentation/community-guide/swag.md"
-
-  - API Reference: "https://demo.mealie.io/docs"
 
   - Contributors Guide:
       - Non-Code: "contributors/non-coders.md"

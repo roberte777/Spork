@@ -13,32 +13,32 @@ from freezegun import freeze_time
 from humps import camelize
 from pydantic import UUID4
 
-from mealie.db.models.recipe.ingredient import IngredientUnitModel
-from mealie.repos.repository_factory import AllRepositories
-from mealie.repos.repository_units import RepositoryUnit
-from mealie.schema.household.group_shopping_list import (
+from spork.db.models.recipe.ingredient import IngredientUnitModel
+from spork.repos.repository_factory import AllRepositories
+from spork.repos.repository_units import RepositoryUnit
+from spork.schema.household.group_shopping_list import (
     ShoppingListItemCreate,
     ShoppingListMultiPurposeLabelCreate,
     ShoppingListMultiPurposeLabelOut,
     ShoppingListSave,
 )
-from mealie.schema.labels.multi_purpose_label import MultiPurposeLabelSave
-from mealie.schema.meal_plan.new_meal import PlanEntryCreate
-from mealie.schema.recipe import RecipeDraft
-from mealie.schema.recipe.recipe_ingredient import (
+from spork.schema.labels.multi_purpose_label import MultiPurposeLabelSave
+from spork.schema.meal_plan.new_meal import PlanEntryCreate
+from spork.schema.recipe import RecipeDraft
+from spork.schema.recipe.recipe_ingredient import (
     IngredientFoodSave,
     IngredientUnitOut,
     IngredientUnitSave,
 )
-from mealie.schema.recipe.recipe_organizers import CategorySave, TagSave, ToolSave
-from mealie.schema.response.pagination import (
+from spork.schema.recipe.recipe_organizers import CategorySave, TagSave, ToolSave
+from spork.schema.response.pagination import (
     OrderByNullPosition,
     OrderDirection,
     PaginationQuery,
 )
-from mealie.schema.user.user import UserRatingUpdate
-from mealie.services.query_filter.builder import PlaceholderKeyword
-from mealie.services.seeder.seeder_service import SeederService
+from spork.schema.user.user import UserRatingUpdate
+from spork.services.query_filter.builder import PlaceholderKeyword
+from spork.services.seeder.seeder_service import SeederService
 from tests.utils import api_routes
 from tests.utils.factories import random_int, random_string
 from tests.utils.fixture_schemas import TestUser

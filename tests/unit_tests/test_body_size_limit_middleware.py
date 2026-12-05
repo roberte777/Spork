@@ -4,7 +4,7 @@ import pytest
 from fastapi import FastAPI, File, UploadFile
 from fastapi.testclient import TestClient
 
-from mealie.middleware.body_size_limit import BodySizeLimitMiddleware
+from spork.middleware.body_size_limit import BodySizeLimitMiddleware
 
 LIMIT = 1024
 

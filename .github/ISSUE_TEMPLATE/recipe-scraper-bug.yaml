@@ -17,13 +17,11 @@ body:
         - label: |
             I have verified that this issue _is not_ related to the underlying library
             [hhyrsev/recipe-scrapers](https://github.com/hhursev/recipe-scrapers) by **1)** checking
-            the [debugger](https://demo.mealie.io/g/home/r/create/debug) and data is returned, **2)**
+            the debugger (`/g/home/r/create/debug` on your instance) and data is returned, **2)**
             verifying that there _are_ errors in the log related to application level code, or
             **3)** verified that the site provides recipe data, or is otherwise supported by
             [hhyrsev/recipe-scrapers](https://github.com/hhursev/recipe-scrapers)
           required: true
-        - label: This issue can be replicated on the demo site (https://demo.mealie.io/)
-          required: false
   - type: textarea
     id: urls
     attributes:
@@ -34,7 +32,7 @@ body:
     id: logs
     attributes:
       label: |
-        Please provide your logs for the Mealie container `docker logs <container-id> > mealie.logs`
+        Please provide your logs for the Spork container `docker logs <container-id> > spork.logs`
     validations:
       required: true
   - type: dropdown

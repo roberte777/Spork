@@ -41,8 +41,8 @@ jobs:
             packages=dist
           push: false
           load: true
-          tags: mealie:e2e
-          # Read-only: the nightly workflow writes this cache from mealie-next,
+          tags: spork:e2e
+          # Read-only: the nightly workflow writes this cache from main,
           # which every PR and merge queue ref can read. A cache that a PR or
           # merge queue ref writes is visible to that ref only, and the export
           # costs about 2 minutes per run.
@@ -81,7 +81,7 @@ jobs:
           retention-days: 5
       - name: Dump server logs
         if: failure()
-        run: docker logs mealie-e2e
+        run: docker logs spork-e2e
       - name: Destroy Test Environment
         if: always()
         run: docker compose down --volumes

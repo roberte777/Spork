@@ -82,7 +82,7 @@ document_recipe_with_text_and_image_pdf = CWD / "documents/recipe-with-text-and-
 document_blank_pdf = CWD / "documents/blank.pdf"
 """A PDF with neither a text layer nor any embedded images"""
 
-html_mealie_recipe = CWD / "html/mealie-recipe.html"
+html_spork_recipe = CWD / "html/spork-recipe.html"
 
 html_sous_vide_smoked_beef_ribs = CWD / "html/sous-vide-smoked-beef-ribs.html"
 

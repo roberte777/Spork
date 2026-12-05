@@ -1,5 +1,5 @@
 [project]
-name = "mealie"
+name = "spork"
 version = "3.32.0"
 description = "A Recipe Manager"
 authors = [{ name = "Hayden", email = "hay-kot@pm.me" }]
@@ -55,7 +55,7 @@ dependencies = [
 ]
 
 [project.scripts]
-mealie = "mealie.main:main"
+spork = "spork.main:main"
 
 [project.optional-dependencies]
 pgsql = [
@@ -96,7 +96,7 @@ build-backend = "setuptools.build_meta"
 include-package-data = true
 
 [tool.setuptools.packages.find]
-include = ["mealie*"]
+include = ["spork*"]
 
 [tool.setuptools.package-data]
 "*" = ["*"]
@@ -188,7 +188,7 @@ select = [
 
 [tool.ruff.lint.per-file-ignores]
 "__init__.py" = ["E402", "E501"]
-"mealie/alembic/versions/*" = ["E501", "I001"]
+"spork/alembic/versions/*" = ["E501", "I001"]
 "dev/scripts/all_recipes_stress_test.py" = ["E501"]
 "ldap_provider.py" = ["UP032"]
 "tests/conftest.py" = ["E402"]

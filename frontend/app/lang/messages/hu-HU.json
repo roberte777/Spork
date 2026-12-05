@@ -42,7 +42,7 @@
     "event-delete-confirmation": "Biztosan törölni szeretné ezt az eseményt?",
     "event-deleted": "Esemény törölve",
     "event-updated": "Esemény Frissítve",
-    "new-notification-form-description": "A Mealie az Apprise könyvtárat használja az értesítésekhez. Számos lehetőséget kínál különböző értesítési szolgáltatásokhoz. Nézd meg a wiki oldalukon, hogy kell URL-t létrehozni az általad használt szolgáltatáshoz. Az értesítés típusának kiválasztásával egyéb beállítási lehetőségek jelenhetnek meg.",
+    "new-notification-form-description": "A Spork az Apprise könyvtárat használja az értesítésekhez. Számos lehetőséget kínál különböző értesítési szolgáltatásokhoz. Nézd meg a wiki oldalukon, hogy kell URL-t létrehozni az általad használt szolgáltatáshoz. Az értesítés típusának kiválasztásával egyéb beállítási lehetőségek jelenhetnek meg.",
     "something-went-wrong": "Hiba történt!",
     "test-message-sent": "Teszt üzenet elküldve",
     "message-sent": "Üzenet elküldve",
@@ -269,7 +269,7 @@
     },
     "ai-prompts": {
       "ai-prompts": "AI promptok",
-      "ai-prompts-description": "Testreszabhatod, hogy a Mealie milyen utasításokat ad az AI szolgáltatónak a különböző feladatoknál. A Mealie promptjai angolul vannak leírva, de a receptjeid nyelvét nem változtatja meg, hanem a forrás (eredeti) nyelvét használja, hacsaknem úgy döntesz, hogy le szeretnéd őket fordítani. A saját utasításaidat bármilyen nyelvben írhatod.",
+      "ai-prompts-description": "Testreszabhatod, hogy a Spork milyen utasításokat ad az AI szolgáltatónak a különböző feladatoknál. A Spork promptjai angolul vannak leírva, de a receptjeid nyelvét nem változtatja meg, hanem a forrás (eredeti) nyelvét használja, hacsaknem úgy döntesz, hogy le szeretnéd őket fordítani. A saját utasításaidat bármilyen nyelvben írhatod.",
       "global-instructions": "Utasítások az össze prompthoz",
       "global-instructions-description": "Added to every prompt that produces recipe data, such as building recipes, parsing ingredients, and translating. System prompts aren't affected.",
       "global-instructions-placeholder": "e.g. Always use metric units.",
@@ -281,9 +281,9 @@
       "mode-default": "Default",
       "mode-append": "Append",
       "mode-override": "Override",
-      "append-description": "These instructions are added to Mealie's prompt, and take priority wherever the two conflict.",
-      "override-description": "Your prompt replaces Mealie's prompt entirely, so future updates to Mealie's prompt won't apply to it. Any data the task needs, such as your list of units, is still added after your prompt.",
-      "default-changed": "Mealie's prompt has changed since you overrode it. Compare it with yours, or switch back to the default to use the new version.",
+      "append-description": "These instructions are added to Spork's prompt, and take priority wherever the two conflict.",
+      "override-description": "Your prompt replaces Spork's prompt entirely, so future updates to Spork's prompt won't apply to it. Any data the task needs, such as your list of units, is still added after your prompt.",
+      "default-changed": "Spork's prompt has changed since you overrode it. Compare it with yours, or switch back to the default to use the new version.",
       "view-default-prompt": "View Default Prompt",
       "hide-default-prompt": "Hide Default Prompt",
       "default-prompt": "Default Prompt",
@@ -415,7 +415,7 @@
     "recipe-migration": "Recept migrálás",
     "chowdown": {
       "description": "Adat migrálása Chowdown-ból",
-      "description-long": "Mealie natívan támogatja a chowdown repository formátumot. Töltse le a kódtárat .zip fájlként, és töltse fel a lenti helyen.",
+      "description-long": "Spork natívan támogatja a chowdown repository formátumot. Töltse le a kódtárat .zip fájlként, és töltse fel a lenti helyen.",
       "title": "Chowdown"
     },
     "nextcloud": {
@@ -424,11 +424,11 @@
       "title": "Nextcloud Cookbook"
     },
     "copymethat": {
-      "description-long": "Mealie képes recepteket importálni a Copy Me That programból. Exportálja a recepteket HTML formátumban, majd töltse fel az alábbi .zip fájlt.",
+      "description-long": "Spork képes recepteket importálni a Copy Me That programból. Exportálja a recepteket HTML formátumban, majd töltse fel az alábbi .zip fájlt.",
       "title": "Copy Me That Recipe Manager"
     },
     "paprika": {
-      "description-long": "Mealie képes recepteket importálni a Paprika alkalmazásból. Exportálja a receptjeit a Paprikából, nevezze át az export kiterjesztést .zip-re, és töltse fel alább.",
+      "description-long": "Spork képes recepteket importálni a Paprika alkalmazásból. Exportálja a receptjeit a Paprikából, nevezze át az export kiterjesztést .zip-re, és töltse fel alább.",
       "title": "Paprika Recipe Manager"
     },
     "mealie-pre-v1": {
@@ -436,15 +436,15 @@
       "title": "Mealie Pre v1.0"
     },
     "tandoor": {
-      "description-long": "Mealie képes recepteket importálni a Tandoorból. Exportálja adatait az \"Alapértelmezett\" formátumban, majd töltse fel a .zip fájlt lentebb.",
+      "description-long": "Spork képes recepteket importálni a Tandoorból. Exportálja adatait az \"Alapértelmezett\" formátumban, majd töltse fel a .zip fájlt lentebb.",
       "title": "Tandoor receptek"
     },
     "cookn": {
-      "description-long": "Mealie képes importálni a DVO Cook'n X3 receptjeit. Exportáljon egy szakácskönyvet vagy menüt „Cook'n” formátumban, nevezze át az exportált fájl kiterjesztését .zip-re, majd töltse fel az alábbi .zip fájlt.",
+      "description-long": "Spork képes importálni a DVO Cook'n X3 receptjeit. Exportáljon egy szakácskönyvet vagy menüt „Cook'n” formátumban, nevezze át az exportált fájl kiterjesztését .zip-re, majd töltse fel az alábbi .zip fájlt.",
       "title": "DVO Cook'n X3"
     },
     "recipe-data-migrations": "Receptadatok migrációja",
-    "recipe-data-migrations-explanation": "A recepteket át lehet importálni egy másik támogatott alkalmazásból a Mealie-be. Ez remek módja a Mealie használatának megkezdésének. Az adatok áthelyezése a Mealie-példányok között, illetve egy korábbi Mealie-biztonsági mentés visszaállítása a biztonsági mentési és visszaállítási eszközök segítségével történik, a migráció helyett.",
+    "recipe-data-migrations-explanation": "A recepteket át lehet importálni egy másik támogatott alkalmazásból a Spork-be. Ez remek módja a Spork használatának megkezdésének. Az adatok áthelyezése a Spork-példányok között, illetve egy korábbi Spork-biztonsági mentés visszaállítása a biztonsági mentési és visszaállítási eszközök segítségével történik, a migráció helyett.",
     "migration-description": "Egy másik alkalmazásból érkezik, vagy a Mealie v1.0-nál régebbi verzióját használja? Nézze meg az adatátviteli útmutatót, és ellenőrizze, hogy az adatai importálhatók-e.",
     "choose-migration-type": "Válassza ki a migrációs típusát",
     "tag-all-recipes": "Az összes recept címkézése a {tag-name} címkével",
@@ -452,15 +452,15 @@
     "recipe-2": "Recept 2",
     "plantoeat": {
       "title": "Plan to Eat",
-      "description-long": "Mealie képes recepteket importálni a Plan to Eat alkalmazásból. ZIP, CSV vagy TXT fájlként feltölthetők a Plan to Eat-ből exportálásuk után."
+      "description-long": "Spork képes recepteket importálni a Plan to Eat alkalmazásból. ZIP, CSV vagy TXT fájlként feltölthetők a Plan to Eat-ből exportálásuk után."
     },
     "myrecipebox": {
       "title": "Az én receptes dobozom",
-      "description-long": "A Mealie képest recepteket importálni az Én Receptes Dobozomból. Exportáld a receptjeidet CSV formátúmba, aztán töltsd fel a .csv fájlt lentebb."
+      "description-long": "A Spork képest recepteket importálni az Én Receptes Dobozomból. Exportáld a receptjeidet CSV formátúmba, aztán töltsd fel a .csv fájlt lentebb."
     },
     "recipekeeper": {
       "title": "Recipe Keeper",
-      "description-long": "A Mealie képes recepteket importálni a Recipe Keeperből. Exportálja a receptjeit zip formátumban, majd töltse fel a .zip fájlt az oldal alján."
+      "description-long": "A Spork képes recepteket importálni a Recipe Keeperből. Exportálja a receptjeit zip formátumban, majd töltse fel a .zip fájlt az oldal alján."
     }
   },
   "new-recipe": {
@@ -469,7 +469,7 @@
     "error-title": "Úgy tűnik nem találtunk semmit",
     "github-issues": "GitHub-problémák",
     "google-ld-json-info": "ld+json információ keresése",
-    "html-or-json-error-details": "Mealie nem talált receptet az megadott adatokban. Csak olyan ld+json vagy mikroadatokat lehet importálni, amelyek tartalmaznak egy schema.org Recipe elemet. Ha JSON-t illeszt be, győződjön meg arról, hogy az tartalmazza mind az „@context”: „https://schema.org/”, mind az „@type”: „Recipe” deklarációt.",
+    "html-or-json-error-details": "Spork nem talált receptet az megadott adatokban. Csak olyan ld+json vagy mikroadatokat lehet importálni, amelyek tartalmaznak egy schema.org Recipe elemet. Ha JSON-t illeszt be, győződjön meg arról, hogy az tartalmazza mind az „@context”: „https://schema.org/”, mind az „@type”: „Recipe” deklarációt.",
     "paste-in-your-recipe-data-each-line-will-be-treated-as-an-item-in-a-list": "Másold be a receptedet. Minden sor egy új elemként lesz kezelve a listában",
     "recipe-markup-specification": "Receptjelölési előírás",
     "recipe-url": "Recept URL",
@@ -612,7 +612,7 @@
     "failed-to-add-to-timeline": "Nem sikerült az idővonalhoz hozzáadni",
     "failed-to-update-recipe": "Nem sikerült frissíteni a receptet",
     "added-to-timeline-but-failed-to-add-image": "Idővonalhoz hozzáadva, azonban a kép hozzáadása sikertelen",
-    "api-extras-description": "A receptek extrái a Mealie API egyik legfontosabb szolgáltatása. Lehetővé teszik, hogy egyéni JSON kulcs/érték párokat hozzon létre egy receptben, amelyekre harmadik féltől származó alkalmazásokból hivatkozhat. Ezeket a kulcsokat információszolgáltatásra használhatja, például automatizmusok vagy egyéni üzenetek indítására, amelyeket a kívánt eszközre küldhet.",
+    "api-extras-description": "A receptek extrái a Spork API egyik legfontosabb szolgáltatása. Lehetővé teszik, hogy egyéni JSON kulcs/érték párokat hozzon létre egy receptben, amelyekre harmadik féltől származó alkalmazásokból hivatkozhat. Ezeket a kulcsokat információszolgáltatásra használhatja, például automatizmusok vagy egyéni üzenetek indítására, amelyeket a kívánt eszközre küldhet.",
     "message-key": "Üzenetkulcs",
     "parse": "Előkészítés",
     "ingredients-not-parsed-description": "Úgy tűnik, hogy az összetevőket még nem elemezték. Kattintson az alábbi „{parse}” gombra, hogy az összetevőket strukturált élelmiszerekké alakítsa.",
@@ -630,12 +630,12 @@
     "import-with-ai": "Importálás AI-val",
     "import-with-ai-description": "Create a recipe from just about anything using AI. Give it a link, upload photos of a recipe or a document, paste a recipe as text, HTML, or JSON, or use any combination of these. Everything you provide is read together as a single recipe.",
     "import-with-ai-subtitle": "Importálás szövegből, képekből vagy URL-ből",
-    "import-with-ai-video-description": "Videókból is importálhat, például az Instagramról vagy a YouTube-ról. Illessze be a videó URL-jét, és a Mealie receptté alakítja át. Valamint minden mást is, amit átad neki.",
+    "import-with-ai-video-description": "Videókból is importálhat, például az Instagramról vagy a YouTube-ról. Illessze be a videó URL-jét, és a Spork receptté alakítja át. Valamint minden mást is, amit átad neki.",
     "import-with-ai-without-ai-question": "Szeretne receptet készíteni AI nélkül?",
     "import-with-ai-use-url-import": "URL importáló használata",
     "import-with-ai-url-hint": "Opcionális. A recept forrásaként kerül mentésre. A videók átírásra kerülnek, a többi oldal tartalmát pedig beolvassa a rendszer.",
     "import-with-ai-content": "Recept szöveg, HTML, JSON vagy jegyzetek",
-    "import-with-ai-content-hint": "Opcionális. Ide másolhatja a receptet, vagy egy olyan oldal tartalmát, amelyet a Mealie nem tud elérni. A megadott adatok összevonásra kerülnek, így jegyzetelésre is használhatja - például a recept elnevezésére vagy egy javítandó rész megjegyzésére.",
+    "import-with-ai-content-hint": "Opcionális. Ide másolhatja a receptet, vagy egy olyan oldal tartalmát, amelyet a Spork nem tud elérni. A megadott adatok összevonásra kerülnek, így jegyzetelésre is használhatja - például a recept elnevezésére vagy egy javítandó rész megjegyzésére.",
     "import-with-ai-provider-required": "Ha receptjeit AI-val importálja, állítsa be az alapértelmezett szolgáltatót csoportjának AI-beállításaiban.",
     "import-with-ai-image-provider-required": "Ahhoz, hogy fotókból recepteket hozzon létre, állítsa be a képforrást csoportjának AI-beállításaiban.",
     "import-with-ai-error-details": "Az AI nem tudott receptet készíteni a megadott adatok alapján. Ellenőrizze, hogy az tartalmaz-e receptet, majd próbálja meg újra.",
@@ -656,8 +656,8 @@
     "create-a-recipe-by-providing-the-name-all-recipes-must-have-unique-names": "Hozzon létre egy receptet a név megadásával. Minden receptnek egyedi névvel kell rendelkeznie.",
     "new-recipe-names-must-be-unique": "Az új recept nevének egyedinek kell lennie",
     "scrape-recipe": "Recept kinyerése",
-    "scrape-recipe-description": "Recept kinyerése URL alapján. Adja meg annak az oldalnak az URL‑jét, amelyről szeretné a receptet kinyerni, és a Mealie megpróbálja beolvasni a receptet, majd hozzáadja a gyűjteményéhez.",
-    "scrape-recipe-description-transcription": "Megadhat egy videó‑Url‑t is, és a Mealie megpróbálja receptté átírni.",
+    "scrape-recipe-description": "Recept kinyerése URL alapján. Adja meg annak az oldalnak az URL‑jét, amelyről szeretné a receptet kinyerni, és a Spork megpróbálja beolvasni a receptet, majd hozzáadja a gyűjteményéhez.",
+    "scrape-recipe-description-transcription": "Megadhat egy videó‑Url‑t is, és a Spork megpróbálja receptté átírni.",
     "scrape-recipe-have-a-lot-of-recipes": "Sok receptje van, amit egyszerre szeretne átvenni?",
     "scrape-recipe-suggest-bulk-importer": "Próbálja ki a tömeges importálót",
     "scrape-recipe-have-ai-read-the-page": "Inkább azt szeretné, hogy az AI olvassa fel az oldalt?",
@@ -671,21 +671,21 @@
     "stay-in-edit-mode": "Maradjon Szerkesztés módban",
     "parse-recipe-ingredients-after-import": "Recept összetevőinek elemzése importálás után",
     "import-from-zip": "Importálás ZIP-ből",
-    "import-from-zip-description": "Egy másik Mealie-példányból kiexportált recept egyedi importálása.",
+    "import-from-zip-description": "Egy másik Spork-példányból kiexportált recept egyedi importálása.",
     "import-from-html-or-json": "Importálás HTML vagy JSON fájlból",
-    "import-from-html-or-json-description": "Egyetlen recept importálása nyers HTML vagy JSON formátumból. Ez akkor hasznos, ha olyan oldalról származik egy recept, vagy más külső forrásból, amelyet a Mealie nem tud normálisan beolvasni.",
+    "import-from-html-or-json-description": "Egyetlen recept importálása nyers HTML vagy JSON formátumból. Ez akkor hasznos, ha olyan oldalról származik egy recept, vagy más külső forrásból, amelyet a Spork nem tud normálisan beolvasni.",
     "json-import-format-description-colon": "A JSON-on keresztül történő importáláshoz érvényes formátumban kell lennie:",
     "json-editor": "JSON szerkesztő",
-    "zip-files-must-have-been-exported-from-mealie": "A.zip fájlokat Mealie-ból kell exportálni",
+    "zip-files-must-have-been-exported-from-spork": "A.zip fájlokat Spork-ból kell exportálni",
     "recipe-bulk-importer": "Tömeges recept feltöltő",
-    "recipe-bulk-importer-description": "A Tömeges receptimportáló lehetővé teszi, hogy egyszerre több receptet importáljon a backendben lévő oldalak sorba állításával és a feladat háttérben történő futtatásával. Ez hasznos lehet Mealie-ra való kezdeti áttéréskor, vagy ha nagyszámú receptet szeretne importálni.",
+    "recipe-bulk-importer-description": "A Tömeges receptimportáló lehetővé teszi, hogy egyszerre több receptet importáljon a backendben lévő oldalak sorba állításával és a feladat háttérben történő futtatásával. Ez hasznos lehet Spork-ra való kezdeti áttéréskor, vagy ha nagyszámú receptet szeretne importálni.",
     "set-categories-and-tags": "Kategóriák és címkék beállítása",
     "bulk-imports": "Tömeges import",
     "bulk-import-process-has-started": "Tömeges import feldolgozás elkezdődött",
     "bulk-import-process-has-failed": "Tömeges import feldolgozás nem sikerült",
     "report-deletion-failed": "Jelentés törlése sikertelen",
     "recipe-debugger": "Recept hibakereső",
-    "recipe-debugger-description": "Fogja meg a hibakereséshez szükséges recept URL-címét, és illessze be ide. Az URL-t a receptkinyerő átemeli, és az eredmények megjelennek. Ha nem lát semmilyen visszaadott adatot, akkor a Mealie vagy a receptkinyerő nem támogatja az oldal formátumát.",
+    "recipe-debugger-description": "Fogja meg a hibakereséshez szükséges recept URL-címét, és illessze be ide. Az URL-t a receptkinyerő átemeli, és az eredmények megjelennek. Ha nem lát semmilyen visszaadott adatot, akkor a Spork vagy a receptkinyerő nem támogatja az oldal formátumát.",
     "use-ai": "Use AI",
     "recipe-debugger-use-ai-description": "Use AI to parse the results instead of relying on the scraper library. When creating a recipe via URL, this is done automatically if the scraper library fails, but you may test it manually here.",
     "debug": "Hibakeresés",
@@ -788,7 +788,7 @@
       "create-heading": "Biztonsági mentés létrehozása",
       "delete-backup": "Biztonsági mentés törlése",
       "error-creating-backup-see-log-file": "Hiba a biztonsági mentés létrehozásakor. Lásd a napló fájlt",
-      "experimental-description": "A biztonsági mentések az oldal adatbázisának és adatkönyvtárának teljes pillanatfelvételei. Ez az összes adatot tartalmazza, és nem lehet beállítani, hogy az adatok részhalmazait kizárja. Ezt úgy is elképzelheti, mint a Mealie egy adott időpontban készült pillanatfelvételét. Ezek adatbázis-független módon szolgálnak az adatok exportálására és importálására, vagy a webhely külső helyre történő mentésére.",
+      "experimental-description": "A biztonsági mentések az oldal adatbázisának és adatkönyvtárának teljes pillanatfelvételei. Ez az összes adatot tartalmazza, és nem lehet beállítani, hogy az adatok részhalmazait kizárja. Ezt úgy is elképzelheti, mint a Spork egy adott időpontban készült pillanatfelvételét. Ezek adatbázis-független módon szolgálnak az adatok exportálására és importálására, vagy a webhely külső helyre történő mentésére.",
       "backup-restore": "Biztonsági Mentés/Visszaállítás",
       "back-restore-description": "A biztonsági mentés visszaállítása felülírja az adatbázisban és az adatkönyvtárban lévő összes aktuális adatot, és a biztonsági mentés tartalmával helyettesíti azokat. {cannot-be-undone} Ha a visszaállítás sikeres, akkor a rendszer kilépteti Önt.",
       "cannot-be-undone": "Ezt a műveletet visszavonható - óvatosan használja.",
@@ -843,7 +843,7 @@
     "general-about": "Általános információk",
     "application-version": "Alkalmazás verziója",
     "application-version-error-text": "Az aktuális verzió ({0}) nem felel meg a legújabb kiadásnak. Fontolja meg a frissítést a legújabb verzióra ({1}).",
-    "mealie-is-up-to-date": "Mealie naprakész",
+    "spork-is-up-to-date": "Spork naprakész",
     "secure-site": "Biztonságos oldal",
     "secure-site-error-text": "Kiszolgálás localhoston keresztül vagy https-szel biztosítva. A vágólap és a további böngésző API-k nem feltétlenül működnek.",
     "secure-site-success-text": "Az oldal localhoston vagy Https-en keresztül elérve",
@@ -984,7 +984,7 @@
     "user-details": "Felhasználói információk",
     "user-name": "Felhasználó neve",
     "authentication-method": "Hitelesítési módszer",
-    "authentication-method-hint": "This specifies how a user will authenticate with Mealie. If you're not sure, choose 'Mealie",
+    "authentication-method-hint": "This specifies how a user will authenticate with Spork. If you're not sure, choose 'Spork",
     "permissions": "Engedélyek",
     "administrator": "Adminisztrátor",
     "administrator-hint": "Teljes hozzáférés az adott instancián található összes csoporthoz és háztartáshoz.",
@@ -1010,7 +1010,7 @@
   "language-dialog": {
     "translated": "lefordítva",
     "choose-language": "Nyelv kiválasztása",
-    "select-description": "Válassza ki a Mealie felhasználói felületének nyelvét. A beállítás csak Önre vonatkozik, más felhasználókra nem.",
+    "select-description": "Válassza ki a Spork felhasználói felületének nyelvét. A beállítás csak Önre vonatkozik, más felhasználókra nem.",
     "how-to-contribute-description": "Valamit még nem fordítottak le, rosszul fordították le, vagy az Ön nyelve hiányzik a listáról? {read-the-docs-link} arról, hogy tud ebben résztvenni!",
     "read-the-docs": "Olvasd el a dokumentációt"
   },
@@ -1173,7 +1173,7 @@
     "group-details": "Csoport részletek",
     "group-details-description": "Mielőtt létrehozna egy fiókot, létre kell hoznia egy csoportot. A csoportban csak ön lesz, de később másokat is meghívhat. A csoport tagjai menüterveket, bevásárlólistákat, recepteket és még sok mást is megoszthatnak egymással!",
     "use-seed-data": "Mintaadatok használata",
-    "use-seed-data-description": "Mealie-ben alapból található sok Étel, Mértékegység, és Címke amík segíthetnek a csoportod felltöltésében a receptek csoportosításához hasznos adatokkal. Ezek a jelenlegi nyelvedre vannak lefordítva. Bármikor megváltoztathatod ezeket az adatokat később.",
+    "use-seed-data-description": "Spork-ben alapból található sok Étel, Mértékegység, és Címke amík segíthetnek a csoportod felltöltésében a receptek csoportosításához hasznos adatokkal. Ezek a jelenlegi nyelvedre vannak lefordítva. Bármikor megváltoztathatod ezeket az adatokat később.",
     "account-details": "A fiók részletei"
   },
   "validation": {
@@ -1241,7 +1241,7 @@
       "actions-title": "Műveletek"
     },
     "ingredients-natural-language-processor": "Ingredients Natural Language Processor",
-    "ingredients-natural-language-processor-explanation": "A Mealie feltételes véletlenszerű mezőt (CRF) használ az hozzávalók elemzéséhez és feldolgozásához. A hozzávalókra használt modell a New York Times által összeállított, több mint 100 000 hozzávalóból álló adathalmazon alapul. Vegye figyelembe, hogy mivel a modell csak angol nyelvre készült, a modell más nyelveken történő használatakor eltérő eredményekre számíthat. Ez az oldal a modell tesztelésének a játéktere.",
+    "ingredients-natural-language-processor-explanation": "A Spork feltételes véletlenszerű mezőt (CRF) használ az hozzávalók elemzéséhez és feldolgozásához. A hozzávalókra használt modell a New York Times által összeállított, több mint 100 000 hozzávalóból álló adathalmazon alapul. Vegye figyelembe, hogy mivel a modell csak angol nyelvre készült, a modell más nyelveken történő használatakor eltérő eredményekre számíthat. Ez az oldal a modell tesztelésének a játéktere.",
     "ingredients-natural-language-processor-explanation-2": "Nem tökéletes, de általában nagyszerű eredményeket ad, és jó kiindulópont a hozzávalók kézi elemzésére az egyedi mezőkbe. Alternatívaként használhatja a \"Brute\" feldolgozót is, amely egy mintaillesztési technikát használ a hozzávalók azonosítására.",
     "nlp": "NLP",
     "brute": "Brute",
@@ -1253,13 +1253,13 @@
     "parser": "Szintaxis elemző",
     "setup": {
       "first-time-setup": "Első beállítás",
-      "welcome-to-mealie-get-started": "Üdvözöl a Mealie! Vágjunk bele",
-      "previous-mealie-instance": "Volt már korábbi Mealie-példánya?",
+      "welcome-to-spork-get-started": "Üdvözöl a Spork! Vágjunk bele",
+      "previous-spork-instance": "Volt már korábbi Spork-példánya?",
       "already-set-up-bring-to-homepage": "Már kész is vagyok, vigyél az új kezdőoldalamra",
       "common-settings-for-new-sites": "Itt van egy pár alap beállítás az új oldaladhoz",
       "setup-complete": "Beállítás kész!",
-      "here-are-a-few-things-to-help-you-get-started": "Itt van egy pár dolog ami segíthet a kezdésben a Mealie-vel",
-      "restore-from-v1-backup": "Van egy korábbi Mealie v1 biztonsági másolatod? Itt visszaállíthatod.",
+      "here-are-a-few-things-to-help-you-get-started": "Itt van egy pár dolog ami segíthet a kezdésben a Spork-vel",
+      "restore-from-v1-backup": "Van egy korábbi Spork v1 biztonsági másolatod? Itt visszaállíthatod.",
       "manage-profile-or-get-invite-link": "Alakítsa a profilját vagy szerezze meg a meghívó link-jét hogy megoszthassa másokkal."
     },
     "debug-ai-providers": "Debug AI Providers",
@@ -1277,7 +1277,7 @@
     "account-summary": "Fiók áttekintése",
     "account-summary-description": "Itt egy áttekintés a csoportja információiról.",
     "household-statistics": "Háztartási statisztikák",
-    "household-statistics-description": "Az Ön háztartási statisztikái betekintést nyújtanak abba, hogyan használja a Mealie-t.",
+    "household-statistics-description": "Az Ön háztartási statisztikái betekintést nyújtanak abba, hogyan használja a Spork-t.",
     "personal": "Személyes",
     "personal-description": "Ezek a beállítások személyre szabottak. Az itt végzett módosítások nem érintik a többi felhasználót.",
     "user-settings": "Felhasználói beállítások",
@@ -1296,7 +1296,7 @@
     "notifiers": "Értesítések",
     "notifiers-description": "Állítson be olyan e-mail és push-értesítéseket, amelyek meghatározott események esetén lépnek működésbe.",
     "manage-data": "Adatok kezelése",
-    "manage-data-description": "Az Ön Mealie adatainak kezelése: alapanyagok, mértékegységek, kategóriák, címkék, stb.",
+    "manage-data-description": "Az Ön Spork adatainak kezelése: alapanyagok, mértékegységek, kategóriák, címkék, stb.",
     "data-migrations": "Adatmigráció",
     "data-migrations-description": "Migrálja meglévő adatait más alkalmazásokból, például Nextcloud Recipes vagy Chowdown.",
     "email-sent": "E-mail elküldve",
@@ -1320,7 +1320,7 @@
     "hide-cookbooks-from-other-households": "Szakácskönyvek elrejtése más háztartásoktól",
     "hide-cookbooks-from-other-households-description": "Ha engedélyezve van, csak az Ön háztartásának szakácskönyvei jelennek meg az oldalsávban",
     "public-cookbook": "Nyilvános szakácskönyv",
-    "public-cookbook-description": "A nyilvános szakácskönyvek megoszthatók a nem mealie felhasználókkal, és megjelennek a csoportod oldalán.",
+    "public-cookbook-description": "A nyilvános szakácskönyvek megoszthatók a nem spork felhasználókkal, és megjelennek a csoportod oldalán.",
     "cookbook-name": "Szakácskönyv neve",
     "household-cookbook-name": "{0} Szakácskönyv {1}",
     "create-a-cookbook": "Szakácskönyv létrehozása",
@@ -1368,7 +1368,7 @@
     "announcements": "Közlemények",
     "all-announcements": "Minden közlemény",
     "mark-all-as-read": "Összes megjelölése olvasottként",
-    "show-announcements-from-mealie": "Mutasd a Mealie értesítéseit",
-    "show-announcements-setting-description": "Szeretné‑e engedélyezni, hogy a felhasználók lássák a Mealie bejelentéseit. Ha engedélyezi, a felhasználók a saját beállításaikban továbbra is kikapcsolhatják azokat"
+    "show-announcements-from-spork": "Mutasd a Spork értesítéseit",
+    "show-announcements-setting-description": "Szeretné‑e engedélyezni, hogy a felhasználók lássák a Spork bejelentéseit. Ha engedélyezi, a felhasználók a saját beállításaikban továbbra is kikapcsolhatják azokat"
   }
 }

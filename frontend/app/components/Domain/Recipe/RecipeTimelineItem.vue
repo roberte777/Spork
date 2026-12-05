@@ -122,7 +122,7 @@ const display = useDisplay();
 const { recipeTimelineEventSmallImage } = useStaticRoutes();
 const { eventTypeOptions } = useTimelineEventTypes();
 
-const { user: currentUser } = useMealieAuth();
+const { user: currentUser } = useSporkAuth();
 
 const route = useRoute();
 const groupSlug = computed(() => (route.params.groupSlug as string) || currentUser?.value?.groupSlug || "");

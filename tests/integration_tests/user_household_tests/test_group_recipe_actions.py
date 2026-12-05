@@ -3,16 +3,16 @@ from uuid import UUID, uuid4
 import pytest
 from fastapi.testclient import TestClient
 
-from mealie.core.config import get_app_settings
-from mealie.pkgs import safehttp
-from mealie.routes.households import controller_group_recipe_actions
-from mealie.schema.household.group_recipe_action import (
+from spork.core.config import get_app_settings
+from spork.pkgs import safehttp
+from spork.routes.households import controller_group_recipe_actions
+from spork.schema.household.group_recipe_action import (
     GroupRecipeActionCreate,
     GroupRecipeActionOut,
     GroupRecipeActionSave,
     GroupRecipeActionType,
 )
-from mealie.schema.recipe.recipe import RecipeDraft, RecipeOut
+from spork.schema.recipe.recipe import RecipeDraft, RecipeOut
 from tests.utils import api_routes, assert_deserialize
 from tests.utils.factories import random_int, random_string
 from tests.utils.fixture_schemas import TestUser

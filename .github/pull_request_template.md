@@ -12,7 +12,7 @@
 
   PLEASE READ:
   -------------------------
-  Mealie uses a regular, automatic release schedule. This means that all PRs should be in a
+  Spork uses a regular, automatic release schedule. This means that all PRs should be in a
   stable state, ready for release. This includes:
 
   - Ensuring new tests have been added to cover new features, or to prevent regressions.

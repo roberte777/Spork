@@ -54,7 +54,7 @@ export interface OrganizerStore {
  * out of the result for those viewers.
  */
 export function useOrganizerStores(types: Organizer[]): Partial<Record<Organizer, OrganizerStore>> {
-  const auth = useMealieAuth();
+  const auth = useSporkAuth();
   const route = useRoute();
   const { isOwnGroup } = useLoggedInState();
   const groupSlug = (route.params.groupSlug as string) || auth.user.value?.groupSlug || "";

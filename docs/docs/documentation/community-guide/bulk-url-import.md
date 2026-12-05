@@ -35,11 +35,11 @@ function import_from_file () {
 input="list"
 mail="changeme@example.com"
 password="MyPassword"
-mealie_url=http://localhost:9000
+spork_url=http://localhost:9000
 
 
-token=$(authentication $mail $password $mealie_url)
-import_from_file $input $token $mealie_url
+token=$(authentication $mail $password $spork_url)
+import_from_file $input $token $spork_url
 
 ```
 
@@ -52,18 +52,18 @@ import requests
 import re
 
 
-def authentication(mail, password, mealie_url):
+def authentication(mail, password, spork_url):
     headers = {
         "accept": "application/json",
         "Content-Type": "application/x-www-form-urlencoded",
     }
     data = {"grant_type": "", "username": mail, "password": password, "scope": "", "client_id": "", "client_secret": ""}
-    auth = requests.post(mealie_url + "/api/auth/token", headers=headers, data=data)
+    auth = requests.post(spork_url + "/api/auth/token", headers=headers, data=data)
     token = re.sub(r'.*token":"(.*)",.*', r"\1", auth.text)
     return token
 
 
-def import_from_file(input_file, token, mealie_url):
+def import_from_file(input_file, token, spork_url):
     with open(input_file) as fp:
         for l in fp:
             line = re.sub(r"(.*)\n", r"\1", l)
@@ -74,16 +74,16 @@ def import_from_file(input_file, token, mealie_url):
                 "Content-Type": "application/json",
             }
             data = {"url": line}
-            response = requests.post(mealie_url + "/api/recipes/create/url", headers=headers, json=data)
+            response = requests.post(spork_url + "/api/recipes/create/url", headers=headers, json=data)
             print(response.text)
 
 
 input_file = "list"
 mail = "changeme@example.com"
 password = "MyPassword"
-mealie_url = "http://localhost:9000"
+spork_url = "http://localhost:9000"
 
 
-token = authentication(mail, password, mealie_url)
-import_from_file(input_file, token, mealie_url)
+token = authentication(mail, password, spork_url)
+import_from_file(input_file, token, spork_url)
 ```

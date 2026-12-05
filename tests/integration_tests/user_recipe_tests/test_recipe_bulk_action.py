@@ -5,9 +5,9 @@ import pytest
 import sqlalchemy
 from fastapi.testclient import TestClient
 
-from mealie.core.dependencies.dependencies import validate_file_token
-from mealie.schema.recipe.recipe_bulk_actions import ExportTypes
-from mealie.schema.recipe.recipe_organizers import CategorySave, TagSave
+from spork.core.dependencies.dependencies import validate_file_token
+from spork.schema.recipe.recipe_bulk_actions import ExportTypes
+from spork.schema.recipe.recipe_organizers import CategorySave, TagSave
 from tests import utils
 from tests.utils import api_routes
 from tests.utils.factories import random_string

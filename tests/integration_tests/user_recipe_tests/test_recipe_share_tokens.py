@@ -9,8 +9,8 @@ from fastapi.testclient import TestClient
 from sqlalchemy import event
 from sqlalchemy.engine import Connection, ExecutionContext
 
-from mealie.db.db_setup import engine
-from mealie.schema.recipe.recipe_share_token import RecipeShareTokenOut, RecipeShareTokenSave
+from spork.db.db_setup import engine
+from spork.schema.recipe.recipe_share_token import RecipeShareTokenOut, RecipeShareTokenSave
 from tests.utils import api_routes
 from tests.utils.factories import random_string
 from tests.utils.fixture_schemas import TestUser

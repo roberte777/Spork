@@ -105,7 +105,7 @@ defineProps({
     default: true,
   },
 });
-const auth = useMealieAuth();
+const auth = useSporkAuth();
 const { loggedIn } = useLoggedInState();
 const route = useRoute();
 const groupSlug = computed(() => route.params.groupSlug as string || auth.user.value?.groupSlug || "");

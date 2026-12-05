@@ -2,7 +2,7 @@ from datetime import date
 
 import pytest
 
-from mealie.schema.meal_plan.plan_rules import PlanRulesDay
+from spork.schema.meal_plan.plan_rules import PlanRulesDay
 
 test_cases = [
     (date(2022, 2, 7), PlanRulesDay.monday),

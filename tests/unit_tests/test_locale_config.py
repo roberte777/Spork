@@ -1,6 +1,6 @@
 import pytest
 
-from mealie.lang.locale_config import resolve_food_plural, resolve_plural
+from spork.lang.locale_config import resolve_food_plural, resolve_plural
 
 
 @pytest.mark.parametrize(
@@ -10,7 +10,7 @@ from mealie.lang.locale_config import resolve_food_plural, resolve_plural
         pytest.param("onion", "onions", "onion", "onions", "onions", id="untranslated-term-keeps-its-plural"),
         pytest.param("garlic", "", "ajo", "", None, id="no-plural-in-either-locale"),
         pytest.param("garlic", None, "ajo", None, None, id="missing-plural-key"),
-        # Crowdin can't store an empty translation, so translators repeat the singular instead
+        # Translations can't be empty, so translators repeat the singular instead
         pytest.param("teaspoon", "teaspoons", "茶匙", "茶匙", None, id="plural-repeating-its-own-singular"),
         # ...or they leave the source plural untouched, which leaves it in the wrong language
         pytest.param("cup", "cups", "컵", "cups", None, id="translated-singular-with-source-plural"),

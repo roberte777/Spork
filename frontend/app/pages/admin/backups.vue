@@ -35,7 +35,7 @@
           <p class="mt-3">
             <i18n-t keypath="settings.backup.postgresql-note">
               <template #backup-restore-process>
-                <a class="text-primary" href="https://nightly.mealie.io/documentation/getting-started/usage/backups-and-restoring/">{{
+                <a class="text-primary" href="https://roberte777.github.io/Spork/documentation/getting-started/usage/backups-and-restoring/">{{
                   $t('settings.backup.backup-restore-process-in-the-documentation') }}</a>
               </template>
             </i18n-t>

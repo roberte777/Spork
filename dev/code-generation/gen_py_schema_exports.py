@@ -19,7 +19,7 @@ __all__ = [
 
 """
 
-SCHEMA_PATH = PROJECT_DIR / "mealie" / "schema"
+SCHEMA_PATH = PROJECT_DIR / "spork" / "schema"
 
 SKIP = {"static", "__pycache__"}
 

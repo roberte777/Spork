@@ -130,7 +130,7 @@
           </a>
           <a
             class="text-primary"
-            href="https://github.com/mealie-recipes/mealie/issues"
+            href="https://github.com/roberte777/Spork/issues"
             target="_blank"
             rel="noreferrer nofollow"
           >
@@ -168,7 +168,7 @@ const state = reactive({
   loading: false,
 });
 
-const auth = useMealieAuth();
+const auth = useSporkAuth();
 const api = useUserApi();
 const route = useRoute();
 const groupSlug = computed(() => route.params.groupSlug as string || auth.user.value?.groupSlug || "");

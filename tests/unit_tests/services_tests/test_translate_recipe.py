@@ -3,16 +3,16 @@ from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 
-from mealie.lang import get_locale_provider
-from mealie.schema.openai.compiled_source import OpenAICompiledSource
-from mealie.schema.openai.recipe import OpenAIRecipe, OpenAIRecipeIngredient, OpenAIRecipeInstruction
-from mealie.schema.recipe.recipe import RecipeDraft, RecipeOut
-from mealie.schema.recipe.recipe_ingredient import RecipeIngredient
-from mealie.schema.recipe.recipe_step import RecipeStep
-from mealie.services.recipe.import_workflow.compilers.structured_data import StructuredDataCompiler
-from mealie.services.recipe.import_workflow.context import WorkflowContext, WorkflowInput, WorkflowOptions
-from mealie.services.recipe.import_workflow.steps.translate_recipe import TranslateRecipeStep, language_code
-from mealie.services.scraper import cleaner
+from spork.lang import get_locale_provider
+from spork.schema.openai.compiled_source import OpenAICompiledSource
+from spork.schema.openai.recipe import OpenAIRecipe, OpenAIRecipeIngredient, OpenAIRecipeInstruction
+from spork.schema.recipe.recipe import RecipeDraft, RecipeOut
+from spork.schema.recipe.recipe_ingredient import RecipeIngredient
+from spork.schema.recipe.recipe_step import RecipeStep
+from spork.services.recipe.import_workflow.compilers.structured_data import StructuredDataCompiler
+from spork.services.recipe.import_workflow.context import WorkflowContext, WorkflowInput, WorkflowOptions
+from spork.services.recipe.import_workflow.steps.translate_recipe import TranslateRecipeStep, language_code
+from spork.services.scraper import cleaner
 
 translator = get_locale_provider("en-US")
 

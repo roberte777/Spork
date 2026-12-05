@@ -53,7 +53,7 @@ export const useGroupRecipeActions = function (
   orderDirection: string | null = "asc",
 ) {
   const api = useUserApi();
-  const auth = useMealieAuth();
+  const auth = useSporkAuth();
   const route = useRoute();
   const i18n = useI18n();
 

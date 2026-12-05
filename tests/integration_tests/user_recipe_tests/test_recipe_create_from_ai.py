@@ -9,28 +9,28 @@ import pytest
 from fastapi.testclient import TestClient
 from slugify import slugify
 
-import mealie.services.openai.transcription as transcription_module
-import mealie.services.recipe.ai_recipe_service as ai_recipe_service_module
-import mealie.services.recipe.document_text_extraction as document_text_extraction_module
-import mealie.services.recipe.import_workflow.steps.compile_source as compile_source_module
-from mealie.core import exceptions
-from mealie.lang import get_locale_provider
-from mealie.pkgs.safehttp.fetch import FetchResult
-from mealie.schema.group.ai_providers import AIProviderCreate, AIProviderSettingsUpdate
-from mealie.schema.openai.compiled_source import OpenAICompiledSource
-from mealie.schema.openai.organizers import OpenAIOrganizers
-from mealie.schema.openai.recipe import (
+import spork.services.openai.transcription as transcription_module
+import spork.services.recipe.ai_recipe_service as ai_recipe_service_module
+import spork.services.recipe.document_text_extraction as document_text_extraction_module
+import spork.services.recipe.import_workflow.steps.compile_source as compile_source_module
+from spork.core import exceptions
+from spork.lang import get_locale_provider
+from spork.pkgs.safehttp.fetch import FetchResult
+from spork.schema.group.ai_providers import AIProviderCreate, AIProviderSettingsUpdate
+from spork.schema.openai.compiled_source import OpenAICompiledSource
+from spork.schema.openai.organizers import OpenAIOrganizers
+from spork.schema.openai.recipe import (
     OpenAIRecipe,
     OpenAIRecipeIngredient,
     OpenAIRecipeInstruction,
     OpenAIRecipeNotes,
     OpenAIRecipeNutrition,
 )
-from mealie.schema.recipe.recipe_organizers import TagSave
-from mealie.services.openai import OpenAINotEnabledException, OpenAIService
-from mealie.services.recipe.organizer_resolver import OrganizerResolver
-from mealie.services.recipe.recipe_data_service import RecipeDataService
-from mealie.services.scraper.cleaner import NO_IMAGE
+from spork.schema.recipe.recipe_organizers import TagSave
+from spork.services.openai import OpenAINotEnabledException, OpenAIService
+from spork.services.recipe.organizer_resolver import OrganizerResolver
+from spork.services.recipe.recipe_data_service import RecipeDataService
+from spork.services.scraper.cleaner import NO_IMAGE
 from tests import data as test_data
 from tests.utils import api_routes
 from tests.utils.factories import random_string
@@ -293,7 +293,7 @@ def test_create_from_video_url(
 
     def mock_download_video(url: str, temp_path: Path):
         return {
-            "audio": temp_path / "mealie.mp3",
+            "audio": temp_path / "spork.mp3",
             "subtitle": None,
             "title": random_string(),
             "description": random_string(),
@@ -337,7 +337,7 @@ def test_create_from_facebook_share_url_follows_redirect_to_video(
     def mock_download_video(url: str, temp_path: Path):
         downloaded.append(url)
         return {
-            "audio": temp_path / "mealie.mp3",
+            "audio": temp_path / "spork.mp3",
             "subtitle": None,
             "title": random_string(),
             "description": random_string(),
@@ -380,7 +380,7 @@ def test_create_from_video_url_keeps_accompanying_text(
 
     def mock_download_video(url: str, temp_path: Path):
         return {
-            "audio": temp_path / "mealie.mp3",
+            "audio": temp_path / "spork.mp3",
             "subtitle": None,
             "title": random_string(),
             "description": random_string(),
@@ -1303,7 +1303,7 @@ def test_create_when_provider_returns_nothing(
             "ai-request-failed",
         ),
         (
-            exceptions.VideoDownloadError("Failed to download video: HTTP Error 403 at /var/lib/mealie/tmp"),
+            exceptions.VideoDownloadError("Failed to download video: HTTP Error 403 at /var/lib/spork/tmp"),
             "video-download-failed",
         ),
         (OpenAINotEnabledException("No default provider set"), "ai-not-enabled"),

@@ -7,20 +7,20 @@ import pytest
 from fastapi import HTTPException
 from pytest import MonkeyPatch
 
-from mealie.core import security
-from mealie.core.config import get_app_dirs, get_app_settings
-from mealie.core.dependencies import validate_file_token
-from mealie.core.security.providers.credentials_provider import (
+from spork.core import security
+from spork.core.config import get_app_dirs, get_app_settings
+from spork.core.dependencies import validate_file_token
+from spork.core.security.providers.credentials_provider import (
     CredentialsProvider,
     CredentialsRequest,
 )
-from mealie.core.security.providers.ldap_provider import LDAPProvider
-from mealie.db.db_setup import session_context
-from mealie.db.models.users.users import AuthMethod
-from mealie.repos.repository_factory import AllRepositories
-from mealie.routes.utility_routes import download_file
-from mealie.schema.user.auth import CredentialsRequestForm
-from mealie.schema.user.user import PrivateUser
+from spork.core.security.providers.ldap_provider import LDAPProvider
+from spork.db.db_setup import session_context
+from spork.db.models.users.users import AuthMethod
+from spork.repos.repository_factory import AllRepositories
+from spork.routes.utility_routes import download_file
+from spork.schema.user.auth import CredentialsRequestForm
+from spork.schema.user.user import PrivateUser
 from tests.utils import random_string
 
 
@@ -391,7 +391,7 @@ def test_ldap_disabled(monkeypatch: MonkeyPatch):
 
 def test_user_login_ldap_auth_method(monkeypatch: MonkeyPatch, ldap_user: PrivateUser):
     """
-    Test login from a user who was originally created in Mealie, but has since been converted
+    Test login from a user who was originally created in Spork, but has since been converted
     to LDAP auth method
     """
     _, _, name, ldap_password, query_bind, query_password = setup_env(monkeypatch)

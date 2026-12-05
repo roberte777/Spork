@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 from zipfile import ZipFile
 
-from mealie.services.backups_v2.backup_file import BackupFile
+from spork.services.backups_v2.backup_file import BackupFile
 from tests import utils
 
 

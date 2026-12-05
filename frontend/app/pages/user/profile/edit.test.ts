@@ -34,7 +34,7 @@ function mockUser(email: string) {
     username: "user",
     fullName: "Test User",
     email,
-    authMethod: "Mealie",
+    authMethod: "Spork",
     admin: false,
     group: "home",
     household: "family",
@@ -52,7 +52,7 @@ describe("profile email validation", () => {
   afterEach(() => vi.unstubAllGlobals());
 
   async function submitWithEmail(email: string) {
-    vi.stubGlobal("useMealieAuth", () => ({ user: ref(mockUser(email)), getSession: mocks.getSession }));
+    vi.stubGlobal("useSporkAuth", () => ({ user: ref(mockUser(email)), getSession: mocks.getSession }));
     const wrapper = mount(ProfileEditPage, {
       global: {
         plugins: [

@@ -1,5 +1,5 @@
 rules:
-  - id: mealie-permission-flag-in-handler
+  - id: spork-permission-flag-in-handler
     languages: [python]
     severity: ERROR
     message: >-
@@ -8,9 +8,9 @@ rules:
       then shows the permission.
     paths:
       include:
-        - /mealie/routes/
+        - /spork/routes/
       exclude:
-        - /mealie/routes/_base/permissions.py
+        - /spork/routes/_base/permissions.py
     patterns:
       - pattern: |
           if <... $USER.$FLAG ...>:
@@ -19,17 +19,17 @@ rules:
           metavariable: $FLAG
           regex: ^can_(organize|manage|manage_household|invite)$
 
-  - id: mealie-use-forbidden-not-found
+  - id: spork-use-forbidden-not-found
     languages: [python]
     severity: ERROR
     message: >-
-      Raise `forbidden()` or `not_found()` from mealie/routes/_base/permissions.py. Answer 404 when the caller
+      Raise `forbidden()` or `not_found()` from spork/routes/_base/permissions.py. Answer 404 when the caller
       cannot see the resource and 403 when they can see it but may not change it.
     paths:
       include:
-        - /mealie/routes/
+        - /spork/routes/
       exclude:
-        - /mealie/routes/_base/permissions.py
+        - /spork/routes/_base/permissions.py
     patterns:
       - pattern-either:
           - pattern: HTTPException($STATUS)

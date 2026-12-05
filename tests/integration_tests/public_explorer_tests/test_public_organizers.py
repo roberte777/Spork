@@ -3,7 +3,7 @@ from enum import Enum
 import pytest
 from fastapi.testclient import TestClient
 
-from mealie.schema.recipe.recipe_organizers import CategorySave, TagSave, ToolSave
+from spork.schema.recipe.recipe_organizers import CategorySave, TagSave, ToolSave
 from tests.utils import api_routes
 from tests.utils.factories import random_int, random_string
 from tests.utils.fixture_schemas import TestUser

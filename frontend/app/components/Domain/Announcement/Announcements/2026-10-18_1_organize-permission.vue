@@ -24,7 +24,7 @@
 <script setup lang="ts">
 import type { AnnouncementMeta } from "~/composables/use-announcements";
 
-const { user } = useMealieAuth();
+const { user } = useSporkAuth();
 </script>
 
 <script lang="ts">

@@ -1,10 +1,10 @@
 import pytest
 from starlette.requests import Request
 
-from mealie.routes.auth import auth
+from spork.routes.auth import auth
 
 
-def make_request(scheme: str = "https", host: str = "mealie.example.com") -> Request:
+def make_request(scheme: str = "https", host: str = "spork.example.com") -> Request:
     return Request(
         {
             "type": "http",
@@ -20,13 +20,13 @@ def make_request(scheme: str = "https", host: str = "mealie.example.com") -> Req
 @pytest.mark.parametrize(
     ("base_url", "scheme", "expected"),
     [
-        ("https://mealie.example.com", "http", "https://mealie.example.com/login"),
+        ("https://spork.example.com", "http", "https://spork.example.com/login"),
         # a BASE_URL without a scheme must not become a relative redirect URI (#6417)
-        ("mealie.example.com", "https", "https://mealie.example.com/login"),
-        ("mealie.example.com", "http", "http://mealie.example.com/login"),
-        ("mealie.example.com/sub", "https", "https://mealie.example.com/sub/login"),
+        ("spork.example.com", "https", "https://spork.example.com/login"),
+        ("spork.example.com", "http", "http://spork.example.com/login"),
+        ("spork.example.com/sub", "https", "https://spork.example.com/sub/login"),
         # the default BASE_URL is ignored in favour of the request
-        ("http://localhost:8080", "https", "https://mealie.example.com/login"),
+        ("http://localhost:8080", "https", "https://spork.example.com/login"),
     ],
 )
 def test_oidc_login_redirect_url(monkeypatch: pytest.MonkeyPatch, base_url: str, scheme: str, expected: str):

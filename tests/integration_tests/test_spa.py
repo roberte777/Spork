@@ -4,10 +4,10 @@ from datetime import UTC, datetime, timedelta
 import pytest
 from bs4 import BeautifulSoup
 
-from mealie.routes import spa
-from mealie.schema.recipe.recipe import RecipeDraft, RecipeOut, RecipeSettings
-from mealie.schema.recipe.recipe_notes import RecipeNote
-from mealie.schema.recipe.recipe_share_token import RecipeShareTokenSave
+from spork.routes import spa
+from spork.schema.recipe.recipe import RecipeDraft, RecipeOut, RecipeSettings
+from spork.schema.recipe.recipe_notes import RecipeNote
+from spork.schema.recipe.recipe_share_token import RecipeShareTokenSave
 from tests import data as test_data
 from tests.utils.factories import build_recipe, random_string
 from tests.utils.fixture_schemas import TestUser
@@ -56,7 +56,7 @@ def create_recipe(user: TestUser) -> RecipeOut:
 
 
 def test_spa_metadata_injection():
-    fp = test_data.html_mealie_recipe
+    fp = test_data.html_spork_recipe
     with open(fp) as f:
         soup = BeautifulSoup(f, "lxml")
         assert soup.html and soup.html.head
@@ -108,7 +108,7 @@ def test_spa_recipe_json_injection():
         "name": recipe_name,
     }
 
-    fp = test_data.html_mealie_recipe
+    fp = test_data.html_spork_recipe
     with open(fp) as f:
         soup = BeautifulSoup(f, "lxml")
         assert soup.find("script", type="application/ld+json") is None

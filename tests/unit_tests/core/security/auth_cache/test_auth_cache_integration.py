@@ -3,7 +3,7 @@ import asyncio
 import pytest
 from authlib.integrations.starlette_client import OAuth
 
-from mealie.routes.auth.auth_cache import AuthCache
+from spork.routes.auth.auth_cache import AuthCache
 
 
 def test_auth_cache_initialization_with_oauth():
@@ -129,7 +129,7 @@ async def test_auth_cache_with_real_oauth_data_structure():
             "email_verified": True,
             "name": "John Doe",
             "preferred_username": "johndoe",
-            "groups": ["mealie_user", "staff"],
+            "groups": ["spork_user", "staff"],
         },
     }
 
@@ -139,7 +139,7 @@ async def test_auth_cache_with_real_oauth_data_structure():
     retrieved = await cache.get(user_session_key)
     assert retrieved["access_token"] == oauth_token["access_token"]
     assert retrieved["userinfo"]["email"] == "john.doe@example.com"
-    assert "mealie_user" in retrieved["userinfo"]["groups"]
+    assert "spork_user" in retrieved["userinfo"]["groups"]
     assert retrieved["userinfo"]["email_verified"] is True
 
     updated_token = oauth_token.copy()

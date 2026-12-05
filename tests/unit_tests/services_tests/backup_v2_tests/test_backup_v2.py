@@ -6,24 +6,24 @@ from typing import Any
 from sqlalchemy.orm import Session
 
 import tests.data as test_data
-from mealie.core.config import get_app_settings
-from mealie.db.db_setup import session_context
-from mealie.db.models._model_utils.guid import GUID
-from mealie.db.models.group import Group
-from mealie.db.models.household.cookbook import CookBook
-from mealie.db.models.household.household import Household
-from mealie.db.models.household.household_to_recipe import HouseholdToRecipe
-from mealie.db.models.household.mealplan import GroupMealPlanRules
-from mealie.db.models.household.shopping_list import ShoppingList
-from mealie.db.models.recipe.ingredient import IngredientFoodModel, IngredientUnitModel
-from mealie.db.models.recipe.labels import MultiPurposeLabel
-from mealie.db.models.recipe.recipe import RecipeModel
-from mealie.db.models.recipe.tool import Tool
-from mealie.db.models.users.user_to_recipe import UserToRecipe
-from mealie.db.models.users.users import User
-from mealie.services.backups_v2.alchemy_exporter import AlchemyExporter
-from mealie.services.backups_v2.backup_file import BackupFile
-from mealie.services.backups_v2.backup_v2 import BackupV2
+from spork.core.config import get_app_settings
+from spork.db.db_setup import session_context
+from spork.db.models._model_utils.guid import GUID
+from spork.db.models.group import Group
+from spork.db.models.household.cookbook import CookBook
+from spork.db.models.household.household import Household
+from spork.db.models.household.household_to_recipe import HouseholdToRecipe
+from spork.db.models.household.mealplan import GroupMealPlanRules
+from spork.db.models.household.shopping_list import ShoppingList
+from spork.db.models.recipe.ingredient import IngredientFoodModel, IngredientUnitModel
+from spork.db.models.recipe.labels import MultiPurposeLabel
+from spork.db.models.recipe.recipe import RecipeModel
+from spork.db.models.recipe.tool import Tool
+from spork.db.models.users.user_to_recipe import UserToRecipe
+from spork.db.models.users.users import User
+from spork.services.backups_v2.alchemy_exporter import AlchemyExporter
+from spork.services.backups_v2.backup_file import BackupFile
+from spork.services.backups_v2.backup_v2 import BackupV2
 
 
 def dict_sorter(d: dict) -> Any:

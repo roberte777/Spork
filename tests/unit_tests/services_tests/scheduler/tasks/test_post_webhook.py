@@ -3,9 +3,9 @@ from uuid import UUID
 
 from pydantic import UUID4
 
-from mealie.schema.household.webhook import WebhookSave, WebhookType
-from mealie.services.event_bus_service.event_bus_listeners import WebhookEventListener
-from mealie.services.event_bus_service.event_types import (
+from spork.schema.household.webhook import WebhookSave, WebhookType
+from spork.services.event_bus_service.event_bus_listeners import WebhookEventListener
+from spork.services.event_bus_service.event_types import (
     Event,
     EventBusMessage,
     EventDocumentType,

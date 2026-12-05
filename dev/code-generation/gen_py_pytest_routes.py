@@ -73,7 +73,7 @@ def generate_python_templates(static_paths: list[PathObject], function_paths: li
 
 
 def main():
-    from mealie.app import app
+    from spork.app import app
 
     dump_open_api(app)
     paths = get_path_objects(app)

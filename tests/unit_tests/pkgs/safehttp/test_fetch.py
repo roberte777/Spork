@@ -4,7 +4,7 @@ from types import SimpleNamespace
 import httpx
 import pytest
 
-from mealie.pkgs.safehttp import fetch
+from spork.pkgs.safehttp import fetch
 
 
 # ---------------------------------------------------------------------------

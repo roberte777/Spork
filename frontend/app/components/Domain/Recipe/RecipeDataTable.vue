@@ -112,7 +112,7 @@ defineEmits<{
 const selected = defineModel<RecipeSummary[]>({ default: () => [] });
 
 const i18n = useI18n();
-const auth = useMealieAuth();
+const auth = useSporkAuth();
 const groupSlug = auth.user.value?.groupSlug;
 const router = useRouter();
 

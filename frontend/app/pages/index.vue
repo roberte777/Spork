@@ -12,7 +12,7 @@ definePageMeta({
   layout: "blank",
 });
 
-const auth = useMealieAuth();
+const auth = useSporkAuth();
 const { $axios } = useNuxtApp();
 const router = useRouter();
 const activityPreferences = useUserActivityPreferences();

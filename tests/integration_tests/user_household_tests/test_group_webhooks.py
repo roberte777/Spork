@@ -3,8 +3,8 @@ from datetime import UTC, datetime
 import pytest
 from fastapi.testclient import TestClient
 
-from mealie.schema.household.webhook import WebhookOut
-from mealie.services.scheduler.tasks.post_webhooks import post_test_webhook
+from spork.schema.household.webhook import WebhookOut
+from spork.services.scheduler.tasks.post_webhooks import post_test_webhook
 from tests.utils import api_routes, assert_deserialize, jsonify
 from tests.utils.fixture_schemas import TestUser
 
@@ -101,7 +101,7 @@ def test_post_test_webhook(
         mock_calls.append((args, kwargs))
         return MockResponse()
 
-    monkeypatch.setattr("mealie.pkgs.safehttp.post", mock_post)
+    monkeypatch.setattr("spork.pkgs.safehttp.post", mock_post)
 
     # Create a webhook and post it
     response = api_client.post(

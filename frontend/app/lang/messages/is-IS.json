@@ -42,7 +42,7 @@
     "event-delete-confirmation": "Ertu viss um að þú viljir eyða þessum viðburði?",
     "event-deleted": "Viðburði eytt",
     "event-updated": "Viðburður uppfærður",
-    "new-notification-form-description": "Mealie notar Apprise þjónustuna til að búa til tilkynningar. Apprise býður upp á marga möguleika fyrir þjónustur til að nota fyrir tilkynningar. Skoðið Apprise wiki fyrir alhliða leiðarvísi til að búa til URL fyrir þína þjónustu. Ef mögulegt, þá getur verið hægt að velja viðbótar eiginleika fyrir þínar tilkynningar.",
+    "new-notification-form-description": "Spork notar Apprise þjónustuna til að búa til tilkynningar. Apprise býður upp á marga möguleika fyrir þjónustur til að nota fyrir tilkynningar. Skoðið Apprise wiki fyrir alhliða leiðarvísi til að búa til URL fyrir þína þjónustu. Ef mögulegt, þá getur verið hægt að velja viðbótar eiginleika fyrir þínar tilkynningar.",
     "something-went-wrong": "Eitthvað fór úrskeiðis!",
     "test-message-sent": "Prufuskilaboð send",
     "message-sent": "Skilaboð send",
@@ -269,7 +269,7 @@
     },
     "ai-prompts": {
       "ai-prompts": "AI Prompts",
-      "ai-prompts-description": "Customize the instructions Mealie gives your AI provider for each task. Mealie's prompts are written in English, but that doesn't change the language of your recipes: they keep the language of their source unless you choose to translate them. You can write your own instructions in any language.",
+      "ai-prompts-description": "Customize the instructions Spork gives your AI provider for each task. Spork's prompts are written in English, but that doesn't change the language of your recipes: they keep the language of their source unless you choose to translate them. You can write your own instructions in any language.",
       "global-instructions": "Instructions for All Prompts",
       "global-instructions-description": "Added to every prompt that produces recipe data, such as building recipes, parsing ingredients, and translating. System prompts aren't affected.",
       "global-instructions-placeholder": "e.g. Always use metric units.",
@@ -281,9 +281,9 @@
       "mode-default": "Default",
       "mode-append": "Append",
       "mode-override": "Override",
-      "append-description": "These instructions are added to Mealie's prompt, and take priority wherever the two conflict.",
-      "override-description": "Your prompt replaces Mealie's prompt entirely, so future updates to Mealie's prompt won't apply to it. Any data the task needs, such as your list of units, is still added after your prompt.",
-      "default-changed": "Mealie's prompt has changed since you overrode it. Compare it with yours, or switch back to the default to use the new version.",
+      "append-description": "These instructions are added to Spork's prompt, and take priority wherever the two conflict.",
+      "override-description": "Your prompt replaces Spork's prompt entirely, so future updates to Spork's prompt won't apply to it. Any data the task needs, such as your list of units, is still added after your prompt.",
+      "default-changed": "Spork's prompt has changed since you overrode it. Compare it with yours, or switch back to the default to use the new version.",
       "view-default-prompt": "View Default Prompt",
       "hide-default-prompt": "Hide Default Prompt",
       "default-prompt": "Default Prompt",
@@ -415,20 +415,20 @@
     "recipe-migration": "Flutningur uppskriftar gagna",
     "chowdown": {
       "description": "Flytja gögn frá Chowdown",
-      "description-long": "Mealie styður við Chowdown gagna formið. Sæktu gögnin þaðan sem .zip skrá og svo hleður þú skránni inn hér fyrir neðan.",
+      "description-long": "Spork styður við Chowdown gagna formið. Sæktu gögnin þaðan sem .zip skrá og svo hleður þú skránni inn hér fyrir neðan.",
       "title": "Chowdown"
     },
     "nextcloud": {
       "description": "Flytja gögn frá Nextcloud Cookbook",
-      "description-long": "Nextcloud uppskriftir er hægt að hlaða upp sem .zip skrá sem hefur verið niðurhalað frá Nextcloud. Sjáðu dæmi um möppuskipan hér að neðan til til að tryggja að gögnin muni virka í Mealie.",
+      "description-long": "Nextcloud uppskriftir er hægt að hlaða upp sem .zip skrá sem hefur verið niðurhalað frá Nextcloud. Sjáðu dæmi um möppuskipan hér að neðan til til að tryggja að gögnin muni virka í Spork.",
       "title": "Nextcloud Cookbook"
     },
     "copymethat": {
-      "description-long": "Mealie getur hlaðið inn gögnum frá „Copy Me That“. Flyttu út gögnin sem HTML formi, svo hleður þú inn .zip hér fyrir neðan.",
+      "description-long": "Spork getur hlaðið inn gögnum frá „Copy Me That“. Flyttu út gögnin sem HTML formi, svo hleður þú inn .zip hér fyrir neðan.",
       "title": "Copy Me That Recipe Manager"
     },
     "paprika": {
-      "description-long": "Mealie getur hlaðið inn gögnum frá „Paprika Recipe Manager“. Flyttu gögnin út í „Paprika Recipe Manager“, endurnefndu skráarendinguna í .zip og svo hleður þú henni upp hér fyrir neðan.",
+      "description-long": "Spork getur hlaðið inn gögnum frá „Paprika Recipe Manager“. Flyttu gögnin út í „Paprika Recipe Manager“, endurnefndu skráarendinguna í .zip og svo hleður þú henni upp hér fyrir neðan.",
       "title": "Paprika Recipe Manager"
     },
     "mealie-pre-v1": {
@@ -436,15 +436,15 @@
       "title": "Mealie, eldri útgáfur en 1.0"
     },
     "tandoor": {
-      "description-long": "Mealie getur flutt inn uppskriftir frá Tandoor. Flyttu út gögnin í sjálfgefnu formi svo hleður þú upp .zip skránni hér fyrir neðan.",
+      "description-long": "Spork getur flutt inn uppskriftir frá Tandoor. Flyttu út gögnin í sjálfgefnu formi svo hleður þú upp .zip skránni hér fyrir neðan.",
       "title": "Tandoor Recipes"
     },
     "cookn": {
-      "description-long": "Mealie getur flutt inn uppskriftir frá DVO Cook'n X3. Flyttu matreiðslubókina eða valmyndina í „Cook'n“ sniði, endurnefndu skráarendinguna í .zip og flyttu svo .zip skrána inn hér fyrir neðan.",
+      "description-long": "Spork getur flutt inn uppskriftir frá DVO Cook'n X3. Flyttu matreiðslubókina eða valmyndina í „Cook'n“ sniði, endurnefndu skráarendinguna í .zip og flyttu svo .zip skrána inn hér fyrir neðan.",
       "title": "DVO Cook'n X3"
     },
     "recipe-data-migrations": "Flutningur uppskrifta gagna",
-    "recipe-data-migrations-explanation": "Recipes can be migrated from another supported application to Mealie. This is a great way to get started with Mealie. Moving data between Mealie instances, or restoring an earlier Mealie backup, is done with the backup and restore tools instead.",
+    "recipe-data-migrations-explanation": "Recipes can be migrated from another supported application to Spork. This is a great way to get started with Spork. Moving data between Spork instances, or restoring an earlier Spork backup, is done with the backup and restore tools instead.",
     "migration-description": "Coming from another application, or a version of Mealie older than v1.0? Check out migrations and see if your data can be imported.",
     "choose-migration-type": "Veldu tegund gagnaflutnings",
     "tag-all-recipes": "Merktu allar uppskriftirnar með {tag-name}",
@@ -452,24 +452,24 @@
     "recipe-2": "Uppskrift 2",
     "plantoeat": {
       "title": "Plan to Eat",
-      "description-long": "Mealie getur hlaðið inn uppskriftum frá „Plan to Eat“."
+      "description-long": "Spork getur hlaðið inn uppskriftum frá „Plan to Eat“."
     },
     "myrecipebox": {
       "title": "My Recipe Box",
-      "description-long": "Mealie getur hlaðið inn gögnum frá „My Recipe Box“. Flyttu gögnin út í CSV snið, svo hleður þú inn .csv skrána hér fyrir neðan."
+      "description-long": "Spork getur hlaðið inn gögnum frá „My Recipe Box“. Flyttu gögnin út í CSV snið, svo hleður þú inn .csv skrána hér fyrir neðan."
     },
     "recipekeeper": {
       "title": "Recipe Keeper",
-      "description-long": "Mealie getur hlaðið inn uppskriftum frá „Recipe Keeper“. Flyttu uppskriftirnar þínar út í zip sniði og svo hleður þú inn .zip skrána hér fyrir neðan."
+      "description-long": "Spork getur hlaðið inn uppskriftum frá „Recipe Keeper“. Flyttu uppskriftirnar þínar út í zip sniði og svo hleður þú inn .zip skrána hér fyrir neðan."
     }
   },
   "new-recipe": {
     "bulk-add": "Bæta við mörgum",
-    "error-details": "Aðeins vefsíður sem innihalda ld+json eða microdata má flytja inn í Mealie. Flestar uppskriftasíður styðja þessa gagnauppbyggingu. Ef ekki er hægt að flytja inn síðu, en json-gögn birtast í annálunum (log), vinsamlegast sendu inn beiðni á GitHub með slóðinni á síðuna og gögnin.",
+    "error-details": "Aðeins vefsíður sem innihalda ld+json eða microdata má flytja inn í Spork. Flestar uppskriftasíður styðja þessa gagnauppbyggingu. Ef ekki er hægt að flytja inn síðu, en json-gögn birtast í annálunum (log), vinsamlegast sendu inn beiðni á GitHub með slóðinni á síðuna og gögnin.",
     "error-title": "Lítur út fyrir að við höfum ekki getað fundið neitt",
     "github-issues": "GitHub vandamál",
     "google-ld-json-info": "Google ld+json-upplýsingar",
-    "html-or-json-error-details": "Mealie could not find a recipe in the data you provided. Only ld+json or microdata containing a schema.org Recipe can be imported. If you're pasting JSON, make sure it declares both \"@context\": \"https://schema.org/\" and \"@type\": \"Recipe\".",
+    "html-or-json-error-details": "Spork could not find a recipe in the data you provided. Only ld+json or microdata containing a schema.org Recipe can be imported. If you're pasting JSON, make sure it declares both \"@context\": \"https://schema.org/\" and \"@type\": \"Recipe\".",
     "paste-in-your-recipe-data-each-line-will-be-treated-as-an-item-in-a-list": "Límdu inn uppskriftargögnin. Hver lína verður meðhöndluð sem hluti í lista",
     "recipe-markup-specification": "Forskrift fyrir uppsetningu uppskrifta",
     "recipe-url": "Slóð uppskriftar",
@@ -612,7 +612,7 @@
     "failed-to-add-to-timeline": "Mistókst að bæta við tímalínu",
     "failed-to-update-recipe": "Mistókst að uppfæra uppskrift",
     "added-to-timeline-but-failed-to-add-image": "Bætt við tímalínu en mistókst að bæta við mynd",
-    "api-extras-description": "Recipe Extras er mikilvægur hluti af Mealie API-inu. Þær gera þér kleift að búa til sérsniðin JSON-lyklagildi (key/value pairs) innan uppskrifta, sem hægt er að vísa í frá utanaðkomandi forritum. Þú getur notað þessa lykla til að veita upplýsingar, til dæmis til að ræsa sjálfvirkar aðgerðir eða senda sérsniðin skilaboð til tækis að eigin vali.",
+    "api-extras-description": "Recipe Extras er mikilvægur hluti af Spork API-inu. Þær gera þér kleift að búa til sérsniðin JSON-lyklagildi (key/value pairs) innan uppskrifta, sem hægt er að vísa í frá utanaðkomandi forritum. Þú getur notað þessa lykla til að veita upplýsingar, til dæmis til að ræsa sjálfvirkar aðgerðir eða senda sérsniðin skilaboð til tækis að eigin vali.",
     "message-key": "Lykill",
     "parse": "Greina uppskrift",
     "ingredients-not-parsed-description": "Það lítur út fyrir að innihaldsefnin þín hafi ekki verið greind. Ýttu á „{parse}“ takkann fyrir neðan til að lesa og greina uppskriftina.",
@@ -630,12 +630,12 @@
     "import-with-ai": "Hlaða inn með AI",
     "import-with-ai-description": "Create a recipe from just about anything using AI. Give it a link, upload photos of a recipe or a document, paste a recipe as text, HTML, or JSON, or use any combination of these. Everything you provide is read together as a single recipe.",
     "import-with-ai-subtitle": "Import from text, photos, or URL",
-    "import-with-ai-video-description": "You can import from videos too, like those on Instagram or YouTube. Paste the video's URL and Mealie will transcribe it, along with anything else you provide.",
+    "import-with-ai-video-description": "You can import from videos too, like those on Instagram or YouTube. Paste the video's URL and Spork will transcribe it, along with anything else you provide.",
     "import-with-ai-without-ai-question": "Want to create a recipe without using AI?",
     "import-with-ai-use-url-import": "Use the URL importer",
     "import-with-ai-url-hint": "Optional. Saved as the recipe's source. Videos are transcribed; other pages are read for their content.",
     "import-with-ai-content": "Recipe text, HTML, JSON, or notes",
-    "import-with-ai-content-hint": "Optional. Paste a recipe, or the contents of a page Mealie can't reach. Combined with anything else you provide, so you can also use it for notes, like what to name the recipe or a detail to correct.",
+    "import-with-ai-content-hint": "Optional. Paste a recipe, or the contents of a page Spork can't reach. Combined with anything else you provide, so you can also use it for notes, like what to name the recipe or a detail to correct.",
     "import-with-ai-provider-required": "To import recipes with AI, configure a default provider in your group's AI settings.",
     "import-with-ai-image-provider-required": "To create recipes from photos, configure an image provider in your group's AI settings.",
     "import-with-ai-error-details": "AI was unable to create a recipe from what you provided. Check that it contains a recipe, and try again.",
@@ -656,8 +656,8 @@
     "create-a-recipe-by-providing-the-name-all-recipes-must-have-unique-names": "Stofnaðu uppskrift með því að gefa henni nafn, allar uppskriftir þurfa að hafa einstakt nafn.",
     "new-recipe-names-must-be-unique": "Nöfn uppskrifta þurfa að vera einstök",
     "scrape-recipe": "Vinna uppskrift",
-    "scrape-recipe-description": "Sækja uppskrift af vefslóð. Settu inn vefslóð fyrir síðuna þar sem þú vilt sækja uppskrift og Mealie mun reyna að vinna uppskriftina þaðan og bæta henni við safnið þitt.",
-    "scrape-recipe-description-transcription": "Þú getur einnig sett inn slóð á video og Mealie mun reyna að umrita það yfir í uppskrift.",
+    "scrape-recipe-description": "Sækja uppskrift af vefslóð. Settu inn vefslóð fyrir síðuna þar sem þú vilt sækja uppskrift og Spork mun reyna að vinna uppskriftina þaðan og bæta henni við safnið þitt.",
+    "scrape-recipe-description-transcription": "Þú getur einnig sett inn slóð á video og Spork mun reyna að umrita það yfir í uppskrift.",
     "scrape-recipe-have-a-lot-of-recipes": "Ertu með margar uppskriftir sem þú villt setja inn í einu?",
     "scrape-recipe-suggest-bulk-importer": "Prófaðu að setja inn margar uppskriftir í einu",
     "scrape-recipe-have-ai-read-the-page": "Want AI to read the page instead?",
@@ -671,12 +671,12 @@
     "stay-in-edit-mode": "Vera í breytingarham",
     "parse-recipe-ingredients-after-import": "Greina innhald uppskriftar eftir að búið er að hlaða inn uppskrift",
     "import-from-zip": "Hlaða inn frá .zip",
-    "import-from-zip-description": "Flytja inn uppskrift sem hefur verið flutt úr annarri Mealie uppsetningu.",
+    "import-from-zip-description": "Flytja inn uppskrift sem hefur verið flutt úr annarri Spork uppsetningu.",
     "import-from-html-or-json": "Hlaða inn frá HTML eða JSON",
     "import-from-html-or-json-description": "Hlaða inn eina uppskrift úr HTML eða JSON kóða. Þetta getur verið nothæft ef þú ert með uppskrift þar sem Meali getur ekki greint uppskriftina, eða uppskriftin er annarsstaðar frá.",
     "json-import-format-description-colon": "Til að hlaða inn í frá JSON þá verður kóðinn að vera réttur:",
     "json-editor": "JSON ritill",
-    "zip-files-must-have-been-exported-from-mealie": ".zip skrár verða að vera fluttar út frá Mealie",
+    "zip-files-must-have-been-exported-from-spork": ".zip skrár verða að vera fluttar út frá Spork",
     "recipe-bulk-importer": "Bæta við mögum uppskritum í einu",
     "recipe-bulk-importer-description": "Flytja inn margar uppskriftir í einu leyfir þann möguleika að setja inn margar slóðir með uppskriftum í einu. Uppskriftirnar flytjast inn í bakvinnslu. Þetta getur verið gagnlegt þegar verið flytja uppskriftir úr öðrum kerfum inn í Meale, eða ef þú villt flytja inn margar uppskriftir.",
     "set-categories-and-tags": "Ákveða flokka og merkingar",
@@ -685,7 +685,7 @@
     "bulk-import-process-has-failed": "Vinnslan við að flytja inn margar uppskriftir í einu mistókst",
     "report-deletion-failed": "Mistókst að eyða skýrslu",
     "recipe-debugger": "Yfirfara uppskrift",
-    "recipe-debugger-description": "Náðu í slóðina af uppskriftinni sem þú villt yfirfara og límdu hana hér. Síðan með uppskriftinni verður greind með greiningarverkfærinu og þú munnt sjá niðurstöðuna. Ef þú sérð að engin gögn skila sér þá er slóðin sem þú ert að greina ekki studd af Mealie eða greiningarverkfærinu.",
+    "recipe-debugger-description": "Náðu í slóðina af uppskriftinni sem þú villt yfirfara og límdu hana hér. Síðan með uppskriftinni verður greind með greiningarverkfærinu og þú munnt sjá niðurstöðuna. Ef þú sérð að engin gögn skila sér þá er slóðin sem þú ert að greina ekki studd af Spork eða greiningarverkfærinu.",
     "use-ai": "Use AI",
     "recipe-debugger-use-ai-description": "Use AI to parse the results instead of relying on the scraper library. When creating a recipe via URL, this is done automatically if the scraper library fails, but you may test it manually here.",
     "debug": "Villuleit",
@@ -788,7 +788,7 @@
       "create-heading": "Búa til öryggisafrit",
       "delete-backup": "Eyða öryggisafriti",
       "error-creating-backup-see-log-file": "Mistókst að búa til öryggisafrit, skoðaðu annála/netþjónsskrár (logs)",
-      "experimental-description": "Öryggisafrit er heildarafrit af gagnagrunninum og skrárkerfi síðunnar. Það er því um að ræða öll gögn og ekki hægt að sleppa gögnum. Þú getur hugsað um þetta sem heildstæða mynd af Mealie á ákveðnum tíma sem hægt er að nota til að endurheimta eða flytja kerfið á annan þjón annarsstaðar.",
+      "experimental-description": "Öryggisafrit er heildarafrit af gagnagrunninum og skrárkerfi síðunnar. Það er því um að ræða öll gögn og ekki hægt að sleppa gögnum. Þú getur hugsað um þetta sem heildstæða mynd af Spork á ákveðnum tíma sem hægt er að nota til að endurheimta eða flytja kerfið á annan þjón annarsstaðar.",
       "backup-restore": "Endurheimta öryggisafrit",
       "back-restore-description": "Við að endurheimta öryggisafritið mun skrifast yfir öll núverandi gögn í gagnagrunninum og allar skrárnar með gögnum úr öryggisafritinu. {cannot-be-undone} Ef endurheimtin tekst munt þú verða skráður út úr kerfinu.",
       "cannot-be-undone": "VARÚÐ - þessa aðgerð er ekki hægt að taka tilbaka.",
@@ -843,7 +843,7 @@
     "general-about": "Upplýsingar",
     "application-version": "Útgáfa forrits",
     "application-version-error-text": "Útgáfan þín ({0}) er ekki sú sama og nýjasta útgáfan. Athugaðu hvort þú villt uppfæra í nýjustu útgáfuna ({1}).",
-    "mealie-is-up-to-date": "Mealie er að nota nýjustu útgáfuna",
+    "spork-is-up-to-date": "Spork er að nota nýjustu útgáfuna",
     "secure-site": "Örugg síða",
     "secure-site-error-text": "Notið localhost eða tryggið öryggi með https. Klippispjald eða viðbótar vafra-API gætu ekki virkað.",
     "secure-site-success-text": "Síðan er aðgengileg í gegnum localhost eð https",
@@ -984,7 +984,7 @@
     "user-details": "Upplýsingar um notanda",
     "user-name": "Notandanafn",
     "authentication-method": "Auðkenningaraðferð",
-    "authentication-method-hint": "Þetta skilgreinir hvernig notandinn auðkennir sig við Mealie. Ef þú ert ekki viss veldu þá „Mealie“",
+    "authentication-method-hint": "Þetta skilgreinir hvernig notandinn auðkennir sig við Spork. Ef þú ert ekki viss veldu þá „Spork“",
     "permissions": "Réttindi",
     "administrator": "Stjórnandi",
     "administrator-hint": "Full access across every group and household on this instance.",
@@ -1020,7 +1020,7 @@
       "delete-affects-recipes-more": "View all {count} recipes",
       "merge-dialog-text": "Við að sameina valdar matvörur munu matvörurnar sem þú hefur valið sameinast í eina matvöru. Upprunalegu matvörunni verður eytt og allar tengingar við matvöruna mun breytast og vísa á sameinuðu matvöruna.",
       "merge-food-example": "Sameina {food1} við {food2}",
-      "seed-dialog-text": "Bæta matvörum á þínu tungumáli við gagnagrunninn. Það munu bætast við um 2700 matvörur við gagnagrunninn sem hafa verið þýddar af notendum Mealie.",
+      "seed-dialog-text": "Bæta matvörum á þínu tungumáli við gagnagrunninn. Það munu bætast við um 2700 matvörur við gagnagrunninn sem hafa verið þýddar af notendum Spork.",
       "seed-dialog-warning": "Það eru nú þegar matvörur í gagnagrunninum. Nýrri matvöru verður ekki bætt við ef matvara með sama nafni er þegar til staðar.",
       "combine-food": "Sameina matvörur",
       "source-food": "Upprunaleg matvara",
@@ -1173,7 +1173,7 @@
     "group-details": "Upplýsingar um hópinn",
     "group-details-description": "Áður en þý býrð til aðgang verður þú að stofna hóp. Þú munnt verða eini meðlimurinn í hópnum en þú munnt geta boðið öðrum í hópinn síðar. Meðlimir í hópnum geta deilt matarplani, innkaupalistum, uppskriftum og fleiru.",
     "use-seed-data": "Nota grunngögn",
-    "use-seed-data-description": "Mealie kemur með safn af matvörum, mælieiningum og merkimiðum sem hægt er að nota í hópnum þínum til að hjálpa við að skipuleggja uppskriftirnar þínar. Safnið er þýtt á tungumálið sem þú hefur valið. Alltaf er hægt að bæta við eða breyta þessum gögnum síðar.",
+    "use-seed-data-description": "Spork kemur með safn af matvörum, mælieiningum og merkimiðum sem hægt er að nota í hópnum þínum til að hjálpa við að skipuleggja uppskriftirnar þínar. Safnið er þýtt á tungumálið sem þú hefur valið. Alltaf er hægt að bæta við eða breyta þessum gögnum síðar.",
     "account-details": "Upplýsingar um notanda"
   },
   "validation": {
@@ -1241,7 +1241,7 @@
       "actions-title": "Aðgerðir"
     },
     "ingredients-natural-language-processor": "Innihaldsefna málgreining (Natural Language Processor)",
-    "ingredients-natural-language-processor-explanation": "Mealie notar Conditional Random Fields (CRFs) til að greina og vinna með innihaldsefni. Líkanið sem notað er byggir á gagnasafni með yfir 100.000 innihaldsefnum úr gagnasafni sem New York Times tók saman. Athugaðu að þar sem líkanið er einungis þjálfað á ensku geturðu fengið misjafnar niðurstöður þegar það er notað á önnur tungumál. Þessi síða er ætluð til að prófa líkanið.",
+    "ingredients-natural-language-processor-explanation": "Spork notar Conditional Random Fields (CRFs) til að greina og vinna með innihaldsefni. Líkanið sem notað er byggir á gagnasafni með yfir 100.000 innihaldsefnum úr gagnasafni sem New York Times tók saman. Athugaðu að þar sem líkanið er einungis þjálfað á ensku geturðu fengið misjafnar niðurstöður þegar það er notað á önnur tungumál. Þessi síða er ætluð til að prófa líkanið.",
     "ingredients-natural-language-processor-explanation-2": "Þetta er ekki fullkomið en skilar almennt góðum niðurstöðum og er góður grunnur fyrir handvirka greiningu innihaldsefna í einstaka reiti. Þú getur einnig notað „Grófgreinir“ vinnsluna, sem notar mynsturgreiningu til að bera kennsl á innihaldsefni.",
     "nlp": "NLP",
     "brute": "Grófgreinir",
@@ -1253,13 +1253,13 @@
     "parser": "Greinir",
     "setup": {
       "first-time-setup": "Fyrsta uppsetning",
-      "welcome-to-mealie-get-started": "Mealie býður þig velkominn, kýlum á þetta",
-      "previous-mealie-instance": "Did you have a previous Mealie instance?",
+      "welcome-to-spork-get-started": "Spork býður þig velkominn, kýlum á þetta",
+      "previous-spork-instance": "Did you have a previous Spork instance?",
       "already-set-up-bring-to-homepage": "Allt er þegar klárt hjá mér, sendu mig á heimasíðuna",
       "common-settings-for-new-sites": "Hér eru nokkrar algengar stillingar fyrir nýjar síður",
       "setup-complete": "Uppsetningu lokið",
-      "here-are-a-few-things-to-help-you-get-started": "Hér eru nokkur atriði til að hjálpa þér að byrja á því að nota Mealie",
-      "restore-from-v1-backup": "Ertu með öryggisafrit af eldri útgáfur af Mealie útgáfu 1? Þú getur endurheimt hana hér.",
+      "here-are-a-few-things-to-help-you-get-started": "Hér eru nokkur atriði til að hjálpa þér að byrja á því að nota Spork",
+      "restore-from-v1-backup": "Ertu með öryggisafrit af eldri útgáfur af Spork útgáfu 1? Þú getur endurheimt hana hér.",
       "manage-profile-or-get-invite-link": "Stilltu eigin prófil, eða sæktu boðs-tengil til að deila með öðrum."
     },
     "debug-ai-providers": "Debug AI Providers",
@@ -1277,7 +1277,7 @@
     "account-summary": "Samantekt á aðgang",
     "account-summary-description": "Hér er samantekt á upplýsingum um hópinn þinn.",
     "household-statistics": "Tölfræði heimilis",
-    "household-statistics-description": "Heimilis tölfræðin gefur einhverja innsýn í hvernig þú ert að nota Mealie.",
+    "household-statistics-description": "Heimilis tölfræðin gefur einhverja innsýn í hvernig þú ert að nota Spork.",
     "personal": "Eigin stillingar",
     "personal-description": "Þetta eru stillingar sem eru bara fyrir þig, breytingar hér munu ekki hafa áhrif á aðra notendur.",
     "user-settings": "Notandastillingar",
@@ -1296,7 +1296,7 @@
     "notifiers": "Tilkynningar",
     "notifiers-description": "Settu upp tölvupóst og push-tilkynningar sem virkjast við tiltekna atburði.",
     "manage-data": "Gagnastýring",
-    "manage-data-description": "Stjórnaðu Mealie gögnunum þínum: matvörum, mælieiningum, flokkum, merkingum og fleiru.",
+    "manage-data-description": "Stjórnaðu Spork gögnunum þínum: matvörum, mælieiningum, flokkum, merkingum og fleiru.",
     "data-migrations": "Flutningur uppskrifta gagna",
     "data-migrations-description": "Flytur gögnin þín úr öðrum kerfum eins og Nextcloud Recipes og Chowdown.",
     "email-sent": "Tölvpóstur sendur",
@@ -1320,7 +1320,7 @@
     "hide-cookbooks-from-other-households": "Fela uppskriftarbækur frá öðrum heimilum",
     "hide-cookbooks-from-other-households-description": "Þegar þetta er valið þá munu aðeins uppskriftarbækur úr þínu heimili birtast á hliðarstikunni",
     "public-cookbook": "Opin uppskriftarbók",
-    "public-cookbook-description": "Opnar uppskriftabækur er hægt að deila með þeim sem ekki eru notendur í Mealie kerfinu og eru þær sýnilegar á hópsíðunni þinni.",
+    "public-cookbook-description": "Opnar uppskriftabækur er hægt að deila með þeim sem ekki eru notendur í Spork kerfinu og eru þær sýnilegar á hópsíðunni þinni.",
     "cookbook-name": "Nafn á uppskriftabók",
     "household-cookbook-name": "Uppskriftabók {0}  {1}",
     "create-a-cookbook": "Stofna uppskrifabók",
@@ -1368,7 +1368,7 @@
     "announcements": "Tilkynningar",
     "all-announcements": "Allar tilkynningar",
     "mark-all-as-read": "Merkja allar sem lesnar",
-    "show-announcements-from-mealie": "Sýna tilkynningar frá Mealie",
-    "show-announcements-setting-description": "Hvort leyfa eigi notendum að sjá tilkynningar fŕa Mealie. Sé þetta virkt þá getur notandinn sjálfur valið að sjá þær ekki í sínum notenda stillingum"
+    "show-announcements-from-spork": "Sýna tilkynningar frá Spork",
+    "show-announcements-setting-description": "Hvort leyfa eigi notendum að sjá tilkynningar fŕa Spork. Sé þetta virkt þá getur notandinn sjálfur valið að sjá þær ekki í sínum notenda stillingum"
   }
 }

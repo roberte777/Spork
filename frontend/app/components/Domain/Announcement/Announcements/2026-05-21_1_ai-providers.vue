@@ -1,6 +1,6 @@
 <template>
   <div>
-    <p>AI providers can now be configured directly in Mealie, without managing environment variables or secrets.</p>
+    <p>AI providers can now be configured directly in Spork, without managing environment variables or secrets.</p>
     <div class="mb-2">
       AI providers enable features such as:
       <ul class="ml-6">
@@ -46,7 +46,7 @@
 import { useGroupSelf } from "~/composables/use-groups";
 import type { AnnouncementMeta } from "~/composables/use-announcements";
 
-const { user } = useMealieAuth();
+const { user } = useSporkAuth();
 const { group } = useGroupSelf();
 </script>
 

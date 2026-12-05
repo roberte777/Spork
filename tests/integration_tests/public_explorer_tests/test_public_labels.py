@@ -1,7 +1,7 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from mealie.schema.labels.multi_purpose_label import MultiPurposeLabelSave
+from spork.schema.labels.multi_purpose_label import MultiPurposeLabelSave
 from tests.utils import api_routes
 from tests.utils.factories import random_int, random_string
 from tests.utils.fixture_schemas import TestUser

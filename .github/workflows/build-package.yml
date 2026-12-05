@@ -37,12 +37,12 @@ jobs:
 
       - name: Copy the frontend into the package
         run: |
-          rm -rf mealie/frontend
-          cp -a frontend/dist mealie/frontend
+          rm -rf spork/frontend
+          cp -a frontend/dist spork/frontend
 
       - name: Override __init__.py
         run: |
-          echo "__version__ = \"${{ inputs.tag }}\"" > ./mealie/__init__.py
+          echo "__version__ = \"${{ inputs.tag }}\"" > ./spork/__init__.py
 
       - name: Build package and requirements files
         env:

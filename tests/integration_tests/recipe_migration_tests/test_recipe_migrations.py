@@ -12,12 +12,12 @@ import pytest
 from fastapi.testclient import TestClient
 from slugify import slugify
 
-from mealie.schema.group.group_migration import SupportedMigrations
-from mealie.schema.recipe.recipe import RecipeOut
-from mealie.schema.recipe.recipe_organizers import ToolSave
-from mealie.schema.reports.reports import ReportEntryOut
-from mealie.services.migrations import _migration_base
-from mealie.services.migrations.utils import migration_helpers
+from spork.schema.group.group_migration import SupportedMigrations
+from spork.schema.recipe.recipe import RecipeOut
+from spork.schema.recipe.recipe_organizers import ToolSave
+from spork.schema.reports.reports import ReportEntryOut
+from spork.services.migrations import _migration_base
+from spork.services.migrations.utils import migration_helpers
 from tests import data as test_data
 from tests.utils import api_routes
 from tests.utils.assertion_helpers import assert_deserialize
@@ -257,7 +257,7 @@ def test_bad_mealie_alpha_data_is_ignored(api_client: TestClient, unique_user: T
         with ZipFile(test_data.migrations_mealie) as zf:
             zf.extractall(tmpdir)
 
-        invalid_recipe_dir = os.path.join(tmpdir, "mealie_2021-Dec-08", "recipes", "invalid-recipe")
+        invalid_recipe_dir = os.path.join(tmpdir, "spork_2021-Dec-08", "recipes", "invalid-recipe")
         os.makedirs(invalid_recipe_dir, exist_ok=True)
         invalid_json_path = os.path.join(invalid_recipe_dir, "invalid-recipe.json")
         try:

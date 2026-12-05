@@ -42,7 +42,7 @@
     "event-delete-confirmation": "Kas oled kindel, et soovid sündmust kustutada?",
     "event-deleted": "Sündmus kustutatud",
     "event-updated": "Sündmus uuendatud",
-    "new-notification-form-description": "Mealie kasutab Apprise tarkvarateeki, et genereerida teavitusi. Need pakuvad teenustele mitmeid valikuid teavituse kasutamiseks. Konsulteeri nende wiki detailse juhendiga loomaks URL-i oma teenusele. Olemasolu korral võib sinu valitud teavitus hõlmata ka lisaomadusi.",
+    "new-notification-form-description": "Spork kasutab Apprise tarkvarateeki, et genereerida teavitusi. Need pakuvad teenustele mitmeid valikuid teavituse kasutamiseks. Konsulteeri nende wiki detailse juhendiga loomaks URL-i oma teenusele. Olemasolu korral võib sinu valitud teavitus hõlmata ka lisaomadusi.",
     "something-went-wrong": "Miski läks valesti!",
     "test-message-sent": "Test-sõnum saadetud",
     "message-sent": "Sõnum saadetud",
@@ -269,7 +269,7 @@
     },
     "ai-prompts": {
       "ai-prompts": "AI Prompts",
-      "ai-prompts-description": "Customize the instructions Mealie gives your AI provider for each task. Mealie's prompts are written in English, but that doesn't change the language of your recipes: they keep the language of their source unless you choose to translate them. You can write your own instructions in any language.",
+      "ai-prompts-description": "Customize the instructions Spork gives your AI provider for each task. Spork's prompts are written in English, but that doesn't change the language of your recipes: they keep the language of their source unless you choose to translate them. You can write your own instructions in any language.",
       "global-instructions": "Instructions for All Prompts",
       "global-instructions-description": "Added to every prompt that produces recipe data, such as building recipes, parsing ingredients, and translating. System prompts aren't affected.",
       "global-instructions-placeholder": "e.g. Always use metric units.",
@@ -281,9 +281,9 @@
       "mode-default": "Default",
       "mode-append": "Append",
       "mode-override": "Override",
-      "append-description": "These instructions are added to Mealie's prompt, and take priority wherever the two conflict.",
-      "override-description": "Your prompt replaces Mealie's prompt entirely, so future updates to Mealie's prompt won't apply to it. Any data the task needs, such as your list of units, is still added after your prompt.",
-      "default-changed": "Mealie's prompt has changed since you overrode it. Compare it with yours, or switch back to the default to use the new version.",
+      "append-description": "These instructions are added to Spork's prompt, and take priority wherever the two conflict.",
+      "override-description": "Your prompt replaces Spork's prompt entirely, so future updates to Spork's prompt won't apply to it. Any data the task needs, such as your list of units, is still added after your prompt.",
+      "default-changed": "Spork's prompt has changed since you overrode it. Compare it with yours, or switch back to the default to use the new version.",
       "view-default-prompt": "View Default Prompt",
       "hide-default-prompt": "Hide Default Prompt",
       "default-prompt": "Default Prompt",
@@ -424,11 +424,11 @@
       "title": "Nextcloud Cookbook"
     },
     "copymethat": {
-      "description-long": "Mealie võimaldab importida retsepte \"Copy Me That\"-st. Ekspordi oma retseptid HTML formaati ning lae .zip allolevasse kasti.",
+      "description-long": "Spork võimaldab importida retsepte \"Copy Me That\"-st. Ekspordi oma retseptid HTML formaati ning lae .zip allolevasse kasti.",
       "title": "Copy Me That retseptihaldur"
     },
     "paprika": {
-      "description-long": "Mealie saab importida retsepte Paprika rakendusest. Ekspordi oma retseptid Paprikast, nimeta ekspordi laiend .zip-ks ning lae see üles allolevasse kasti",
+      "description-long": "Spork saab importida retsepte Paprika rakendusest. Ekspordi oma retseptid Paprikast, nimeta ekspordi laiend .zip-ks ning lae see üles allolevasse kasti",
       "title": "Paprika retseptihaldur"
     },
     "mealie-pre-v1": {
@@ -436,15 +436,15 @@
       "title": "Mealie v1.0-le eelnev versioon"
     },
     "tandoor": {
-      "description-long": "Mealie saab importida retsepte Tandoor-ist. Ekspordi oma andmed \"Default\" formaadis ning lae .zip allolevasse kasti",
+      "description-long": "Spork saab importida retsepte Tandoor-ist. Ekspordi oma andmed \"Default\" formaadis ning lae .zip allolevasse kasti",
       "title": "Tandoor-i retsptid"
     },
     "cookn": {
-      "description-long": "Mealie saab importida retsepte DVO Cook'n X3-st. Ekspordi kokaraamat või menüü „Cook'n“ formaadis, nimeta ekspordi laiendiks .zip ja lae seejärel .zip allpool üles.",
+      "description-long": "Spork saab importida retsepte DVO Cook'n X3-st. Ekspordi kokaraamat või menüü „Cook'n“ formaadis, nimeta ekspordi laiendiks .zip ja lae seejärel .zip allpool üles.",
       "title": "DVO Cook'n X3"
     },
     "recipe-data-migrations": "Retsepti andmete ületoomised",
-    "recipe-data-migrations-explanation": "Recipes can be migrated from another supported application to Mealie. This is a great way to get started with Mealie. Moving data between Mealie instances, or restoring an earlier Mealie backup, is done with the backup and restore tools instead.",
+    "recipe-data-migrations-explanation": "Recipes can be migrated from another supported application to Spork. This is a great way to get started with Spork. Moving data between Spork instances, or restoring an earlier Spork backup, is done with the backup and restore tools instead.",
     "migration-description": "Coming from another application, or a version of Mealie older than v1.0? Check out migrations and see if your data can be imported.",
     "choose-migration-type": "Vali ületoomise tüüp",
     "tag-all-recipes": "Märgista kõik retseptid märgiga {tag-name}",
@@ -452,24 +452,24 @@
     "recipe-2": "Retsept 2",
     "plantoeat": {
       "title": "Plan to Eat",
-      "description-long": "Mealie saab importida retsepte Plan to Eat-st"
+      "description-long": "Spork saab importida retsepte Plan to Eat-st"
     },
     "myrecipebox": {
       "title": "My Recipe Box",
-      "description-long": "Mealie saab importida retsepte My Recipe Box-st. Ekspordi oma retsept CSV formaadis ning lae .csv fail allolevasse kasti."
+      "description-long": "Spork saab importida retsepte My Recipe Box-st. Ekspordi oma retsept CSV formaadis ning lae .csv fail allolevasse kasti."
     },
     "recipekeeper": {
       "title": "Recipe Keeper",
-      "description-long": "Mealie saab importida retsepte Recipe Keeper-st. Ekspordi oma retsept .zip formaadis ning lae .zip fail allolevasse kasti."
+      "description-long": "Spork saab importida retsepte Recipe Keeper-st. Ekspordi oma retsept .zip formaadis ning lae .zip fail allolevasse kasti."
     }
   },
   "new-recipe": {
     "bulk-add": "Mitme korraga lisamine",
-    "error-details": "Mealiesse saab importida ainult neid lehti, mis sisaldavad mikroandmeid või ld+jsonit. Enamik populaarseid retseptisaite toetavad seda. Kui teie saiti ei saa importida, kuid logis on JSON-andmeid, teatage sellest GitHubile koos URL-i ja üksikasjadega.",
+    "error-details": "Sporksse saab importida ainult neid lehti, mis sisaldavad mikroandmeid või ld+jsonit. Enamik populaarseid retseptisaite toetavad seda. Kui teie saiti ei saa importida, kuid logis on JSON-andmeid, teatage sellest GitHubile koos URL-i ja üksikasjadega.",
     "error-title": "Paistab, et me ei suutnud midagi leida",
     "github-issues": "GitHub issue-d",
     "google-ld-json-info": "Google ld+json info",
-    "html-or-json-error-details": "Mealie could not find a recipe in the data you provided. Only ld+json or microdata containing a schema.org Recipe can be imported. If you're pasting JSON, make sure it declares both \"@context\": \"https://schema.org/\" and \"@type\": \"Recipe\".",
+    "html-or-json-error-details": "Spork could not find a recipe in the data you provided. Only ld+json or microdata containing a schema.org Recipe can be imported. If you're pasting JSON, make sure it declares both \"@context\": \"https://schema.org/\" and \"@type\": \"Recipe\".",
     "paste-in-your-recipe-data-each-line-will-be-treated-as-an-item-in-a-list": "Kleebi oma retsepti andmed. Igat rida koheldakse kui nimekirja punkti",
     "recipe-markup-specification": "Retsepti Markup spetsifikatsioon",
     "recipe-url": "Retsepti URL",
@@ -630,12 +630,12 @@
     "import-with-ai": "Import with AI",
     "import-with-ai-description": "Create a recipe from just about anything using AI. Give it a link, upload photos of a recipe or a document, paste a recipe as text, HTML, or JSON, or use any combination of these. Everything you provide is read together as a single recipe.",
     "import-with-ai-subtitle": "Import from text, photos, or URL",
-    "import-with-ai-video-description": "You can import from videos too, like those on Instagram or YouTube. Paste the video's URL and Mealie will transcribe it, along with anything else you provide.",
+    "import-with-ai-video-description": "You can import from videos too, like those on Instagram or YouTube. Paste the video's URL and Spork will transcribe it, along with anything else you provide.",
     "import-with-ai-without-ai-question": "Want to create a recipe without using AI?",
     "import-with-ai-use-url-import": "Use the URL importer",
     "import-with-ai-url-hint": "Optional. Saved as the recipe's source. Videos are transcribed; other pages are read for their content.",
     "import-with-ai-content": "Recipe text, HTML, JSON, or notes",
-    "import-with-ai-content-hint": "Optional. Paste a recipe, or the contents of a page Mealie can't reach. Combined with anything else you provide, so you can also use it for notes, like what to name the recipe or a detail to correct.",
+    "import-with-ai-content-hint": "Optional. Paste a recipe, or the contents of a page Spork can't reach. Combined with anything else you provide, so you can also use it for notes, like what to name the recipe or a detail to correct.",
     "import-with-ai-provider-required": "To import recipes with AI, configure a default provider in your group's AI settings.",
     "import-with-ai-image-provider-required": "To create recipes from photos, configure an image provider in your group's AI settings.",
     "import-with-ai-error-details": "AI was unable to create a recipe from what you provided. Check that it contains a recipe, and try again.",
@@ -656,8 +656,8 @@
     "create-a-recipe-by-providing-the-name-all-recipes-must-have-unique-names": "Loo retsept selle nime kasutades. Igal retseptil peab olema unikaalne nimi",
     "new-recipe-names-must-be-unique": "Uue retsepti nimed peavad olema unikaalsed",
     "scrape-recipe": "Retsepti lugemine",
-    "scrape-recipe-description": "Scrape a recipe by url. Provide the url for the site you want to scrape, and Mealie will attempt to scrape the recipe from that site and add it to your collection.",
-    "scrape-recipe-description-transcription": "You can also provide the url to a video and Mealie will attempt to transcribe it into a recipe.",
+    "scrape-recipe-description": "Scrape a recipe by url. Provide the url for the site you want to scrape, and Spork will attempt to scrape the recipe from that site and add it to your collection.",
+    "scrape-recipe-description-transcription": "You can also provide the url to a video and Spork will attempt to transcribe it into a recipe.",
     "scrape-recipe-have-a-lot-of-recipes": "Sul on palju retsepte ja sa soovida lugeda kõik sisse üheaegselt?",
     "scrape-recipe-suggest-bulk-importer": "Proovi hulgiimportimist.",
     "scrape-recipe-have-ai-read-the-page": "Want AI to read the page instead?",
@@ -671,21 +671,21 @@
     "stay-in-edit-mode": "Püsige redigeerimisrežiimis",
     "parse-recipe-ingredients-after-import": "Tuvasta retsepti koostisosad pärast importimist",
     "import-from-zip": "Impordi .zip-st",
-    "import-from-zip-description": "Impordi üks retsept, mis oli eksporditud teisest Mealie paigaldusest.",
+    "import-from-zip-description": "Impordi üks retsept, mis oli eksporditud teisest Spork paigaldusest.",
     "import-from-html-or-json": "Impordi HTMLst või JSONist",
-    "import-from-html-or-json-description": "Importige üks retsept töötlemata HTML- või JSON-failist. See on kasulik, kui teil on retsept lehelt, mida Mealie ei suuda tavaliselt jäädvustada, või mõnest muust välisest allikast.",
+    "import-from-html-or-json-description": "Importige üks retsept töötlemata HTML- või JSON-failist. See on kasulik, kui teil on retsept lehelt, mida Spork ei suuda tavaliselt jäädvustada, või mõnest muust välisest allikast.",
     "json-import-format-description-colon": "JSON-faili importimiseks peab see olema õiges formaadis:",
     "json-editor": "JSON Editor",
-    "zip-files-must-have-been-exported-from-mealie": ".zip failid peavad olema eksporditud Mealiest",
+    "zip-files-must-have-been-exported-from-spork": ".zip failid peavad olema eksporditud Sporkst",
     "recipe-bulk-importer": "Retseptide hulgi-importimine",
-    "recipe-bulk-importer-description": "Retseptide hulgi-importimine võimaldab importida mitu retsepti korraga, asetades leheküljed taustaprogrammi järjekorda ja käivitades importimise ülesanded taustal. See on kasulik, kui lülitute ümber Mealie-le või kui soovite importida suure hulga retsepte.",
+    "recipe-bulk-importer-description": "Retseptide hulgi-importimine võimaldab importida mitu retsepti korraga, asetades leheküljed taustaprogrammi järjekorda ja käivitades importimise ülesanded taustal. See on kasulik, kui lülitute ümber Spork-le või kui soovite importida suure hulga retsepte.",
     "set-categories-and-tags": "Sea kategooriad ning Sildid",
     "bulk-imports": "Hulgi-impordid",
     "bulk-import-process-has-started": "Hulgi-importimise protsess on alanud",
     "bulk-import-process-has-failed": "Hulgi-importimise protsess ebaõnnestus",
     "report-deletion-failed": "Raporti kustutamine ebaõnnestus",
     "recipe-debugger": "Retsepti vigadeotsing",
-    "recipe-debugger-description": "Võtke selle retsepti URL, milles soovite vigu otsida, ja kleepige see siia. Retseptihaaraja otsib URL-i ja tulemused kuvatakse. Kui te ei näe tagastatud andmeid, ei toeta Mealie või selle kogumisteek lehte, mida proovite haarata.",
+    "recipe-debugger-description": "Võtke selle retsepti URL, milles soovite vigu otsida, ja kleepige see siia. Retseptihaaraja otsib URL-i ja tulemused kuvatakse. Kui te ei näe tagastatud andmeid, ei toeta Spork või selle kogumisteek lehte, mida proovite haarata.",
     "use-ai": "Use AI",
     "recipe-debugger-use-ai-description": "Use AI to parse the results instead of relying on the scraper library. When creating a recipe via URL, this is done automatically if the scraper library fails, but you may test it manually here.",
     "debug": "Veaotsing",
@@ -788,7 +788,7 @@
       "create-heading": "Loo tagavarakoopia",
       "delete-backup": "Kustuta tagavarakoopia",
       "error-creating-backup-see-log-file": "Tõrge tagavarakoopia loomises. Vaata logifaili",
-      "experimental-description": "Varukoopiad on teie saidi andmebaasi ja kataloogi hetktõmmised. See sisaldab kogu teavet ja te ei saa sellest teabe alamhulki eemaldada. See on võrreldav Mealie hetkepildiga konkreetsel ajahetkel. Need toimivad andmebaaside viisina andmete importimiseks ja eksportimiseks, samuti saidi varukoopiate tegemiseks välisesse asukohta.",
+      "experimental-description": "Varukoopiad on teie saidi andmebaasi ja kataloogi hetktõmmised. See sisaldab kogu teavet ja te ei saa sellest teabe alamhulki eemaldada. See on võrreldav Spork hetkepildiga konkreetsel ajahetkel. Need toimivad andmebaaside viisina andmete importimiseks ja eksportimiseks, samuti saidi varukoopiate tegemiseks välisesse asukohta.",
       "backup-restore": "Taasta tagavarakoopiast",
       "back-restore-description": "Selle varukoopia taastamisel kirjutatakse üle kõik teie andmebaasis ja andmebaasihalduris olevad andmed ning asendatakse need selle varukoopia sisuga. {cannot-be-undone} Kui taastamine õnnestub, logitakse teid välja.",
       "cannot-be-undone": "Seda tegevust ei saa tagasi võtta - kasuta ettevaatusega.",
@@ -843,7 +843,7 @@
     "general-about": "Üldine info",
     "application-version": "Rakenduse versioon",
     "application-version-error-text": "Sinu praegune versioon ({0}) ei ühti viimatise väljalaskega. Kaalu uuendamist viimatisele versioonile ({1}).",
-    "mealie-is-up-to-date": "Mealie on ajakohane",
+    "spork-is-up-to-date": "Spork on ajakohane",
     "secure-site": "Turvaline lehekülg",
     "secure-site-error-text": "Esitage kohaliku või turvalise serveri kaudu, kasutades https-i. Lõikelaud ja muud brauseri API-d ei pruugi töötada.",
     "secure-site-success-text": "Lehekülge külastatakse läbi localhost-i või hhtps-i",
@@ -984,7 +984,7 @@
     "user-details": "Kasutaja üksikasjad",
     "user-name": "Kasutaja nimi",
     "authentication-method": "Autentimise meetod",
-    "authentication-method-hint": "Sellega määratakse kuidas kasutaja autendib Mealiega. Kui sa pole kindel, siis vali \"Mealie\"",
+    "authentication-method-hint": "Sellega määratakse kuidas kasutaja autendib Sporkga. Kui sa pole kindel, siis vali \"Spork\"",
     "permissions": "Õigused",
     "administrator": "Administraator",
     "administrator-hint": "Full access across every group and household on this instance.",
@@ -1010,7 +1010,7 @@
   "language-dialog": {
     "translated": "tõlgitud",
     "choose-language": "Vali keel",
-    "select-description": "Vali keel Mealie UI jaoks. See valik mõjutab ainult sind, ning ei muuda midagi teiste kasutajate jaoks.",
+    "select-description": "Vali keel Spork UI jaoks. See valik mõjutab ainult sind, ning ei muuda midagi teiste kasutajate jaoks.",
     "how-to-contribute-description": "On midagi jäänud tõlkimata, on valesti tõlgitud või sinu keel puudub nimekirjast täielikult? {read-the-docs-link} panustamiseks!",
     "read-the-docs": "Loe dokumentatsiooni"
   },
@@ -1173,7 +1173,7 @@
     "group-details": "Grupi detailid",
     "group-details-description": "Sa pead looma grupi enne konto loomist. Sinu grupis oled vaid sina, kuid sa saad kutsuda teisi sinna hiljem. Su grupi liikmed saavad jagada toitumisplaane, ostunimekirju, retsepte ja muud!",
     "use-seed-data": "Kasuta baasandmete infot.",
-    "use-seed-data-description": "Mealie sisaldab toiduainete, ühikute ja siltide kogumit, mida saad enda gruppi kaasata, et hõlbustada retseptide organiseerimist. Need on tõlgitud teie valitud keelde. Neid andmeid saab alati hiljem täiendada või muuta.",
+    "use-seed-data-description": "Spork sisaldab toiduainete, ühikute ja siltide kogumit, mida saad enda gruppi kaasata, et hõlbustada retseptide organiseerimist. Need on tõlgitud teie valitud keelde. Neid andmeid saab alati hiljem täiendada või muuta.",
     "account-details": "Konto üksikasjad"
   },
   "validation": {
@@ -1241,7 +1241,7 @@
       "actions-title": "Tegevused"
     },
     "ingredients-natural-language-processor": "Koostisosade loomuliku keele töötlemine",
-    "ingredients-natural-language-processor-explanation": "Mealie kasutab koostisosade analüüsimiseks ja töötlemiseks tingimuslikke juhuslikke välju (CRF). Koostisosade jaoks kasutatav mudel põhineb enam kui 100 000 koostisosal New York Timesi koostatud andmekogumist. Pange tähele, et mudelit õpetati ainult inglise keeles, seega võivad tulemused teiste keelte kasutamisel erineda. See leht on mudeli testimise mängumaa.",
+    "ingredients-natural-language-processor-explanation": "Spork kasutab koostisosade analüüsimiseks ja töötlemiseks tingimuslikke juhuslikke välju (CRF). Koostisosade jaoks kasutatav mudel põhineb enam kui 100 000 koostisosal New York Timesi koostatud andmekogumist. Pange tähele, et mudelit õpetati ainult inglise keeles, seega võivad tulemused teiste keelte kasutamisel erineda. See leht on mudeli testimise mängumaa.",
     "ingredients-natural-language-processor-explanation-2": "See ei ole täiuslik, kuid annab tavaliselt väga häid tulemusi ja on hea algus koostisosade käsitsi määramiseks üksikutele väljadele. Teise võimalusena võite kasutada \"jõulist\" protsessorit, mis kasutab koostisosade tuvastamiseks mustri sobitamise tehnikat.",
     "nlp": "NLP",
     "brute": "Jõuline",
@@ -1253,13 +1253,13 @@
     "parser": "Parser",
     "setup": {
       "first-time-setup": "Esimese korra seadistus",
-      "welcome-to-mealie-get-started": "Teretulemast Mealie-sse! Alustame",
-      "previous-mealie-instance": "Did you have a previous Mealie instance?",
+      "welcome-to-spork-get-started": "Teretulemast Spork-sse! Alustame",
+      "previous-spork-instance": "Did you have a previous Spork instance?",
       "already-set-up-bring-to-homepage": "Ma olen juba vajalikud asjad seadistanud, vii mind pealehele",
       "common-settings-for-new-sites": "Siin on mõned harilikud sätted uute lehekülgede jaoks",
       "setup-complete": "Seadistus valmis!",
-      "here-are-a-few-things-to-help-you-get-started": "Siin on mõned asjad mis aitavad sul teha algust Mealie-ga",
-      "restore-from-v1-backup": "Kas sul on tagavarakoopia varasemast Mealie v1 instantsist? Sa saad taastada selle siin.",
+      "here-are-a-few-things-to-help-you-get-started": "Siin on mõned asjad mis aitavad sul teha algust Spork-ga",
+      "restore-from-v1-backup": "Kas sul on tagavarakoopia varasemast Spork v1 instantsist? Sa saad taastada selle siin.",
       "manage-profile-or-get-invite-link": "Halda oma profiili, või haara kutselink teistega jagamiseks."
     },
     "debug-ai-providers": "Debug AI Providers",
@@ -1277,7 +1277,7 @@
     "account-summary": "Konto kokkuvõte",
     "account-summary-description": "Siin on kokkuvõte sinu grupi infost",
     "household-statistics": "Leibkonna statistika",
-    "household-statistics-description": "Sinu leibkonna statistika  heidab pilgu sinu Mealie kasutusmustritesse.",
+    "household-statistics-description": "Sinu leibkonna statistika  heidab pilgu sinu Spork kasutusmustritesse.",
     "personal": "Personaalne",
     "personal-description": "Need seaded on personaalsed ega mõjuta teisi kasutajaid.",
     "user-settings": "Kasutaja Seaded",
@@ -1296,7 +1296,7 @@
     "notifiers": "Teavitajad",
     "notifiers-description": "Sea üles email ja tõukemärguanded mis käivitatakse kindlatel sündmustel.",
     "manage-data": "Halda andmeid",
-    "manage-data-description": "Halda oma Mealie andmeid: toidud, ühikud, kategooriad, sildid ja muu.",
+    "manage-data-description": "Halda oma Spork andmeid: toidud, ühikud, kategooriad, sildid ja muu.",
     "data-migrations": "Andmete rändlus",
     "data-migrations-description": "Impordi oma olemasolevad andmed teisest rakendusest nagu Nextcloud retseptid ning Chowdown.",
     "email-sent": "Email saadetud",
@@ -1320,7 +1320,7 @@
     "hide-cookbooks-from-other-households": "Peida kokaraamatud teiste leibkondade eest",
     "hide-cookbooks-from-other-households-description": "Kui lubatud, ainult sinu leibkonna kokaraamatud ilmuvad külgribale",
     "public-cookbook": "Avalik kokaraamat",
-    "public-cookbook-description": "Avalikke kokaraamatuid saab jagada Mealie-väliste kasutajatega. Neid näidatakse grupi leheküljel.",
+    "public-cookbook-description": "Avalikke kokaraamatuid saab jagada Spork-väliste kasutajatega. Neid näidatakse grupi leheküljel.",
     "cookbook-name": "Kokaraamatu nimi",
     "household-cookbook-name": "{0} Kokaraamat {1}",
     "create-a-cookbook": "Loo kokaraamat",
@@ -1368,7 +1368,7 @@
     "announcements": "Announcements",
     "all-announcements": "All announcements",
     "mark-all-as-read": "Mark All as Read",
-    "show-announcements-from-mealie": "Show announcements from Mealie",
-    "show-announcements-setting-description": "Whether or not you want to allow users to see announcements from Mealie. When enabled users can still opt-out from seeing them in their user settings"
+    "show-announcements-from-spork": "Show announcements from Spork",
+    "show-announcements-setting-description": "Whether or not you want to allow users to see announcements from Spork. When enabled users can still opt-out from seeing them in their user settings"
   }
 }

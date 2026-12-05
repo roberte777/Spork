@@ -1,4 +1,4 @@
-from mealie.services.recipe.template_service import TemplateService, TemplateType
+from spork.services.recipe.template_service import TemplateService, TemplateType
 
 
 def test_recipe_export_types() -> None:

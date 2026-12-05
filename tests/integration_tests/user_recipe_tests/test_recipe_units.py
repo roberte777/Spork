@@ -1,7 +1,7 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from mealie.schema.recipe.recipe_ingredient import IngredientUnitCreate
+from spork.schema.recipe.recipe_ingredient import IngredientUnitCreate
 from tests.utils import api_routes
 from tests.utils.factories import random_bool, random_string
 from tests.utils.fixture_schemas import TestUser

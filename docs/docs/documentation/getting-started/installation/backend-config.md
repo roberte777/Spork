@@ -28,7 +28,7 @@
 
 #### Listening address
 
-`API_HOST` defaults to an empty string, which is automatic wildcard binding. Mealie opens one dual-stack IPv6 socket so the same `API_PORT` accepts IPv4 and IPv6 connections. When the host cannot provide that socket, Mealie listens on IPv4 `0.0.0.0` instead. The IPv4 listener is only a fallback for missing IPv6 dual-stack support. A port that is already in use, or a bind the process is not allowed to perform, stops startup with that error.
+`API_HOST` defaults to an empty string, which is automatic wildcard binding. Spork opens one dual-stack IPv6 socket so the same `API_PORT` accepts IPv4 and IPv6 connections. When the host cannot provide that socket, Spork listens on IPv4 `0.0.0.0` instead. The IPv4 listener is only a fallback for missing IPv6 dual-stack support. A port that is already in use, or a bind the process is not allowed to perform, stops startup with that error.
 
 Set `API_HOST` to choose an exact address: `0.0.0.0` (IPv4 on every interface), `127.0.0.1` (IPv4 loopback only), `::` (IPv6 wildcard), or `::1` (IPv6 loopback only). Explicit values stay on the address you set.
 
@@ -36,7 +36,7 @@ Set `API_HOST` to choose an exact address: `0.0.0.0` (IPv4 on every interface), 
 
 #### Upload size
 
-`MAX_UPLOAD_SIZE_MB` caps uploads at Mealie itself. A reverse proxy or web server in front of Mealie usually has its own limit, and uploads over it fail before they reach Mealie. nginx, for example, rejects request bodies over 1 MB by default. Raise that limit to match, such as `client_max_body_size 1024m;` in nginx.
+`MAX_UPLOAD_SIZE_MB` caps uploads at Spork itself. A reverse proxy or web server in front of Spork usually has its own limit, and uploads over it fail before they reach Spork. nginx, for example, rejects request bodies over 1 MB by default. Raise that limit to match, such as `client_max_body_size 1024m;` in nginx.
 
 Docker delivers IPv6 to a container when the Docker network has IPv6 enabled and the published port is reachable over IPv6. A dual-stack listener on an IPv4-only Docker network is reachable over IPv4 alone.
 
@@ -70,11 +70,11 @@ Set `HOST_IP` to an empty string to trust no forwarding proxies.
  |---------------------------------------------------------|:--------:|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
  | DB_ENGINE                                               |  sqlite  | Optional: 'sqlite', 'postgres'                                                                                                                                                                                                   |
  | SQLITE_MIGRATE_JOURNAL_WAL                              |  False   | If set to true, switches SQLite's journal mode to WAL, which allows for multiple concurrent accesses. This can be useful when you have a decent amount of concurrency or when using certain remote storage systems such as Ceph. |
- | POSTGRES_USER<super>[&dagger;][secrets]</super>         |  mealie  | Postgres database user                                                                                                                                                                                                           |
- | POSTGRES_PASSWORD<super>[&dagger;][secrets]</super>     |  mealie  | Postgres database password                                                                                                                                                                                                       |
+ | POSTGRES_USER<super>[&dagger;][secrets]</super>         |  spork  | Postgres database user                                                                                                                                                                                                           |
+ | POSTGRES_PASSWORD<super>[&dagger;][secrets]</super>     |  spork  | Postgres database password                                                                                                                                                                                                       |
  | POSTGRES_SERVER<super>[&dagger;][secrets]</super>       | postgres | Postgres database server address                                                                                                                                                                                                 |
  | POSTGRES_PORT<super>[&dagger;][secrets]</super>         |   5432   | Postgres database port                                                                                                                                                                                                           |
- | POSTGRES_DB<super>[&dagger;][secrets]</super>           |  mealie  | Postgres database name                                                                                                                                                                                                           |
+ | POSTGRES_DB<super>[&dagger;][secrets]</super>           |  spork  | Postgres database name                                                                                                                                                                                                           |
  | POSTGRES_URL_OVERRIDE<super>[&dagger;][secrets]</super> |   None   | Optional Postgres URL override to use instead of POSTGRES\_\* variables                                                                                                                                                          |
 
 ### Email
@@ -83,7 +83,7 @@ Set `HOST_IP` to an empty string to trust no forwarding proxies.
 | ----------------------------------------------- | :-----: | ------------------------------------------------- |
 | SMTP_HOST<super>[&dagger;][secrets]</super>     |  None   | Required For email                                |
 | SMTP_PORT<super>[&dagger;][secrets]</super>     |   587   | Required For email                                |
-| SMTP_FROM_NAME                                  | Mealie  | Required For email                                |
+| SMTP_FROM_NAME                                  | Spork  | Required For email                                |
 | SMTP_AUTH_STRATEGY                              |   TLS   | Required For email, Options: 'TLS', 'SSL', 'NONE' |
 | SMTP_FROM_EMAIL                                 |  None   | Required For email                                |
 | SMTP_USER<super>[&dagger;][secrets]</super>     |  None   | Optional; must be set together with SMTP_PASSWORD |
@@ -91,7 +91,7 @@ Set `HOST_IP` to an empty string to trust no forwarding proxies.
 
 ### Webworker
 
-Changing the webworker settings may cause unforeseen memory leak issues with Mealie. It's best to leave these at the defaults unless you begin to experience issues with multiple users. Exercise caution when changing these settings
+Changing the webworker settings may cause unforeseen memory leak issues with Spork. It's best to leave these at the defaults unless you begin to experience issues with multiple users. Exercise caution when changing these settings
 
 | Variables       | Default | Description                                                                      |
 | --------------- | :-----: | -------------------------------------------------------------------------------- |
@@ -99,7 +99,7 @@ Changing the webworker settings may cause unforeseen memory leak issues with Mea
 
 ### TLS
 
-Use this only when mealie is run without a webserver or reverse proxy.
+Use this only when spork is run without a webserver or reverse proxy.
 
 | Variables            | Default | Description              |
 | -------------------- | :-----: | ------------------------ |
@@ -110,7 +110,7 @@ Use this only when mealie is run without a webserver or reverse proxy.
 
 | Variables                                             | Default | Description                                                                                                                         |
 | ----------------------------------------------------- | :-----: | ----------------------------------------------------------------------------------------------------------------------------------- |
-| LDAP_AUTH_ENABLED                                     |  False  | Authenticate via an external LDAP server in addidion to built-in Mealie auth                                                        |
+| LDAP_AUTH_ENABLED                                     |  False  | Authenticate via an external LDAP server in addidion to built-in Spork auth                                                        |
 | LDAP_SERVER_URL<super>[&dagger;][secrets]</super>     |  None   | LDAP server URL (e.g. ldap://ldap.example.com)                                                                                      |
 | LDAP_TLS_INSECURE                                     |  False  | Do not verify server certificate when using secure LDAP                                                                             |
 | LDAP_TLS_CACERTFILE                                   |  None   | File path to Certificate Authority used to verify server certificate (e.g. `/path/to/ca.crt`)                                       |
@@ -118,18 +118,18 @@ Use this only when mealie is run without a webserver or reverse proxy.
 | LDAP_BASE_DN                                          |  None   | Starting point when searching for users authentication (e.g. `CN=Users,DC=xx,DC=yy,DC=de`)                                          |
 | LDAP_QUERY_BIND                                       |  None   | Optional bind user for LDAP search queries (e.g. `cn=admin,cn=users,dc=example,dc=com`). If `None` then anonymous bind will be used |
 | LDAP_QUERY_PASSWORD<super>[&dagger;][secrets]</super> |  None   | Optional password for the bind user used in LDAP_QUERY_BIND                                                                         |
-| LDAP_USER_FILTER                                      |  None   | Optional LDAP filter to narrow down eligible users (e.g. `(memberOf=cn=mealie_user,dc=example,dc=com)`)                             |
-| LDAP_ADMIN_FILTER                                     |  None   | Optional LDAP filter, which tells Mealie the LDAP user is an admin (e.g. `(memberOf=cn=admins,dc=example,dc=com)`)                  |
+| LDAP_USER_FILTER                                      |  None   | Optional LDAP filter to narrow down eligible users (e.g. `(memberOf=cn=spork_user,dc=example,dc=com)`)                             |
+| LDAP_ADMIN_FILTER                                     |  None   | Optional LDAP filter, which tells Spork the LDAP user is an admin (e.g. `(memberOf=cn=admins,dc=example,dc=com)`)                  |
 | LDAP_ID_ATTRIBUTE                                     |   uid   | The LDAP attribute that maps to the user's id                                                                                       |
 | LDAP_NAME_ATTRIBUTE                                   |  name   | The LDAP attribute that maps to the user's name                                                                                     |
 | LDAP_MAIL_ATTRIBUTE                                   |  mail   | The LDAP attribute that maps to the user's email                                                                                    |
 
 ### Reverse Proxy Auth
 
-Mealie can trust a username forwarded by a reverse proxy that has already authenticated the user (e.g. Authelia, Authentik, oauth2-proxy, Tailscale Serve). When enabled, visiting the login page will automatically sign in as the user named in the configured header, with no extra Mealie login step. Password, LDAP, and OIDC login remain available and are not affected by this setting.
+Spork can trust a username forwarded by a reverse proxy that has already authenticated the user (e.g. Authelia, Authentik, oauth2-proxy, Tailscale Serve). When enabled, visiting the login page will automatically sign in as the user named in the configured header, with no extra Spork login step. Password, LDAP, and OIDC login remain available and are not affected by this setting.
 
 !!! danger "Only enable this behind a trusted reverse proxy"
-    Mealie trusts the header's value completely. If Mealie is reachable by any path that bypasses your proxy (directly hitting the container/port, a misconfigured Ingress, etc.), an attacker can set this header themselves and impersonate any user, including admins. Make sure your proxy always overwrites/strips this header for all incoming requests before adding its own, that Mealie is not otherwise reachable, and set `REVERSE_PROXY_AUTH_SECRET` so Mealie can tell your proxy's requests apart from a direct connection (checking the connecting IP isn't reliable enough for this, since it changes depending on how `HOST_IP` is configured).
+    Spork trusts the header's value completely. If Spork is reachable by any path that bypasses your proxy (directly hitting the container/port, a misconfigured Ingress, etc.), an attacker can set this header themselves and impersonate any user, including admins. Make sure your proxy always overwrites/strips this header for all incoming requests before adding its own, that Spork is not otherwise reachable, and set `REVERSE_PROXY_AUTH_SECRET` so Spork can tell your proxy's requests apart from a direct connection (checking the connecting IP isn't reliable enough for this, since it changes depending on how `HOST_IP` is configured).
 
 | Variables                          | Default            | Description                                                                                                    |
 | ----------------------------------- | :-----------------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -137,7 +137,7 @@ Mealie can trust a username forwarded by a reverse proxy that has already authen
 | REVERSE_PROXY_AUTH_HEADER           | X-Forwarded-User    | The name of the header your reverse proxy sets to the authenticated username (or email)                                                                                                                                              |
 | REVERSE_PROXY_AUTH_SIGNUP_ENABLED   |        False        | Enables new users to be created automatically the first time they're seen in the trusted header                                                                                                                                      |
 | REVERSE_PROXY_AUTH_SECRET           |         `""`         | Shared secret your proxy must send in `REVERSE_PROXY_AUTH_SECRET_HEADER`. Strongly recommended in production; requests missing it are rejected.                                                                                     |
-| REVERSE_PROXY_AUTH_SECRET_HEADER    | X-Mealie-Reverse-Proxy-Secret | The name of the header your reverse proxy sets to the value of `REVERSE_PROXY_AUTH_SECRET`                                                                                                                                |
+| REVERSE_PROXY_AUTH_SECRET_HEADER    | X-Spork-Reverse-Proxy-Secret | The name of the header your reverse proxy sets to the value of `REVERSE_PROXY_AUTH_SECRET`                                                                                                                                |
 
 ### OpenID Connect (OIDC)
 
@@ -158,10 +158,10 @@ For usage, see [Usage - OpenID Connect](../authentication/oidc-v2.md)
 | OIDC_AUTO_REDIRECT                                                                  |  False  | If `True`, then the login page will be bypassed an you will be sent directly to your Identity Provider. You can still get to the login page by adding `?direct=1` to the login URL                                                                                                                     |
 | OIDC_PROVIDER_NAME                                                                  |  OAuth  | The provider name is shown in SSO login button. "Login with <OIDC_PROVIDER_NAME\>"                                                                                                                                                                                                                     |
 | OIDC_REMEMBER_ME                                                                    |  False  | Because redirects bypass the login screen, you can't tick the "Remember Me" checkbox. Setting this to true treats an OIDC login as if it had been checked, so the session survives closing the browser                                                                                              |
-| OIDC_SIGNOUT_ENABLED                                                                |  False  | If `True`, logging out of Mealie also signs the user out of your Identity Provider ([RP-Initiated Logout](https://openid.net/specs/openid-connect-rpinitiated-1_0.html)), so the next login asks for their credentials again. Your IdP must allow `http(s)://DOMAIN:PORT/login` as a post-logout redirect URI |
-| OIDC_USER_CLAIM                                                                     |  email  | This is the claim which Mealie will use to look up an existing user by (e.g. "email", "preferred_username")                                                                                                                                                                                            |
-| OIDC_NAME_CLAIM                                                                     |  name   | This is the claim which Mealie will use for the users Full Name                                                                                                                                                                                                                                        |
-| OIDC_GROUPS_CLAIM                                                                   | groups  | Optional if not using `OIDC_USER_GROUP` or `OIDC_ADMIN_GROUP`. This is the claim Mealie will request from your IdP and will use to compare to `OIDC_USER_GROUP` or `OIDC_ADMIN_GROUP` to allow the user to log in to Mealie or is set as an admin. **Your IdP must be configured to grant this claim** |
+| OIDC_SIGNOUT_ENABLED                                                                |  False  | If `True`, logging out of Spork also signs the user out of your Identity Provider ([RP-Initiated Logout](https://openid.net/specs/openid-connect-rpinitiated-1_0.html)), so the next login asks for their credentials again. Your IdP must allow `http(s)://DOMAIN:PORT/login` as a post-logout redirect URI |
+| OIDC_USER_CLAIM                                                                     |  email  | This is the claim which Spork will use to look up an existing user by (e.g. "email", "preferred_username")                                                                                                                                                                                            |
+| OIDC_NAME_CLAIM                                                                     |  name   | This is the claim which Spork will use for the users Full Name                                                                                                                                                                                                                                        |
+| OIDC_GROUPS_CLAIM                                                                   | groups  | Optional if not using `OIDC_USER_GROUP` or `OIDC_ADMIN_GROUP`. This is the claim Spork will request from your IdP and will use to compare to `OIDC_USER_GROUP` or `OIDC_ADMIN_GROUP` to allow the user to log in to Spork or is set as an admin. **Your IdP must be configured to grant this claim** |
 | OIDC_SCOPES_OVERRIDE                                                                |  None   | Advanced configuration used to override the scopes requested from the IdP. **Most users won't need to change this**. At a minimum, 'openid profile email' are required.                                                                                                                                |
 | OIDC_TLS_CACERTFILE                                                                 |  None   | File path to Certificate Authority used to verify server certificate (e.g. `/path/to/ca.crt`)                                                                                                                                                                                                          |
 | OIDC_VERIFY_X509_STRICT                                                             |  True   | When set to `False`, disables `VERIFY_X509_STRICT` introduced in Python 3.13 breaking OIDC with CA certificates not meeting new strict requirements like Authority Key Identifier (AKI). Works with both default system CAs and `OIDC_TLS_CACERTFILE`.                                                |
@@ -173,7 +173,7 @@ For usage, see [Usage - OpenID Connect](../authentication/oidc-v2.md)
 
 :octicons-tag-24: v1.7.0
 
-Mealie supports various integrations using AI. For more information, check out our [AI Providers documentation](./ai-providers.md).
+Spork supports various integrations using AI. For more information, check out our [AI Providers documentation](./ai-providers.md).
 
 Recipe import can also transcribe a video's audio with AI (e.g. to import a recipe from a cooking video). This uses yt-dlp to download the video, which you can configure with the env variables below:
 
@@ -183,8 +183,8 @@ Recipe import can also transcribe a video's audio with AI (e.g. to import a reci
 
 ### Recipe Scraper
 
-When you import a recipe from a URL, Mealie fetches the page (and its image) before parsing it. Many
-sites sit behind bot-protection (e.g. Cloudflare) that can block these requests. Out of the box Mealie
+When you import a recipe from a URL, Spork fetches the page (and its image) before parsing it. Many
+sites sit behind bot-protection (e.g. Cloudflare) that can block these requests. Out of the box Spork
 mitigates this by impersonating real browsers' TLS fingerprints and rotating between several of them,
 which is enough for most sites and requires no configuration. If you still run into sites that block
 imports, the **opt-in** settings below add two further layers.
@@ -196,9 +196,9 @@ imports, the **opt-in** settings below add two further layers.
 | SCRAPER_FLARESOLVERR_URL     |  None   | Optional base URL of a self-hosted [FlareSolverr](https://github.com/FlareSolverr/FlareSolverr) instance (e.g. `http://flaresolverr:8191`). Used only as a last resort to solve JS/Cloudflare challenges. Unset disables it.                                            |
 | SCRAPER_FLARESOLVERR_TIMEOUT |   60    | Maximum seconds FlareSolverr may spend solving a single challenge before giving up.                                                                                                                                                                                    |
 
-#### How Mealie fetches a page
+#### How Spork fetches a page
 
-For each import Mealie escalates only as far as it needs to, stopping at the first step that succeeds:
+For each import Spork escalates only as far as it needs to, stopping at the first step that succeeds:
 
 1. **Direct fetch** with rotating browser TLS impersonations — always on, no configuration.
 2. **Proxy** — if `SCRAPER_PROXY_URL` is set (see modes below).
@@ -212,13 +212,13 @@ Steps 2 and 3 are opt-in, so a default install uses only step 1. Genuine "not fo
 Most IP-based blocks trigger on the very first request, so `always` mode (the default when a proxy is
 set) is recommended — it routes every request through the proxy from the start. Use `fallback` mode if
 you're on a **metered proxy** and want to avoid paying for requests that would have succeeded directly;
-Mealie will then only route through the proxy after a direct attempt is blocked. The proxy applies to
+Spork will then only route through the proxy after a direct attempt is blocked. The proxy applies to
 both the recipe page and its image download.
 
 #### FlareSolverr
 
 FlareSolverr runs a real headless browser to solve challenges that TLS impersonation alone can't.
-**Mealie neither ships nor manages it** — you host it yourself and point Mealie at it. Because it
+**Spork neither ships nor manages it** — you host it yourself and point Spork at it. Because it
 returns rendered **HTML**, it is only used for the recipe page; **image downloads never use
 FlareSolverr** and continue to rely on the direct/proxy path.
 
@@ -226,8 +226,8 @@ Run it as a sidecar container and set `SCRAPER_FLARESOLVERR_URL` to its address:
 
 ```yaml
 services:
-  mealie:
-    image: ghcr.io/mealie-recipes/mealie:latest
+  spork:
+    image: ghcr.io/roberte777/spork:latest
     environment:
       SCRAPER_FLARESOLVERR_URL: http://flaresolverr:8191
       # optional; default shown
@@ -236,11 +236,11 @@ services:
   flaresolverr:
     image: ghcr.io/flaresolverr/flaresolverr:latest
     restart: unless-stopped
-    # No ports need to be published — Mealie reaches it over the internal Docker network.
+    # No ports need to be published — Spork reaches it over the internal Docker network.
 ```
 
 Because FlareSolverr drives a browser, requests through it are much slower (seconds) and far more
-resource-intensive than a direct fetch. That's why Mealie only falls back to it when a page is actually
+resource-intensive than a direct fetch. That's why Spork only falls back to it when a page is actually
 blocked, rather than using it for every import.
 
 ### Theming
@@ -350,17 +350,17 @@ The examples below provide copy-ready Docker Compose environment configurations 
 
 ### Branding
 
-Setting the following environment variables lets you replace Mealie's name and logo in the UI. Any variable left unset falls back to the default Mealie branding, so you can override just the pieces you care about.
+Setting the following environment variables lets you replace Spork's name and logo in the UI. Any variable left unset falls back to the default Spork branding, so you can override just the pieces you care about.
 
-This only covers the app name (top navigation bar, browser tab title, installed PWA name) and the logo (top navigation bar, login/setup pages, favicon). It does not change every other place "Mealie" appears — translation strings, outgoing emails, and links to the project's own site/docs are unaffected.
+This only covers the app name (top navigation bar, browser tab title, installed PWA name) and the logo (top navigation bar, login/setup pages, favicon). It does not change every other place "Spork" appears — translation strings, outgoing emails, and links to the project's own site/docs are unaffected.
 
 | Variables              | Default   | Description                                                          |
 | ---------------------- | :-------: | ---------------------------------------------------------------------|
-| BRANDING_NAME           | Mealie   | App name shown in the top navigation bar, browser tab title, and installed PWA name |
+| BRANDING_NAME           | Spork   | App name shown in the top navigation bar, browser tab title, and installed PWA name |
 | BRANDING_LOGO_PATH      | unset    | Path *inside the container* to a custom logo (svg, png, ico, webp, jpg/jpeg), used in the top navigation bar, the login/setup pages, and as the favicon |
 
 !!! info
-    `BRANDING_LOGO_PATH` points at a file path, not a URL. To use your own logo, bind-mount the file into the container and point the variable at that in-container path. If the path doesn't exist, isn't a file, or isn't a recognized image type, Mealie silently falls back to the built-in logo.
+    `BRANDING_LOGO_PATH` points at a file path, not a URL. To use your own logo, bind-mount the file into the container and point the variable at that in-container path. If the path doesn't exist, isn't a file, or isn't a recognized image type, Spork silently falls back to the built-in logo.
 
     Like the theme variables, branding is read once at startup — restart the container after changing these values.
 
@@ -376,7 +376,7 @@ environment:
 
 > <super>&dagger;</super> Starting in version `2.4.2`, any environment variable in the preceding lists with a dagger
 > symbol next to them support the Docker Compose secrets pattern, below.
-[Docker Compose secrets][docker-secrets] can be used to secure sensitive information regarding the Mealie implementation
+[Docker Compose secrets][docker-secrets] can be used to secure sensitive information regarding the Spork implementation
 by managing control of each secret independently from the single `.env` file. This is helpful for users that may need
 different levels of access for various, sensitive environment variables, such as differentiating between hardening
 operations (e.g., server endpoints and ports) and user access control (e.g., usernames, passwords, and API keys).
@@ -401,7 +401,7 @@ wish to place additional security around their user access control, may have a D
 
 ```yaml
 services:
-  mealie:
+  spork:
     secrets:
       # These secrets will be loaded by Docker into the `/run/secrets` folder within the container.
       - postgres-host

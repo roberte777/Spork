@@ -170,7 +170,7 @@ const households = useHouseholdsInGroup(computed(() => user.value?.groupId || ""
 
 const disabledFields = computed(() => {
   const fields: string[] = [];
-  if (user.value?.authMethod !== "Mealie") {
+  if (user.value?.authMethod !== "Spork") {
     fields.push("admin");
   }
   if (user.value?.admin) {

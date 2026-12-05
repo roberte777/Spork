@@ -3,8 +3,8 @@ from collections.abc import Generator
 import pytest
 from sqlalchemy.orm import Session, sessionmaker
 
-from mealie.db.db_setup import SessionLocal
-from mealie.repos.all_repositories import AllRepositories, get_repositories
+from spork.db.db_setup import SessionLocal
+from spork.repos.all_repositories import AllRepositories, get_repositories
 
 
 @pytest.fixture(scope="module")

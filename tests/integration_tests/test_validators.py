@@ -3,7 +3,7 @@ from uuid import UUID
 
 from fastapi.testclient import TestClient
 
-from mealie.schema.recipe.recipe import RecipeOut
+from spork.schema.recipe.recipe import RecipeOut
 from tests.utils import random_string
 from tests.utils.fixture_schemas import TestUser
 

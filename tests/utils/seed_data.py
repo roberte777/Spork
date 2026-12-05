@@ -1,4 +1,4 @@
-from mealie.repos.seed.seeders import IngredientFoodsSeeder, IngredientUnitsSeeder
+from spork.repos.seed.seeders import IngredientFoodsSeeder, IngredientUnitsSeeder
 
 
 def seeded_food_names(locale: str) -> set[str]:

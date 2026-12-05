@@ -1,6 +1,6 @@
 from uuid import uuid4
 
-from mealie.schema.recipe.recipe_ingredient import IngredientFoodOut, IngredientUnitOut
+from spork.schema.recipe.recipe_ingredient import IngredientFoodOut, IngredientUnitOut
 
 
 class _Row:

@@ -3,13 +3,13 @@ from unittest.mock import MagicMock
 import httpx
 import pytest
 
-import mealie.services.scraper.recipe_scraper as recipe_scraper_module
-from mealie.lang.providers import get_locale_provider
-from mealie.pkgs.safehttp.fetch import FetchResult
-from mealie.schema.recipe.recipe import RecipeDraft
-from mealie.services.scraper.recipe_scraper import RecipeScraper
-from mealie.services.scraper.scraped_extras import ScrapedExtras
-from mealie.services.scraper.scraper_strategies import ABCScraperStrategy
+import spork.services.scraper.recipe_scraper as recipe_scraper_module
+from spork.lang.providers import get_locale_provider
+from spork.pkgs.safehttp.fetch import FetchResult
+from spork.schema.recipe.recipe import RecipeDraft
+from spork.services.scraper.recipe_scraper import RecipeScraper
+from spork.services.scraper.scraped_extras import ScrapedExtras
+from spork.services.scraper.scraper_strategies import ABCScraperStrategy
 
 URL = "https://example.com/recipe"
 BOT_WALL_HTML = "<html><body>Checking your browser...</body></html>"

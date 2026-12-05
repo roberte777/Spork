@@ -1,7 +1,7 @@
 from pytest import MonkeyPatch
 
-from mealie.core.config import get_app_settings
-from mealie.core.security.hasher import BcryptHasher, FakeHasher, get_hasher
+from spork.core.config import get_app_settings
+from spork.core.security.hasher import BcryptHasher, FakeHasher, get_hasher
 from tests.utils.factories import random_string
 
 

@@ -25,6 +25,6 @@ const props = defineProps({
 
 const href = computed(() => {
   // TODO: dynamically set docs link based off env
-  return `https://docs.mealie.io${props.link}`;
+  return `https://roberte777.github.io/Spork${props.link}`;
 });
 </script>

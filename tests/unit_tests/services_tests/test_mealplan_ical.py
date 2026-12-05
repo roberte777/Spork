@@ -3,9 +3,9 @@ from uuid import uuid4
 
 from dateutil.tz import tzlocal
 
-from mealie.schema.meal_plan.new_meal import PlanEntryOut
-from mealie.schema.recipe.recipe import RecipeSummary
-from mealie.services.household_services.mealplan_ical_service import (
+from spork.schema.meal_plan.new_meal import PlanEntryOut
+from spork.schema.recipe.recipe import RecipeSummary
+from spork.services.household_services.mealplan_ical_service import (
     MealPlanICalQuery,
     MealPlanICalService,
     _escape_text,
@@ -84,12 +84,12 @@ def test_last_modified_uses_latest_of_entry_and_recipe():
     )
     service = MealPlanICalService(None, StubTranslator())  # type: ignore[arg-type]
 
-    feed = service.build_calendar([entry], MealPlanICalQuery(), tzlocal(), "Mealie", "group")
+    feed = service.build_calendar([entry], MealPlanICalQuery(), tzlocal(), "Spork", "group")
     assert "LAST-MODIFIED:20260102T120000Z\r\n" in feed
     assert f"SEQUENCE:{int(recipe_updated.timestamp())}\r\n" in feed
 
     entry.updated_at = datetime(2026, 1, 4, 12, 0, tzinfo=UTC)
-    feed = service.build_calendar([entry], MealPlanICalQuery(), tzlocal(), "Mealie", "group")
+    feed = service.build_calendar([entry], MealPlanICalQuery(), tzlocal(), "Spork", "group")
     assert "LAST-MODIFIED:20260104T120000Z\r\n" in feed
 
 

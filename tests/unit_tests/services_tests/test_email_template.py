@@ -1,4 +1,4 @@
-from mealie.services.email.email_service import EmailService, EmailTemplate
+from spork.services.email.email_service import EmailService, EmailTemplate
 
 
 def test_email_template_escapes_values():

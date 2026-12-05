@@ -147,7 +147,7 @@ export function useUnitConversion() {
 
   /**
    * Names come from the ingredient unit seed data, which app/lang/locales/*.ts merge into the
-   * messages under `unit-names`. That data is already translated into every locale Mealie
+   * messages under `unit-names`. That data is already translated into every locale Spork
    * ships, so nothing here is authored per-locale.
    */
   function unitFromRung(rung: UnitRung): IngredientUnitCreate {

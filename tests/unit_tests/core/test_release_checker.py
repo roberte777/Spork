@@ -3,7 +3,7 @@ from unittest.mock import MagicMock
 import pytest
 import requests
 
-from mealie.core import release_checker
+from spork.core import release_checker
 
 
 @pytest.fixture(autouse=True)

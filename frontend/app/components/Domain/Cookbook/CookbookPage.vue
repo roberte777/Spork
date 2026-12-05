@@ -77,7 +77,7 @@ import { useDownloader } from "~/composables/api/use-downloader";
 import { loader } from "~/composables/use-toast";
 import { useUserApi } from "~/composables/api";
 
-const auth = useMealieAuth();
+const auth = useSporkAuth();
 const { isOwnGroup } = useLoggedInState();
 
 const route = useRoute();

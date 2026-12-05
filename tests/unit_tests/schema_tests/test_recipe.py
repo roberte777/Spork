@@ -3,10 +3,10 @@ from uuid import uuid4
 
 import pytest
 
-from mealie.schema.recipe import RecipeSummary
-from mealie.schema.recipe.recipe import RecipeDraft, RecipeOut
-from mealie.schema.recipe.recipe_nutrition import Nutrition
-from mealie.schema.recipe.recipe_settings import RecipeSettings
+from spork.schema.recipe import RecipeSummary
+from spork.schema.recipe.recipe import RecipeDraft, RecipeOut
+from spork.schema.recipe.recipe_nutrition import Nutrition
+from spork.schema.recipe.recipe_settings import RecipeSettings
 
 SHOULD_ERROR = "this_test_should_error"
 

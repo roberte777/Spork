@@ -156,7 +156,7 @@ useSeoMeta({
   title: i18n.t("cookbook.cookbooks"),
 });
 
-const auth = useMealieAuth();
+const auth = useSporkAuth();
 const { store: allCookbooks, actions, updateAll } = useCookbookStore();
 
 // Make a local reactive copy of myCookbooks

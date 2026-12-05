@@ -3,7 +3,7 @@ import json
 import pytest
 from bs4 import BeautifulSoup
 
-from mealie.routes import spa
+from spork.routes import spa
 from tests.utils.factories import build_recipe
 
 

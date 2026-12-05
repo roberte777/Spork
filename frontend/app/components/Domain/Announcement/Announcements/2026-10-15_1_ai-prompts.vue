@@ -1,7 +1,7 @@
 <template>
   <div>
     <p>
-      The instructions Mealie gives your AI provider can now be customized directly in Mealie. Add your own
+      The instructions Spork gives your AI provider can now be customized directly in Spork. Add your own
       instructions to every prompt at once (for example, "always use metric units"), add to a single prompt,
       or replace one entirely.
     </p>
@@ -36,7 +36,7 @@
 <script setup lang="ts">
 import type { AnnouncementMeta } from "~/composables/use-announcements";
 
-const { user } = useMealieAuth();
+const { user } = useSporkAuth();
 </script>
 
 <script lang="ts">

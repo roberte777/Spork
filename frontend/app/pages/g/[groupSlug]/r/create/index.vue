@@ -5,7 +5,7 @@
 <script setup lang="ts">
 const route = useRoute();
 const router = useRouter();
-const auth = useMealieAuth();
+const auth = useSporkAuth();
 
 onMounted(() => {
   // Force redirect to first valid page

@@ -6,13 +6,13 @@ import pytest
 from fastapi.testclient import TestClient
 from pydantic import UUID4
 
-from mealie.schema.household.group_shopping_list import (
+from spork.schema.household.group_shopping_list import (
     ShoppingListItemCreate,
     ShoppingListItemOut,
     ShoppingListOut,
     ShoppingListSave,
 )
-from mealie.schema.recipe.recipe_ingredient import IngredientFoodSave, IngredientUnitOut
+from spork.schema.recipe.recipe_ingredient import IngredientFoodSave, IngredientUnitOut
 from tests import utils
 from tests.utils import api_routes
 from tests.utils.factories import random_int, random_string
@@ -657,8 +657,8 @@ def test_shopping_list_merge_standard_unit(
     unit_1 = IngredientUnitOut.model_validate(unit_1_out.json())
     unit_2 = IngredientUnitOut.model_validate(unit_2_out.json())
 
-    list_item_1_data = create_item(shopping_list.id, unit_id=str(unit_1.id), note="mealie-food")
-    list_item_2_data = create_item(shopping_list.id, unit_id=str(unit_2.id), note="mealie-food")
+    list_item_1_data = create_item(shopping_list.id, unit_id=str(unit_1.id), note="spork-food")
+    list_item_2_data = create_item(shopping_list.id, unit_id=str(unit_2.id), note="spork-food")
     response = api_client.post(
         api_routes.households_shopping_items_create_bulk,
         json=[list_item_1_data, list_item_2_data],
@@ -687,8 +687,8 @@ def test_shopping_list_merge_standard_unit_different_foods(
     unit_1 = IngredientUnitOut.model_validate(unit_1_out.json())
     unit_2 = IngredientUnitOut.model_validate(unit_2_out.json())
 
-    list_item_1_data = create_item(shopping_list.id, unit_id=str(unit_1.id), note="mealie-food-1")
-    list_item_2_data = create_item(shopping_list.id, unit_id=str(unit_2.id), note="mealie-food-2")
+    list_item_1_data = create_item(shopping_list.id, unit_id=str(unit_1.id), note="spork-food-1")
+    list_item_2_data = create_item(shopping_list.id, unit_id=str(unit_2.id), note="spork-food-2")
     response = api_client.post(
         api_routes.households_shopping_items_create_bulk,
         json=[list_item_1_data, list_item_2_data],
@@ -717,8 +717,8 @@ def test_shopping_list_merge_standard_unit_incompatible_units(
     unit_1 = IngredientUnitOut.model_validate(unit_1_out.json())
     unit_2 = IngredientUnitOut.model_validate(unit_2_out.json())
 
-    list_item_1_data = create_item(shopping_list.id, unit_id=str(unit_1.id), note="mealie-food")
-    list_item_2_data = create_item(shopping_list.id, unit_id=str(unit_2.id), note="mealie-food")
+    list_item_1_data = create_item(shopping_list.id, unit_id=str(unit_1.id), note="spork-food")
+    list_item_2_data = create_item(shopping_list.id, unit_id=str(unit_2.id), note="spork-food")
     response = api_client.post(
         api_routes.households_shopping_items_create_bulk,
         json=[list_item_1_data, list_item_2_data],

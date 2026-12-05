@@ -90,7 +90,7 @@
 import { alert } from "~/composables/use-toast";
 import { useClipboardImage, usePasteImage } from "~/composables/use-paste-image";
 
-// keep in sync with the extensions handled by mealie/services/recipe/document_text_extraction.py
+// keep in sync with the extensions handled by spork/services/recipe/document_text_extraction.py
 const DOCUMENT_EXTENSIONS = [".pdf", ".docx", ".odt", ".md", ".txt", ".rtf", ".html"];
 const IMAGE_EXTENSIONS = [".jpg", ".jpeg", ".png", ".gif", ".webp", ".bmp", ".avif", ".heic", ".heif", ".tif", ".tiff"];
 

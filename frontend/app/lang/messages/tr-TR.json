@@ -42,7 +42,7 @@
     "event-delete-confirmation": "Bu etkinliği silmek istediğinizden emin misiniz?",
     "event-deleted": "Etkinlik silindi",
     "event-updated": "Etkinlik Güncellendi",
-    "new-notification-form-description": "Mealie bildirimleri oluşturmak için Apprise kütüphanesini kullanır. Apprise bildirimlerde kullanmak için pek çok seçenek sunar. Servisiniz için URL oluşturmak için onların wiki sayfasına göz atın. Eğer mümkünse, bilidiriminizin tipini seçmek size bazı ek özellikler sunabilir.",
+    "new-notification-form-description": "Spork bildirimleri oluşturmak için Apprise kütüphanesini kullanır. Apprise bildirimlerde kullanmak için pek çok seçenek sunar. Servisiniz için URL oluşturmak için onların wiki sayfasına göz atın. Eğer mümkünse, bilidiriminizin tipini seçmek size bazı ek özellikler sunabilir.",
     "something-went-wrong": "Bir sorun oluştu!",
     "test-message-sent": "Test Mesajı Gönderildi",
     "message-sent": "Mesaj Gönderildi",
@@ -269,7 +269,7 @@
     },
     "ai-prompts": {
       "ai-prompts": "AI Prompts",
-      "ai-prompts-description": "Customize the instructions Mealie gives your AI provider for each task. Mealie's prompts are written in English, but that doesn't change the language of your recipes: they keep the language of their source unless you choose to translate them. You can write your own instructions in any language.",
+      "ai-prompts-description": "Customize the instructions Spork gives your AI provider for each task. Spork's prompts are written in English, but that doesn't change the language of your recipes: they keep the language of their source unless you choose to translate them. You can write your own instructions in any language.",
       "global-instructions": "Instructions for All Prompts",
       "global-instructions-description": "Added to every prompt that produces recipe data, such as building recipes, parsing ingredients, and translating. System prompts aren't affected.",
       "global-instructions-placeholder": "e.g. Always use metric units.",
@@ -281,9 +281,9 @@
       "mode-default": "Default",
       "mode-append": "Append",
       "mode-override": "Override",
-      "append-description": "These instructions are added to Mealie's prompt, and take priority wherever the two conflict.",
-      "override-description": "Your prompt replaces Mealie's prompt entirely, so future updates to Mealie's prompt won't apply to it. Any data the task needs, such as your list of units, is still added after your prompt.",
-      "default-changed": "Mealie's prompt has changed since you overrode it. Compare it with yours, or switch back to the default to use the new version.",
+      "append-description": "These instructions are added to Spork's prompt, and take priority wherever the two conflict.",
+      "override-description": "Your prompt replaces Spork's prompt entirely, so future updates to Spork's prompt won't apply to it. Any data the task needs, such as your list of units, is still added after your prompt.",
+      "default-changed": "Spork's prompt has changed since you overrode it. Compare it with yours, or switch back to the default to use the new version.",
       "view-default-prompt": "View Default Prompt",
       "hide-default-prompt": "Hide Default Prompt",
       "default-prompt": "Default Prompt",
@@ -415,7 +415,7 @@
     "recipe-migration": "Tarif Taşıma",
     "chowdown": {
       "description": "Verileri Chowdown'dan taşı",
-      "description-long": "Mealie yerel olarak chowdown veri havuzu biçimini destekler. Kod havuzunu bir .zip dosyası olarak indirin ve aşağıya yükleyin.",
+      "description-long": "Spork yerel olarak chowdown veri havuzu biçimini destekler. Kod havuzunu bir .zip dosyası olarak indirin ve aşağıya yükleyin.",
       "title": "Chowdown"
     },
     "nextcloud": {
@@ -424,11 +424,11 @@
       "title": "Nextcloud Yemek Kitabı"
     },
     "copymethat": {
-      "description-long": "Mealie, Copy Me That'den tarifleri içe aktarabilir. Tariflerinizi HTML biçiminde dışa aktarın, ardından aşağıdaki .zip dosyasını yükleyin.",
+      "description-long": "Spork, Copy Me That'den tarifleri içe aktarabilir. Tariflerinizi HTML biçiminde dışa aktarın, ardından aşağıdaki .zip dosyasını yükleyin.",
       "title": "Bana O Tarif Yöneticisini Kopyala"
     },
     "paprika": {
-      "description-long": "Mealie, Paprika uygulamasından tarifleri içe aktarabilir. Tariflerinizi paprika'dan dışa aktarın, dışa aktarma uzantısını .zip olarak yeniden adlandırın ve aşağıda yükleyin.",
+      "description-long": "Spork, Paprika uygulamasından tarifleri içe aktarabilir. Tariflerinizi paprika'dan dışa aktarın, dışa aktarma uzantısını .zip olarak yeniden adlandırın ve aşağıda yükleyin.",
       "title": "Paprika Tarif Yöneticisi"
     },
     "mealie-pre-v1": {
@@ -436,15 +436,15 @@
       "title": "Mealie v1.0 Öncesi"
     },
     "tandoor": {
-      "description-long": "Mealie, Tandoor'dan tarifleri içe aktarabilir. Verilerinizi \"Varsayılan\" biçimde dışa aktarın, ardından aşağıdaki .zip dosyasını yükleyin.",
+      "description-long": "Spork, Tandoor'dan tarifleri içe aktarabilir. Verilerinizi \"Varsayılan\" biçimde dışa aktarın, ardından aşağıdaki .zip dosyasını yükleyin.",
       "title": "Tandoor Tarifleri"
     },
     "cookn": {
-      "description-long": "Mealie, DVO Cook'n X3'ten tarifleri içe aktarabilir. Bir yemek kitabını veya menüyü \"Cook'n\" biçiminde dışa aktarın, dışa aktarılan dosyanın uzantısını .zip olarak değiştirin, ardından .zip dosyasını aşağıya yükleyin.",
+      "description-long": "Spork, DVO Cook'n X3'ten tarifleri içe aktarabilir. Bir yemek kitabını veya menüyü \"Cook'n\" biçiminde dışa aktarın, dışa aktarılan dosyanın uzantısını .zip olarak değiştirin, ardından .zip dosyasını aşağıya yükleyin.",
       "title": "DVO Cook'n X3"
     },
     "recipe-data-migrations": "Tarif Verilerini Taşı",
-    "recipe-data-migrations-explanation": "Tarifler, desteklenen başka bir uygulamadan Mealie'ye taşınabilir. Bu, Mealie'ye başlamanın harika bir yoludur. Mealie örnekleri arasında veri taşımak veya önceki bir Mealie yedeğini geri yüklemek ise yedekleme ve geri yükleme araçlarıyla yapılır.",
+    "recipe-data-migrations-explanation": "Tarifler, desteklenen başka bir uygulamadan Spork'ye taşınabilir. Bu, Spork'ye başlamanın harika bir yoludur. Spork örnekleri arasında veri taşımak veya önceki bir Spork yedeğini geri yüklemek ise yedekleme ve geri yükleme araçlarıyla yapılır.",
     "migration-description": "Başka bir uygulamadan ya da v1.0'dan eski bir Mealie sürümünden mi geliyorsunuz? Taşıma seçeneklerine göz atın ve verilerinizin içe aktarılıp aktarılamayacağını görün.",
     "choose-migration-type": "Taşıma Türünü Seçin",
     "tag-all-recipes": "Tüm tarifleri {tag-name} etiketiyle etiketle",
@@ -452,24 +452,24 @@
     "recipe-2": "Tarif 2",
     "plantoeat": {
       "title": "Plan to Eat",
-      "description-long": "Mealie, Plan to Eat'ten tarifleri içe aktarabilir."
+      "description-long": "Spork, Plan to Eat'ten tarifleri içe aktarabilir."
     },
     "myrecipebox": {
       "title": "Tarife Kutum",
-      "description-long": "Mealie Tarife Kutum'dan tarifleri içe aktarabilir. Tariflerinizi CSV formatında dışa aktarın, ardından .csv dosyasını aşağıya yükleyin."
+      "description-long": "Spork Tarife Kutum'dan tarifleri içe aktarabilir. Tariflerinizi CSV formatında dışa aktarın, ardından .csv dosyasını aşağıya yükleyin."
     },
     "recipekeeper": {
       "title": "Recipe Keeper",
-      "description-long": "Mealie tarifleri Recipe Keeper'dan içe aktarabilir. Tariflerinizi zip formatında dışa aktarın, daha sonra .zip dosyasını aşağıdan yükleyin."
+      "description-long": "Spork tarifleri Recipe Keeper'dan içe aktarabilir. Tariflerinizi zip formatında dışa aktarın, daha sonra .zip dosyasını aşağıdan yükleyin."
     }
   },
   "new-recipe": {
     "bulk-add": "Toplu Ekle",
-    "error-details": "Yalnızca ld+json veya mikro veriler içeren web siteleri Mealie tarafından içe aktarılabilir. Çoğu büyük yemek tarifi web sitesi bu veri yapısını desteklemektedir. Siteniz içe aktarılamıyorsa ancak günlükte json verileri varsa lütfen URL ve verilerle birlikte bir Github sorunu gönderin.",
+    "error-details": "Yalnızca ld+json veya mikro veriler içeren web siteleri Spork tarafından içe aktarılabilir. Çoğu büyük yemek tarifi web sitesi bu veri yapısını desteklemektedir. Siteniz içe aktarılamıyorsa ancak günlükte json verileri varsa lütfen URL ve verilerle birlikte bir Github sorunu gönderin.",
     "error-title": "Görünüşe Göre Hiçbir Şey Bulamadık",
     "github-issues": "GitHub Sorunları",
     "google-ld-json-info": "Google ld+json Bilgisi",
-    "html-or-json-error-details": "Mealie, sağladığınız verilerde bir tarif bulamadı. Yalnızca schema.org Recipe içeren ld+json veya mikro veriler içe aktarılabilir. JSON yapıştırıyorsanız, hem \"@context\": \"https://schema.org/\" hem de \"@type\": \"Recipe\" tanımladığından emin olun.",
+    "html-or-json-error-details": "Spork, sağladığınız verilerde bir tarif bulamadı. Yalnızca schema.org Recipe içeren ld+json veya mikro veriler içe aktarılabilir. JSON yapıştırıyorsanız, hem \"@context\": \"https://schema.org/\" hem de \"@type\": \"Recipe\" tanımladığından emin olun.",
     "paste-in-your-recipe-data-each-line-will-be-treated-as-an-item-in-a-list": "Tarif bilgilerini gir. Her satır bir liste elemanı olarak değerlendirilecek",
     "recipe-markup-specification": "Tarif İşaretleme Spesifikasyonu",
     "recipe-url": "Tarif Bağlantısı",
@@ -612,7 +612,7 @@
     "failed-to-add-to-timeline": "Zaman çizelgesine eklenemedi",
     "failed-to-update-recipe": "Tarif yenileme başarısız",
     "added-to-timeline-but-failed-to-add-image": "Zaman çizelgesine eklendi, ancak görsel eklenemedi",
-    "api-extras-description": "Tarif ekstraları Mealie API'nin önemli bir özelliğidir. Üçüncü taraf uygulamalardan referans almak üzere bir tarif içinde özel JSON anahtar/değer çiftleri oluşturmanıza olanak tanır. Bu tuşları, örneğin otomasyonları tetiklemek veya istediğiniz cihaza iletilecek özel mesajları bilgi sağlamak için kullanabilirsiniz.",
+    "api-extras-description": "Tarif ekstraları Spork API'nin önemli bir özelliğidir. Üçüncü taraf uygulamalardan referans almak üzere bir tarif içinde özel JSON anahtar/değer çiftleri oluşturmanıza olanak tanır. Bu tuşları, örneğin otomasyonları tetiklemek veya istediğiniz cihaza iletilecek özel mesajları bilgi sağlamak için kullanabilirsiniz.",
     "message-key": "İleti Anahtarı",
     "parse": "Ayrıştırma",
     "ingredients-not-parsed-description": "Görünüşe göre içerikleriniz henüz analiz edilmemiş. Aşağıdaki \"{parse}\" butonuna tıklayarak içeriklerinizi yapılandırılmış yiyeceklere ayırabilirsiniz.",
@@ -630,12 +630,12 @@
     "import-with-ai": "YZ ile İçe Aktar",
     "import-with-ai-description": "Create a recipe from just about anything using AI. Give it a link, upload photos of a recipe or a document, paste a recipe as text, HTML, or JSON, or use any combination of these. Everything you provide is read together as a single recipe.",
     "import-with-ai-subtitle": "Metinden, fotoğraflardan veya URL'den içe aktarın",
-    "import-with-ai-video-description": "Instagram veya YouTube'dakiler gibi videolardan da içe aktarabilirsiniz. Videonun URL'sini yapıştırın; Mealie onu, sağladığınız diğer her şeyle birlikte yazıya döker.",
+    "import-with-ai-video-description": "Instagram veya YouTube'dakiler gibi videolardan da içe aktarabilirsiniz. Videonun URL'sini yapıştırın; Spork onu, sağladığınız diğer her şeyle birlikte yazıya döker.",
     "import-with-ai-without-ai-question": "YZ kullanmadan tarif oluşturmak mı istiyorsunuz?",
     "import-with-ai-use-url-import": "URL içe aktarıcıyı kullanın",
     "import-with-ai-url-hint": "İsteğe bağlı. Tarifin kaynağı olarak kaydedilir. Videolar yazıya dökülür; diğer sayfaların içeriği okunur.",
     "import-with-ai-content": "Tarif metni, HTML, JSON veya notlar",
-    "import-with-ai-content-hint": "İsteğe bağlı. Bir tarifi ya da Mealie'nin erişemediği bir sayfanın içeriğini yapıştırın. Sağladığınız diğer her şeyle birleştirilir, bu yüzden tarifin adı veya düzeltilmesi gereken bir ayrıntı gibi notlar için de kullanabilirsiniz.",
+    "import-with-ai-content-hint": "İsteğe bağlı. Bir tarifi ya da Spork'nin erişemediği bir sayfanın içeriğini yapıştırın. Sağladığınız diğer her şeyle birleştirilir, bu yüzden tarifin adı veya düzeltilmesi gereken bir ayrıntı gibi notlar için de kullanabilirsiniz.",
     "import-with-ai-provider-required": "Tarifleri YZ ile içe aktarmak için grubunuzun YZ ayarlarında varsayılan bir sağlayıcı yapılandırın.",
     "import-with-ai-image-provider-required": "Fotoğraflardan tarif oluşturmak için grubunuzun YZ ayarlarında bir görsel sağlayıcı yapılandırın.",
     "import-with-ai-error-details": "YZ, sağladığınız içerikten bir tarif oluşturamadı. İçeriğin bir tarif barındırdığını kontrol edip tekrar deneyin.",
@@ -656,8 +656,8 @@
     "create-a-recipe-by-providing-the-name-all-recipes-must-have-unique-names": "Oluşturmak için tarifi adlandırın. Tüm tariflerin benzersiz adları olmalı.",
     "new-recipe-names-must-be-unique": "Yeni tarif ismi benzersiz olmalı",
     "scrape-recipe": "Tarifi Kazı",
-    "scrape-recipe-description": "URL ile tarif kazıyın. Kazımak istediğiniz sitenin URL'sini girin; Mealie tarifi o siteden kazımayı deneyip koleksiyonunuza ekleyecektir.",
-    "scrape-recipe-description-transcription": "Bir videonun URL'sini de verebilirsiniz; Mealie onu yazıya döküp tarife dönüştürmeyi deneyecektir.",
+    "scrape-recipe-description": "URL ile tarif kazıyın. Kazımak istediğiniz sitenin URL'sini girin; Spork tarifi o siteden kazımayı deneyip koleksiyonunuza ekleyecektir.",
+    "scrape-recipe-description-transcription": "Bir videonun URL'sini de verebilirsiniz; Spork onu yazıya döküp tarife dönüştürmeyi deneyecektir.",
     "scrape-recipe-have-a-lot-of-recipes": "Aynı anda kazımak istediğiniz birçok tarifiniz mi var?",
     "scrape-recipe-suggest-bulk-importer": "Toplu ithalatçıyı deneyin",
     "scrape-recipe-have-ai-read-the-page": "Bunun yerine sayfayı YZ'nin okumasını mı istiyorsunuz?",
@@ -671,21 +671,21 @@
     "stay-in-edit-mode": "Düzenleme modunda kalın",
     "parse-recipe-ingredients-after-import": "İçe aktarmadan sonra tarif malzemelerini ayrıştır",
     "import-from-zip": "Zip'ten içeri aktar",
-    "import-from-zip-description": "Başka bir Mealie örneğinden dışa aktarılmış tek bir tarifi içe aktarın.",
+    "import-from-zip-description": "Başka bir Spork örneğinden dışa aktarılmış tek bir tarifi içe aktarın.",
     "import-from-html-or-json": "HTML veya JSON veriden içe aktar",
-    "import-from-html-or-json-description": "Ham HTML veya JSON'dan tek bir tarif içe aktar. Bu, Mealie'nin normalde veri çekemediği bir siteden ya da başka bir dış kaynaktan bir tarifin varsa faydalıdır.",
+    "import-from-html-or-json-description": "Ham HTML veya JSON'dan tek bir tarif içe aktar. Bu, Spork'nin normalde veri çekemediği bir siteden ya da başka bir dış kaynaktan bir tarifin varsa faydalıdır.",
     "json-import-format-description-colon": "JSON'dan içe aktarmak için, geçerli formatta olmalıdır:",
     "json-editor": "JSON Editör",
-    "zip-files-must-have-been-exported-from-mealie": ".zip dosyası Mealie'den dışa aktarılmış olmalıdır",
+    "zip-files-must-have-been-exported-from-spork": ".zip dosyası Spork'den dışa aktarılmış olmalıdır",
     "recipe-bulk-importer": "Toplu Tarif İçe Aktarıcı",
-    "recipe-bulk-importer-description": "Toplu tarif içe aktarıcı, arka uçtaki siteleri sıraya koyarak ve görevi arka planda çalıştırarak aynı anda birden fazla tarifi içe aktarmanıza olanak tanır. Bu, başlangıçta Mealie'ye geçiş yaparken veya çok sayıda tarifi içe aktarmak istediğinizde yararlı olabilir.",
+    "recipe-bulk-importer-description": "Toplu tarif içe aktarıcı, arka uçtaki siteleri sıraya koyarak ve görevi arka planda çalıştırarak aynı anda birden fazla tarifi içe aktarmanıza olanak tanır. Bu, başlangıçta Spork'ye geçiş yaparken veya çok sayıda tarifi içe aktarmak istediğinizde yararlı olabilir.",
     "set-categories-and-tags": "Kategorileri ve Etiketleri Belirleyin",
     "bulk-imports": "Toplu İçe Aktarmalar",
     "bulk-import-process-has-started": "Toplu İçe Aktarma işlemi başladı",
     "bulk-import-process-has-failed": "Toplu içe aktarma işlemi başarısız oldu",
     "report-deletion-failed": "Rapor silme başarısız oldu",
     "recipe-debugger": "Tarif Hata Ayıklayıcı",
-    "recipe-debugger-description": "Hata ayıklamak istediğiniz tarifin URL'sini alın ve buraya yapıştırın. URL, tarif kazıyıcı tarafından kazınacak ve sonuçlar görüntülenecektir. Herhangi bir veri çıktısı göremiyorsanız, kazımaya çalıştığınız site Mealie veya kazıyıcı kitaplığı tarafından desteklenmiyor demektir.",
+    "recipe-debugger-description": "Hata ayıklamak istediğiniz tarifin URL'sini alın ve buraya yapıştırın. URL, tarif kazıyıcı tarafından kazınacak ve sonuçlar görüntülenecektir. Herhangi bir veri çıktısı göremiyorsanız, kazımaya çalıştığınız site Spork veya kazıyıcı kitaplığı tarafından desteklenmiyor demektir.",
     "use-ai": "YZ Kullan",
     "recipe-debugger-use-ai-description": "Sonuçları kazıyıcı kütüphanesine güvenmek yerine YZ ile ayrıştırın. URL ile tarif oluştururken kazıyıcı kütüphanesi başarısız olursa bu otomatik olarak yapılır, ancak burada elle test edebilirsiniz.",
     "debug": "Hata ayıklama",
@@ -788,7 +788,7 @@
       "create-heading": "Create a Backup",
       "delete-backup": "Yedeği Sil",
       "error-creating-backup-see-log-file": "Yedek Oluşturma Hatası. Günlük Dosyasına Bakın",
-      "experimental-description": "Yedeklemeler, sitenin veritabanının ve veri dizininin toplam anlık görüntüleridir. Bu, tüm verileri içerir ve verilerin alt kümelerini hariç tutacak şekilde ayarlanamaz. Bunu Mealie'nin belirli bir andaki anlık görüntüsü olarak düşünebilirsiniz. Bunlar, verileri dışa ve içe aktarmanın veya siteyi harici bir konuma yedeklemenin veritabanından bağımsız bir yolu olarak hizmet eder.",
+      "experimental-description": "Yedeklemeler, sitenin veritabanının ve veri dizininin toplam anlık görüntüleridir. Bu, tüm verileri içerir ve verilerin alt kümelerini hariç tutacak şekilde ayarlanamaz. Bunu Spork'nin belirli bir andaki anlık görüntüsü olarak düşünebilirsiniz. Bunlar, verileri dışa ve içe aktarmanın veya siteyi harici bir konuma yedeklemenin veritabanından bağımsız bir yolu olarak hizmet eder.",
       "backup-restore": "Yedekleme Geri Yükleme",
       "back-restore-description": "Bu yedeği geri yüklemek, veritabanınızdaki ve veri dizinindeki tüm mevcut verilerin üzerine yazacak ve bunları bu yedeğin içeriğiyle değiştirecektir. {cannot-be-undone} Geri yükleme başarılı olursa oturumunuz kapatılacaktır.",
       "cannot-be-undone": "Bu işlem geri alınamaz - dikkatli kullanın.",
@@ -843,7 +843,7 @@
     "general-about": "Genel Hakkında",
     "application-version": "Uygulama Sürümü",
     "application-version-error-text": "Geçerli sürümünüz ({0}) en son sürümle eşleşmiyor. En son sürüme ({1}) güncelleme düşünülüyor.",
-    "mealie-is-up-to-date": "Mealie güncel",
+    "spork-is-up-to-date": "Spork güncel",
     "secure-site": "Güvenli Site",
     "secure-site-error-text": "Localhost aracılığıyla servis yapın veya https ile güvenli hale getirin. Pano ve ek tarayıcı API'leri çalışmayabilir.",
     "secure-site-success-text": "Siteye localhost veya https ile erişilmektedir",
@@ -984,7 +984,7 @@
     "user-details": "Kullanıcı Ayrıntıları",
     "user-name": "Kullanıcı Adı",
     "authentication-method": "Kimlik Doğrulama Metodu",
-    "authentication-method-hint": "Bu, bir kullanıcının Mealie ile nasıl kimlik doğrulaması yapacağını belirtir. Emin değilseniz, 'Mealie'yi seçin",
+    "authentication-method-hint": "Bu, bir kullanıcının Spork ile nasıl kimlik doğrulaması yapacağını belirtir. Emin değilseniz, 'Spork'yi seçin",
     "permissions": "İzinler",
     "administrator": "Yönetici",
     "administrator-hint": "Full access across every group and household on this instance.",
@@ -1010,7 +1010,7 @@
   "language-dialog": {
     "translated": "çevirilmiş",
     "choose-language": "Dil Seç",
-    "select-description": "Mealie kullanıcı arayüzü dilini seçin. Bu ayar yalnızca sizin için geçerlidir, diğer kullanıcılar için geçerli değildir.",
+    "select-description": "Spork kullanıcı arayüzü dilini seçin. Bu ayar yalnızca sizin için geçerlidir, diğer kullanıcılar için geçerli değildir.",
     "how-to-contribute-description": "Henüz çevrilmemiş, yanlış çevrilmiş bir şeyler var ya da diliniz listede eksik mi? Nasıl katkıda bulunacağınız hakkında {read-the-docs-link}!",
     "read-the-docs": "Belgeleri okuyun"
   },
@@ -1173,7 +1173,7 @@
     "group-details": "Grup Detayları",
     "group-details-description": "Hesap oluşturmadan önce bir grup oluşturmanız gerekir. Grubunuzda yalnızca siz yer alacaksınız ancak daha sonra başkalarını da davet edebileceksiniz. Grubunuzdaki üyeler yemek planlarını, alışveriş listelerini, tarifleri ve daha fazlasını paylaşabilir!",
     "use-seed-data": "Tohum Verisi Kullan",
-    "use-seed-data-description": "Mealie, tariflerinizi düzenlemek için grubunuzu faydalı verilerle doldurmak için kullanılabilecek yiyecek, birim ve etiket koleksiyonuyla birlikte geliyor. Bunlar şu anda seçtiğiniz dile çevriliyor. Bu veriyi daha sonra ekleyebilir veya değiştirebilirsiniz.",
+    "use-seed-data-description": "Spork, tariflerinizi düzenlemek için grubunuzu faydalı verilerle doldurmak için kullanılabilecek yiyecek, birim ve etiket koleksiyonuyla birlikte geliyor. Bunlar şu anda seçtiğiniz dile çevriliyor. Bu veriyi daha sonra ekleyebilir veya değiştirebilirsiniz.",
     "account-details": "Hesap Detayları"
   },
   "validation": {
@@ -1241,7 +1241,7 @@
       "actions-title": "Eylemler"
     },
     "ingredients-natural-language-processor": "İçindekiler Doğal Dil İşlemcisi",
-    "ingredients-natural-language-processor-explanation": "Mealie, bileşenleri ayrıştırmak ve işlemek için Koşullu Rastgele Alanlar (CRF'ler) kullanır. İçerikler için kullanılan model, New York Times tarafından derlenen bir veri setinden 100.000'den fazla içerikten oluşan bir veri setine dayanmaktadır. Model yalnızca İngilizce olarak oluşturulduğundan, modeli diğer dillerde kullanırken farklı sonuçlar elde edebileceğinizi unutmayın. Bu sayfa, modeli test etmek için bir oyun alanıdır.",
+    "ingredients-natural-language-processor-explanation": "Spork, bileşenleri ayrıştırmak ve işlemek için Koşullu Rastgele Alanlar (CRF'ler) kullanır. İçerikler için kullanılan model, New York Times tarafından derlenen bir veri setinden 100.000'den fazla içerikten oluşan bir veri setine dayanmaktadır. Model yalnızca İngilizce olarak oluşturulduğundan, modeli diğer dillerde kullanırken farklı sonuçlar elde edebileceğinizi unutmayın. Bu sayfa, modeli test etmek için bir oyun alanıdır.",
     "ingredients-natural-language-processor-explanation-2": "Mükemmel değil, ancak genel olarak harika sonuçlar veriyor ve malzemeleri manuel olarak ayrı alanlara ayrıştırmak için iyi bir başlangıç noktası. Alternatif olarak, malzemeleri tanımlamak için bir model eşleştirme tekniği kullanan \"Brute\" işlemciyi de kullanabilirsiniz.",
     "nlp": "NLP",
     "brute": "Kaba",
@@ -1253,13 +1253,13 @@
     "parser": "Ayrıştırıcı",
     "setup": {
       "first-time-setup": "İlk Kurulum",
-      "welcome-to-mealie-get-started": "Mealie'ye hoş geldiniz! Haydi başlayalım",
-      "previous-mealie-instance": "Daha önce bir Mealie örneğiniz var mıydı?",
+      "welcome-to-spork-get-started": "Spork'ye hoş geldiniz! Haydi başlayalım",
+      "previous-spork-instance": "Daha önce bir Spork örneğiniz var mıydı?",
       "already-set-up-bring-to-homepage": "Kurulumu zaten yaptım, beni yalnızca ana sayfaya götür",
       "common-settings-for-new-sites": "Yeni siteler için bazı ortak ayarlar şunlardır",
       "setup-complete": "Kurulum tamamlandı!",
-      "here-are-a-few-things-to-help-you-get-started": "Mealie'yi kullanmaya başlamanıza yardımcı olacak birkaç şey",
-      "restore-from-v1-backup": "Mealie v1'in önceki örneğinden bir yedeğiniz mi var? Buradan geri yükleyebilirsiniz.",
+      "here-are-a-few-things-to-help-you-get-started": "Spork'yi kullanmaya başlamanıza yardımcı olacak birkaç şey",
+      "restore-from-v1-backup": "Spork v1'in önceki örneğinden bir yedeğiniz mi var? Buradan geri yükleyebilirsiniz.",
       "manage-profile-or-get-invite-link": "Kendi profilinizi yönetin veya başkalarıyla paylaşmak için bir davet bağlantısı alın."
     },
     "debug-ai-providers": "YZ Sağlayıcılarında Hata Ayıkla",
@@ -1277,7 +1277,7 @@
     "account-summary": "Hesap Özeti",
     "account-summary-description": "Burada grubunuzun bilgilerinin bir özeti bulunmaktadır.",
     "household-statistics": "Hane İstatistikleri",
-    "household-statistics-description": "Hanenize ait istatistikler, Mealie'yi nasıl kullandığınıza dair bazı bilgiler sunar.",
+    "household-statistics-description": "Hanenize ait istatistikler, Spork'yi nasıl kullandığınıza dair bazı bilgiler sunar.",
     "personal": "Kişisel",
     "personal-description": "Bunlar size özel ayarlardır. Buradaki değişiklikler diğer kullanıcıları etkilemeyecektir.",
     "user-settings": "Kullanıcı Ayarları",
@@ -1296,7 +1296,7 @@
     "notifiers": "Bildirimciler",
     "notifiers-description": "Belirli etkinliklerde tetiklenen e-posta ve anlık bildirimleri ayarlayın.",
     "manage-data": "Verileri Yönet",
-    "manage-data-description": "Mealie verilerinizi yönetin; Gıdalar, Birimler, Kategoriler, Etiketler ve daha fazlası.",
+    "manage-data-description": "Spork verilerinizi yönetin; Gıdalar, Birimler, Kategoriler, Etiketler ve daha fazlası.",
     "data-migrations": "Veri Taşımaları",
     "data-migrations-description": "Mevcut verilerinizi Nextcloud Recipes ve Chowdown gibi diğer uygulamalardan taşıyın.",
     "email-sent": "E-posta Gönderildi",
@@ -1320,7 +1320,7 @@
     "hide-cookbooks-from-other-households": "Diğer evlerin yemek kitaplarını gizle",
     "hide-cookbooks-from-other-households-description": "Etkinleştirildiğinde, yan panelde sadece evinizin yemek kitapları görünecektir",
     "public-cookbook": "Herkese Açık Tarif Kitabı",
-    "public-cookbook-description": "Herkese Açık Tarif Kitapları, mealie kullanıcısı olmayanlarla paylaşılabilir ve grup sayfanızda görüntülenir.",
+    "public-cookbook-description": "Herkese Açık Tarif Kitapları, spork kullanıcısı olmayanlarla paylaşılabilir ve grup sayfanızda görüntülenir.",
     "cookbook-name": "Tarif Kitabı Adı",
     "household-cookbook-name": "{0} Tarif Kitabı {1}",
     "create-a-cookbook": "Yemek Kitabı Oluştur",
@@ -1368,7 +1368,7 @@
     "announcements": "Duyurular",
     "all-announcements": "Tüm Duyurular",
     "mark-all-as-read": "Tümünü Okundu Olarak İşaretle",
-    "show-announcements-from-mealie": "Mealie duyurularını göster",
-    "show-announcements-setting-description": "Kullanıcıların Mealie duyurularını görmesine izin verip vermeyeceğiniz. Etkinleştirildiğinde kullanıcılar yine de kullanıcı ayarlarından bunları görmemeyi seçebilir"
+    "show-announcements-from-spork": "Spork duyurularını göster",
+    "show-announcements-setting-description": "Kullanıcıların Spork duyurularını görmesine izin verip vermeyeceğiniz. Etkinleştirildiğinde kullanıcılar yine de kullanıcı ayarlarından bunları görmemeyi seçebilir"
   }
 }

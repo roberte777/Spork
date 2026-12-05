@@ -6,15 +6,15 @@ from uuid import uuid4
 
 from fastapi.testclient import TestClient
 
-from mealie.schema.group.ai_providers import (
+from spork.schema.group.ai_providers import (
     REDACTED_VALUE,
     AIPromptMode,
     AIPromptOverrideCreate,
     AIProviderCreate,
     AIProviderSettingsUpdate,
 )
-from mealie.services.openai import OpenAIService
-from mealie.services.openai.openai import GLOBAL_PROMPT_NAME
+from spork.services.openai import OpenAIService
+from spork.services.openai.openai import GLOBAL_PROMPT_NAME
 from tests.utils import api_routes
 from tests.utils.factories import random_string, user_registration_factory
 from tests.utils.fixture_schemas import TestUser

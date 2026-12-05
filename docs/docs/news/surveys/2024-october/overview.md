@@ -1,6 +1,6 @@
 # October 2024 Survey
 
-It's been a while since a Mealie survey was done, and the community was much smaller back then. So much has changed in 2024, and we wanted to gauge the community's thoughts.
+It's been a while since a Spork survey was done, and the community was much smaller back then. So much has changed in 2024, and we wanted to gauge the community's thoughts.
 Our v2.0 release gave us a platform to ask people to take a few minutes to share their thoughts.
 
 A massive thanks to everyone who took the time to fill out this survey. We had 525 respondents! We're overwhelmed with the support.
@@ -16,7 +16,7 @@ For the written response sections, we have removed some of the more indifferent 
 
 ## Structured Questions
 
-### Mealie Version (pre-v2)
+### Spork Version (pre-v2)
 
 This question was free text input and it was mandatory.
 
@@ -32,18 +32,18 @@ Key insight: SQLite is the predominant database, but Postgres maintains an admir
 
 ![Question 2](Question2.png)
 
-### Time Using Mealie
+### Time Using Spork
 
-How long have you been using Mealie? This question was a single select and it was mandatory.
+How long have you been using Spork? This question was a single select and it was mandatory.
 
-Key insight: Most users have been using Mealie less than a year, with another 25% in the 1-2 year range. These users will have seen a lot of change in the product over that time.
+Key insight: Most users have been using Spork less than a year, with another 25% in the 1-2 year range. These users will have seen a lot of change in the product over that time.
 Thanks to the long term users!
 
 [GitHub Discussion](https://github.com/mealie-recipes/mealie/discussions/4641)
 
 ![Question 3](Question3.png)
 
-### Engagement with Mealie, the Project, and the Community
+### Engagement with Spork, the Project, and the Community
 
 This question was multiple choice and it was optional.
 
@@ -65,15 +65,15 @@ Key insight: ~85% of instances have 2 users or fewer. This is assumed to be a co
 
 This question was a single select and it was mandatory.
 
-Key insight: Similar to the above question, one group being the most common backs the theory of one "family" using the Mealie instance.
+Key insight: Similar to the above question, one group being the most common backs the theory of one "family" using the Spork instance.
 
 [GitHub Discussion](https://github.com/mealie-recipes/mealie/discussions/4644)
 
 ![Question 6](Question6.png)
 
-### Using Mealie on Mobile
+### Using Spork on Mobile
 
-Do you access Mealie on a mobile? Using your browser or with it installed as an app (a Progressive Web App/PWA)? This question was a multiple select and it was mandatory.
+Do you access Spork on a mobile? Using your browser or with it installed as an app (a Progressive Web App/PWA)? This question was a multiple select and it was mandatory.
 
 [GitHub Discussion](https://github.com/mealie-recipes/mealie/discussions/4645)
 
@@ -89,7 +89,7 @@ Please select all the features you actively/regularly use, or consider important
 
 ## Suggestions/Feedback
 
-Some of you will spot feature suggestions that you know to already exist in Mealie. We'd love it if you could help us improve the documentation so more people can know about them! All pull requests are much appreciated. The [features](https://docs.mealie.io/documentation/getting-started/features/) page, or the [FAQ](https://docs.mealie.io/documentation/getting-started/faq/) could be appropriate places to add documentation.
+Some of you will spot feature suggestions that you know to already exist in Spork. We'd love it if you could help us improve the documentation so more people can know about them! All pull requests are much appreciated. The [features](https://roberte777.github.io/Spork/documentation/getting-started/features/) page, or the [FAQ](https://roberte777.github.io/Spork/documentation/getting-started/faq/) could be appropriate places to add documentation.
 
 ### Shopping List Suggestions
 
@@ -119,7 +119,7 @@ Key insight: Looks like a lot of people would be fine with this not existing, or
 
 ### Other Suggestions
 
-There are so many kind words in this section in particular. Thanks so much, it means a lot to the whole team and all our contributors to see the impact Mealie has on people's lives!
+There are so many kind words in this section in particular. Thanks so much, it means a lot to the whole team and all our contributors to see the impact Spork has on people's lives!
 
 [GitHub Discussion](https://github.com/mealie-recipes/mealie/discussions/4651)
 

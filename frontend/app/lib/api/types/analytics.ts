@@ -5,7 +5,7 @@
 /* Do not modify it by hand - just update the pydantic models and then re-run the script
 */
 
-export interface MealieAnalytics {
+export interface SporkAnalytics {
   installationId: string;
   version: string;
   databaseType: string;

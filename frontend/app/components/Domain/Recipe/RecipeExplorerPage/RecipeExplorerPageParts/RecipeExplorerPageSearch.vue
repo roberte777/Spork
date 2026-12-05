@@ -100,7 +100,7 @@ const emit = defineEmits<{
   ready: [];
 }>();
 
-const auth = useMealieAuth();
+const auth = useSporkAuth();
 const { isOwnGroup } = useLoggedInState();
 const route = useRoute();
 const { $globals } = useNuxtApp();

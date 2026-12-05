@@ -14,7 +14,7 @@
         dark
       >
         <v-toolbar-title class="headline text-h4 text-center mx-0">
-          Mealie
+          Spork
         </v-toolbar-title>
       </v-toolbar>
 
@@ -82,10 +82,10 @@
             <v-container class="mb-12">
               <AppLogo />
               <v-card-title class="text-headline-medium my-5 justify-center text-center text-break text-pre-wrap">
-                {{ $t('admin.setup.welcome-to-mealie-get-started') }}
+                {{ $t('admin.setup.welcome-to-spork-get-started') }}
               </v-card-title>
               <p class="text-body-1 text-center">
-                {{ $t('admin.setup.previous-mealie-instance') }}
+                {{ $t('admin.setup.previous-spork-instance') }}
               </p>
               <v-btn
                 to="backups"
@@ -324,7 +324,7 @@ definePageMeta({
 // ================================================================
 // Setup
 const i18n = useI18n();
-const auth = useMealieAuth();
+const auth = useSporkAuth();
 const userApi = useUserApi();
 const adminApi = useAdminApi();
 

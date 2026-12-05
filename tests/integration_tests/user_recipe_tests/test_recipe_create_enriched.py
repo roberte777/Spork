@@ -3,21 +3,21 @@ import json
 import pytest
 from fastapi.testclient import TestClient
 
-import mealie.services.scraper.recipe_scraper as recipe_scraper_module
-from mealie.schema.group.ai_providers import AIProviderCreate, AIProviderSettingsUpdate
-from mealie.schema.openai.compiled_source import OpenAICompiledSource
-from mealie.schema.openai.organizers import OpenAIOrganizers
-from mealie.schema.openai.recipe import (
+import spork.services.scraper.recipe_scraper as recipe_scraper_module
+from spork.schema.group.ai_providers import AIProviderCreate, AIProviderSettingsUpdate
+from spork.schema.openai.compiled_source import OpenAICompiledSource
+from spork.schema.openai.organizers import OpenAIOrganizers
+from spork.schema.openai.recipe import (
     OpenAIInstructionEnrichment,
     OpenAIInstructionEnrichments,
     OpenAIRecipe,
     OpenAIRecipeIngredient,
     OpenAIRecipeInstruction,
 )
-from mealie.services.openai import OpenAIService
-from mealie.services.recipe.import_workflow import RecipeImportWorkflow
-from mealie.services.recipe.recipe_data_service import RecipeDataService
-from mealie.services.scraper.scraper_strategies import RecipeScraperOpenAI
+from spork.services.openai import OpenAIService
+from spork.services.recipe.import_workflow import RecipeImportWorkflow
+from spork.services.recipe.recipe_data_service import RecipeDataService
+from spork.services.scraper.scraper_strategies import RecipeScraperOpenAI
 from tests.utils import api_routes
 from tests.utils.factories import random_string
 from tests.utils.fixture_schemas import TestUser

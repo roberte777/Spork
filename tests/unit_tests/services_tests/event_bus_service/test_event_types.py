@@ -1,8 +1,8 @@
 from pathlib import Path
 
-from mealie.pkgs.i18n.json_provider import JsonProvider
-from mealie.routes.households.controller_mealplan import MEALPLAN_NOTIFICATION_KEYS
-from mealie.services.event_bus_service.event_types import EventBusMessage, EventTypes
+from spork.pkgs.i18n.json_provider import JsonProvider
+from spork.routes.households.controller_mealplan import MEALPLAN_NOTIFICATION_KEYS
+from spork.services.event_bus_service.event_types import EventBusMessage, EventTypes
 
 
 def test_event_message_uses_localized_title():
@@ -56,7 +56,7 @@ def test_empty_body_uses_generic_fallback():
 
 def test_english_notification_translations():
     repo_root = Path(__file__).parents[4]
-    translator = JsonProvider(repo_root / "mealie/lang/messages/en-US.json")
+    translator = JsonProvider(repo_root / "spork/lang/messages/en-US.json")
 
     message = EventBusMessage.from_type(EventTypes.mealplan_entry_created, translator=translator)
     body = translator.t(
@@ -71,7 +71,7 @@ def test_english_notification_translations():
 
 def test_every_event_type_has_an_english_title_translation():
     repo_root = Path(__file__).parents[4]
-    translator = JsonProvider(repo_root / "mealie/lang/messages/en-US.json")
+    translator = JsonProvider(repo_root / "spork/lang/messages/en-US.json")
 
     missing_keys = []
     for event_type in EventTypes:
@@ -85,7 +85,7 @@ def test_every_event_type_has_an_english_title_translation():
 
 def test_every_mealplan_notification_key_has_an_english_translation():
     repo_root = Path(__file__).parents[4]
-    translator = JsonProvider(repo_root / "mealie/lang/messages/en-US.json")
+    translator = JsonProvider(repo_root / "spork/lang/messages/en-US.json")
 
     keys = [key for keys in MEALPLAN_NOTIFICATION_KEYS.values() for key in keys]
     missing_keys = [key for key in keys if translator.t(key) == key]

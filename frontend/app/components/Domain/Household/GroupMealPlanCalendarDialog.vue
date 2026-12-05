@@ -164,7 +164,7 @@ const DESCRIPTION_TEMPLATE = "${note}\n\n${url}";
 
 const api = useUserApi();
 const i18n = useGlobalI18n();
-const auth = useMealieAuth();
+const auth = useSporkAuth();
 const canManage = computed(() => !!auth.user.value?.canManageHousehold);
 const planTypeOptions = usePlanTypeOptions();
 

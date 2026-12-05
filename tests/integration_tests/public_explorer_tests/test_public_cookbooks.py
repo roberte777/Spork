@@ -4,9 +4,9 @@ import pytest
 from fastapi.testclient import TestClient
 from pydantic import UUID4
 
-from mealie.schema.cookbook.cookbook import CookBookOut, CookBookSave
-from mealie.schema.recipe.recipe import RecipeDraft
-from mealie.schema.recipe.recipe_organizers import TagSave
+from spork.schema.cookbook.cookbook import CookBookOut, CookBookSave
+from spork.schema.recipe.recipe import RecipeDraft
+from spork.schema.recipe.recipe_organizers import TagSave
 from tests.utils import api_routes
 from tests.utils.factories import random_int, random_string
 from tests.utils.fixture_schemas import TestUser

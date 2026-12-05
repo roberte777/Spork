@@ -5,10 +5,10 @@ from dateutil.tz import tzlocal
 from fastapi.testclient import TestClient
 from pydantic import UUID4
 
-from mealie.schema.household.household import HouseholdRecipeSummary
-from mealie.schema.meal_plan.new_meal import PlanEntryCreate
-from mealie.schema.recipe.recipe import RecipeLastMade, RecipeSummary
-from mealie.services.scheduler.tasks.create_timeline_events import create_mealplan_timeline_events
+from spork.schema.household.household import HouseholdRecipeSummary
+from spork.schema.meal_plan.new_meal import PlanEntryCreate
+from spork.schema.recipe.recipe import RecipeLastMade, RecipeSummary
+from spork.services.scheduler.tasks.create_timeline_events import create_mealplan_timeline_events
 from tests.utils import api_routes
 from tests.utils.factories import random_int, random_string
 from tests.utils.fixture_schemas import TestUser

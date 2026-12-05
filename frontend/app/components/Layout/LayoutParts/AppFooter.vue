@@ -17,14 +17,14 @@
         <v-btn
           color="white"
           icon
-          href="https://github.com/mealie-recipes/mealie"
+          href="https://github.com/roberte777/Spork"
           target="_blank"
         >
           <v-icon>
             {{ $globals.icons.github }}
           </v-icon>
         </v-btn>
-        {{ new Date().getFullYear() }} — <strong> Mealie </strong>
+        {{ new Date().getFullYear() }} — <strong> Spork </strong>
       </v-col>
     </v-row>
   </v-footer>

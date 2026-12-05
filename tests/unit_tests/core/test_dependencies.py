@@ -4,7 +4,7 @@ import pytest
 from fastapi import HTTPException
 from starlette.requests import Request
 
-from mealie.core.dependencies.dependencies import get_auth_token, validate_long_live_token
+from spork.core.dependencies.dependencies import get_auth_token, validate_long_live_token
 
 
 def build_request(cookie: str | None = None) -> Request:
@@ -22,7 +22,7 @@ async def test_auth_token_comes_from_the_authorization_header():
 @pytest.mark.asyncio
 async def test_auth_token_falls_back_to_the_session_cookie():
     """Downloads and exports opened outside the SPA carry no Authorization header, only the cookie."""
-    token = await get_auth_token(build_request("mealie.access_token=from-cookie"), None)
+    token = await get_auth_token(build_request("spork.access_token=from-cookie"), None)
 
     assert token == "from-cookie"
 
@@ -30,7 +30,7 @@ async def test_auth_token_falls_back_to_the_session_cookie():
 @pytest.mark.asyncio
 async def test_authorization_header_wins_over_the_cookie():
     """A caller who bothered to send a header meant that credential, however stale the cookie is."""
-    token = await get_auth_token(build_request("mealie.access_token=from-cookie"), "from-header")
+    token = await get_auth_token(build_request("spork.access_token=from-cookie"), "from-header")
 
     assert token == "from-header"
 
@@ -77,7 +77,7 @@ def test_validate_long_live_token_commits_after_successful_lookup(monkeypatch):
     api_tokens = FakeApiTokenRepo([SimpleNamespace(user=user)])
 
     monkeypatch.setattr(
-        "mealie.core.dependencies.dependencies.get_repositories",
+        "spork.core.dependencies.dependencies.get_repositories",
         lambda session, group_id, household_id: SimpleNamespace(api_tokens=api_tokens),
     )
 
@@ -92,7 +92,7 @@ def test_validate_long_live_token_rolls_back_after_failed_lookup(monkeypatch):
     api_tokens = FakeApiTokenRepo([])
 
     monkeypatch.setattr(
-        "mealie.core.dependencies.dependencies.get_repositories",
+        "spork.core.dependencies.dependencies.get_repositories",
         lambda session, group_id, household_id: SimpleNamespace(api_tokens=api_tokens),
     )
 

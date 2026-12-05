@@ -190,7 +190,7 @@ const state = reactive({
 
 const i18n = useI18n();
 const api = useUserApi();
-const auth = useMealieAuth();
+const auth = useSporkAuth();
 const route = useRoute();
 const tags = useTagStore();
 const { group } = useGroupSelf();

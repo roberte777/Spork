@@ -1,8 +1,8 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from mealie.schema.cookbook.cookbook import CookBookSave
-from mealie.schema.recipe.recipe import RecipeDraft
+from spork.schema.cookbook.cookbook import CookBookSave
+from spork.schema.recipe.recipe import RecipeDraft
 from tests.utils import api_routes
 from tests.utils.factories import random_string
 from tests.utils.fixture_schemas import TestUser

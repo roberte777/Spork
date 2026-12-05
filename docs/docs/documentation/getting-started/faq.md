@@ -7,7 +7,7 @@
 
     ### How do I enable "smart" ingredient handling?
 
-    You might have noticed that scaling up a recipe or making a shopping list doesn't by default handle the ingredients in a way you might expect. Depending on your settings, scaling up might yield things like `2 1 cup broth` instead of `2 cup broth`. And, making shopping lists from recipes that have shared ingredients can yield multiple lines of the same ingredient. **But**, Mealie has a mechanism to intelligently handle ingredients and make your day better. How?
+    You might have noticed that scaling up a recipe or making a shopping list doesn't by default handle the ingredients in a way you might expect. Depending on your settings, scaling up might yield things like `2 1 cup broth` instead of `2 cup broth`. And, making shopping lists from recipes that have shared ingredients can yield multiple lines of the same ingredient. **But**, Spork has a mechanism to intelligently handle ingredients and make your day better. How?
 
     <p style="font-size: 0.75rem; font-weight: 500;">Set up your Foods and Units</p>
     Do the following just **once**. Doing this applies to your whole group, so be careful.
@@ -41,7 +41,7 @@
 
     ### How do I enable Nutritional Values?
 
-    Mealie can store Nutritional Information for Recipes. Please note that the values you enter are static for the recipe and no scaling is being done when changing Servings / Yield.
+    Spork can store Nutritional Information for Recipes. Please note that the values you enter are static for the recipe and no scaling is being done when changing Servings / Yield.
 
     Do the following to enable Nutritional Values on individual Recipes, or to modify your Household Recipe Preferences
 
@@ -65,7 +65,7 @@
 
     ### Why Link Ingredients to a Recipe Step?
 
-    Mealie allows you to link ingredients to specific steps in a recipe, ensuring you know exactly when to add each ingredient during the cooking process.
+    Spork allows you to link ingredients to specific steps in a recipe, ensuring you know exactly when to add each ingredient during the cooking process.
 
     **Link Ingredients to Steps in a Recipe**
 
@@ -83,17 +83,17 @@
 
     ### What is fuzzy search and how do I use it?
 
-    Mealie can use fuzzy search, which is robust to minor typos. For example, searching for "brocolli" will still find your recipe for "broccoli soup". But fuzzy search is only functional on a Postgres database backend. To enable fuzzy search you will need to migrate to Postgres:
+    Spork can use fuzzy search, which is robust to minor typos. For example, searching for "brocolli" will still find your recipe for "broccoli soup". But fuzzy search is only functional on a Postgres database backend. To enable fuzzy search you will need to migrate to Postgres:
 
     1. Backup your database and download the .zip file (same as when [migrating](./migrating-to-mealie-v1.md))
-    2. Set up a [Postgres](./installation/postgres.md) instance of Mealie
+    2. Set up a [Postgres](./installation/postgres.md) instance of Spork
     3. Upload the backup .zip and click to apply it (as as migration)
 
 ??? question "How can I attach an image or video to a Recipe?"
 
     ### How can I attach an image or video to a Recipe?
 
-    Mealie's Recipe Steps and other fields support markdown syntax and therefore support images and videos. To attach an image to the recipe, you can upload it as an asset and use the provided copy button to generate the html image tag required to render the image. For videos, Mealie provides no way to host videos. You'll need to host your videos with another provider and embed them in your recipe. Generally, the video provider will provide a link to the video and the html tag required to render the video. For example, YouTube provides the following link that works inside a step. You can adjust the width and height attributes as necessary to ensure a fit.
+    Spork's Recipe Steps and other fields support markdown syntax and therefore support images and videos. To attach an image to the recipe, you can upload it as an asset and use the provided copy button to generate the html image tag required to render the image. For videos, Spork provides no way to host videos. You'll need to host your videos with another provider and embed them in your recipe. Generally, the video provider will provide a link to the video and the html tag required to render the video. For example, YouTube provides the following link that works inside a step. You can adjust the width and height attributes as necessary to ensure a fit.
 
     ```html
     <iframe width="560" height="315" src="https://www.youtube.com/embed/nAUwKeO93bY" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
@@ -116,23 +116,23 @@
 
     Login session can be configured by setting the `TOKEN_TIME` variable on the backend container.
 
-    Sessions refresh automatically while Mealie is open, so `TOKEN_TIME` is how long you can go without using Mealie before you have to log in again, not a hard limit on the session. Ticking "Remember Me" at login keeps the session after you close the browser; leaving it unticked ends the session when the browser closes.
+    Sessions refresh automatically while Spork is open, so `TOKEN_TIME` is how long you can go without using Spork before you have to log in again, not a hard limit on the session. Ticking "Remember Me" at login keeps the session after you close the browser; leaving it unticked ends the session when the browser closes.
 
     - [Backend Config](./installation/backend-config.md)
 
 
-??? question "Can I serve Mealie on a subpath?"
+??? question "Can I serve Spork on a subpath?"
 
-    ### Can I serve Mealie on a subpath?
+    ### Can I serve Spork on a subpath?
 
-    No. Due to limitations from the JavaScript Framework, Mealie doesn't support serving Mealie on a subpath.
+    No. Due to limitations from the JavaScript Framework, Spork doesn't support serving Spork on a subpath.
 
 
-??? question "Can I install Mealie without docker?"
+??? question "Can I install Spork without docker?"
 
-    ### Can I install Mealie without docker?
+    ### Can I install Spork without docker?
 
-    Yes, you can install Mealie on your local machine. HOWEVER, it is recommended that you don't. Managing non-system versions of python, node, and npm is a pain. Moreover, updating and upgrading your system with this configuration is unsupported and will likely require manual interventions.
+    Yes, you can install Spork on your local machine. HOWEVER, it is recommended that you don't. Managing non-system versions of python, node, and npm is a pain. Moreover, updating and upgrading your system with this configuration is unsupported and will likely require manual interventions.
 
 
 ## Account Management
@@ -144,9 +144,9 @@
     If your account has been locked by bad password attempts, you can use an administrator account to unlock another account. Alternatively, you can unlock all accounts via a script within the container.
 
     ```shell
-    docker exec -it mealie bash
+    docker exec -it spork bash
 
-    python /opt/mealie/lib64/python3.14/site-packages/mealie/scripts/reset_locked_users.py
+    python /opt/spork/lib64/python3.14/site-packages/spork/scripts/reset_locked_users.py
     ```
 
 
@@ -157,9 +157,9 @@
     If you've lost admin privileges and no other admin can restore them, you can use the Command Line Interface (CLI) to grant admin access.
 
     ```shell
-    docker exec -it mealie bash
+    docker exec -it spork bash
 
-    python /opt/mealie/lib64/python3.14/site-packages/mealie/scripts/make_admin.py
+    python /opt/spork/lib64/python3.14/site-packages/spork/scripts/make_admin.py
     ```
 
 
@@ -170,9 +170,9 @@
     You can change your password by going to the user profile page and clicking the "Change Password" button. Alternatively you can use the following script to change your password via the CLI if you are locked out of your account.
 
     ```shell
-    docker exec -it mealie bash
+    docker exec -it spork bash
 
-    python /opt/mealie/lib64/python3.14/site-packages/mealie/scripts/change_password.py
+    python /opt/spork/lib64/python3.14/site-packages/spork/scripts/change_password.py
     ```
 
 
@@ -227,20 +227,20 @@
 
 ## Security and Maintenance
 
-??? question "How can I use Mealie externally?"
+??? question "How can I use Spork externally?"
 
-    ### How can I use Mealie externally
+    ### How can I use Spork externally
 
-    Exposing Mealie or any service to the internet can pose significant security risks. Before proceeding, carefully evaluate the potential impacts on your system. Due to the unique nature of each network, we cannot provide specific steps for your setup.
+    Exposing Spork or any service to the internet can pose significant security risks. Before proceeding, carefully evaluate the potential impacts on your system. Due to the unique nature of each network, we cannot provide specific steps for your setup.
 
     There is a community guide available for one way to potentially set this up, and you could reach out on Discord for further discussion on what may be best for your network.
 
 
-??? question "Can I use fail2ban with Mealie?"
+??? question "Can I use fail2ban with Spork?"
 
-    ### Can I use fail2ban with Mealie?
+    ### Can I use fail2ban with Spork?
 
-    Yes, Mealie is configured to properly forward external IP addresses into the `mealie.log` logfile. Note that due to restrictions in docker, IP address forwarding only works on Linux.
+    Yes, Spork is configured to properly forward external IP addresses into the `spork.log` logfile. Note that due to restrictions in docker, IP address forwarding only works on Linux.
 
     Your fail2ban usage should look like the following:
     ```
@@ -249,11 +249,11 @@
     ```
 
 
-??? question "Is it safe to upgrade Mealie?"
+??? question "Is it safe to upgrade Spork?"
 
-    ### Is it safe to upgrade Mealie?
+    ### Is it safe to upgrade Spork?
 
-    Yes. If you are using the v1 branches (including beta), you can upgrade to the latest version of Mealie without performing a site Export/Restore. This process was required in previous versions of Mealie, however we've automated the database migration process to make it easier to upgrade. Note that if you were using the v0.5.x version, you CANNOT upgrade to the latest version automatically. You must follow the migration instructions in the documentation.
+    Yes. If you are using the v1 branches (including beta), you can upgrade to the latest version of Spork without performing a site Export/Restore. This process was required in previous versions of Spork, however we've automated the database migration process to make it easier to upgrade. Note that if you were using the v0.5.x version, you CANNOT upgrade to the latest version automatically. You must follow the migration instructions in the documentation.
 
     - [Migration From v0.5.x](./migrating-to-mealie-v1.md)
 
@@ -265,8 +265,8 @@
 
     ### Why do some recipe imports fail or get blocked?
 
-    Some recipe websites sit behind bot-protection (e.g. Cloudflare) that can block Mealie from
-    fetching the page or its image. Mealie already impersonates real browsers and rotates between
+    Some recipe websites sit behind bot-protection (e.g. Cloudflare) that can block Spork from
+    fetching the page or its image. Spork already impersonates real browsers and rotates between
     several of them to get around most of this automatically, with no configuration needed.
 
     If particular sites still fail to import, you can optionally route scraping through a **proxy**
@@ -281,13 +281,13 @@
 
     ### Why setup Email?
 
-    Mealie uses email to send account invites and password resets. If you don't use these features, you don't need to set up email. There are also other methods to perform these actions that do not require the setup of Email.
+    Spork uses email to send account invites and password resets. If you don't use these features, you don't need to set up email. There are also other methods to perform these actions that do not require the setup of Email.
 
     Email settings can be adjusted via environment variables on the backend container:
 
     - [Backend Config](./installation/backend-config.md)
 
-    Note that many email providers (e.g., Gmail, Outlook) are disabling SMTP Auth and requiring Modern Auth, which Mealie currently does not support. You may need to use an SMTP relay or third-party SMTP provider, such as SMTP2GO.
+    Note that many email providers (e.g., Gmail, Outlook) are disabling SMTP Auth and requiring Modern Auth, which Spork currently does not support. You may need to use an SMTP relay or third-party SMTP provider, such as SMTP2GO.
 
 ??? question "Why an API?"
 
@@ -300,12 +300,12 @@
 
     ### Why a database?
 
-    Some users of static-site generator applications like ChowDown have expressed concerns about their data being stuck in a database. Considering this is a new project, it is a valid concern to be worried about your data. Mealie specifically addresses this concern by providing automatic daily backups that export your data in json, plain-text markdown files, and/or custom Jinja2 templates. **This puts you in control of how your data is represented** when exported from Mealie, which means you can easily migrate to any other service provided Mealie doesn't work for you.
+    Some users of static-site generator applications like ChowDown have expressed concerns about their data being stuck in a database. Considering this is a new project, it is a valid concern to be worried about your data. Spork specifically addresses this concern by providing automatic daily backups that export your data in json, plain-text markdown files, and/or custom Jinja2 templates. **This puts you in control of how your data is represented** when exported from Spork, which means you can easily migrate to any other service provided Spork doesn't work for you.
 
     As to why we need a database?
 
     - **Developer Experience:** Without a database, a lot of the work to maintain your data is taken on by the developer instead of a battle-tested platform for storing data.
-    - **Multi User Support:** With a solid database as backend storage for your data, Mealie can better support multi-user sites and avoid read/write access errors when multiple actions are taken at the same time.
+    - **Multi User Support:** With a solid database as backend storage for your data, Spork can better support multi-user sites and avoid read/write access errors when multiple actions are taken at the same time.
 
 
 ## Usability
@@ -314,9 +314,9 @@
 
     ### Why is there no "Keep Screen Alive" button when I access a recipe?
 
-    You've perhaps visited the Mealie Demo and noticed that it had a "Keep Screen Alive" button, but it doesn't show up in your own Mealie instance.
+    You've perhaps visited the Spork Demo and noticed that it had a "Keep Screen Alive" button, but it doesn't show up in your own Spork instance.
     There are typically two possible reasons for this:
-    1. You're accessing your Mealie instance without using HTTPS. The Wake Lock API is only available if HTTPS is used. Read more here: https://developer.mozilla.org/en-US/docs/Web/API/Screen_Wake_Lock_API
-    2. You're accessing your Mealie instance on a browser which doesn't support the API. You can test this here: https://vueuse.org/core/useWakeLock/#demo
+    1. You're accessing your Spork instance without using HTTPS. The Wake Lock API is only available if HTTPS is used. Read more here: https://developer.mozilla.org/en-US/docs/Web/API/Screen_Wake_Lock_API
+    2. You're accessing your Spork instance on a browser which doesn't support the API. You can test this here: https://vueuse.org/core/useWakeLock/#demo
 
     Solving the above points will most likely resolve your issues. However, if you're still having problems, you are welcome to create an issue. Just remember to add that you've tried the above two options first in your description.

@@ -7,11 +7,11 @@ from unittest.mock import AsyncMock, MagicMock
 import pytest
 from pydantic import UUID4
 
-from mealie.db.db_setup import session_context
-from mealie.lang.providers import get_locale_provider
-from mealie.schema.openai.recipe_ingredient import OpenAIIngredient, OpenAIIngredients
-from mealie.schema.recipe.recipe import RecipeDraft
-from mealie.schema.recipe.recipe_ingredient import (
+from spork.db.db_setup import session_context
+from spork.lang.providers import get_locale_provider
+from spork.schema.openai.recipe_ingredient import OpenAIIngredient, OpenAIIngredients
+from spork.schema.recipe.recipe import RecipeDraft
+from spork.schema.recipe.recipe_ingredient import (
     IngredientFoodCreate,
     IngredientFoodOut,
     IngredientFoodSave,
@@ -20,8 +20,8 @@ from mealie.schema.recipe.recipe_ingredient import (
     ParsedIngredient,
     RecipeIngredient,
 )
-from mealie.services.openai import OpenAIService
-from mealie.services.parser_services import RegisteredParser, get_parser
+from spork.services.openai import OpenAIService
+from spork.services.parser_services import RegisteredParser, get_parser
 from tests.utils.factories import random_int, random_string
 from tests.utils.fixture_schemas import TestUser
 
@@ -209,7 +209,7 @@ def test_openai_parser_substitutes(
     unknown = "unobtainium extract"
 
     with session_context() as session:
-        from mealie.services.parser_services.openai.parser import OpenAIParser
+        from spork.services.parser_services.openai.parser import OpenAIParser
 
         parser = cast(
             OpenAIParser, get_parser(RegisteredParser.openai, unique_local_group_id, session, get_locale_provider())
@@ -375,7 +375,7 @@ def test_openai_parser_confidence(
     """Test the _calculate_confidence method of OpenAIParser with various input scenarios."""
 
     with session_context() as session:
-        from mealie.services.parser_services.openai.parser import OpenAIParser
+        from spork.services.parser_services.openai.parser import OpenAIParser
 
         parser = cast(
             OpenAIParser, get_parser(RegisteredParser.openai, unique_local_group_id, session, get_locale_provider())

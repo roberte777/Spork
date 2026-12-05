@@ -4,8 +4,8 @@ from typing import Any
 import pytest
 from recipe_scrapers import scrape_html
 
-from mealie.lang.providers import get_locale_provider
-from mealie.services.scraper.scraper_strategies import RecipeScraperPackage, prefer_structured_instructions
+from spork.lang.providers import get_locale_provider
+from spork.services.scraper.scraper_strategies import RecipeScraperPackage, prefer_structured_instructions
 
 SECTIONED_RECIPE = {
     "@context": "https://schema.org/",
@@ -134,10 +134,10 @@ def test_unparseable_sections_fall_back_to_the_scraper(monkeypatch):
 
 
 def test_step_summaries_are_kept():
-    """`summary` is Mealie's own step heading, and pasted JSON is where it comes from.
+    """`summary` is Spork's own step heading, and pasted JSON is where it comes from.
 
     recipe_scrapers renders instructions as plain text, so the key is gone before the
-    cleaner runs and a pasted Mealie export or AI generated recipe lost its step headings
+    cleaner runs and a pasted Spork export or AI generated recipe lost its step headings
     (mealie-recipes/mealie#6406). The structured data still has them.
     """
     recipe_data = dict(FLAT_RECIPE)
@@ -188,7 +188,7 @@ def test_structured_data_is_ignored_when_it_would_merge_steps(monkeypatch):
 
 
 def test_step_names_are_kept_as_step_summaries():
-    """schema.org names a step with `HowToStep.name`, which is Mealie's `summary`."""
+    """schema.org names a step with `HowToStep.name`, which is Spork's `summary`."""
     recipe_data = dict(FLAT_RECIPE)
     recipe_data["recipeInstructions"] = [
         {"@type": "HowToStep", "name": "Mix", "text": "Whisk the eggs and the sugar."},

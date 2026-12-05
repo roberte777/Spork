@@ -5,12 +5,12 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Mealie Backend",
+      "name": "Spork Backend",
       "type": "python",
       "request": "launch",
       "module": "uvicorn",
       "args": [
-        "mealie.app:app",
+        "spork.app:app",
         "--port",
         "9000"
       ],

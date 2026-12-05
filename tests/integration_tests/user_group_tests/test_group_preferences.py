@@ -1,6 +1,6 @@
 from fastapi.testclient import TestClient
 
-from mealie.schema.group.group_preferences import GroupPreferencesUpdate
+from spork.schema.group.group_preferences import GroupPreferencesUpdate
 from tests.utils import api_routes
 from tests.utils.assertion_helpers import assert_ignore_keys
 from tests.utils.factories import random_bool

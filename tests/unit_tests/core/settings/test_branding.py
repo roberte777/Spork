@@ -2,13 +2,13 @@ from pathlib import Path
 
 from pytest import MonkeyPatch
 
-from mealie.core.settings.branding import Branding
+from spork.core.settings.branding import Branding
 
 
 def test_branding_defaults():
     branding = Branding()
 
-    assert branding.name == "Mealie"
+    assert branding.name == "Spork"
     assert branding.logo_file is None
 
 

@@ -4,8 +4,8 @@ from uuid import uuid4
 import pytest
 from pytest import MonkeyPatch
 
-from mealie.lang.locale_config import LocalePluralFoodHandling
-from mealie.schema.recipe.recipe_ingredient import (
+from spork.lang.locale_config import LocalePluralFoodHandling
+from spork.schema.recipe.recipe_ingredient import (
     IngredientFoodOut,
     IngredientUnitOut,
     RecipeIngredient,
@@ -193,7 +193,7 @@ def test_ingredient_display(
 
     mock_locale_cfg = MagicMock()
     mock_locale_cfg.plural_food_handling = plural_handling
-    monkeypatch.setattr("mealie.schema.recipe.recipe_ingredient.get_locale_context", lambda: ("en-US", mock_locale_cfg))
+    monkeypatch.setattr("spork.schema.recipe.recipe_ingredient.get_locale_context", lambda: ("en-US", mock_locale_cfg))
 
     # Calculate expect_plural_food based on plural_handling strategy
     if quantity and quantity <= 1:

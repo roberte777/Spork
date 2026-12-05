@@ -1,8 +1,8 @@
 from datetime import UTC, datetime, timedelta
 
-from mealie.schema.recipe.recipe import RecipeDraft
-from mealie.schema.recipe.recipe_share_token import RecipeShareTokenSave
-from mealie.services.scheduler.tasks.purge_expired_share_tokens import purge_expired_tokens
+from spork.schema.recipe.recipe import RecipeDraft
+from spork.schema.recipe.recipe_share_token import RecipeShareTokenSave
+from spork.services.scheduler.tasks.purge_expired_share_tokens import purge_expired_tokens
 from tests.utils.factories import random_string
 from tests.utils.fixture_schemas import TestUser
 

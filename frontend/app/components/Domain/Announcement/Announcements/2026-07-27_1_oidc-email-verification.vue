@@ -1,12 +1,12 @@
 <template>
   <div>
     <p>
-      If your server signs users in with an external identity provider (OIDC), Mealie now requires that
+      If your server signs users in with an external identity provider (OIDC), Spork now requires that
       provider to confirm the user's email address before allowing the login.
     </p>
     <p>
       This prevents an unverified, self-asserted email address from being used to match (and sign in) to
-      an existing Mealie account.
+      an existing Spork account.
     </p>
     <div v-if="user?.admin">
       <hr class="mt-2 mb-4">
@@ -29,7 +29,7 @@
         <v-btn
           class="mt-2"
           color="primary"
-          href="https://docs.mealie.io/documentation/getting-started/authentication/oidc-v2/#email-verification"
+          href="https://roberte777.github.io/Spork/documentation/getting-started/authentication/oidc-v2/#email-verification"
           target="_blank"
         >
           OpenID Connect (OIDC)
@@ -48,7 +48,7 @@
 <script setup lang="ts">
 import type { AnnouncementMeta } from "~/composables/use-announcements";
 
-const { user } = useMealieAuth();
+const { user } = useSporkAuth();
 </script>
 
 <script lang="ts">

@@ -78,7 +78,7 @@ describe("permission middlewares return their redirect", () => {
       }
 
       test("RETURNS the redirect for a user without permission", async () => {
-        vi.stubGlobal("useMealieAuth", () => ({ user: ref(c.blockedUser), loggedIn: ref(true) }));
+        vi.stubGlobal("useSporkAuth", () => ({ user: ref(c.blockedUser), loggedIn: ref(true) }));
         const mw = await load();
         const result = mw(c.routeArg ?? {});
         expect(navigateTo).toHaveBeenCalledWith(REDIRECT);
@@ -86,7 +86,7 @@ describe("permission middlewares return their redirect", () => {
       });
 
       test("RETURNS the redirect when user is null", async () => {
-        vi.stubGlobal("useMealieAuth", () => ({ user: ref(null), loggedIn: ref(true) }));
+        vi.stubGlobal("useSporkAuth", () => ({ user: ref(null), loggedIn: ref(true) }));
         const mw = await load();
         const result = mw(c.routeArg ?? {});
         expect(navigateTo).toHaveBeenCalledWith(REDIRECT);
@@ -94,7 +94,7 @@ describe("permission middlewares return their redirect", () => {
       });
 
       test("returns undefined (lets through) for an allowed user", async () => {
-        vi.stubGlobal("useMealieAuth", () => ({ user: ref(c.allowedUser), loggedIn: ref(true) }));
+        vi.stubGlobal("useSporkAuth", () => ({ user: ref(c.allowedUser), loggedIn: ref(true) }));
         const mw = await load();
         const result = mw(c.allowedRouteArg ?? c.routeArg ?? {});
         expect(navigateTo).not.toHaveBeenCalled();

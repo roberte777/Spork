@@ -7,7 +7,7 @@ from alembic.config import Config
 from alembic.script import ScriptDirectory
 from sqlalchemy import MetaData, create_engine, inspect, select, text
 
-from mealie.core.config import get_app_settings
+from spork.core.config import get_app_settings
 
 
 def test_duration_migration_preserves_populated_database(random_recipe, unique_user):
@@ -16,7 +16,7 @@ def test_duration_migration_preserves_populated_database(random_recipe, unique_u
     unique_user.repos.recipes.session.close()
     settings = get_app_settings()
     engine = create_engine(settings.DB_URL)
-    config = Config(str(Path(__file__).parents[3] / "mealie/alembic/alembic.ini"))
+    config = Config(str(Path(__file__).parents[3] / "spork/alembic/alembic.ini"))
     scripts = ScriptDirectory.from_config(config)
     # target this migration directly, so later migrations don't change what's being tested
     revision = "afdc42353aa4"

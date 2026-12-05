@@ -42,7 +42,7 @@
     "event-delete-confirmation": "Tem a certeza que pretende eliminar este evento?",
     "event-deleted": "Evento eliminado",
     "event-updated": "Evento atualizado",
-    "new-notification-form-description": "O Mealie usa a biblioteca Apprise para gerar notificações. Esta oferece muitas opções de serviços para notificações. Consulte a sua wiki para um guia abrangente sobre como criar o URL para o seu serviço. Se disponível, selecionar o tipo de notificação pode incluir recursos extra.",
+    "new-notification-form-description": "O Spork usa a biblioteca Apprise para gerar notificações. Esta oferece muitas opções de serviços para notificações. Consulte a sua wiki para um guia abrangente sobre como criar o URL para o seu serviço. Se disponível, selecionar o tipo de notificação pode incluir recursos extra.",
     "something-went-wrong": "Algo correu mal!",
     "test-message-sent": "Mensagem de teste enviada",
     "message-sent": "Mensagem Enviada",
@@ -269,7 +269,7 @@
     },
     "ai-prompts": {
       "ai-prompts": "AI Prompts",
-      "ai-prompts-description": "Customize the instructions Mealie gives your AI provider for each task. Mealie's prompts are written in English, but that doesn't change the language of your recipes: they keep the language of their source unless you choose to translate them. You can write your own instructions in any language.",
+      "ai-prompts-description": "Customize the instructions Spork gives your AI provider for each task. Spork's prompts are written in English, but that doesn't change the language of your recipes: they keep the language of their source unless you choose to translate them. You can write your own instructions in any language.",
       "global-instructions": "Instructions for All Prompts",
       "global-instructions-description": "Added to every prompt that produces recipe data, such as building recipes, parsing ingredients, and translating. System prompts aren't affected.",
       "global-instructions-placeholder": "e.g. Always use metric units.",
@@ -281,9 +281,9 @@
       "mode-default": "Default",
       "mode-append": "Append",
       "mode-override": "Override",
-      "append-description": "These instructions are added to Mealie's prompt, and take priority wherever the two conflict.",
-      "override-description": "Your prompt replaces Mealie's prompt entirely, so future updates to Mealie's prompt won't apply to it. Any data the task needs, such as your list of units, is still added after your prompt.",
-      "default-changed": "Mealie's prompt has changed since you overrode it. Compare it with yours, or switch back to the default to use the new version.",
+      "append-description": "These instructions are added to Spork's prompt, and take priority wherever the two conflict.",
+      "override-description": "Your prompt replaces Spork's prompt entirely, so future updates to Spork's prompt won't apply to it. Any data the task needs, such as your list of units, is still added after your prompt.",
+      "default-changed": "Spork's prompt has changed since you overrode it. Compare it with yours, or switch back to the default to use the new version.",
       "view-default-prompt": "View Default Prompt",
       "hide-default-prompt": "Hide Default Prompt",
       "default-prompt": "Default Prompt",
@@ -415,7 +415,7 @@
     "recipe-migration": "Migração de Receitas",
     "chowdown": {
       "description": "Migrar dados do Chowdown",
-      "description-long": "Mealie suporta de forma nativa o formato de repositório chowdown. Descarregue o repositório de código como ficheiro .zip e carregue-o abaixo.",
+      "description-long": "Spork suporta de forma nativa o formato de repositório chowdown. Descarregue o repositório de código como ficheiro .zip e carregue-o abaixo.",
       "title": "Chowdown"
     },
     "nextcloud": {
@@ -424,11 +424,11 @@
       "title": "Nextcloud Cookbook"
     },
     "copymethat": {
-      "description-long": "O Mealie pode importar receitas a partir do Copy Me That. Exporte as suas receitas no formato HTML, de seguida carregue o .zip mais abaixo.",
+      "description-long": "O Spork pode importar receitas a partir do Copy Me That. Exporte as suas receitas no formato HTML, de seguida carregue o .zip mais abaixo.",
       "title": "Gestor de receitas Copy Me That"
     },
     "paprika": {
-      "description-long": "O Mealie pode importar receitas da app Paprika. Exporte as suas receitas do Paprika, renomeie a extensão do ficheiro exportado para .zip e carregue-o mais abaixo.",
+      "description-long": "O Spork pode importar receitas da app Paprika. Exporte as suas receitas do Paprika, renomeie a extensão do ficheiro exportado para .zip e carregue-o mais abaixo.",
       "title": "Gestor de receitas Paprika"
     },
     "mealie-pre-v1": {
@@ -436,15 +436,15 @@
       "title": "Mealie Pre v1.0"
     },
     "tandoor": {
-      "description-long": "O Mealie pode importar receitas a partir da Tandoor. Exporte os seus dados no formato \"Padrão\" e faça o upload do .zip abaixo.",
+      "description-long": "O Spork pode importar receitas a partir da Tandoor. Exporte os seus dados no formato \"Padrão\" e faça o upload do .zip abaixo.",
       "title": "Receitas do Tandoor"
     },
     "cookn": {
-      "description-long": "O Mealie pode importar receitas do DVO Cook’n X3. Exporte um livro de receitas ou um menu no formato “Cook’n”, mude a extensão do ficheiro exportado para .zip e, em seguida, carregue o ficheiro .zip abaixo.",
+      "description-long": "O Spork pode importar receitas do DVO Cook’n X3. Exporte um livro de receitas ou um menu no formato “Cook’n”, mude a extensão do ficheiro exportado para .zip e, em seguida, carregue o ficheiro .zip abaixo.",
       "title": "DVO Cook'n X3"
     },
     "recipe-data-migrations": "Migrações de dados de receita",
-    "recipe-data-migrations-explanation": "As receitas podem ser migradas de outra aplicação compatível para o Mealie. Esta é uma ótima forma de começar a usar o Mealie. Já a transferência de dados entre instâncias do Mealie ou a restauração de um backup anterior do Mealie é realizada através das ferramentas de backup e restauro.",
+    "recipe-data-migrations-explanation": "As receitas podem ser migradas de outra aplicação compatível para o Spork. Esta é uma ótima forma de começar a usar o Spork. Já a transferência de dados entre instâncias do Spork ou a restauração de um backup anterior do Spork é realizada através das ferramentas de backup e restauro.",
     "migration-description": "Está a vir de outra aplicação ou de uma versão do Mealie anterior à v1.0? Verifique as migrações e veja se os seus dados podem ser importados.",
     "choose-migration-type": "Escolha o tipo de migração",
     "tag-all-recipes": "Marcar todas as receitas com a etiqueta {tag-name}",
@@ -452,24 +452,24 @@
     "recipe-2": "Receita 2",
     "plantoeat": {
       "title": "Plano Alimentar",
-      "description-long": "O Mealie pode importar receitas do Plano Alimentar."
+      "description-long": "O Spork pode importar receitas do Plano Alimentar."
     },
     "myrecipebox": {
       "title": "My Recipe Box",
-      "description-long": "O Mealie pode importar receitas do My Recipe Box. Exporte as suas receitas em formato CSV e, em seguida, carregue o ficheiro .csv abaixo."
+      "description-long": "O Spork pode importar receitas do My Recipe Box. Exporte as suas receitas em formato CSV e, em seguida, carregue o ficheiro .csv abaixo."
     },
     "recipekeeper": {
       "title": "Recipe Keeper",
-      "description-long": "O Mealie pode importar receitas do Recipe Keeper. Exporte as suas receitas em formato zip e, em seguida, carregue o ficheiro .zip abaixo."
+      "description-long": "O Spork pode importar receitas do Recipe Keeper. Exporte as suas receitas em formato zip e, em seguida, carregue o ficheiro .zip abaixo."
     }
   },
   "new-recipe": {
     "bulk-add": "Adicionar Vários",
-    "error-details": "Apenas sites contendo ld+json ou microdata podem ser importados pela Mealie. Os principais sites de receitas suportam esta estrutura de dados. Se o seu site não pode ser importado, mas há dados json no log, coloque uma questão no github com o URL e os dados.",
+    "error-details": "Apenas sites contendo ld+json ou microdata podem ser importados pela Spork. Os principais sites de receitas suportam esta estrutura de dados. Se o seu site não pode ser importado, mas há dados json no log, coloque uma questão no github com o URL e os dados.",
     "error-title": "Parece que não conseguimos encontrar nada",
     "github-issues": "GitHub Issues",
     "google-ld-json-info": "Google ld+json Info",
-    "html-or-json-error-details": "O Mealie não conseguiu encontrar uma receita nos dados fornecidos. Apenas `ld+json` ou `microdata` contendo um `schema.org Recipe` podem ser importados. Se estiver a colar JSON, certifique-se de que este declara tanto `\"@context\": \"https://schema.org/\"` como `\"@type\": \"Recipe\"`.",
+    "html-or-json-error-details": "O Spork não conseguiu encontrar uma receita nos dados fornecidos. Apenas `ld+json` ou `microdata` contendo um `schema.org Recipe` podem ser importados. Se estiver a colar JSON, certifique-se de que este declara tanto `\"@context\": \"https://schema.org/\"` como `\"@type\": \"Recipe\"`.",
     "paste-in-your-recipe-data-each-line-will-be-treated-as-an-item-in-a-list": "Cole os dados da sua receita. Cada linha será tratada como um item numa lista",
     "recipe-markup-specification": "Especificação Markup da Receita",
     "recipe-url": "URL da Receita",
@@ -612,7 +612,7 @@
     "failed-to-add-to-timeline": "Falha ao adicionar à linha do tempo",
     "failed-to-update-recipe": "Falha ao atualizar a receita",
     "added-to-timeline-but-failed-to-add-image": "Adicionado à linha do tempo, mas não foi possível adicionar a imagem",
-    "api-extras-description": "Extras para receitas são funcionalidades chave da API Mealie. Estas permitem criar, dentro de uma receita, pares personalizados de chave/valor em JSON, para referência a partir de aplicações de terceiros. Pode usar essas chaves para fornecer informações, por exemplo, para acionar automações ou mensagens personalizadas para transmitir a um determinado dispositivo.",
+    "api-extras-description": "Extras para receitas são funcionalidades chave da API Spork. Estas permitem criar, dentro de uma receita, pares personalizados de chave/valor em JSON, para referência a partir de aplicações de terceiros. Pode usar essas chaves para fornecer informações, por exemplo, para acionar automações ou mensagens personalizadas para transmitir a um determinado dispositivo.",
     "message-key": "Chave de Mensagem",
     "parse": "Interpretar",
     "ingredients-not-parsed-description": "Parece que os seus ingredientes ainda não foram processados. Clique no botão \"{parse}\" abaixo para os converter em alimentos estruturados.",
@@ -630,12 +630,12 @@
     "import-with-ai": "Importar com IA",
     "import-with-ai-description": "Create a recipe from just about anything using AI. Give it a link, upload photos of a recipe or a document, paste a recipe as text, HTML, or JSON, or use any combination of these. Everything you provide is read together as a single recipe.",
     "import-with-ai-subtitle": "Importar de texto, fotos ou URL",
-    "import-with-ai-video-description": "Também pode importar de vídeos, como os do Instagram ou do YouTube. Basta colar o URL do vídeo e o Mealie fará a transcrição, com qualquer outra informação que forneça.",
+    "import-with-ai-video-description": "Também pode importar de vídeos, como os do Instagram ou do YouTube. Basta colar o URL do vídeo e o Spork fará a transcrição, com qualquer outra informação que forneça.",
     "import-with-ai-without-ai-question": "Quer criar uma receita sem usar IA?",
     "import-with-ai-use-url-import": "Utilize o importador de URL",
     "import-with-ai-url-hint": "Opcional. Salvo como fonte da receita. Os vídeos são transcritos; outras páginas têm o seu conteúdo lido.",
     "import-with-ai-content": "Texto da receita, HTML, JSON ou notas",
-    "import-with-ai-content-hint": "Opcional. Cole uma receita ou o conteúdo de uma página a que o Mealie não consegue aceder. O conteúdo é combinado com qualquer outra informação que forneça; assim, pode também utilizá-lo para anotações, como o nome a dar à receita ou algum pormenor a corrigir.",
+    "import-with-ai-content-hint": "Opcional. Cole uma receita ou o conteúdo de uma página a que o Spork não consegue aceder. O conteúdo é combinado com qualquer outra informação que forneça; assim, pode também utilizá-lo para anotações, como o nome a dar à receita ou algum pormenor a corrigir.",
     "import-with-ai-provider-required": "Para importar receitas com IA, configure um fornecedor padrão nas definições de IA do seu grupo.",
     "import-with-ai-image-provider-required": "Para criar receitas a partir de fotografias, configure um fornecedor de imagens nas definições de IA do seu grupo.",
     "import-with-ai-error-details": "A IA não conseguiu criar uma receita a partir do que forneceu. Verifique se o conteúdo inclui uma receita e tente novamente.",
@@ -656,8 +656,8 @@
     "create-a-recipe-by-providing-the-name-all-recipes-must-have-unique-names": "Crie uma receita fornecendo o nome. Todas as receitas devem ter nomes únicos.",
     "new-recipe-names-must-be-unique": "Os nomes de receitas devem ser únicos",
     "scrape-recipe": "Extrair receita (Scrape)",
-    "scrape-recipe-description": "Extraia uma receita a partir de um URL. Forneça o URL do site desejado, e o Mealie tentará extrair a receita desse site e adicioná-la à sua coleção.",
-    "scrape-recipe-description-transcription": "Também pode fornecer o URL de um vídeo, e o Mealie tentará transcrevê-lo para uma receita.",
+    "scrape-recipe-description": "Extraia uma receita a partir de um URL. Forneça o URL do site desejado, e o Spork tentará extrair a receita desse site e adicioná-la à sua coleção.",
+    "scrape-recipe-description-transcription": "Também pode fornecer o URL de um vídeo, e o Spork tentará transcrevê-lo para uma receita.",
     "scrape-recipe-have-a-lot-of-recipes": "Tem muitas receitas para processar em simultâneo?",
     "scrape-recipe-suggest-bulk-importer": "Experimente o importador em massa",
     "scrape-recipe-have-ai-read-the-page": "Prefere que a IA leia a página?",
@@ -671,21 +671,21 @@
     "stay-in-edit-mode": "Permanecer no modo de edição",
     "parse-recipe-ingredients-after-import": "Analisar ingredientes da receita após a importação",
     "import-from-zip": "Importar de Zip",
-    "import-from-zip-description": "Importar uma única receita que foi exportada de outra instância Mealie.",
+    "import-from-zip-description": "Importar uma única receita que foi exportada de outra instância Spork.",
     "import-from-html-or-json": "Importar a partir de HTML ou JSON",
-    "import-from-html-or-json-description": "Importe uma única receita a partir de HTML ou JSON em bruto. Isto é útil se tiver uma receita de uma página da qual o Mealie não consegue extrair normalmente, ou de outra fonte externa.",
+    "import-from-html-or-json-description": "Importe uma única receita a partir de HTML ou JSON em bruto. Isto é útil se tiver uma receita de uma página da qual o Spork não consegue extrair normalmente, ou de outra fonte externa.",
     "json-import-format-description-colon": "Para importar via JSON, este deve estar num formato válido:",
     "json-editor": "Editor de JSON",
-    "zip-files-must-have-been-exported-from-mealie": "Os ficheiros .zip devem ter sido exportados do Mealie",
+    "zip-files-must-have-been-exported-from-spork": "Os ficheiros .zip devem ter sido exportados do Spork",
     "recipe-bulk-importer": "Importador de receitas em bloco",
-    "recipe-bulk-importer-description": "O importador de receitas em massa permite importar várias receitas de uma vez, colocando os sites no backend e executando a tarefa em segundo plano. Isso pode ser útil ao migrar inicialmente para Mealie, ou quando quiser importar um grande número de receitas.",
+    "recipe-bulk-importer-description": "O importador de receitas em massa permite importar várias receitas de uma vez, colocando os sites no backend e executando a tarefa em segundo plano. Isso pode ser útil ao migrar inicialmente para Spork, ou quando quiser importar um grande número de receitas.",
     "set-categories-and-tags": "Definir Categorias e Etiquetas",
     "bulk-imports": "Importações em bloco",
     "bulk-import-process-has-started": "Processo de importação em bloco iniciado",
     "bulk-import-process-has-failed": "Erro no processo de importação em bloco",
     "report-deletion-failed": "Erro ao eliminar relatório",
     "recipe-debugger": "Depurador de Receitas",
-    "recipe-debugger-description": "Copie o URL da receita que quer depurar e cole-o aqui. O URL será lido pelo leitor de receitas e os resultados serão apresentados. Se nenhuma informação for devolvida, a página que está a tentar ler não é suportada pelo Mealie ou pela sua biblioteca de 'scrapping'.",
+    "recipe-debugger-description": "Copie o URL da receita que quer depurar e cole-o aqui. O URL será lido pelo leitor de receitas e os resultados serão apresentados. Se nenhuma informação for devolvida, a página que está a tentar ler não é suportada pelo Spork ou pela sua biblioteca de 'scrapping'.",
     "use-ai": "Use IA",
     "recipe-debugger-use-ai-description": "Utilize a IA para analisar os resultados em vez de depender da biblioteca de scraping. Ao criar uma receita via URL, isto é feito automaticamente no caso de a biblioteca de scraping falhar, mas pode testar esta funcionalidade manualmente aqui.",
     "debug": "Depurar",
@@ -788,7 +788,7 @@
       "create-heading": "Criar um Backup",
       "delete-backup": "Eliminar Backup",
       "error-creating-backup-see-log-file": "Erro ao criar backup. Consulte o ficheiro log",
-      "experimental-description": "Os backups são imagens totais da base de dados e da pasta de dados do site. Inclui todos os dados e não é possível definir para excluir subconjuntos de dados. Pode pensar nisto como uma imagem do Mealie num momento específico. Estas servem como uma forma agnóstica de exportar e importar dados ou fazer cópias de segurança do site para uma localização externa.",
+      "experimental-description": "Os backups são imagens totais da base de dados e da pasta de dados do site. Inclui todos os dados e não é possível definir para excluir subconjuntos de dados. Pode pensar nisto como uma imagem do Spork num momento específico. Estas servem como uma forma agnóstica de exportar e importar dados ou fazer cópias de segurança do site para uma localização externa.",
       "backup-restore": "Restaurar backup",
       "back-restore-description": "Restaurar este backup irá apagar todos os dados atuais da sua base de dados e da pasta de dados e substituí-los pelo conteúdo deste backup. {cannot-be-undone} Se o restauro for bem-sucedido, a sua sessão será encerrada.",
       "cannot-be-undone": "Esta acção não pode ser desfeita - use com prudência.",
@@ -843,7 +843,7 @@
     "general-about": "Resumo Geral",
     "application-version": "Versão da Aplicação",
     "application-version-error-text": "A sua versão atual ({0}) não corresponde ao último lançamento. Considere atualizar para a versão mais recente ({1}).",
-    "mealie-is-up-to-date": "Mealie está atualizado",
+    "spork-is-up-to-date": "Spork está atualizado",
     "secure-site": "Site Seguro",
     "secure-site-error-text": "Servir via localhost ou proteja com https. A Área de Transferência e as APIs do navegador podem não funcionar.",
     "secure-site-success-text": "O site é acedido via localhost ou https",
@@ -984,7 +984,7 @@
     "user-details": "Detalhes do Utilizador",
     "user-name": "Nome do Utilizador",
     "authentication-method": "Método de Autenticação",
-    "authentication-method-hint": "This specifies how a user will authenticate with Mealie. If you're not sure, choose 'Mealie",
+    "authentication-method-hint": "This specifies how a user will authenticate with Spork. If you're not sure, choose 'Spork",
     "permissions": "Permissões",
     "administrator": "Administrador",
     "administrator-hint": "Acesso total a todos os grupos e agregados familiares nesta instância.",
@@ -1010,7 +1010,7 @@
   "language-dialog": {
     "translated": "traduzido",
     "choose-language": "Selecionar idioma",
-    "select-description": "Escolha o idioma para o Mealie. Esta opção só se aplica a si e não a outros utilizadores.",
+    "select-description": "Escolha o idioma para o Spork. Esta opção só se aplica a si e não a outros utilizadores.",
     "how-to-contribute-description": "Há alguma coisa por traduzir, mal traduzida ou o seu idioma não consta na lista? {read-the-docs-link} sobre como contribuir!",
     "read-the-docs": "Ler os documentos"
   },
@@ -1173,7 +1173,7 @@
     "group-details": "Detalhes do Grupo",
     "group-details-description": "Antes de criar uma conta é necessário criar um grupo. Será o único membro do seu grupo, mas poderá convidar outros mais tarde. Os membros do seu grupo podem partilhar planos de refeição, listas de compras, receitas e muito mais!",
     "use-seed-data": "Utilizar dados gerados",
-    "use-seed-data-description": "O Mealie inclui uma coleção de Alimentos, Unidades e Etiquetas que pode ser usada para preencher o seu grupo com dados úteis para organizar as suas receitas. Estes estão traduzidos para o idioma que tem atualmente selecionado. Pode sempre adicionar ou modificar estes dados mais tarde.",
+    "use-seed-data-description": "O Spork inclui uma coleção de Alimentos, Unidades e Etiquetas que pode ser usada para preencher o seu grupo com dados úteis para organizar as suas receitas. Estes estão traduzidos para o idioma que tem atualmente selecionado. Pode sempre adicionar ou modificar estes dados mais tarde.",
     "account-details": "Detalhes da Conta"
   },
   "validation": {
@@ -1241,7 +1241,7 @@
       "actions-title": "Ações"
     },
     "ingredients-natural-language-processor": "Processador de Linguagem Natural de Ingredientes",
-    "ingredients-natural-language-processor-explanation": "O Mealie usa Campos Aleatórios Condicionais (CRFs) para analisar e processar ingredientes. O modelo usado para ingredientes é baseado em um conjunto de dados de mais de 100 mil ingredientes a partir de um conjunto de dados compilado pelo New York Times. Observe que como o modelo é treinado apenas em inglês, poderá ter resultados variados ao usar o modelo com outros idiomas. Esta página é um espaço para testar o modelo.",
+    "ingredients-natural-language-processor-explanation": "O Spork usa Campos Aleatórios Condicionais (CRFs) para analisar e processar ingredientes. O modelo usado para ingredientes é baseado em um conjunto de dados de mais de 100 mil ingredientes a partir de um conjunto de dados compilado pelo New York Times. Observe que como o modelo é treinado apenas em inglês, poderá ter resultados variados ao usar o modelo com outros idiomas. Esta página é um espaço para testar o modelo.",
     "ingredients-natural-language-processor-explanation-2": "Não é perfeito, mas produz bons resultados em geral e é um bom ponto de partida para, manualmente, fazer corresponder ingredientes a campos individuais. Em alternativa, também pode usar o processador \"Brute\" que usa uma técnica de correspondência de padrões para identificar ingredientes.",
     "nlp": "PLN",
     "brute": "Bruto",
@@ -1253,13 +1253,13 @@
     "parser": "Analisador",
     "setup": {
       "first-time-setup": "Configuração Inicial",
-      "welcome-to-mealie-get-started": "Bem-vindo ao Mealie! Vamos começar",
-      "previous-mealie-instance": "Tinha uma instância anterior do Mealie?",
+      "welcome-to-spork-get-started": "Bem-vindo ao Spork! Vamos começar",
+      "previous-spork-instance": "Tinha uma instância anterior do Spork?",
       "already-set-up-bring-to-homepage": "Já estou pronto, leva-me para a página inicial",
       "common-settings-for-new-sites": "Aqui estão algumas configurações comuns para sites novos",
       "setup-complete": "Configuração Concluída!",
-      "here-are-a-few-things-to-help-you-get-started": "Aqui estão algumas coisas para ajudar a começar com o Mealie",
-      "restore-from-v1-backup": "Tem uma cópia de segurança de uma instância do Mealie v1? Pode restaurá-la aqui.",
+      "here-are-a-few-things-to-help-you-get-started": "Aqui estão algumas coisas para ajudar a começar com o Spork",
+      "restore-from-v1-backup": "Tem uma cópia de segurança de uma instância do Spork v1? Pode restaurá-la aqui.",
       "manage-profile-or-get-invite-link": "Gira o seu próprio perfil ou pegue num convite para partilhar com outros."
     },
     "debug-ai-providers": "Depurar fornecedores de IA",
@@ -1277,7 +1277,7 @@
     "account-summary": "Resumo da conta",
     "account-summary-description": "Aqui está um resumo das informações do seu grupo.",
     "household-statistics": "Estatísticas da Casa",
-    "household-statistics-description": "As Estatísticas da Casa fornecem algumas informações sobre como utiliza o Mealie.",
+    "household-statistics-description": "As Estatísticas da Casa fornecem algumas informações sobre como utiliza o Spork.",
     "personal": "Pessoal",
     "personal-description": "Estas são definições que só se aplicam a si. Alterações aqui não afetam os outros utilizadores.",
     "user-settings": "Definições do utilizador",
@@ -1296,7 +1296,7 @@
     "notifiers": "Notificadores",
     "notifiers-description": "Setup email and push notifications that trigger on specific events.",
     "manage-data": "Gerir Dados",
-    "manage-data-description": "Gira os seus dados no Mealie; Ingredientes, Unidades, Categorias, Etiquetas, etc.",
+    "manage-data-description": "Gira os seus dados no Spork; Ingredientes, Unidades, Categorias, Etiquetas, etc.",
     "data-migrations": "Migrações de dados",
     "data-migrations-description": "Migre os seus dados existentes noutras aplicações, tais como o Nextcloud Recipes e Chowdown.",
     "email-sent": "Email Enviado",
@@ -1368,7 +1368,7 @@
     "announcements": "Anúncios",
     "all-announcements": "Todos os anúncios",
     "mark-all-as-read": "Marcar Todos como Lidos",
-    "show-announcements-from-mealie": "Mostrar anúncios de Mealie",
-    "show-announcements-setting-description": "Define se os utilizadores podem ou não visualizar anúncios do Mealie. Quando esta opção está ativada, os utilizadores podem ainda optar por não os visualizar nas definições de utilizador"
+    "show-announcements-from-spork": "Mostrar anúncios de Spork",
+    "show-announcements-setting-description": "Define se os utilizadores podem ou não visualizar anúncios do Spork. Quando esta opção está ativada, os utilizadores podem ainda optar por não os visualizar nas definições de utilizador"
   }
 }

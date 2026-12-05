@@ -1,10 +1,10 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from mealie.pkgs import safehttp
-from mealie.routes.recipe.recipe_crud_routes import ASSET_MAX_DOWNLOAD_BYTES
-from mealie.schema.recipe.recipe import RecipeOut
-from mealie.services.recipe.recipe_data_service import (
+from spork.pkgs import safehttp
+from spork.routes.recipe.recipe_crud_routes import ASSET_MAX_DOWNLOAD_BYTES
+from spork.schema.recipe.recipe import RecipeOut
+from spork.services.recipe.recipe_data_service import (
     InvalidDomainError,
     NotAnImageError,
     RecipeDataService,

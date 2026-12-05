@@ -173,7 +173,7 @@ const loading = ref(false);
 const menuItems = ref<ContextMenuItem[]>([]);
 
 const i18n = useI18n();
-const auth = useMealieAuth();
+const auth = useSporkAuth();
 const { $globals } = useNuxtApp();
 const { group, actions: groupActions } = useGroupSelf();
 const { household } = useHouseholdSelf();

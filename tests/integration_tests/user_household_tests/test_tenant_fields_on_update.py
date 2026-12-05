@@ -4,9 +4,9 @@ from uuid import uuid4
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
-from mealie.repos.all_repositories import get_repositories
-from mealie.schema.household.group_events import GroupEventNotifierCreate
-from mealie.schema.labels.multi_purpose_label import MultiPurposeLabelSave
+from spork.repos.all_repositories import get_repositories
+from spork.schema.household.group_events import GroupEventNotifierCreate
+from spork.schema.labels.multi_purpose_label import MultiPurposeLabelSave
 from tests.utils import api_routes
 from tests.utils.factories import random_string
 from tests.utils.fixture_schemas import TestUser

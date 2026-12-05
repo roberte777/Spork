@@ -1,6 +1,6 @@
 from slugify import slugify
 
-from mealie.repos.repository_factory import AllRepositories
+from spork.repos.repository_factory import AllRepositories
 from tests.utils.factories import random_int, random_string
 
 

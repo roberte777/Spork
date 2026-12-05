@@ -269,7 +269,7 @@
     },
     "ai-prompts": {
       "ai-prompts": "הנחיות לבינה מלאכותית",
-      "ai-prompts-description": "אפשר להתאים את ההנחיות ש־Mealie שולחת לספק הבינה המלאכותית לכל משימה. ההנחיות של Mealie כתובות באנגלית, אבל זה לא משנה את השפה של המתכונים שלך: הם נשארים בשפת המקור, אלא אם בוחרים לתרגם אותם. אפשר לכתוב הנחיות משלך בכל שפה.",
+      "ai-prompts-description": "אפשר להתאים את ההנחיות ש־Spork שולחת לספק הבינה המלאכותית לכל משימה. ההנחיות של Spork כתובות באנגלית, אבל זה לא משנה את השפה של המתכונים שלך: הם נשארים בשפת המקור, אלא אם בוחרים לתרגם אותם. אפשר לכתוב הנחיות משלך בכל שפה.",
       "global-instructions": "הנחיות לכל המשימות",
       "global-instructions-description": "ההנחיות האלה מתווספות לכל הנחיה שמייצרת נתונים למתכונים, למשל יצירת מתכונים, פענוח מרכיבים ותרגום. הן לא משפיעות על הנחיות המערכת.",
       "global-instructions-placeholder": "לדוגמה: תמיד להשתמש ביחידות מטריות.",
@@ -281,9 +281,9 @@
       "mode-default": "ברירת מחדל",
       "mode-append": "הוספה בסוף",
       "mode-override": "החלפה",
-      "append-description": "ההנחיות האלה מתווספות להנחיה של Mealie, וגוברות עליה בכל מקום שבו יש סתירה ביניהן.",
-      "override-description": "ההנחיה שלך מחליפה לחלוטין את ההנחיה של Mealie, ולכן עדכונים עתידיים להנחיה של Mealie לא יחולו עליה. נתונים שהמשימה זקוקה להם, כמו רשימת היחידות שלך, עדיין מתווספים אחרי ההנחיה שלך.",
-      "default-changed": "ההנחיה של Mealie השתנתה מאז שיצרת לה גרסה משלך. אפשר להשוות בין ההנחיות או לחזור לברירת המחדל כדי להשתמש בגרסה החדשה.",
+      "append-description": "ההנחיות האלה מתווספות להנחיה של Spork, וגוברות עליה בכל מקום שבו יש סתירה ביניהן.",
+      "override-description": "ההנחיה שלך מחליפה לחלוטין את ההנחיה של Spork, ולכן עדכונים עתידיים להנחיה של Spork לא יחולו עליה. נתונים שהמשימה זקוקה להם, כמו רשימת היחידות שלך, עדיין מתווספים אחרי ההנחיה שלך.",
+      "default-changed": "ההנחיה של Spork השתנתה מאז שיצרת לה גרסה משלך. אפשר להשוות בין ההנחיות או לחזור לברירת המחדל כדי להשתמש בגרסה החדשה.",
       "view-default-prompt": "צפייה בהנחיית ברירת המחדל",
       "hide-default-prompt": "הסתרת הנחיית ברירת המחדל",
       "default-prompt": "הנחיית ברירת מחדל",
@@ -436,7 +436,7 @@
       "title": "מילי לפני V1.0"
     },
     "tandoor": {
-      "description-long": "Mealie יכול לייבא מתכונים מ-Tandoor, תייצא את המתכון בפורמט הדיפולטיבי ולאחר מכן העלאה אותם בחזרה בפורמט zip.",
+      "description-long": "Spork יכול לייבא מתכונים מ-Tandoor, תייצא את המתכון בפורמט הדיפולטיבי ולאחר מכן העלאה אותם בחזרה בפורמט zip.",
       "title": "מתכוני Tandoor"
     },
     "cookn": {
@@ -444,7 +444,7 @@
       "title": "DVO Cook'n X3"
     },
     "recipe-data-migrations": "מגרציית מידע מתכונים",
-    "recipe-data-migrations-explanation": "אפשר להעביר מתכונים מאפליקציה נתמכת אחרת אל Mealie. זו דרך מצוינת להתחיל להשתמש ב־Mealie. להעברת נתונים בין מופעים של Mealie או לשחזור גיבוי ישן יותר של Mealie, יש להשתמש בכלי הגיבוי והשחזור.",
+    "recipe-data-migrations-explanation": "אפשר להעביר מתכונים מאפליקציה נתמכת אחרת אל Spork. זו דרך מצוינת להתחיל להשתמש ב־Spork. להעברת נתונים בין מופעים של Spork או לשחזור גיבוי ישן יותר של Spork, יש להשתמש בכלי הגיבוי והשחזור.",
     "migration-description": "עוברים מאפליקציה אחרת או מגרסת Mealie שקדמה ל־v1.0? כדאי לבדוק אם אפשר לייבא את הנתונים באמצעות כלי ההעברה.",
     "choose-migration-type": "בחר סוג מיגרציה",
     "tag-all-recipes": "תיוג את כל המתכונים עם תגית {tag-name}",
@@ -452,15 +452,15 @@
     "recipe-2": "מתכון 2",
     "plantoeat": {
       "title": "בתכנון לאכול",
-      "description-long": "Mealie יכולה לייבא מתכונים מהאתר- Plan to Eat."
+      "description-long": "Spork יכולה לייבא מתכונים מהאתר- Plan to Eat."
     },
     "myrecipebox": {
       "title": "תיבת המתכונים שלי",
-      "description-long": "Mealie יכולה לייבא מתכונים מתיבת המתכונים שלי. יש לייצא את המתכונים שלך בפורמט CSV ולהעלות אותו כאן."
+      "description-long": "Spork יכולה לייבא מתכונים מתיבת המתכונים שלי. יש לייצא את המתכונים שלך בפורמט CSV ולהעלות אותו כאן."
     },
     "recipekeeper": {
       "title": "שומר המתכון",
-      "description-long": "Mealie יכולה לייבא מתכונים מ-Recipe Keeper. יש לייצא את המתכונים בפורמט zip ולהעלות אותו כאן."
+      "description-long": "Spork יכולה לייבא מתכונים מ-Recipe Keeper. יש לייצא את המתכונים בפורמט zip ולהעלות אותו כאן."
     }
   },
   "new-recipe": {
@@ -469,7 +469,7 @@
     "error-title": "לא ניתן היה למצוא דבר",
     "github-issues": "קריאות GitHub",
     "google-ld-json-info": "מידע Google ld+json",
-    "html-or-json-error-details": "Mealie לא הצליחה למצוא מתכון בנתונים שסופקו. אפשר לייבא רק ld+json או microdata שמכילים Recipe לפי schema.org. אם מדביקים JSON, יש לוודא שהוא כולל גם \"@context\": \"https://schema.org/\" וגם \"@type\": \"Recipe\".",
+    "html-or-json-error-details": "Spork לא הצליחה למצוא מתכון בנתונים שסופקו. אפשר לייבא רק ld+json או microdata שמכילים Recipe לפי schema.org. אם מדביקים JSON, יש לוודא שהוא כולל גם \"@context\": \"https://schema.org/\" וגם \"@type\": \"Recipe\".",
     "paste-in-your-recipe-data-each-line-will-be-treated-as-an-item-in-a-list": "הדבק את המידע על המתכון. כל שורה תהפוך לפריט ברשימה",
     "recipe-markup-specification": "הגדרות markup למתכון",
     "recipe-url": "קישור למתכון",
@@ -612,7 +612,7 @@
     "failed-to-add-to-timeline": "כישלון בהוספה לציר הזמן",
     "failed-to-update-recipe": "כישלון בעדכון מתכון",
     "added-to-timeline-but-failed-to-add-image": "נוסף לציר הזמן עם כישלון בהוספת תמונה",
-    "api-extras-description": "מתכונים נוספים הם יכולת מפתח של Mealie API. הם מאפשרים ליצור צמדי key/value בצורת JSON על מנת לקרוא אותם בתוכנת צד שלישית. תוכלו להשתמש בצמדים האלה כדי לספק מידע, לדוגמא להפעיל אוטומציות או הודעות מותאמות אישית למכשירים מסויימים.",
+    "api-extras-description": "מתכונים נוספים הם יכולת מפתח של Spork API. הם מאפשרים ליצור צמדי key/value בצורת JSON על מנת לקרוא אותם בתוכנת צד שלישית. תוכלו להשתמש בצמדים האלה כדי לספק מידע, לדוגמא להפעיל אוטומציות או הודעות מותאמות אישית למכשירים מסויימים.",
     "message-key": "מפתח הודעה",
     "parse": "ניתוח",
     "ingredients-not-parsed-description": "נראה שהמרכיבים עדיין לא פוענחו. יש ללחוץ על הכפתור ״{parse}״ למטה כדי לפענח אותם לפריטי אוכל מובנים.",
@@ -630,12 +630,12 @@
     "import-with-ai": "ייבוא באמצעות בינה מלאכותית",
     "import-with-ai-description": "Create a recipe from just about anything using AI. Give it a link, upload photos of a recipe or a document, paste a recipe as text, HTML, or JSON, or use any combination of these. Everything you provide is read together as a single recipe.",
     "import-with-ai-subtitle": "ייבוא מטקסט, תמונות או URL",
-    "import-with-ai-video-description": "אפשר לייבא גם מסרטונים, למשל מ־Instagram או מ־YouTube. יש להדביק את כתובת ה־URL של הסרטון, ו־Mealie תתמלל אותו יחד עם כל דבר אחר שסופק.",
+    "import-with-ai-video-description": "אפשר לייבא גם מסרטונים, למשל מ־Instagram או מ־YouTube. יש להדביק את כתובת ה־URL של הסרטון, ו־Spork תתמלל אותו יחד עם כל דבר אחר שסופק.",
     "import-with-ai-without-ai-question": "רוצה ליצור מתכון בלי להשתמש ב־AI?",
     "import-with-ai-use-url-import": "שימוש בייבוא מ־URL",
     "import-with-ai-url-hint": "אופציונלי. הקישור יישמר כמקור של המתכון. סרטונים מתומללים; עמודים אחרים נקראים כדי לחלץ את התוכן שלהם.",
     "import-with-ai-content": "טקסט של מתכון, HTML, JSON או הערות",
-    "import-with-ai-content-hint": "אופציונלי. אפשר להדביק מתכון או את התוכן של עמוד ש־Mealie לא מצליחה לגשת אליו. התוכן יצורף לכל דבר אחר שסופק, כך שאפשר להשתמש בו גם להערות, למשל לציון שם המתכון או פרט שצריך לתקן.",
+    "import-with-ai-content-hint": "אופציונלי. אפשר להדביק מתכון או את התוכן של עמוד ש־Spork לא מצליחה לגשת אליו. התוכן יצורף לכל דבר אחר שסופק, כך שאפשר להשתמש בו גם להערות, למשל לציון שם המתכון או פרט שצריך לתקן.",
     "import-with-ai-provider-required": "כדי לייבא מתכונים בעזרת AI, יש להגדיר ספק ברירת מחדל בהגדרות ה־AI של הקבוצה.",
     "import-with-ai-image-provider-required": "כדי ליצור מתכונים מתמונות, יש להגדיר ספק תמונות בהגדרות ה־AI של הקבוצה.",
     "import-with-ai-error-details": "ה־AI לא הצליח ליצור מתכון מהתוכן שסופק. יש לבדוק שהוא מכיל מתכון ולנסות שוב.",
@@ -656,8 +656,8 @@
     "create-a-recipe-by-providing-the-name-all-recipes-must-have-unique-names": "יצירת מתכון באמצעות שם. כל שמות המתכונים צריכים להיות שונים.",
     "new-recipe-names-must-be-unique": "שם מתכון חדש חייב להיות ייחודי",
     "scrape-recipe": "קריאת מתכון",
-    "scrape-recipe-description": "סריקת מתכון לפי URL. יש לספק את כתובת ה־URL של האתר לסריקה, ו־Mealie תנסה לסרוק ממנו את המתכון ולהוסיף אותו לאוסף.",
-    "scrape-recipe-description-transcription": "אפשר לספק גם כתובת URL של סרטון, ו־Mealie תנסה לתמלל אותו למתכון.",
+    "scrape-recipe-description": "סריקת מתכון לפי URL. יש לספק את כתובת ה־URL של האתר לסריקה, ו־Spork תנסה לסרוק ממנו את המתכון ולהוסיף אותו לאוסף.",
+    "scrape-recipe-description-transcription": "אפשר לספק גם כתובת URL של סרטון, ו־Spork תנסה לתמלל אותו למתכון.",
     "scrape-recipe-have-a-lot-of-recipes": "יש לך הרבה מתכונים שאתה רוצה לקרוא בבת אחת?",
     "scrape-recipe-suggest-bulk-importer": "נסה את יכולת קריאת רשימה",
     "scrape-recipe-have-ai-read-the-page": "רוצה ש־AI יקרא את העמוד במקום זאת?",
@@ -673,19 +673,19 @@
     "import-from-zip": "ייבא מקובץ",
     "import-from-zip-description": "ייבוא מתכון בודד שיוצא ממילי אחרת.",
     "import-from-html-or-json": "ייבוא מ-HTML או JSON",
-    "import-from-html-or-json-description": "יבא מתכון יחיד מ-HTML או JSON גולמי. זה שימושי אם יש לך מתכון מאתר ש-Mealie לא יכול לסרוק באופן רגיל, או ממקור חיצוני.",
+    "import-from-html-or-json-description": "יבא מתכון יחיד מ-HTML או JSON גולמי. זה שימושי אם יש לך מתכון מאתר ש-Spork לא יכול לסרוק באופן רגיל, או ממקור חיצוני.",
     "json-import-format-description-colon": "כדי לייבא מ-JSON, הוא חייב להיות בפורמט חוקי:",
     "json-editor": "עורך JSON",
-    "zip-files-must-have-been-exported-from-mealie": "קבצי zip חייבים להיות מיוצאים ממילי",
+    "zip-files-must-have-been-exported-from-spork": "קבצי zip חייבים להיות מיוצאים ממילי",
     "recipe-bulk-importer": "ייבוא מתכונים רבים ביחד",
-    "recipe-bulk-importer-description": "ייבוא מתכונים רבים ביחד מאפשר לטעון מספר מתכונים בבת אחת ע״י הוספת האתרים בצד השרת וריצה מאחורי הקלעים. זה שימושי בטעינה ראשונית של Mealie, או כשברצונך לייבא מספר רב של מתכונים.",
+    "recipe-bulk-importer-description": "ייבוא מתכונים רבים ביחד מאפשר לטעון מספר מתכונים בבת אחת ע״י הוספת האתרים בצד השרת וריצה מאחורי הקלעים. זה שימושי בטעינה ראשונית של Spork, או כשברצונך לייבא מספר רב של מתכונים.",
     "set-categories-and-tags": "הגדרת קטגוריות ותגיות",
     "bulk-imports": "ייבוא קבוצתי",
     "bulk-import-process-has-started": "ייבוא קבוצה התחיל",
     "bulk-import-process-has-failed": "יבוא קבוצתי נכשל",
     "report-deletion-failed": "מחיקת דוח נכשלה",
     "recipe-debugger": "מנפה שגיאות למתכון",
-    "recipe-debugger-description": "ניתן להדביק פה קישור למתכון שברצונך לנפות שגיאות עבורו. הכתובת תיסרק ע\"י סורק המתכונים והתוצאות יוצגו. אם לא חוזרות תוצאות, האתר לא נתמך ע\"י Mealie או ספריית הסריקה.",
+    "recipe-debugger-description": "ניתן להדביק פה קישור למתכון שברצונך לנפות שגיאות עבורו. הכתובת תיסרק ע\"י סורק המתכונים והתוצאות יוצגו. אם לא חוזרות תוצאות, האתר לא נתמך ע\"י Spork או ספריית הסריקה.",
     "use-ai": "שימוש ב־AI",
     "recipe-debugger-use-ai-description": "שימוש ב־AI לפענוח התוצאות במקום להסתמך על ספריית הסריקה. ביצירת מתכון מ־URL, הפעולה נעשית אוטומטית אם ספריית הסריקה נכשלת, אבל אפשר לבדוק אותה כאן ידנית.",
     "debug": "ניפוי שגיאות",
@@ -788,7 +788,7 @@
       "create-heading": "יצירת גיבוי",
       "delete-backup": "מחיקת גיבוי",
       "error-creating-backup-see-log-file": "שגיאה ביצירת גיבוי. צפה/י בקובץ לוג",
-      "experimental-description": "גיבויים הם תמונת מצב של מסד הנתונים ותיקיית המידע של האתר. זה כולל את כל המידע ולא ניתן להוריד חלק מהמידע. ניתן להתייחס אליהם כתמונת מצב של Mealie בזמן מסוים. הגיבויים הם דרך לייבוא ולייצוא מידע ללא תלות במסד הנתונים עצמו, או לגיבוי האתר למיקום חיצוני.",
+      "experimental-description": "גיבויים הם תמונת מצב של מסד הנתונים ותיקיית המידע של האתר. זה כולל את כל המידע ולא ניתן להוריד חלק מהמידע. ניתן להתייחס אליהם כתמונת מצב של Spork בזמן מסוים. הגיבויים הם דרך לייבוא ולייצוא מידע ללא תלות במסד הנתונים עצמו, או לגיבוי האתר למיקום חיצוני.",
       "backup-restore": "גיבוי / שחזור",
       "back-restore-description": "שחזור מגיבוי זה ידרוס את המידע הקיים במסד הנתונים ובספריות האתר ויחליף אותם בזה הקיים בגיבוי. {cannot-be-undone} אם השחזור יצליח, המשתמש ינותק מהמערכת.",
       "cannot-be-undone": "פעולה זו לא בלתי הפיכה - השתמש בזהירות.",
@@ -843,7 +843,7 @@
     "general-about": "מידע כללי",
     "application-version": "גרסת אפליקציה",
     "application-version-error-text": "הגרסה הנוכחית ({0}) לא מתאימה לגרסה האחרונה. יש לשקול שדרוג לגרסה האחרונה ({1}).",
-    "mealie-is-up-to-date": "Mealie מעודכנת",
+    "spork-is-up-to-date": "Spork מעודכנת",
     "secure-site": "אבטוח אתר",
     "secure-site-error-text": "שלח באמצעות כתובת המערכת בלופבאק או בצורה מאובטחת בעזרת https. לוח ההעתקה ו- API נוספים בדפדפן עשויים לא לעבוד.",
     "secure-site-success-text": "האתר נגיש דרך כתובת המערכת בלופבאק או בצורה מאובטחת בעזרת https",
@@ -1010,7 +1010,7 @@
   "language-dialog": {
     "translated": "תורגם",
     "choose-language": "בחר שפה",
-    "select-description": "בחר את שפת הממשק של Mealie. הגדרה זו היא עבורך בלבד ולא תחול על משתמשים אחרים.",
+    "select-description": "בחר את שפת הממשק של Spork. הגדרה זו היא עבורך בלבד ולא תחול על משתמשים אחרים.",
     "how-to-contribute-description": "האם משהו לא תורגם עדיין, תרגום שגוי או שהשפה שלך חסרה ברשימה? {read-the-docs-link} על איך לתרום!",
     "read-the-docs": "קרא את ההוראות"
   },
@@ -1173,7 +1173,7 @@
     "group-details": "פרטי הקבוצה",
     "group-details-description": "לפני יצירת חשבון יש צורך ליצור קבוצה. הקבוצה תכיל רק אותך אבל תוכל להזמין אחרים בשלב מאוחר יותר. חברים בקבוצה יכולים לשתף תוכנית ארוחות, רשימות קניות, מתכונים ועוד!",
     "use-seed-data": "השתמש בנתוני האכלוס",
-    "use-seed-data-description": "Mealie מגיעה עם אוסף של אוכל, יחידות ותוויות שאפשר להשתמש בו כדי להוסיף לקבוצה נתונים שיעזרו לארגן את המתכונים. הנתונים מתורגמים לשפה שבחרת כרגע. אפשר להוסיף לנתונים האלה או לשנות אותם בהמשך.",
+    "use-seed-data-description": "Spork מגיעה עם אוסף של אוכל, יחידות ותוויות שאפשר להשתמש בו כדי להוסיף לקבוצה נתונים שיעזרו לארגן את המתכונים. הנתונים מתורגמים לשפה שבחרת כרגע. אפשר להוסיף לנתונים האלה או לשנות אותם בהמשך.",
     "account-details": "פרטי חשבון"
   },
   "validation": {
@@ -1241,7 +1241,7 @@
       "actions-title": "פעולות"
     },
     "ingredients-natural-language-processor": "מעבד שפה טבעי לרכיבים",
-    "ingredients-natural-language-processor-explanation": "Mealie עושה שימוש בשדות מותנים אקראית (CRFs) עבור ניתוח ועיבוד מרכיבים. שימוש במודל זה עבור מרכיבים מסתמך על נתונים של מעל ל- 100 אלף מרכיבים מרשימה של ה- New York Times. מכיוון שמודל זה אומן בשפה האנגלית בלבד, ייתכן ותחווה תוצאות שונות בשפות אחרות. עמוד זה הוא סביבה לבדיקת המודל.",
+    "ingredients-natural-language-processor-explanation": "Spork עושה שימוש בשדות מותנים אקראית (CRFs) עבור ניתוח ועיבוד מרכיבים. שימוש במודל זה עבור מרכיבים מסתמך על נתונים של מעל ל- 100 אלף מרכיבים מרשימה של ה- New York Times. מכיוון שמודל זה אומן בשפה האנגלית בלבד, ייתכן ותחווה תוצאות שונות בשפות אחרות. עמוד זה הוא סביבה לבדיקת המודל.",
     "ingredients-natural-language-processor-explanation-2": "זה לא מושלם, אבל מספק תוצאות טובות באופן כללי ומספק נקודת התחלה טובה עבור עיבוד ידני של מרכיבים לשדות נפרדים. לחילופין ניתן להשתמש בעיבוד \"נוקשה\" לזיהוי המרכיבים.",
     "nlp": "NLP",
     "brute": "נוקשה",
@@ -1253,13 +1253,13 @@
     "parser": "מפענח",
     "setup": {
       "first-time-setup": "הגדרה ראשונית",
-      "welcome-to-mealie-get-started": "ברוכים הבאים ל-Mealie! בואו נתחיל",
-      "previous-mealie-instance": "האם היתה לך בעבר התקנה של Mealie?",
+      "welcome-to-spork-get-started": "ברוכים הבאים ל-Spork! בואו נתחיל",
+      "previous-spork-instance": "האם היתה לך בעבר התקנה של Spork?",
       "already-set-up-bring-to-homepage": "כבר הגדרתי הכל, תעבירו אותי לעמוד הבית",
       "common-settings-for-new-sites": "הגדרות נפוצות לאתרים חדשים יופיעו כאן",
       "setup-complete": "ההגדרה הושלמה!",
-      "here-are-a-few-things-to-help-you-get-started": "כמה דברים שיעזרו לך להתחיל להשתמש ב-Mealie",
-      "restore-from-v1-backup": "יש לך גיבוי משרת Mealie v1? ניתן לשחזר אותו כאן.",
+      "here-are-a-few-things-to-help-you-get-started": "כמה דברים שיעזרו לך להתחיל להשתמש ב-Spork",
+      "restore-from-v1-backup": "יש לך גיבוי משרת Spork v1? ניתן לשחזר אותו כאן.",
       "manage-profile-or-get-invite-link": "ניתן לנהל את הפרופיל שלך, או לשתף את לינק ההזמנה לאחרים."
     },
     "debug-ai-providers": "ניפוי שגיאות של ספקי AI",
@@ -1277,7 +1277,7 @@
     "account-summary": "פירוט משתמש",
     "account-summary-description": "הנה סיכום המידע של הקבוצה שלך.",
     "household-statistics": "סטטיסטיקות משק הבית",
-    "household-statistics-description": "סטטיסטיקות משק הבית שלך מספקות תובנות לאיך אתם משתמשים ב-Mealie.",
+    "household-statistics-description": "סטטיסטיקות משק הבית שלך מספקות תובנות לאיך אתם משתמשים ב-Spork.",
     "personal": "אישי",
     "personal-description": "הגדרות אלה אישיות עבורך. שינויים לא ישפיעו על משתמשים אחרים.",
     "user-settings": "הגדרות משתמש",
@@ -1296,7 +1296,7 @@
     "notifiers": "מתריעים",
     "notifiers-description": "הגדרת הודעות דואל והודעות בדחיפה אשר יופעלו עם אירועים ספציפיים.",
     "manage-data": "נהל נתונים",
-    "manage-data-description": "ניהול המידע שלך ב-Mealie; אוכל, יחידות מידה, קטגוריות, תגיות ועוד.",
+    "manage-data-description": "ניהול המידע שלך ב-Spork; אוכל, יחידות מידה, קטגוריות, תגיות ועוד.",
     "data-migrations": "ניוד נתונים",
     "data-migrations-description": "העברת המידע שלך מאפליקציות אחרות כגון Nextcloud Recipes ו-Chowdown.",
     "email-sent": "דוא\"ל נשלח",
@@ -1320,7 +1320,7 @@
     "hide-cookbooks-from-other-households": "הסתרת ספר מתכונים ממשקי בית אחרים",
     "hide-cookbooks-from-other-households-description": "כאשר האפשרות מופעלת, רק ספרי בישול ממשק הבית שלך יופיעו בסרגל הצד",
     "public-cookbook": "ספר בישול פומבי",
-    "public-cookbook-description": "ספרי בישול ניתנים לשיתוף עם משתמשים מחוץ ל-Mealie ויופיעו בתוך עמוד הקבוצות.",
+    "public-cookbook-description": "ספרי בישול ניתנים לשיתוף עם משתמשים מחוץ ל-Spork ויופיעו בתוך עמוד הקבוצות.",
     "cookbook-name": "שם ספר בישול",
     "household-cookbook-name": "{0} ספר בישול {1}",
     "create-a-cookbook": "צור ספר בישול חדש",
@@ -1368,7 +1368,7 @@
     "announcements": "הכרזות",
     "all-announcements": "כל ההכרזות",
     "mark-all-as-read": "סימון הכול כנקרא",
-    "show-announcements-from-mealie": "הצגת הכרזות מ־Mealie",
-    "show-announcements-setting-description": "הגדרה זו קובעת אם משתמשים יוכלו לראות הכרזות מ־Mealie. גם כשההגדרה מופעלת, ניתן לבחור שלא לראות הכרזות כאלה בהגדרות המשתמש."
+    "show-announcements-from-spork": "הצגת הכרזות מ־Spork",
+    "show-announcements-setting-description": "הגדרה זו קובעת אם משתמשים יוכלו לראות הכרזות מ־Spork. גם כשההגדרה מופעלת, ניתן לבחור שלא לראות הכרזות כאלה בהגדרות המשתמש."
   }
 }

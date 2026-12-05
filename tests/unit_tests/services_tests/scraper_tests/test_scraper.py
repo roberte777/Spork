@@ -2,12 +2,12 @@ from pathlib import Path
 
 import pytest
 
-from mealie.lang.providers import get_locale_provider
-from mealie.schema.recipe.recipe import RecipeDraft
-from mealie.services.recipe.recipe_data_service import RecipeDataService
-from mealie.services.scraper import scraper
-from mealie.services.scraper.recipe_scraper import RecipeScraper
-from mealie.services.scraper.scraped_extras import ScrapedExtras
+from spork.lang.providers import get_locale_provider
+from spork.schema.recipe.recipe import RecipeDraft
+from spork.services.recipe.recipe_data_service import RecipeDataService
+from spork.services.scraper import scraper
+from spork.services.scraper.recipe_scraper import RecipeScraper
+from spork.services.scraper.scraped_extras import ScrapedExtras
 
 
 @pytest.mark.asyncio

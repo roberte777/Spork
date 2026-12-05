@@ -42,7 +42,7 @@
     "event-delete-confirmation": "Ви впевнені, що хочете видалити цю подію?",
     "event-deleted": "Подію видалено",
     "event-updated": "Подію оновлено",
-    "new-notification-form-description": "Mealie використовує бібліотеку Apprise для створення сповіщень. Вони пропонують багато варіантів використання служб для сповіщень. Зверніться до wiki бібліотеки Apprise, щоб отримати повну інструкцію про те, як створити URL-адресу для вашого сервісу. При наявності вибраний тип вашого сповіщення може включати додаткові функції.",
+    "new-notification-form-description": "Spork використовує бібліотеку Apprise для створення сповіщень. Вони пропонують багато варіантів використання служб для сповіщень. Зверніться до wiki бібліотеки Apprise, щоб отримати повну інструкцію про те, як створити URL-адресу для вашого сервісу. При наявності вибраний тип вашого сповіщення може включати додаткові функції.",
     "something-went-wrong": "Щось пішло не так!",
     "test-message-sent": "Тестове повідомлення надіслано",
     "message-sent": "Повідомлення надіслано",
@@ -269,7 +269,7 @@
     },
     "ai-prompts": {
       "ai-prompts": "AI Prompts",
-      "ai-prompts-description": "Customize the instructions Mealie gives your AI provider for each task. Mealie's prompts are written in English, but that doesn't change the language of your recipes: they keep the language of their source unless you choose to translate them. You can write your own instructions in any language.",
+      "ai-prompts-description": "Customize the instructions Spork gives your AI provider for each task. Spork's prompts are written in English, but that doesn't change the language of your recipes: they keep the language of their source unless you choose to translate them. You can write your own instructions in any language.",
       "global-instructions": "Instructions for All Prompts",
       "global-instructions-description": "Added to every prompt that produces recipe data, such as building recipes, parsing ingredients, and translating. System prompts aren't affected.",
       "global-instructions-placeholder": "e.g. Always use metric units.",
@@ -281,9 +281,9 @@
       "mode-default": "Default",
       "mode-append": "Append",
       "mode-override": "Override",
-      "append-description": "These instructions are added to Mealie's prompt, and take priority wherever the two conflict.",
-      "override-description": "Your prompt replaces Mealie's prompt entirely, so future updates to Mealie's prompt won't apply to it. Any data the task needs, such as your list of units, is still added after your prompt.",
-      "default-changed": "Mealie's prompt has changed since you overrode it. Compare it with yours, or switch back to the default to use the new version.",
+      "append-description": "These instructions are added to Spork's prompt, and take priority wherever the two conflict.",
+      "override-description": "Your prompt replaces Spork's prompt entirely, so future updates to Spork's prompt won't apply to it. Any data the task needs, such as your list of units, is still added after your prompt.",
+      "default-changed": "Spork's prompt has changed since you overrode it. Compare it with yours, or switch back to the default to use the new version.",
       "view-default-prompt": "View Default Prompt",
       "hide-default-prompt": "Hide Default Prompt",
       "default-prompt": "Default Prompt",
@@ -415,7 +415,7 @@
     "recipe-migration": "Міграція рецептів",
     "chowdown": {
       "description": "Міграція даних з Chowdown",
-      "description-long": "Mealie підтримує формат chowdown репозиторію. Завантажте репозиторій коду як файл .zip і відвантажте його нижче.",
+      "description-long": "Spork підтримує формат chowdown репозиторію. Завантажте репозиторій коду як файл .zip і відвантажте його нижче.",
       "title": "Chowdown"
     },
     "nextcloud": {
@@ -424,11 +424,11 @@
       "title": "Nextcloud Cookbook"
     },
     "copymethat": {
-      "description-long": "Mealie може імпортувати рецепти з Copy Me That. Експортуйте ваші рецепти в форматі HTML, а потім відвантажте .zip нижче.",
+      "description-long": "Spork може імпортувати рецепти з Copy Me That. Експортуйте ваші рецепти в форматі HTML, а потім відвантажте .zip нижче.",
       "title": "Copy Me That менеджер рецептів"
     },
     "paprika": {
-      "description-long": "Mealie може імпортувати рецепти з додатка Paprika. Експортуйте ваші рецепти з Paprika, перейменуйте розширення експорту в .zip та відвантажте його нижче.",
+      "description-long": "Spork може імпортувати рецепти з додатка Paprika. Експортуйте ваші рецепти з Paprika, перейменуйте розширення експорту в .zip та відвантажте його нижче.",
       "title": "Paprika менеджер рецептів"
     },
     "mealie-pre-v1": {
@@ -436,15 +436,15 @@
       "title": "Mealie до 1.0"
     },
     "tandoor": {
-      "description-long": "Mealie може імпортувати рецепти з Tandoor. Експортуйте свої дані в формат \"Default\", а потім завантажте .zip нижче.",
+      "description-long": "Spork може імпортувати рецепти з Tandoor. Експортуйте свої дані в формат \"Default\", а потім завантажте .zip нижче.",
       "title": "Tandoor Recipes"
     },
     "cookn": {
-      "description-long": "Mealie може імпортувати рецепти з DVO Cook'n X3. Експортуйте кулінарну книгу або меню у форматі «Cook'n», перейменуйте розширення експорту на .zip, а потім завантажте файл .zip нижче.",
+      "description-long": "Spork може імпортувати рецепти з DVO Cook'n X3. Експортуйте кулінарну книгу або меню у форматі «Cook'n», перейменуйте розширення експорту на .zip, а потім завантажте файл .zip нижче.",
       "title": "DVO Cook'n X3"
     },
     "recipe-data-migrations": "Міграція рецептів",
-    "recipe-data-migrations-explanation": "Рецепти можна мігрувати з іншого підтримуваного застосунку в Mealie. Це чудовий спосіб розпочати роботу з Mealie. Перенесення даних між екземплярами Mealie або відновлення ранішої резервної копії Mealie здійснюється за допомогою інструментів резервного копіювання та відновлення.",
+    "recipe-data-migrations-explanation": "Рецепти можна мігрувати з іншого підтримуваного застосунку в Spork. Це чудовий спосіб розпочати роботу з Spork. Перенесення даних між екземплярами Spork або відновлення ранішої резервної копії Spork здійснюється за допомогою інструментів резервного копіювання та відновлення.",
     "migration-description": "Ви використовуєте іншу програму або версію Меалії, старшу за v1.0? Перевірте міграції і подивитися, чи можуть ваші дані бути імпортовані.",
     "choose-migration-type": "Оберіть тип міграції",
     "tag-all-recipes": "Позначити усі рецепти тегом {tag-name}",
@@ -452,24 +452,24 @@
     "recipe-2": "Рецепт 2",
     "plantoeat": {
       "title": "Plan to Eat",
-      "description-long": "Mealie може імпортувати рецепти з Plan to Eat."
+      "description-long": "Spork може імпортувати рецепти з Plan to Eat."
     },
     "myrecipebox": {
       "title": "My Recipe Box",
-      "description-long": "Mealie може імпортувати рецепти з My Recipe Box. Експортуйте ваші рецепти в форматі CSV, а потім відвантажте .csv файл нижче."
+      "description-long": "Spork може імпортувати рецепти з My Recipe Box. Експортуйте ваші рецепти в форматі CSV, а потім відвантажте .csv файл нижче."
     },
     "recipekeeper": {
       "title": "Recipe Keeper",
-      "description-long": "Mealie може імпортувати рецепти з Recipe Keeper. Експортувати ваші рецепти у форматі zip, а потім відвантажте файл .zip нижче."
+      "description-long": "Spork може імпортувати рецепти з Recipe Keeper. Експортувати ваші рецепти у форматі zip, а потім відвантажте файл .zip нижче."
     }
   },
   "new-recipe": {
     "bulk-add": "Масове додавання",
-    "error-details": "Лише вебсайти, що містять ld+json або мікродані, можуть бути імпортовані Mealie. Більшість кулінарних вебсайтів підтримують цю структуру даних. Якщо ваш сайт не може бути імпортовано, але в журналі є json, будь ласка, створіть GitHub задачу з URL-адресою та даними.",
+    "error-details": "Лише вебсайти, що містять ld+json або мікродані, можуть бути імпортовані Spork. Більшість кулінарних вебсайтів підтримують цю структуру даних. Якщо ваш сайт не може бути імпортовано, але в журналі є json, будь ласка, створіть GitHub задачу з URL-адресою та даними.",
     "error-title": "Схоже, ми не змогли нічого знайти",
     "github-issues": "GitHub Issues",
     "google-ld-json-info": "Google ld+json дані",
-    "html-or-json-error-details": "Mealie could not find a recipe in the data you provided. Only ld+json or microdata containing a schema.org Recipe can be imported. If you're pasting JSON, make sure it declares both \"@context\": \"https://schema.org/\" and \"@type\": \"Recipe\".",
+    "html-or-json-error-details": "Spork could not find a recipe in the data you provided. Only ld+json or microdata containing a schema.org Recipe can be imported. If you're pasting JSON, make sure it declares both \"@context\": \"https://schema.org/\" and \"@type\": \"Recipe\".",
     "paste-in-your-recipe-data-each-line-will-be-treated-as-an-item-in-a-list": "Вставте дані рецепту. Кожен рядок буде використаний як елемент у списку",
     "recipe-markup-specification": "Налаштування розмітки рецептів",
     "recipe-url": "URL-адреса рецепту",
@@ -612,7 +612,7 @@
     "failed-to-add-to-timeline": "Не вдалося додати до хронології",
     "failed-to-update-recipe": "Не вдалося оновити рецепт",
     "added-to-timeline-but-failed-to-add-image": "Додано до хронології, але не вдалося додати зображення",
-    "api-extras-description": "Розширення в рецептах - ключова функція API Mealie. Вони дозволяють створювати користувацьку пару JSON ключів та значень в рецепті для сторонніх додатків. Ви можете використовувати ці ключі для надання інформації, наприклад, для запуску автоматизації або власних повідомлень, які будуть передані на бажаний пристрій.",
+    "api-extras-description": "Розширення в рецептах - ключова функція API Spork. Вони дозволяють створювати користувацьку пару JSON ключів та значень в рецепті для сторонніх додатків. Ви можете використовувати ці ключі для надання інформації, наприклад, для запуску автоматизації або власних повідомлень, які будуть передані на бажаний пристрій.",
     "message-key": "Ключ повідомлення",
     "parse": "Проаналізувати",
     "ingredients-not-parsed-description": "Схоже, що ваші інгредієнти ще не оброблені. Натисніть кнопку \"{parse}\" знизу, щоб проаналізувати свої інгредієнти в структуровані продукти.",
@@ -630,12 +630,12 @@
     "import-with-ai": "Import with AI",
     "import-with-ai-description": "Create a recipe from just about anything using AI. Give it a link, upload photos of a recipe or a document, paste a recipe as text, HTML, or JSON, or use any combination of these. Everything you provide is read together as a single recipe.",
     "import-with-ai-subtitle": "Import from text, photos, or URL",
-    "import-with-ai-video-description": "You can import from videos too, like those on Instagram or YouTube. Paste the video's URL and Mealie will transcribe it, along with anything else you provide.",
+    "import-with-ai-video-description": "You can import from videos too, like those on Instagram or YouTube. Paste the video's URL and Spork will transcribe it, along with anything else you provide.",
     "import-with-ai-without-ai-question": "Want to create a recipe without using AI?",
     "import-with-ai-use-url-import": "Use the URL importer",
     "import-with-ai-url-hint": "Optional. Saved as the recipe's source. Videos are transcribed; other pages are read for their content.",
     "import-with-ai-content": "Recipe text, HTML, JSON, or notes",
-    "import-with-ai-content-hint": "Optional. Paste a recipe, or the contents of a page Mealie can't reach. Combined with anything else you provide, so you can also use it for notes, like what to name the recipe or a detail to correct.",
+    "import-with-ai-content-hint": "Optional. Paste a recipe, or the contents of a page Spork can't reach. Combined with anything else you provide, so you can also use it for notes, like what to name the recipe or a detail to correct.",
     "import-with-ai-provider-required": "To import recipes with AI, configure a default provider in your group's AI settings.",
     "import-with-ai-image-provider-required": "To create recipes from photos, configure an image provider in your group's AI settings.",
     "import-with-ai-error-details": "AI was unable to create a recipe from what you provided. Check that it contains a recipe, and try again.",
@@ -656,8 +656,8 @@
     "create-a-recipe-by-providing-the-name-all-recipes-must-have-unique-names": "Створіть рецепт, надавши назву. Усі рецепти повинні мати унікальні назви.",
     "new-recipe-names-must-be-unique": "Назви нового рецепту має бути унікальна",
     "scrape-recipe": "Розпізнати рецепт",
-    "scrape-recipe-description": "Розпізнати рецепт за посиланням. Вкажіть посилання на рецепт який ви хочете розпізнати й Mealie спробує розпізнати його і додати в вашу колекцію.",
-    "scrape-recipe-description-transcription": "Ви також можете вказати url на відео і Mealie буде намагатися трансформувати його в рецепт.",
+    "scrape-recipe-description": "Розпізнати рецепт за посиланням. Вкажіть посилання на рецепт який ви хочете розпізнати й Spork спробує розпізнати його і додати в вашу колекцію.",
+    "scrape-recipe-description-transcription": "Ви також можете вказати url на відео і Spork буде намагатися трансформувати його в рецепт.",
     "scrape-recipe-have-a-lot-of-recipes": "Багато рецептів, які ви хочете розпізнати відразу?",
     "scrape-recipe-suggest-bulk-importer": "Спробуйте масовий розпізнавач",
     "scrape-recipe-have-ai-read-the-page": "Want AI to read the page instead?",
@@ -671,21 +671,21 @@
     "stay-in-edit-mode": "Залишитися в режимі редактора",
     "parse-recipe-ingredients-after-import": "Розпізнавання інгредієнтів рецепту після імпорту",
     "import-from-zip": "Імпортувати з Zip",
-    "import-from-zip-description": "Імпортувати один рецепт, який був експортований з іншої Mealie.",
+    "import-from-zip-description": "Імпортувати один рецепт, який був експортований з іншої Spork.",
     "import-from-html-or-json": "Імпорт з HTML або JSON",
-    "import-from-html-or-json-description": "Імпортувати один рецепт з HTML або JSON. Це корисно якщо у вас є рецепт з сайту, який Mealie не може нормально сканувати або з іншого джерела.",
+    "import-from-html-or-json-description": "Імпортувати один рецепт з HTML або JSON. Це корисно якщо у вас є рецепт з сайту, який Spork не може нормально сканувати або з іншого джерела.",
     "json-import-format-description-colon": "Для імпорту з JSON, він повинен бути в валідному форматі:",
     "json-editor": "Редактор JSON",
-    "zip-files-must-have-been-exported-from-mealie": ".zip файли повинні бути експортовані з Mealie",
+    "zip-files-must-have-been-exported-from-spork": ".zip файли повинні бути експортовані з Spork",
     "recipe-bulk-importer": "Масовий імпорт рецептів",
-    "recipe-bulk-importer-description": "Масовий імпортер рецептів дозволяє імпортувати відразу декілька рецептів, додаючи сайти в чергу на сервері та виконуючи завдання у фоновому режимі. Це може бути корисно під час початкового переходу на Mealie або коли ви хочете імпортувати велику кількість рецептів.",
+    "recipe-bulk-importer-description": "Масовий імпортер рецептів дозволяє імпортувати відразу декілька рецептів, додаючи сайти в чергу на сервері та виконуючи завдання у фоновому режимі. Це може бути корисно під час початкового переходу на Spork або коли ви хочете імпортувати велику кількість рецептів.",
     "set-categories-and-tags": "Обрати категорії та мітки",
     "bulk-imports": "Масовий імпорт",
     "bulk-import-process-has-started": "Процес масового імпорту розпочато",
     "bulk-import-process-has-failed": "Помилка масового імпорту",
     "report-deletion-failed": "Не вдалося видалити звіт",
     "recipe-debugger": "Налагоджувач рецептів",
-    "recipe-debugger-description": "Скопіюйте URL-адресу рецепта, який ви хочете стягнути, і вставте її тут. URL-адреса буде вилучена за допомогою парсера рецептів, і результати будуть показані. Якщо ви не бачите жодних даних, сайт, який ви намагаєтеся вилучити, не підтримується Mealie або його бібліотекою парсерів.",
+    "recipe-debugger-description": "Скопіюйте URL-адресу рецепта, який ви хочете стягнути, і вставте її тут. URL-адреса буде вилучена за допомогою парсера рецептів, і результати будуть показані. Якщо ви не бачите жодних даних, сайт, який ви намагаєтеся вилучити, не підтримується Spork або його бібліотекою парсерів.",
     "use-ai": "Використовуйте ШІ",
     "recipe-debugger-use-ai-description": "Використовуйте ШІ для аналізу результатів замість використання бібліотеки парсера. Під час створення рецепта через URL це робиться автоматично, якщо бібліотека парсера не впоралася, але ви можете перевірити це тут вручну.",
     "debug": "Налагодження",
@@ -788,7 +788,7 @@
       "create-heading": "Створити резервну копію",
       "delete-backup": "Видалити резервну копію",
       "error-creating-backup-see-log-file": "Помилка створення резервної копії. Перегляньте файл журналу",
-      "experimental-description": "Резервні копії - це повні знімки бази даних та каталогу даних сайту. Вони містять усі дані, і неможливо виключити з них окремі підмножини даних. Можна уявити це як знімок Mealie в певний момент часу. Вони слугують незалежним від бази даних способом експорту та імпорту даних або створення резервної копії сайту на зовнішньому носії.",
+      "experimental-description": "Резервні копії - це повні знімки бази даних та каталогу даних сайту. Вони містять усі дані, і неможливо виключити з них окремі підмножини даних. Можна уявити це як знімок Spork в певний момент часу. Вони слугують незалежним від бази даних способом експорту та імпорту даних або створення резервної копії сайту на зовнішньому носії.",
       "backup-restore": "Відновлення з резервної копії",
       "back-restore-description": "Відновлення резервної копії перезапише всі дані вашої бази даних і в каталозі даних і замінить їх вміст вмістом цієї резервної копії. {cannot-be-undone} Якщо відновлення успішне, вас вилогінить з системи.",
       "cannot-be-undone": "Цю дію не можна скасувати - використовуйте з обережністю.",
@@ -830,7 +830,7 @@
       "description": "Веб-хуки, визначені нижче, будуть виконуватися, коли буде визначено меню на день. У призначений час веб-хуки будуть надіслані з даними з рецепта, запланованого на цей день. Зверніть увагу, що виконання веб-хуків не є точним. Веб-хуки виконуються з інтервалом у 5 хвилин, тому вони будуть виконані протягом 5 +/- хвилин від призначеного часу."
     },
     "bug-report": "Повідомлення про помилку",
-    "bug-report-information": "Використати цю інформацію, щоб повідомити про помилку. Надання даних з Mealie розробника найкращий спосіб пришвидшити розв'язання проблеми.",
+    "bug-report-information": "Використати цю інформацію, щоб повідомити про помилку. Надання даних з Spork розробника найкращий спосіб пришвидшити розв'язання проблеми.",
     "tracker": "Трекер",
     "configuration": "Конфігурація",
     "email-configuration-status": "Статус налаштування електронної пошти",
@@ -843,7 +843,7 @@
     "general-about": "Основна інформація",
     "application-version": "Версія програми",
     "application-version-error-text": "Ваша поточна версія ({0}) не відповідає останньому релізу. Подумайте про оновлення до останньої версії ({1}).",
-    "mealie-is-up-to-date": "Оновлення не потрібне",
+    "spork-is-up-to-date": "Оновлення не потрібне",
     "secure-site": "Безпечний сайт",
     "secure-site-error-text": "Працювати через localhost або убезпечити через https. Буфер обміну та додатковий API браузера можуть не працювати.",
     "secure-site-success-text": "Сайт доступний через localhost або https",
@@ -984,7 +984,7 @@
     "user-details": "Інформація про користувача",
     "user-name": "Ім'я користувача",
     "authentication-method": "Метод аутентифікації",
-    "authentication-method-hint": "Це вливає на те, як користувач буде аутентифікований Mealie. Якщо ви не впевнені, обирайте \"Mealie\"",
+    "authentication-method-hint": "Це вливає на те, як користувач буде аутентифікований Spork. Якщо ви не впевнені, обирайте \"Spork\"",
     "permissions": "Дозволи",
     "administrator": "Адміністратор",
     "administrator-hint": "Full access across every group and household on this instance.",
@@ -1010,7 +1010,7 @@
   "language-dialog": {
     "translated": "перекладено",
     "choose-language": "Змінити мову",
-    "select-description": "Виберіть мову для інтерфейсу Mealie. Це налаштування змінить мову тільки для вас, а не для інших користувачів.",
+    "select-description": "Виберіть мову для інтерфейсу Spork. Це налаштування змінить мову тільки для вас, а не для інших користувачів.",
     "how-to-contribute-description": "Щось не перекладене, перекладено помилкова або ж ваша мова відсутня зі списку? {read-the-docs-link} про те, як зробити свій внесок!",
     "read-the-docs": "Документація"
   },
@@ -1173,7 +1173,7 @@
     "group-details": "Деталі групи",
     "group-details-description": "Перед створенням облікового запису вам потрібно створити групу. Спочатку ваша група буде містити тільки вас, але ви зможете запрошувати інших пізніше. Учасники вашої групи можуть обмінюватися меню, списками покупок, рецептами і багато чим іншим!",
     "use-seed-data": "Використати початкові дані",
-    "use-seed-data-description": "Mealie поставляється з набором продуктів, одиниць і міток, які можуть бути використані для наповнення ваших груп корисними даними для організації ваших рецептів. Це перекладено на вибрану вами мову. Ви можете додати або змінити ці дані пізніше.",
+    "use-seed-data-description": "Spork поставляється з набором продуктів, одиниць і міток, які можуть бути використані для наповнення ваших груп корисними даними для організації ваших рецептів. Це перекладено на вибрану вами мову. Ви можете додати або змінити ці дані пізніше.",
     "account-details": "Деталі акаунта"
   },
   "validation": {
@@ -1241,7 +1241,7 @@
       "actions-title": "Дії"
     },
     "ingredients-natural-language-processor": "Обробка природної мови для інгредієнтів",
-    "ingredients-natural-language-processor-explanation": "Mealie використовує умовні випадкові поля (CRF) для аналізу та обробки інгредієнтів. Модель, що використовується для інгредієнтів, базується на наборі даних, що містить понад 100 000 інгредієнтів, зібраних газетою New York Times. Зверніть увагу, що оскільки модель навчена лише англійською мовою, при використанні моделі іншими мовами результати можуть відрізнятися. Ця сторінка є майданчиком для тестування моделі.",
+    "ingredients-natural-language-processor-explanation": "Spork використовує умовні випадкові поля (CRF) для аналізу та обробки інгредієнтів. Модель, що використовується для інгредієнтів, базується на наборі даних, що містить понад 100 000 інгредієнтів, зібраних газетою New York Times. Зверніть увагу, що оскільки модель навчена лише англійською мовою, при використанні моделі іншими мовами результати можуть відрізнятися. Ця сторінка є майданчиком для тестування моделі.",
     "ingredients-natural-language-processor-explanation-2": "Модель не ідеальна, але загалом дає чудові результати і є гарною відправною точкою для ручного розбиття інгредієнтів на окремі поля. Як альтернативу, ви також можете використовувати процесор «Brute», який використовує техніку зіставлення шаблонів для ідентифікації інгредієнтів.",
     "nlp": "ОПМ",
     "brute": "Брут",
@@ -1253,12 +1253,12 @@
     "parser": "Синтаксичний аналізатор (парсер)",
     "setup": {
       "first-time-setup": "Початкове налаштування",
-      "welcome-to-mealie-get-started": "Ласкаво просимо до Mealie! Давайте почнемо",
-      "previous-mealie-instance": "Did you have a previous Mealie instance?",
+      "welcome-to-spork-get-started": "Ласкаво просимо до Spork! Давайте почнемо",
+      "previous-spork-instance": "Did you have a previous Spork instance?",
       "already-set-up-bring-to-homepage": "Вже все налаштовано, просто перенеси мене на домашню сторінку",
       "common-settings-for-new-sites": "Ось деякі загальні налаштування для нових сайтів",
       "setup-complete": "Налаштування завершене!",
-      "here-are-a-few-things-to-help-you-get-started": "Ось кілька речей, які допоможуть вам почати з Mealie",
+      "here-are-a-few-things-to-help-you-get-started": "Ось кілька речей, які допоможуть вам почати з Spork",
       "restore-from-v1-backup": "Маєте резервну копію з попереднього екземпляра Меаліе v1? Ви можете використати його тут.",
       "manage-profile-or-get-invite-link": "Керуйте вашим власним профілем, або отримайте посилання-запрошення щоб поділитися з іншими."
     },
@@ -1277,7 +1277,7 @@
     "account-summary": "Аккаунт",
     "account-summary-description": "Ось підсумок інформації про вашу групу.",
     "household-statistics": "Статистика сімʼї",
-    "household-statistics-description": "Статистика вашої сімʼї дає можливість зрозуміти, як ви користуєтеся Mealie.",
+    "household-statistics-description": "Статистика вашої сімʼї дає можливість зрозуміти, як ви користуєтеся Spork.",
     "personal": "Особисте",
     "personal-description": "Це особисті налаштування. Зміни тут не впливають на інших користувачів.",
     "user-settings": "Налаштування користувача",
@@ -1296,7 +1296,7 @@
     "notifiers": "Нагадувачі",
     "notifiers-description": "Налаштуйте email та push сповіщення, що спрацьовують для певних подій.",
     "manage-data": "Керування даними",
-    "manage-data-description": "Керуйте своїми даними Mealie; їжа, одиниці, категорії, мітки та багато іншого.",
+    "manage-data-description": "Керуйте своїми даними Spork; їжа, одиниці, категорії, мітки та багато іншого.",
     "data-migrations": "Міграції даних",
     "data-migrations-description": "Перенести наявні дані з таких програм, як Nextcloud Recipes і Chowdown.",
     "email-sent": "Лист надіслано",
@@ -1368,7 +1368,7 @@
     "announcements": "Сповіщення",
     "all-announcements": "Всі сповіщення",
     "mark-all-as-read": "Позначити все як прочитане",
-    "show-announcements-from-mealie": "Показувати сповіщення від Mealie",
-    "show-announcements-setting-description": "Чи дозволяти користувачам бачити оголошення від Mealie. Якщо цю опцію ввімкнено, користувачі все одно зможуть відмовитися від їх перегляду в налаштуваннях свого профілю"
+    "show-announcements-from-spork": "Показувати сповіщення від Spork",
+    "show-announcements-setting-description": "Чи дозволяти користувачам бачити оголошення від Spork. Якщо цю опцію ввімкнено, користувачі все одно зможуть відмовитися від їх перегляду в налаштуваннях свого профілю"
   }
 }

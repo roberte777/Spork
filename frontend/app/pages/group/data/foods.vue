@@ -305,7 +305,7 @@ interface IngredientFoodWithOnHand extends IngredientFoodOut {
 
 const userApi = useUserApi();
 const i18n = useI18n();
-const auth = useMealieAuth();
+const auth = useSporkAuth();
 const tableConfig: TableConfig = {
   hideColumns: true,
   canExport: true,

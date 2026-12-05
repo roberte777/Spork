@@ -2,8 +2,8 @@ from dataclasses import dataclass
 from typing import Any
 from uuid import UUID
 
-from mealie.db.models.users.users import AuthMethod
-from mealie.repos.repository_factory import AllRepositories
+from spork.db.models.users.users import AuthMethod
+from spork.repos.repository_factory import AllRepositories
 
 
 @dataclass
@@ -16,7 +16,7 @@ class TestUser:
     _group_id: UUID
     _household_id: UUID
     token: Any
-    auth_method = AuthMethod.MEALIE
+    auth_method = AuthMethod.SPORK
     repos: AllRepositories
 
     @property

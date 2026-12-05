@@ -6,17 +6,17 @@ import pytest
 import sqlalchemy as sa
 from fastapi.testclient import TestClient
 
-from mealie.db.models.recipe.recipe import RecipeModel
-from mealie.schema.recipe.recipe import RecipeDraft, RecipeOut
-from mealie.schema.recipe.recipe_ingredient import (
+from spork.db.models.recipe.recipe import RecipeModel
+from spork.schema.recipe.recipe import RecipeDraft, RecipeOut
+from spork.schema.recipe.recipe_ingredient import (
     IngredientFoodOut,
     IngredientFoodSave,
     IngredientFoodSubstitutionCreate,
     RecipeIngredient,
     RecipeIngredientSubstitution,
 )
-from mealie.schema.recipe.recipe_organizers import CategoryOut, ToolOut, ToolSave
-from mealie.schema.recipe.recipe_settings import RecipeSettings
+from spork.schema.recipe.recipe_organizers import CategoryOut, ToolOut, ToolSave
+from spork.schema.recipe.recipe_settings import RecipeSettings
 from tests.utils import api_routes
 from tests.utils.factories import random_int, random_string
 from tests.utils.fixture_schemas import TestUser

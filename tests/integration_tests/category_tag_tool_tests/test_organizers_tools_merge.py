@@ -9,7 +9,7 @@ import uuid
 
 from fastapi.testclient import TestClient
 
-from mealie.schema.recipe.recipe_organizers import ToolSave
+from spork.schema.recipe.recipe_organizers import ToolSave
 from tests.utils import api_routes
 from tests.utils.factories import random_string
 from tests.utils.fixture_schemas import TestUser

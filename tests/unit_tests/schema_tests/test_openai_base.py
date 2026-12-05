@@ -1,7 +1,7 @@
 import pydantic
 import pytest
 
-from mealie.schema.openai._base import OpenAIBase
+from spork.schema.openai._base import OpenAIBase
 
 
 class _SampleSchema(OpenAIBase):

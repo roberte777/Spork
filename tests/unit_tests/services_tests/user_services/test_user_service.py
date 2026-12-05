@@ -2,8 +2,8 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
-from mealie.services.scheduler.tasks.reset_locked_users import locked_user_reset
-from mealie.services.user_services.user_service import UserService
+from spork.services.scheduler.tasks.reset_locked_users import locked_user_reset
+from spork.services.user_services.user_service import UserService
 from tests.utils.fixture_schemas import TestUser
 
 

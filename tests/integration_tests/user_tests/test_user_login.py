@@ -5,9 +5,9 @@ import jwt
 import pytest
 from fastapi.testclient import TestClient
 
-from mealie.core.config import get_app_settings
-from mealie.core.security import ALGORITHM
-from mealie.services.user_services.user_service import UserService
+from spork.core.config import get_app_settings
+from spork.core.security import ALGORITHM
+from spork.services.user_services.user_service import UserService
 from tests.utils import api_routes
 from tests.utils.factories import random_string
 from tests.utils.fixture_schemas import TestUser
@@ -108,7 +108,7 @@ def test_login_sets_the_session_cookie(api_client: TestClient, unique_user: Test
     assert response.status_code == 200
 
     cookie = response.headers["set-cookie"]
-    assert cookie.startswith("mealie.access_token=")
+    assert cookie.startswith("spork.access_token=")
     assert "Path=/" in cookie
     assert ("Max-Age" in cookie) is remember_me
 
@@ -121,7 +121,7 @@ def test_refresh_renews_the_session_cookie(api_client: TestClient, unique_user: 
     assert response.status_code == 200
 
     cookie = response.headers["set-cookie"]
-    assert f"mealie.access_token={response.json()['access_token']}" in cookie
+    assert f"spork.access_token={response.json()['access_token']}" in cookie
     assert "Max-Age" in cookie
 
 
@@ -130,7 +130,7 @@ def test_logout_clears_the_session_cookie(api_client: TestClient, unique_user: T
     assert response.status_code == 200
 
     cookie = response.headers["set-cookie"]
-    assert cookie.startswith("mealie.access_token=")
+    assert cookie.startswith("spork.access_token=")
     assert "Max-Age=0" in cookie
 
 

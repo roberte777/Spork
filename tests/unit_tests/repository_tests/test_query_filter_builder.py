@@ -1,10 +1,10 @@
 import pytest
 import sqlalchemy as sa
 
-from mealie.db.models.recipe.ingredient import IngredientFoodModel
-from mealie.db.models.recipe.recipe import RecipeModel
-from mealie.db.models.users.users import LongLiveToken, User
-from mealie.services.query_filter.builder import (
+from spork.db.models.recipe.ingredient import IngredientFoodModel
+from spork.db.models.recipe.recipe import RecipeModel
+from spork.db.models.users.users import LongLiveToken, User
+from spork.services.query_filter.builder import (
     LogicalOperator,
     NonFilterableValueError,
     QueryFilterBuilder,

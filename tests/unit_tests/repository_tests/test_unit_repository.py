@@ -4,12 +4,12 @@ import pytest
 import sqlalchemy as sa
 from sqlalchemy.orm import Session
 
-from mealie.repos.all_repositories import AllRepositories, get_repositories
-from mealie.schema.household.group_shopping_list import ShoppingListItemCreate, ShoppingListSave
-from mealie.schema.recipe.recipe import RecipeDraft, RecipeOut
-from mealie.schema.recipe.recipe_ingredient import IngredientUnitAliasCreate, IngredientUnitSave, RecipeIngredient
-from mealie.schema.response.pagination import PaginationQuery
-from mealie.schema.user.user import GroupBase
+from spork.repos.all_repositories import AllRepositories, get_repositories
+from spork.schema.household.group_shopping_list import ShoppingListItemCreate, ShoppingListSave
+from spork.schema.recipe.recipe import RecipeDraft, RecipeOut
+from spork.schema.recipe.recipe_ingredient import IngredientUnitAliasCreate, IngredientUnitSave, RecipeIngredient
+from spork.schema.response.pagination import PaginationQuery
+from spork.schema.user.user import GroupBase
 from tests.utils.factories import random_int, random_string
 from tests.utils.fixture_schemas import TestUser
 
@@ -125,7 +125,7 @@ def test_auto_inject_other_language(unique_db: AllRepositories):
     assert unit_out.standard_quantity == 16
 
 
-@pytest.mark.parametrize("name", ["custom-mealie-unit", "gallon"])
+@pytest.mark.parametrize("name", ["custom-spork-unit", "gallon"])
 def test_user_standardization(unique_db: AllRepositories, name: str):
     unit_in = IngredientUnitSave(
         name=name,

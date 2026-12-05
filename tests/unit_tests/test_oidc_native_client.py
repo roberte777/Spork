@@ -3,7 +3,7 @@ import logging
 from authlib.integrations.starlette_client import OAuth
 from pytest import LogCaptureFixture, MonkeyPatch
 
-from mealie.routes.auth import auth as auth_routes
+from spork.routes.auth import auth as auth_routes
 
 WEB_CLIENT_ID = "web-client-id"
 WEB_CLIENT_SECRET = "web-client-secret"

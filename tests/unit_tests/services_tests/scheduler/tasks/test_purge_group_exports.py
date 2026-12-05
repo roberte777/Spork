@@ -2,9 +2,9 @@ import tempfile
 from pathlib import Path
 from uuid import UUID
 
-from mealie.schema.recipe.recipe import RecipeDraft
-from mealie.services.recipe.recipe_bulk_service import RecipeBulkActionsService
-from mealie.services.scheduler.tasks.purge_group_exports import purge_group_data_exports
+from spork.schema.recipe.recipe import RecipeDraft
+from spork.services.recipe.recipe_bulk_service import RecipeBulkActionsService
+from spork.services.scheduler.tasks.purge_group_exports import purge_group_data_exports
 from tests.utils.factories import random_int, random_string
 from tests.utils.fixture_schemas import TestUser
 

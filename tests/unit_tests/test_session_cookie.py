@@ -3,7 +3,7 @@ from datetime import timedelta
 from starlette.requests import Request
 from starlette.responses import Response
 
-from mealie.routes.auth.auth import SESSION_COOKIE_NAME, session_cookie_attrs, set_session_cookie
+from spork.routes.auth.auth import SESSION_COOKIE_NAME, session_cookie_attrs, set_session_cookie
 
 
 def build_request(scheme: str = "http", headers: dict[str, str] | None = None) -> Request:
@@ -48,7 +48,7 @@ def test_the_first_hop_of_a_forwarded_chain_decides():
 
 
 def test_embedded_over_https_relaxes_samesite_and_partitions():
-    attrs = session_cookie_attrs(build_request(scheme="https", headers={"x-mealie-embedded": "true"}))
+    attrs = session_cookie_attrs(build_request(scheme="https", headers={"x-spork-embedded": "true"}))
 
     assert attrs["samesite"] == "none"
     assert attrs["partitioned"] is True
@@ -56,7 +56,7 @@ def test_embedded_over_https_relaxes_samesite_and_partitions():
 
 def test_embedded_behind_an_untrusted_proxy_still_relaxes_samesite():
     """The regression this guards: degrading to Lax silently breaks cross-site iframe embedding."""
-    attrs = session_cookie_attrs(build_request(headers={"x-forwarded-proto": "https", "x-mealie-embedded": "true"}))
+    attrs = session_cookie_attrs(build_request(headers={"x-forwarded-proto": "https", "x-spork-embedded": "true"}))
 
     assert attrs["samesite"] == "none"
     assert attrs["partitioned"] is True
@@ -64,7 +64,7 @@ def test_embedded_behind_an_untrusted_proxy_still_relaxes_samesite():
 
 def test_embedded_over_plain_http_stays_lax():
     """Browsers reject `SameSite=None` without `Secure`, so it must not be emitted over HTTP."""
-    attrs = session_cookie_attrs(build_request(headers={"x-mealie-embedded": "true"}))
+    attrs = session_cookie_attrs(build_request(headers={"x-spork-embedded": "true"}))
 
     assert attrs["samesite"] == "lax"
     assert attrs["partitioned"] is False
@@ -78,7 +78,7 @@ def test_embedded_https_cookie_is_actually_sendable():
     response = Response()
     set_session_cookie(
         response,
-        build_request(scheme="https", headers={"x-mealie-embedded": "true"}),
+        build_request(scheme="https", headers={"x-spork-embedded": "true"}),
         "token",
         timedelta(hours=1),
         remember_me=True,

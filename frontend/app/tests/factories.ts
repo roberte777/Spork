@@ -190,7 +190,7 @@ export function makeUser(overrides: Partial<UserOut> = {}): UserOut {
     username: null,
     fullName: null,
     email: "user@example.com",
-    authMethod: "Mealie",
+    authMethod: "Spork",
     admin: false,
     group: "group",
     household: "household",

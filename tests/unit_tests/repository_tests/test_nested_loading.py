@@ -9,17 +9,17 @@ from datetime import UTC, datetime
 
 import sqlalchemy as sa
 
-from mealie.schema.household.group_shopping_list import ShoppingListSave
-from mealie.schema.meal_plan.new_meal import PlanEntrySave
-from mealie.schema.recipe.recipe import RecipeDraft
-from mealie.schema.recipe.recipe_ingredient import (
+from spork.schema.household.group_shopping_list import ShoppingListSave
+from spork.schema.meal_plan.new_meal import PlanEntrySave
+from spork.schema.recipe.recipe import RecipeDraft
+from spork.schema.recipe.recipe_ingredient import (
     IngredientFoodAliasCreate,
     IngredientFoodSave,
     IngredientUnitAliasCreate,
     IngredientUnitSave,
 )
-from mealie.schema.recipe.recipe_organizers import ToolSave
-from mealie.schema.response.pagination import PaginationQuery
+from spork.schema.recipe.recipe_organizers import ToolSave
+from spork.schema.response.pagination import PaginationQuery
 from tests.utils.factories import random_string
 from tests.utils.fixture_schemas import TestUser
 

@@ -54,16 +54,16 @@ Don't forget to change the <code>mydomain.duckdns</code> into your personal doma
 Navigate to the config folder of SWAG and head to <code>proxy-confs</code>. If you used the example above, you should navigate to: <code>/etc/config/swag/nginx/proxy-confs/</code>.
 There are a lot of preconfigured files to use for different apps such as radarr, sonarr, overseerr, ...
 
-To use the bundled configuration file, simply rename <code>mealie.subdomain.conf.sample</code> in the proxy-confs folder to <code>mealie.subdomain.conf</code>. Currently, you will have to change the $upstream_app and $upstream_port to mealie-frontend and port 3000. This will be added to the bundled config files once the beta is released.
-Alternatively, you can create a new file <code>mealie.subdomain.conf</code> in proxy-confs with the following configuration:
+To use the bundled configuration file, simply rename <code>spork.subdomain.conf.sample</code> in the proxy-confs folder to <code>spork.subdomain.conf</code>. Currently, you will have to change the $upstream_app and $upstream_port to spork-frontend and port 3000. This will be added to the bundled config files once the beta is released.
+Alternatively, you can create a new file <code>spork.subdomain.conf</code> in proxy-confs with the following configuration:
 
-!!! example "mealie.subdomain.conf"
+!!! example "spork.subdomain.conf"
 ```yaml
 server {
   listen 443 ssl http2;
   listen [::]:443 ssl http2;
 
-  server_name mealie.*;
+  server_name spork.*;
 
   include /config/nginx/ssl.conf;
 
@@ -72,7 +72,7 @@ server {
   location / {
     include /config/nginx/proxy.conf;
     include /config/nginx/resolver.conf;
-    set $upstream_app mealie-frontend;
+    set $upstream_app spork-frontend;
     set $upstream_port 3000;
     set $upstream_proto http;
     proxy_pass $upstream_proto://$upstream_app:$upstream_port;
@@ -87,4 +87,4 @@ Since SWAG allows you to set up a secure connection, you will need to open port 
 ## Step 5: Restart SWAG
 
 When you change anything in the config of Nginx, you will need to restart the container using <code>docker restart swag</code>.
-If everything went well, you can now access mealie on the subdomain you configured: mealie.mydomain.duckdns.org
+If everything went well, you can now access spork on the subdomain you configured: spork.mydomain.duckdns.org

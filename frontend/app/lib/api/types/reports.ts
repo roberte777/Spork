@@ -47,4 +47,4 @@ export interface ReportSummary {
   status: ReportSummaryStatus;
   id: string;
 }
-export interface MealieOutModel {}
+export interface SporkOutModel {}

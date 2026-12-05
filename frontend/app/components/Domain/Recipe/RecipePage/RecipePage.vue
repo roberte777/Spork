@@ -260,7 +260,7 @@ import { useHouseholdSelf } from "~/composables/use-households";
 const recipe = defineModel<RecipeOut>({ required: true });
 
 const display = useDisplay();
-const auth = useMealieAuth();
+const auth = useSporkAuth();
 const route = useRoute();
 const { isOwnGroup } = useLoggedInState();
 

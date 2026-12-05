@@ -18,15 +18,15 @@ from recipe_scrapers._schemaorg import SchemaOrg
 from recipe_scrapers.plugins import SchemaOrgFillPlugin
 from slugify import slugify
 
-import mealie.services.recipe.recipe_service as recipe_service_module
-import mealie.services.scraper.recipe_scraper as recipe_scraper_module
-from mealie.db.models.recipe import RecipeModel
-from mealie.pkgs.safehttp.fetch import FetchResult
-from mealie.pkgs.safehttp.transport import AsyncSafeTransport
-from mealie.schema.cookbook.cookbook import CookBookSave
-from mealie.schema.labels.multi_purpose_label import MultiPurposeLabelSave
-from mealie.schema.recipe.recipe import RecipeDraft, RecipeOut, RecipeSummary
-from mealie.schema.recipe.recipe_ingredient import (
+import spork.services.recipe.recipe_service as recipe_service_module
+import spork.services.scraper.recipe_scraper as recipe_scraper_module
+from spork.db.models.recipe import RecipeModel
+from spork.pkgs.safehttp.fetch import FetchResult
+from spork.pkgs.safehttp.transport import AsyncSafeTransport
+from spork.schema.cookbook.cookbook import CookBookSave
+from spork.schema.labels.multi_purpose_label import MultiPurposeLabelSave
+from spork.schema.recipe.recipe import RecipeDraft, RecipeOut, RecipeSummary
+from spork.schema.recipe.recipe_ingredient import (
     IngredientFoodAliasCreate,
     IngredientFoodOut,
     IngredientFoodSave,
@@ -34,8 +34,8 @@ from mealie.schema.recipe.recipe_ingredient import (
     IngredientUnitSave,
     RecipeIngredient,
 )
-from mealie.schema.recipe.recipe_notes import RecipeNote
-from mealie.schema.recipe.recipe_organizers import (
+from spork.schema.recipe.recipe_notes import RecipeNote
+from spork.schema.recipe.recipe_organizers import (
     CategoryDraft,
     CategoryOut,
     CategorySave,
@@ -44,9 +44,9 @@ from mealie.schema.recipe.recipe_organizers import (
     ToolDraft,
     ToolSave,
 )
-from mealie.services.recipe.recipe_data_service import RecipeDataService
-from mealie.services.scraper.recipe_scraper import DEFAULT_SCRAPER_STRATEGIES
-from mealie.services.scraper.scraper import ParserErrors
+from spork.services.recipe.recipe_data_service import RecipeDataService
+from spork.services.scraper.recipe_scraper import DEFAULT_SCRAPER_STRATEGIES
+from spork.services.scraper.scraper import ParserErrors
 from tests import utils
 from tests.utils import api_routes
 from tests.utils.factories import random_int, random_string
@@ -302,7 +302,7 @@ def test_create_by_url_stream_error(
     async def raise_error(*args, **kwargs):
         raise Exception("Test scrape error")
 
-    monkeypatch.setattr("mealie.routes.recipe.recipe_crud_routes.create_from_html", raise_error)
+    monkeypatch.setattr("spork.routes.recipe.recipe_crud_routes.create_from_html", raise_error)
 
     response = api_client.post(
         api_routes.recipes_create_url_stream,
@@ -352,7 +352,7 @@ def test_create_by_html_or_json_stream_error(
     async def raise_error(*args, **kwargs):
         raise Exception("Test scrape error")
 
-    monkeypatch.setattr("mealie.routes.recipe.recipe_crud_routes.create_from_html", raise_error)
+    monkeypatch.setattr("spork.routes.recipe.recipe_crud_routes.create_from_html", raise_error)
 
     response = api_client.post(
         api_routes.recipes_create_html_or_json_stream,

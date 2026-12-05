@@ -31,7 +31,7 @@ import { useLoggedInState } from "~/composables/use-logged-in-state";
 import RecipeCardSection from "~/components/Domain/Recipe/RecipeCardSection.vue";
 import { useLazyRecipes } from "~/composables/recipes";
 
-const auth = useMealieAuth();
+const auth = useSporkAuth();
 const route = useRoute();
 
 const { isOwnGroup } = useLoggedInState();

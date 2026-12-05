@@ -1,6 +1,6 @@
 export default defineNuxtRouteMiddleware((to) => {
   if (to.path === "/r/create/url") {
-    const { user } = useMealieAuth();
+    const { user } = useSporkAuth();
     const groupSlug = user.value?.groupSlug;
     if (!groupSlug) {
       // Preserve the full path (including recipe_import_url query param) so the

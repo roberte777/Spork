@@ -28,7 +28,7 @@ vi.mock("~/composables/use-toast", () => ({
 }));
 
 const PROMPT_NAME = "recipes.build-recipe";
-const DEFAULT_CONTENT = "Mealie's built-in prompt";
+const DEFAULT_CONTENT = "Spork's built-in prompt";
 
 function promptsOut(overrides: Partial<AIPromptsOut["prompts"][number]> = {}): AIPromptsOut {
   return {

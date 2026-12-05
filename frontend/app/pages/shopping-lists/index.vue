@@ -140,7 +140,7 @@ definePageMeta({
   middleware: ["auth"],
 });
 
-const auth = useMealieAuth();
+const auth = useSporkAuth();
 const i18n = useI18n();
 const ready = ref(false);
 const userApi = useUserApi();

@@ -1,7 +1,7 @@
 <template>
   <div>
     <p>
-      Welcome to Mealie! If this is your first time seeing announcements, here's what to expect.
+      Welcome to Spork! If this is your first time seeing announcements, here's what to expect.
     </p>
     <div class="mb-2">
       Announcements are reserved for things like:
@@ -12,7 +12,7 @@
       </ul>
     </div>
     <p>
-      While we generally keep everything in our <a class="text-primary" href="https://github.com/mealie-recipes/mealie/releases" target="_blank">GitHub release notes</a>,
+      While we generally keep everything in our <a class="text-primary" href="https://github.com/roberte777/Spork/releases" target="_blank">GitHub release notes</a>,
       sometimes certain changes require some extra attention.
     </p>
     <p>
@@ -46,12 +46,12 @@
 <script setup lang="ts">
 import type { AnnouncementMeta } from "~/composables/use-announcements";
 
-const { user } = useMealieAuth();
+const { user } = useSporkAuth();
 </script>
 
 <script lang="ts">
 export const meta: AnnouncementMeta = {
-  title: "Welcome to Mealie 🎉",
+  title: "Welcome to Spork 🎉",
 };
 </script>
 

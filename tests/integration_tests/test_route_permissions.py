@@ -6,10 +6,10 @@ from fastapi import HTTPException
 from fastapi.routing import APIRoute, iter_route_contexts
 from fastapi.testclient import TestClient
 
-from mealie.app import app
-from mealie.lang.providers import get_locale_provider
-from mealie.routes._base.permissions import Perm, RequirePermission
-from mealie.schema.user.user import PrivateUser
+from spork.app import app
+from spork.lang.providers import get_locale_provider
+from spork.routes._base.permissions import Perm, RequirePermission
+from spork.schema.user.user import PrivateUser
 from tests.utils.fixture_schemas import TestUser
 
 # Every route that declares a permission, grouped by permission. A change here changes who can call a

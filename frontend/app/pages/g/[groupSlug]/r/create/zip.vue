@@ -15,7 +15,7 @@
           class="rounded-lg mt-2"
           rounded
           truncate-length="100"
-          :hint="$t('recipe.zip-files-must-have-been-exported-from-mealie')"
+          :hint="$t('recipe.zip-files-must-have-been-exported-from-spork')"
           persistent-hint
           prepend-icon=""
           :prepend-inner-icon="$globals.icons.zip"
@@ -44,7 +44,7 @@ import { alert } from "~/composables/use-toast";
 const state = reactive({
   loading: false,
 });
-const auth = useMealieAuth();
+const auth = useSporkAuth();
 const route = useRoute();
 const groupSlug = computed(() => route.params.groupSlug as string || auth.user.value?.groupSlug || "");
 

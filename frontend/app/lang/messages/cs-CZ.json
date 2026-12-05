@@ -42,7 +42,7 @@
     "event-delete-confirmation": "Opravdu chcete odstranit tuto událost?",
     "event-deleted": "Událost vymazána",
     "event-updated": "Událost byla aktualizována",
-    "new-notification-form-description": "Mealie používá knihovnu Apprise pro generování oznámení. Nabízí spousty služeb pro zasílání oznámení. Podívejte se do jejich wiki pro komplexní návod jak vytvářet URL pro vaši službu. Výběr typu oznámení může obsahovat další extra funkce.",
+    "new-notification-form-description": "Spork používá knihovnu Apprise pro generování oznámení. Nabízí spousty služeb pro zasílání oznámení. Podívejte se do jejich wiki pro komplexní návod jak vytvářet URL pro vaši službu. Výběr typu oznámení může obsahovat další extra funkce.",
     "something-went-wrong": "Něco se nepovedlo!",
     "test-message-sent": "Testovací zpráva odeslána",
     "message-sent": "Zpráva odeslána",
@@ -269,7 +269,7 @@
     },
     "ai-prompts": {
       "ai-prompts": "AI prompty",
-      "ai-prompts-description": "Customize the instructions Mealie gives your AI provider for each task. Mealie's prompts are written in English, but that doesn't change the language of your recipes: they keep the language of their source unless you choose to translate them. You can write your own instructions in any language.",
+      "ai-prompts-description": "Customize the instructions Spork gives your AI provider for each task. Spork's prompts are written in English, but that doesn't change the language of your recipes: they keep the language of their source unless you choose to translate them. You can write your own instructions in any language.",
       "global-instructions": "Instrukce pro všechny prompty",
       "global-instructions-description": "Přidáno na všechny dotazy, které vytvářejí data o receptu, jako je vytváření receptů, analýza ingrediencí a překládání. Systémové výzvy nejsou ovlivněny.",
       "global-instructions-placeholder": "například Vždy používejte metrické jednotky.",
@@ -281,9 +281,9 @@
       "mode-default": "Výchozí",
       "mode-append": "Připojit",
       "mode-override": "Přepsat",
-      "append-description": "Tyto pokyny jsou přidány k výzvě aplikace Mealie a mají přednost všude tam, kde jsou v konfliktu.",
-      "override-description": "Your prompt replaces Mealie's prompt entirely, so future updates to Mealie's prompt won't apply to it. Any data the task needs, such as your list of units, is still added after your prompt.",
-      "default-changed": "Mealie's prompt has changed since you overrode it. Compare it with yours, or switch back to the default to use the new version.",
+      "append-description": "Tyto pokyny jsou přidány k výzvě aplikace Spork a mají přednost všude tam, kde jsou v konfliktu.",
+      "override-description": "Your prompt replaces Spork's prompt entirely, so future updates to Spork's prompt won't apply to it. Any data the task needs, such as your list of units, is still added after your prompt.",
+      "default-changed": "Spork's prompt has changed since you overrode it. Compare it with yours, or switch back to the default to use the new version.",
       "view-default-prompt": "Zobrazit výchozí prompt",
       "hide-default-prompt": "Skrýt výchozí prompt",
       "default-prompt": "Výchozí prompt",
@@ -415,7 +415,7 @@
     "recipe-migration": "Přenést recept",
     "chowdown": {
       "description": "Migrovat data z aplikace Chowdown",
-      "description-long": "Mealie nativně podporuje formát chowdown. Stáhněte si z repozitáře kód jako .zip soubor a nahrajte ho níže.",
+      "description-long": "Spork nativně podporuje formát chowdown. Stáhněte si z repozitáře kód jako .zip soubor a nahrajte ho níže.",
       "title": "Chowdown"
     },
     "nextcloud": {
@@ -424,11 +424,11 @@
       "title": "Nextcloud Cookbook"
     },
     "copymethat": {
-      "description-long": "Mealie může importovat recepty z Copy Me That. Exportujte recepty v HTML formátu, poté nahrajte soubor ve formátu .zip.",
+      "description-long": "Spork může importovat recepty z Copy Me That. Exportujte recepty v HTML formátu, poté nahrajte soubor ve formátu .zip.",
       "title": "Správce receptů Copy Me That"
     },
     "paprika": {
-      "description-long": "Mealie může importovat recepty z aplikace Paprika. Exportujte své recepty z papriky, přejmenujte příponu exportovaného souboru na .zip a nahrajte jej níže.",
+      "description-long": "Spork může importovat recepty z aplikace Paprika. Exportujte své recepty z papriky, přejmenujte příponu exportovaného souboru na .zip a nahrajte jej níže.",
       "title": "Správce receptů Paprika"
     },
     "mealie-pre-v1": {
@@ -436,15 +436,15 @@
       "title": "Mealie před verzí 1.0"
     },
     "tandoor": {
-      "description-long": "Mealie může importovat recepty z Tandoor. Exportujte data ve výchozím formátu, poté nahrajte soubor ve formátu .zip.",
+      "description-long": "Spork může importovat recepty z Tandoor. Exportujte data ve výchozím formátu, poté nahrajte soubor ve formátu .zip.",
       "title": "Recepty Tandoor"
     },
     "cookn": {
-      "description-long": "Mealie může importovat recept z DVO Cook'n X3. Exportujte kuchařku nebo menu ve formátu \"Cook'n\", přejmenujte rozšíření exportu na .zip, poté nahrajte .zip níže.",
+      "description-long": "Spork může importovat recept z DVO Cook'n X3. Exportujte kuchařku nebo menu ve formátu \"Cook'n\", přejmenujte rozšíření exportu na .zip, poté nahrajte .zip níže.",
       "title": "DVO Cook'n X3"
     },
     "recipe-data-migrations": "Migrace receptů",
-    "recipe-data-migrations-explanation": "Recipes can be migrated from another supported application to Mealie. This is a great way to get started with Mealie. Moving data between Mealie instances, or restoring an earlier Mealie backup, is done with the backup and restore tools instead.",
+    "recipe-data-migrations-explanation": "Recipes can be migrated from another supported application to Spork. This is a great way to get started with Spork. Moving data between Spork instances, or restoring an earlier Spork backup, is done with the backup and restore tools instead.",
     "migration-description": "Coming from another application, or a version of Mealie older than v1.0? Check out migrations and see if your data can be imported.",
     "choose-migration-type": "Zvolte si typ migrace",
     "tag-all-recipes": "Označit všechny recepty pomocí štítku {tag-name}",
@@ -452,24 +452,24 @@
     "recipe-2": "Recept 2",
     "plantoeat": {
       "title": "Plan to Eat",
-      "description-long": "Mealie může importovat recepty z Plan to Eat."
+      "description-long": "Spork může importovat recepty z Plan to Eat."
     },
     "myrecipebox": {
       "title": "My Recipe Box",
-      "description-long": "Mealie může importovat recepty z My Recipe Box. Exportujte recepty ve formátu CSV, poté nahrajte soubor .zip níže."
+      "description-long": "Spork může importovat recepty z My Recipe Box. Exportujte recepty ve formátu CSV, poté nahrajte soubor .zip níže."
     },
     "recipekeeper": {
       "title": "Recipe Keeper",
-      "description-long": "Mealie může importovat recepty z Recipe Keeper. Exportujte recepty v zip formátu, poté nahrajte .zip soubor níže."
+      "description-long": "Spork může importovat recepty z Recipe Keeper. Exportujte recepty v zip formátu, poté nahrajte .zip soubor níže."
     }
   },
   "new-recipe": {
     "bulk-add": "Hromadné přidání",
-    "error-details": "Pouze webové stránky obsahující Id+json nebo mikrodata mohou být přeneseny do Mealie. Většina hlavních webových stránek s recepty tuto datovou strukturu podporuje. Pokud vaše stránka nemůže být převedena ale json data jsou uvedena v logu, prosím nahlašte nám chybu do githubu a přiložte URL a data.",
+    "error-details": "Pouze webové stránky obsahující Id+json nebo mikrodata mohou být přeneseny do Spork. Většina hlavních webových stránek s recepty tuto datovou strukturu podporuje. Pokud vaše stránka nemůže být převedena ale json data jsou uvedena v logu, prosím nahlašte nám chybu do githubu a přiložte URL a data.",
     "error-title": "Vypadá to, že se nám nic nepodařilo najít",
     "github-issues": "Hlášení chyb na GitHubu",
     "google-ld-json-info": "Informace o Google ld+json",
-    "html-or-json-error-details": "Mealie nedokázalo najít recept ve vámi poskytnutých datech. Lze importovat pouze ld+json nebo mikrodata obsahující schema.org recept. Pokud vkládáte JSON, ujistěte se, že deklaruje \"@context\": \"https://schema.org/\" a \"@type\": \"Recipe\".",
+    "html-or-json-error-details": "Spork nedokázalo najít recept ve vámi poskytnutých datech. Lze importovat pouze ld+json nebo mikrodata obsahující schema.org recept. Pokud vkládáte JSON, ujistěte se, že deklaruje \"@context\": \"https://schema.org/\" a \"@type\": \"Recipe\".",
     "paste-in-your-recipe-data-each-line-will-be-treated-as-an-item-in-a-list": "Vložte data receptu. Každý řádek bude považován za položku v seznamu",
     "recipe-markup-specification": "Specifikace Markupu pro recept",
     "recipe-url": "URL receptu",
@@ -612,7 +612,7 @@
     "failed-to-add-to-timeline": "Přidání na časovou osu selhalo",
     "failed-to-update-recipe": "Aktualizace receptu selhala",
     "added-to-timeline-but-failed-to-add-image": "Přidáno na časovou osu, ale přidání obrázku selhalo",
-    "api-extras-description": "Recepty jsou klíčovým rysem rozhraní pro API Mealie. Umožňují vytvářet vlastní klíče/hodnoty JSON v rámci receptu pro odkazy na aplikace třetích stran. Tyto klíče můžete použít pro poskytnutí informací, například pro aktivaci automatizace nebo vlastních zpráv pro přenos do požadovaného zařízení.",
+    "api-extras-description": "Recepty jsou klíčovým rysem rozhraní pro API Spork. Umožňují vytvářet vlastní klíče/hodnoty JSON v rámci receptu pro odkazy na aplikace třetích stran. Tyto klíče můžete použít pro poskytnutí informací, například pro aktivaci automatizace nebo vlastních zpráv pro přenos do požadovaného zařízení.",
     "message-key": "Klíč zprávy",
     "parse": "Analyzovat",
     "ingredients-not-parsed-description": "Zdá se, že vaše ingredience doposud nebyly analyzovány. Kliknutím na tlačítko „{parse}“ níže, abyste rozložili ingredience do strukturovaných jídel.",
@@ -630,12 +630,12 @@
     "import-with-ai": "Importovat pomocí AI",
     "import-with-ai-description": "Create a recipe from just about anything using AI. Give it a link, upload photos of a recipe or a document, paste a recipe as text, HTML, or JSON, or use any combination of these. Everything you provide is read together as a single recipe.",
     "import-with-ai-subtitle": "Importovat z textu, fotografií, nebo URL",
-    "import-with-ai-video-description": "Můžete importovat i z videí, jako jsou ta na Instagramu nebo YouTube. Vložte URL videa a Mealie ho přepíše spolu se vším ostatním, co poskytnete.",
+    "import-with-ai-video-description": "Můžete importovat i z videí, jako jsou ta na Instagramu nebo YouTube. Vložte URL videa a Spork ho přepíše spolu se vším ostatním, co poskytnete.",
     "import-with-ai-without-ai-question": "Chcete vytvořit recept bez použití AI?",
     "import-with-ai-use-url-import": "Použít URL import",
     "import-with-ai-url-hint": "Volitelné. Uloženo jako zdroj receptu. Videa jsou přepsána; ostatní stránky jsou čteny pro jejich obsah.",
     "import-with-ai-content": "Text receptu, HTML, JSON, nebo poznámky",
-    "import-with-ai-content-hint": "Nepovinné. Vložte recept, nebo obsah stránky, na kterou se Mealie nedostane. Kombinováno s čímkoliv dalším, co poskytnete, takže ho můžete použít také pro poznámky, jako je pojmenování receptu nebo detaily k opravě.",
+    "import-with-ai-content-hint": "Nepovinné. Vložte recept, nebo obsah stránky, na kterou se Spork nedostane. Kombinováno s čímkoliv dalším, co poskytnete, takže ho můžete použít také pro poznámky, jako je pojmenování receptu nebo detaily k opravě.",
     "import-with-ai-provider-required": "Pro import receptů pomocí AI nakonfigurujte výchozího poskytovatele v nastavení AI vaší skupiny.",
     "import-with-ai-image-provider-required": "Pro vytvoření receptů z fotografií nakonfigurujte poskytovatele obrázků v nastavení AI vaší skupiny.",
     "import-with-ai-error-details": "AI nedokázala vytvořit recept z toho, co jste poskytli. Zkontrolujte, zda je obsažen recept a zkuste to znovu.",
@@ -656,8 +656,8 @@
     "create-a-recipe-by-providing-the-name-all-recipes-must-have-unique-names": "Vytvořte recept zadáním názvu. Všechny recepty musí mít jedinečná jména.",
     "new-recipe-names-must-be-unique": "Názvy receptů musí být jedinečné",
     "scrape-recipe": "Zpracovat recept",
-    "scrape-recipe-description": "Stáhněte recept z URL. Zadejte URL webu, ze kterého chcete recept stáhnout, a Mealie se pokusí recept stáhnout a přidat ho do vaší kolekce.",
-    "scrape-recipe-description-transcription": "Můžete také zadat URL videa a Mealie se pokusí přepsat ho do receptu.",
+    "scrape-recipe-description": "Stáhněte recept z URL. Zadejte URL webu, ze kterého chcete recept stáhnout, a Spork se pokusí recept stáhnout a přidat ho do vaší kolekce.",
+    "scrape-recipe-description-transcription": "Můžete také zadat URL videa a Spork se pokusí přepsat ho do receptu.",
     "scrape-recipe-have-a-lot-of-recipes": "Máte spoustu receptů, které chcete zpracovat najednou?",
     "scrape-recipe-suggest-bulk-importer": "Vyzkoušejte hromadný import",
     "scrape-recipe-have-ai-read-the-page": "Chcete, aby tuto stránku raději přečetla AI?",
@@ -671,21 +671,21 @@
     "stay-in-edit-mode": "Zůstat v režimu úprav",
     "parse-recipe-ingredients-after-import": "Po importu analyzovat ingredience receptu",
     "import-from-zip": "Importovat ze zipu",
-    "import-from-zip-description": "Importovat jeden recept, který byl exportován z jiné instance Mealie.",
+    "import-from-zip-description": "Importovat jeden recept, který byl exportován z jiné instance Spork.",
     "import-from-html-or-json": "Importovat z HTML nebo JSON",
-    "import-from-html-or-json-description": "Import jednoho receptu ze surového HTML nebo JSON. To je užitečné, pokud máte recept z webu, který Mealie nedokáže normálně seškrábat, nebo z jiného externího zdroje.",
+    "import-from-html-or-json-description": "Import jednoho receptu ze surového HTML nebo JSON. To je užitečné, pokud máte recept z webu, který Spork nedokáže normálně seškrábat, nebo z jiného externího zdroje.",
     "json-import-format-description-colon": "Chcete-li importovat přes JSON, musí mít platný formát:",
     "json-editor": "JSON editor",
-    "zip-files-must-have-been-exported-from-mealie": "Soubory .zip musí být exportovány z aplikace Mealie",
+    "zip-files-must-have-been-exported-from-spork": "Soubory .zip musí být exportovány z aplikace Spork",
     "recipe-bulk-importer": "Hromadný import receptů",
-    "recipe-bulk-importer-description": "Hromadný import receptů vám umožní importovat více receptů najednou tím, že ve frontě stránek na podpůrné vrstvě bude spuštěn úkol na pozadí. To může být užitečné při počáteční migraci na Mealie, nebo když chcete importovat velké množství receptů.",
+    "recipe-bulk-importer-description": "Hromadný import receptů vám umožní importovat více receptů najednou tím, že ve frontě stránek na podpůrné vrstvě bude spuštěn úkol na pozadí. To může být užitečné při počáteční migraci na Spork, nebo když chcete importovat velké množství receptů.",
     "set-categories-and-tags": "Nastavte kategorie a štítky",
     "bulk-imports": "Hromadný import",
     "bulk-import-process-has-started": "Proces hromadného importu byl zahájen",
     "bulk-import-process-has-failed": "Proces hromadného importu se nezdařil",
     "report-deletion-failed": "Odstranění reportu se nezdařilo",
     "recipe-debugger": "Ladění receptů",
-    "recipe-debugger-description": "Získejte URL receptu, který chcete ladit a vložte jej zde. URL bude zpracováno procesorem receptů a budou zobrazeny výsledky. Pokud nevidíte žádná data, stránka, kterou se pokoušíte zpracovat, není podporována ani v Mealie ani jeho knihovně pro zpracování.",
+    "recipe-debugger-description": "Získejte URL receptu, který chcete ladit a vložte jej zde. URL bude zpracováno procesorem receptů a budou zobrazeny výsledky. Pokud nevidíte žádná data, stránka, kterou se pokoušíte zpracovat, není podporována ani v Spork ani jeho knihovně pro zpracování.",
     "use-ai": "Use AI",
     "recipe-debugger-use-ai-description": "Use AI to parse the results instead of relying on the scraper library. When creating a recipe via URL, this is done automatically if the scraper library fails, but you may test it manually here.",
     "debug": "Ladit",
@@ -788,7 +788,7 @@
       "create-heading": "Vytvořit zálohy",
       "delete-backup": "Smazat zálohu",
       "error-creating-backup-see-log-file": "Chyba při vytváření zálohy. Viz log soubor",
-      "experimental-description": "Zálohy jsou celkové snímky databáze a datového adresáře webu. Tato položka zahrnuje všechny údaje a nelze ji nastavit pro vyloučení podsouborů údajů. Můžete ji brát jako snímek Mealie v určitém čase. Tyto slouží jako způsob, jak nezávisle na databázi exportovat a importovat data nebo zálohovat stránky na externí umístění.",
+      "experimental-description": "Zálohy jsou celkové snímky databáze a datového adresáře webu. Tato položka zahrnuje všechny údaje a nelze ji nastavit pro vyloučení podsouborů údajů. Můžete ji brát jako snímek Spork v určitém čase. Tyto slouží jako způsob, jak nezávisle na databázi exportovat a importovat data nebo zálohovat stránky na externí umístění.",
       "backup-restore": "Obnova zálohy",
       "back-restore-description": "Obnovení této zálohy přepíše všechna aktuální data ve vaší databázi a v datovém adresáři a nahradí je obsahem této zálohy. {cannot-be-undone} Pokud je obnovení úspěšné, budete odhlášeni.",
       "cannot-be-undone": "Tuto akci nelze vrátit zpět - používejte ji s opatrností.",
@@ -843,7 +843,7 @@
     "general-about": "Obecné informace",
     "application-version": "Verze aplikace",
     "application-version-error-text": "Vaše aktuální verze ({0}) se neshoduje s nejnovější dostupnou verzí. Zvažte aktualizaci na nejnovější verzi ({1}).",
-    "mealie-is-up-to-date": "Mealie je aktuální",
+    "spork-is-up-to-date": "Spork je aktuální",
     "secure-site": "Zabezpečený web",
     "secure-site-error-text": "Servírujte přes localhost nebo zabezpečeně pomocí https. Schránka a další API prohlížeče nemusí fungovat.",
     "secure-site-success-text": "Web je přístupný přes localhost nebo https",
@@ -984,7 +984,7 @@
     "user-details": "Detaily uživatele",
     "user-name": "Uživatelské jméno",
     "authentication-method": "Metoda ověření",
-    "authentication-method-hint": "Toto specifikuje, jak se uživatel přihlásí do Mealie. Pokud si nejste jistí, vyberte 'Mealie'",
+    "authentication-method-hint": "Toto specifikuje, jak se uživatel přihlásí do Spork. Pokud si nejste jistí, vyberte 'Spork'",
     "permissions": "Oprávnění",
     "administrator": "Správce",
     "administrator-hint": "Full access across every group and household on this instance.",
@@ -1010,7 +1010,7 @@
   "language-dialog": {
     "translated": "přeloženo",
     "choose-language": "Zvolit jazyk",
-    "select-description": "Zvolit jazyk pro Mealie. Toto nastavení se vztahuje pouze na vás, ne na ostatní uživatele.",
+    "select-description": "Zvolit jazyk pro Spork. Toto nastavení se vztahuje pouze na vás, ne na ostatní uživatele.",
     "how-to-contribute-description": "Chybí nějaký překlad, je něco přeloženo špatně nebo váš jazyk chybí na seznamu? {read-the-docs-link} jak pomoci!",
     "read-the-docs": "Přečtěte si dokumentaci"
   },
@@ -1173,7 +1173,7 @@
     "group-details": "Podrobnosti o skupině",
     "group-details-description": "Než vytvoříte svůj účet, musíte vytvořit skupinu. Vaše skupina bude obsahovat pouze vás, ale později budete moct přizvat jiné uživatele. Členové vaší skupiny mohou sdílet jídelníčky, nákupní seznamy, recepty a další!",
     "use-seed-data": "Použít Seed Data",
-    "use-seed-data-description": "Mealie obdržíte se sbírkou potravin, jednotek a štítků. Můžete je uložit ve své skupině, abyste mohli lépe organizovat svoje recepty. Ty jsou přeloženy do jazyka, který jste právě vybrali. Tato data můžete kdykoli doplnit nebo změnit.",
+    "use-seed-data-description": "Spork obdržíte se sbírkou potravin, jednotek a štítků. Můžete je uložit ve své skupině, abyste mohli lépe organizovat svoje recepty. Ty jsou přeloženy do jazyka, který jste právě vybrali. Tato data můžete kdykoli doplnit nebo změnit.",
     "account-details": "Podrobnosti účtu"
   },
   "validation": {
@@ -1241,7 +1241,7 @@
       "actions-title": "Akce"
     },
     "ingredients-natural-language-processor": "Zpracování přirozeného jazyka přísad",
-    "ingredients-natural-language-processor-explanation": "Mealie používá podmíněná náhodná pole (CRF) pro rozbor a zpracování ingrediencí. Model používaný pro ingredience je založen na datovém souboru s více než 100 000 ingrediencemi sestaveného New York Times. Vzhledem k tomu, že model je natrénován pouze v angličtině, můžete mít při používání variabilní výsledky. Tato stránka slouží jako hřiště pro testování tohoto modelu.",
+    "ingredients-natural-language-processor-explanation": "Spork používá podmíněná náhodná pole (CRF) pro rozbor a zpracování ingrediencí. Model používaný pro ingredience je založen na datovém souboru s více než 100 000 ingrediencemi sestaveného New York Times. Vzhledem k tomu, že model je natrénován pouze v angličtině, můžete mít při používání variabilní výsledky. Tato stránka slouží jako hřiště pro testování tohoto modelu.",
     "ingredients-natural-language-processor-explanation-2": "Není to dokonalé, ale obecně to přináší skvělé výsledky a je dobrým výchozím bodem pro ruční zpracování ingrediencí do jednotlivých polí. Alternativně můžete také použít procesor \"Brute\", který používá metodu porovnávání vzorců pro identifikaci ingrediencí.",
     "nlp": "ZPJ",
     "brute": "Brute",
@@ -1253,13 +1253,13 @@
     "parser": "Analyzátor",
     "setup": {
       "first-time-setup": "Prvotní nastavení",
-      "welcome-to-mealie-get-started": "Vítejte v Mealie! Pojďme začít",
-      "previous-mealie-instance": "Měli jste dřívější instanci Mealie?",
+      "welcome-to-spork-get-started": "Vítejte v Spork! Pojďme začít",
+      "previous-spork-instance": "Měli jste dřívější instanci Spork?",
       "already-set-up-bring-to-homepage": "Již mám nastaveno, vezmi mě na domovskou stránku",
       "common-settings-for-new-sites": "Zde jsou některá běžná nastavení pro nové stránky",
       "setup-complete": "Nastavení dokončeno!",
-      "here-are-a-few-things-to-help-you-get-started": "Zde je několik věcí, které vám pomohou začít s Mealie",
-      "restore-from-v1-backup": "Máte zálohu z předchozí instance Mealie v1? Můžete ji obnovit zde.",
+      "here-are-a-few-things-to-help-you-get-started": "Zde je několik věcí, které vám pomohou začít s Spork",
+      "restore-from-v1-backup": "Máte zálohu z předchozí instance Spork v1? Můžete ji obnovit zde.",
       "manage-profile-or-get-invite-link": "Spravujte svůj vlastní profil, nebo přidejte pozvánku ke sdílení s ostatními."
     },
     "debug-ai-providers": "Debug AI Providers",
@@ -1277,7 +1277,7 @@
     "account-summary": "Přehled účtu",
     "account-summary-description": "Zde je shrnutí informací o vaší skupině.",
     "household-statistics": "Statistiky domácnosti",
-    "household-statistics-description": "Statistiky vaší domácnosti poskytují přehled o tom, jak používáte aplikaci Mealie.",
+    "household-statistics-description": "Statistiky vaší domácnosti poskytují přehled o tom, jak používáte aplikaci Spork.",
     "personal": "Osobní",
     "personal-description": "Jedná se o vaše osobní nastavení. Změny nebudou mít vliv na ostatní uživatele.",
     "user-settings": "Uživatelské nastavení",
@@ -1296,7 +1296,7 @@
     "notifiers": "Oznámení",
     "notifiers-description": "Nastavte e-mailová a push oznámení, která se spustí při konkrétních událostech.",
     "manage-data": "Spravovat data",
-    "manage-data-description": "Spravujte data Mealie: potraviny, jednotky, kategorie, štítky a další.",
+    "manage-data-description": "Spravujte data Spork: potraviny, jednotky, kategorie, štítky a další.",
     "data-migrations": "Přenos dat",
     "data-migrations-description": "Přeneste existující data z jiných aplikací jako Nextcloud Recipes nebo Chowdown.",
     "email-sent": "E-mail odeslán",
@@ -1368,7 +1368,7 @@
     "announcements": "Oznámení",
     "all-announcements": "Všechna oznámení",
     "mark-all-as-read": "Označit vše jako přečtené",
-    "show-announcements-from-mealie": "Zobrazit oznámení od Mealie",
-    "show-announcements-setting-description": "Pokud je povoleno, uživatelé uvidí oznámení od Mealie. Mohou to změnit ve svém uživatelském nastavení"
+    "show-announcements-from-spork": "Zobrazit oznámení od Spork",
+    "show-announcements-setting-description": "Pokud je povoleno, uživatelé uvidí oznámení od Spork. Mohou to změnit ve svém uživatelském nastavení"
   }
 }

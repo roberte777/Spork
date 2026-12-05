@@ -3,8 +3,8 @@ import string
 from typing import Any
 from uuid import uuid4
 
-from mealie.schema.recipe.recipe import RecipeOut, create_recipe_slug
-from mealie.schema.user.registration import UserRegistrationCreate
+from spork.schema.recipe.recipe import RecipeOut, create_recipe_slug
+from spork.schema.user.registration import UserRegistrationCreate
 
 
 def random_string(length=10) -> str:

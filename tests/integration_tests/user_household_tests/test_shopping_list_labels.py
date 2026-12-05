@@ -3,10 +3,10 @@ from uuid import uuid4
 
 from fastapi.testclient import TestClient
 
-from mealie.repos.repository_factory import AllRepositories
-from mealie.schema.household.group_shopping_list import ShoppingListOut
-from mealie.schema.labels.multi_purpose_label import MultiPurposeLabelOut
-from mealie.services.seeder.seeder_service import SeederService
+from spork.repos.repository_factory import AllRepositories
+from spork.schema.household.group_shopping_list import ShoppingListOut
+from spork.schema.labels.multi_purpose_label import MultiPurposeLabelOut
+from spork.services.seeder.seeder_service import SeederService
 from tests.utils import api_routes, jsonify
 from tests.utils.factories import random_int, random_string
 from tests.utils.fixture_schemas import TestUser

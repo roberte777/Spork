@@ -4,11 +4,11 @@ from unittest.mock import AsyncMock, MagicMock
 import httpx
 import pytest
 
-import mealie.services.openai.transcription as transcription_module
-import mealie.services.recipe.import_workflow.steps.compile_source as compile_source_module
-from mealie.pkgs.safehttp.fetch import FetchResult
-from mealie.services.recipe.import_workflow.context import WorkflowContext, WorkflowInput, WorkflowOptions
-from mealie.services.recipe.import_workflow.steps.compile_source import CompileSourceStep
+import spork.services.openai.transcription as transcription_module
+import spork.services.recipe.import_workflow.steps.compile_source as compile_source_module
+from spork.pkgs.safehttp.fetch import FetchResult
+from spork.services.recipe.import_workflow.context import WorkflowContext, WorkflowInput, WorkflowOptions
+from spork.services.recipe.import_workflow.steps.compile_source import CompileSourceStep
 
 FACEBOOK_SHARE_URL = "https://www.facebook.com/share/r/1DWziuVHRi/"
 FACEBOOK_REEL_URL = "https://www.facebook.com/reel/1433866715330175/"
@@ -43,7 +43,7 @@ async def test_share_url_is_compiled_as_video_after_redirect(monkeypatch: pytest
     def mock_download_video(url: str, temp_path: Path):
         downloaded.append(url)
         return {
-            "audio": temp_path / "mealie.mp3",
+            "audio": temp_path / "spork.mp3",
             "subtitle": None,
             "title": "A reel",
             "description": "desc",

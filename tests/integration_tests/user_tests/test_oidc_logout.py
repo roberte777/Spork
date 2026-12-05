@@ -7,8 +7,8 @@ from authlib.integrations.base_client.async_openid import AsyncOpenIDMixin
 from fastapi.testclient import TestClient
 from pytest import MonkeyPatch
 
-from mealie.core.security.providers import openid_provider
-from mealie.routes.auth import auth as auth_routes
+from spork.core.security.providers import openid_provider
+from spork.routes.auth import auth as auth_routes
 from tests.utils import api_routes
 from tests.utils.fixture_schemas import TestUser
 
@@ -80,12 +80,12 @@ def test_logout_ends_the_idp_session(api_client: TestClient, unique_user: TestUs
     redirect_url = urlsplit(response.json()["redirect_url"])
     assert f"{redirect_url.scheme}://{redirect_url.netloc}{redirect_url.path}" == END_SESSION_ENDPOINT
     query = parse_qs(redirect_url.query)
-    # authlib adds a random state, which Mealie doesn't use
+    # authlib adds a random state, which Spork doesn't use
     assert len(query.pop("state")) == 1
     assert query == {
         "id_token_hint": ["id-token"],
         "client_id": [OAuthClientMock.client_id],
-        # the same page Mealie's own logout lands on
+        # the same page Spork's own logout lands on
         "post_logout_redirect_uri": ["http://testserver/login"],
     }
 
@@ -96,12 +96,12 @@ def test_logout_ends_the_idp_session(api_client: TestClient, unique_user: TestUs
 
 def test_logout_returns_to_the_base_url(api_client: TestClient, unique_user: TestUser, monkeypatch: MonkeyPatch):
     setup_oidc(monkeypatch)
-    monkeypatch.setattr(auth_routes.settings, "BASE_URL", "https://mealie.example")
+    monkeypatch.setattr(auth_routes.settings, "BASE_URL", "https://spork.example")
 
     response = log_out(api_client, unique_user)
 
     query = parse_qs(urlsplit(response.json()["redirect_url"]).query)
-    assert query["post_logout_redirect_uri"] == ["https://mealie.example/login"]
+    assert query["post_logout_redirect_uri"] == ["https://spork.example/login"]
 
 
 @pytest.mark.parametrize(
@@ -129,7 +129,7 @@ def test_logout_leaves_the_idp_alone(
     signout_enabled: bool,
     id_token: str | None,
 ):
-    """Mealie's own logout has to work regardless; only the extra redirect is skipped."""
+    """Spork's own logout has to work regardless; only the extra redirect is skipped."""
     setup_oidc(monkeypatch, client, signout_enabled)
 
     response = log_out(api_client, unique_user, id_token)
@@ -150,7 +150,7 @@ def test_oauth_callback_keeps_the_id_token_for_logout(
     id_token_cookies = [c for c in response.headers.get_list("set-cookie") if c.startswith(f"{ID_TOKEN_COOKIE}=")]
     if signout_enabled:
         assert len(id_token_cookies) == 1
-        # only Mealie's own auth routes need it, and never the page's scripts
+        # only Spork's own auth routes need it, and never the page's scripts
         assert "HttpOnly" in id_token_cookies[0]
         assert "Path=/api/auth" in id_token_cookies[0]
     else:

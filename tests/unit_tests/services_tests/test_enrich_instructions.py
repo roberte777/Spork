@@ -2,13 +2,13 @@ from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 
-from mealie.lang import get_locale_provider
-from mealie.schema.openai.recipe import OpenAIInstructionEnrichment, OpenAIInstructionEnrichments
-from mealie.schema.recipe.recipe import RecipeDraft
-from mealie.schema.recipe.recipe_ingredient import RecipeIngredient
-from mealie.schema.recipe.recipe_notes import RecipeNote
-from mealie.schema.recipe.recipe_step import RecipeStep
-from mealie.services.recipe.import_workflow import (
+from spork.lang import get_locale_provider
+from spork.schema.openai.recipe import OpenAIInstructionEnrichment, OpenAIInstructionEnrichments
+from spork.schema.recipe.recipe import RecipeDraft
+from spork.schema.recipe.recipe_ingredient import RecipeIngredient
+from spork.schema.recipe.recipe_notes import RecipeNote
+from spork.schema.recipe.recipe_step import RecipeStep
+from spork.services.recipe.import_workflow import (
     RecipeImportWorkflow,
     StepOutcome,
     WorkflowContext,
@@ -16,7 +16,7 @@ from mealie.services.recipe.import_workflow import (
     WorkflowOptions,
     WorkflowStep,
 )
-from mealie.services.recipe.import_workflow.steps.enrich_instructions import EnrichInstructionsStep
+from spork.services.recipe.import_workflow.steps.enrich_instructions import EnrichInstructionsStep
 
 translator = get_locale_provider("en-US")
 

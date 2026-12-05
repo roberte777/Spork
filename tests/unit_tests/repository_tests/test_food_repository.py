@@ -2,10 +2,10 @@ from uuid import UUID
 
 import sqlalchemy as sa
 
-from mealie.db.models.recipe.ingredient import IngredientFoodSubstitutionModel
-from mealie.schema.household.group_shopping_list import ShoppingListItemCreate, ShoppingListSave
-from mealie.schema.recipe.recipe import RecipeDraft, RecipeOut
-from mealie.schema.recipe.recipe_ingredient import (
+from spork.db.models.recipe.ingredient import IngredientFoodSubstitutionModel
+from spork.schema.household.group_shopping_list import ShoppingListItemCreate, ShoppingListSave
+from spork.schema.recipe.recipe import RecipeDraft, RecipeOut
+from spork.schema.recipe.recipe_ingredient import (
     IngredientFoodAliasCreate,
     IngredientFoodOut,
     IngredientFoodSave,
@@ -13,7 +13,7 @@ from mealie.schema.recipe.recipe_ingredient import (
     RecipeIngredient,
     RecipeIngredientSubstitution,
 )
-from mealie.schema.response.pagination import PaginationQuery
+from spork.schema.response.pagination import PaginationQuery
 from tests.utils.factories import random_string
 from tests.utils.fixture_schemas import TestUser
 

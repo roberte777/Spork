@@ -1,5 +1,5 @@
 rules:
-  - id: mealie-jinja-autoescape
+  - id: spork-jinja-autoescape
     languages: [python]
     severity: ERROR
     message: >-
@@ -12,20 +12,20 @@ rules:
       - pattern-not: jinja2.Template(..., autoescape=True, ...)
       - pattern-not: jinja2.Environment(..., autoescape=True, ...)
 
-  - id: mealie-script-tag-json
+  - id: spork-script-tag-json
     languages: [python]
     severity: ERROR
     message: >-
-      Serialize data placed inside a <script> element with `script_safe_json()` from mealie/routes/spa.
+      Serialize data placed inside a <script> element with `script_safe_json()` from spork/routes/spa.
       `json.dumps` leaves `</script>` and `<!--` intact, so a recipe field can close the element and
       inject markup.
     paths:
       include:
-        - /mealie/routes/
+        - /spork/routes/
     patterns:
       - pattern-regex: (?i)<script\b[^>]*>[^<]*\{(?!script_safe_json\()
 
-  - id: mealie-html-response-fstring
+  - id: spork-html-response-fstring
     languages: [python]
     severity: ERROR
     message: >-

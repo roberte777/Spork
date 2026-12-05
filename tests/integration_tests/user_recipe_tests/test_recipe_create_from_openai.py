@@ -4,16 +4,16 @@ import httpx
 import pytest
 from fastapi.testclient import TestClient
 
-import mealie.services.recipe.import_workflow.steps.compile_source as compile_source_module
-import mealie.services.scraper.recipe_scraper as recipe_scraper_module
-from mealie.pkgs.safehttp.fetch import FetchResult
-from mealie.schema.group.ai_providers import AIProviderCreate, AIProviderSettingsUpdate
-from mealie.schema.openai.compiled_source import OpenAICompiledSource
-from mealie.schema.openai.organizers import OpenAIOrganizers
-from mealie.schema.openai.recipe import OpenAIRecipe, OpenAIRecipeIngredient, OpenAIRecipeInstruction
-from mealie.services.openai import OpenAIService
-from mealie.services.recipe.recipe_data_service import RecipeDataService
-from mealie.services.scraper.scraper_strategies import RecipeScraperOpenAI
+import spork.services.recipe.import_workflow.steps.compile_source as compile_source_module
+import spork.services.scraper.recipe_scraper as recipe_scraper_module
+from spork.pkgs.safehttp.fetch import FetchResult
+from spork.schema.group.ai_providers import AIProviderCreate, AIProviderSettingsUpdate
+from spork.schema.openai.compiled_source import OpenAICompiledSource
+from spork.schema.openai.organizers import OpenAIOrganizers
+from spork.schema.openai.recipe import OpenAIRecipe, OpenAIRecipeIngredient, OpenAIRecipeInstruction
+from spork.services.openai import OpenAIService
+from spork.services.recipe.recipe_data_service import RecipeDataService
+from spork.services.scraper.scraper_strategies import RecipeScraperOpenAI
 from tests.utils import api_routes
 from tests.utils.factories import random_string
 from tests.utils.fixture_schemas import TestUser

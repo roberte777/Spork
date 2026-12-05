@@ -1,29 +1,27 @@
 !!! info "Feature Set"
-    This isn't an exhaustive list of features within Mealie, but it does capture the most important, overarching features that Mealie offers.
+    This isn't an exhaustive list of features within Spork, but it does capture the most important, overarching features that Spork offers.
 
 
 ## Recipes
 
 ### Creating Recipes
-Mealie offers several ways to create recipes:
+Spork offers several ways to create recipes:
 
 - **Recipe Scraper:** Create recipes from hundreds of websites by simply providing a URL.
-- **Recipe HTML or JSON:** Copy/paste structured HTML or JSON and Mealie can import it. A recipe copied from Mealie's own JSON editor, or the JSON file from a Mealie recipe export, is imported with its full structure: ingredient foods and units, step titles and ingredient links, notes, tools, and tags and categories (when those import options are ticked).
+- **Recipe HTML or JSON:** Copy/paste structured HTML or JSON and Spork can import it. A recipe copied from Spork's own JSON editor, or the JSON file from a Spork recipe export, is imported with its full structure: ingredient foods and units, step titles and ingredient links, notes, tools, and tags and categories (when those import options are ticked).
 - **Manual Editor:** Create recipes from scratch using the integrated editor.
 
-Mealie's [AI integration](./installation/ai-providers.md) adds an **Import with AI** page, which creates a recipe out of just about anything:
+Spork's [AI integration](./installation/ai-providers.md) adds an **Import with AI** page, which creates a recipe out of just about anything:
 
-- **A URL:** Mealie reads the page, or, for a video URL (e.g., YouTube or Instagram), transcribes the audio.
-- **Images:** Upload photos of a written or typed recipe and Mealie will read them. You can also paste a screenshot straight from your clipboard.
+- **A URL:** Spork reads the page, or, for a video URL (e.g., YouTube or Instagram), transcribes the audio.
+- **Images:** Upload photos of a written or typed recipe and Spork will read them. You can also paste a screenshot straight from your clipboard.
 - **Text:** Paste a recipe as plain text, HTML, or JSON.
 
 Everything you provide is read and combined into a single recipe, so you can pair a link or photos with a few notes of your own to name the recipe or correct a detail.
 
-[Creation Demo](https://demo.mealie.io/g/home/r/create/url){ .md-button .md-button--primary .align-right }
-
 ### Importing Recipes
 
-Mealie supports importing recipes from a few other sources besides websites. Currently the following sources are supported:
+Spork supports importing recipes from a few other sources besides websites. Currently the following sources are supported:
 
 - Tandoor
 - Nextcloud Cookbooks
@@ -38,24 +36,17 @@ Mealie supports importing recipes from a few other sources besides websites. Cur
 You can access these options on your installation at the `/group/migrations` page on your installation. If you'd like to see another source added, feel free to request so on Github.
 
 
-[Import Demo](https://demo.mealie.io/group/migrations){ .md-button .md-button--primary }
-
-
 ### Organizing Recipes
 
-Mealie has a robust and flexible recipe organization system with a few different ways to organize your recipes in a way that fits your household.
+Spork has a robust and flexible recipe organization system with a few different ways to organize your recipes in a way that fits your household.
 
 #### Categories
 
 Categories are the overarching organizer for recipes. You can assign as many categories as you'd like to a recipe, but we recommend that you try to limit the categories you assign to a recipe to one or two. This helps keep categories as focused as possible while still allowing you to find recipes that are related to each other. For example, you might assign a recipe to the category **Breakfast**, **Lunch**, **Dinner**, **Side**, or **Drinks**.
 
-[Categories Demo](https://demo.mealie.io/g/home/recipes/categories){ .md-button .md-button--primary }
-
 #### Tags
 
 Tags are nearly identical to categories in function but play a secondary role in some cases. As such, we recommend that you use tags freely to help you organize your recipes by more specific topics. For example, if a recipe can be frozen or is a great left-over meal, you could assign the tags **frozen** and **left-over** and easily filter for those at a later time.
-
-[Tags Demo](https://demo.mealie.io/g/home/recipes/tags){ .md-button .md-button--primary }
 
 #### Tools
 
@@ -63,11 +54,9 @@ Tools are another way that some users like to organize their recipes. If a recip
 
 Each of the above organizers can be filtered in searches and have their own pages where you can view all the recipes that are associated with those organizers.
 
-[Tools Demo](https://demo.mealie.io/g/home/recipes/tools){ .md-button .md-button--primary }
-
 #### Cookbooks
 
-Mealie also has the concept of cookbooks. These can be created inside of a group and can use a cross section of Categories, Tags, and Tools to filter recipes and view them in one specific page. Recipes can also be filtered by their ingredients, either by a specific food or by the Food Label a food belongs to. Cookbooks are a great way to keep a subset of recipes easily accessible to you. You can think of them as a saved search results page. While most examples are simple, you can use as many organizers to filter a cookbook as you'd like.
+Spork also has the concept of cookbooks. These can be created inside of a group and can use a cross section of Categories, Tags, and Tools to filter recipes and view them in one specific page. Recipes can also be filtered by their ingredients, either by a specific food or by the Food Label a food belongs to. Cookbooks are a great way to keep a subset of recipes easily accessible to you. You can think of them as a saved search results page. While most examples are simple, you can use as many organizers to filter a cookbook as you'd like.
 
 #### Examples:
 
@@ -76,11 +65,9 @@ Mealie also has the concept of cookbooks. These can be created inside of a group
 - Dessert Breads: Recipes that have both the **Bread** category and the **Dessert** tag
 - Seafood: Recipes with an ingredient whose food carries the **Fish** label
 
-[Cookbooks Demo](https://demo.mealie.io/g/home/cookbooks){ .md-button .md-button--primary }
-
 ## Meal Planning
 
-Mealie uses a calendar like view to help you plan your meals. It shows you the previous day and the next 6 days by default. You can toggle through the calendar by clicking the arrows on the top of the page. In editor mode, you can use the random recipe buttons or manually add an entry.
+Spork uses a calendar like view to help you plan your meals. It shows you the previous day and the next 6 days by default. You can toggle through the calendar by clicking the arrows on the top of the page. In editor mode, you can use the random recipe buttons or manually add an entry.
 
 In edit mode, drag entries to reorder them within a day or move them to another day. Your order is saved and also shown in the planner's view mode. Newly added entries are placed after the last entry of the same meal type, without rearranging existing entries.
 
@@ -91,13 +78,9 @@ Integrations can also [reorder meal plan entries through the API](api-usage.md#m
 
 Each recipe on your meal plan has its own serving size, which you can adjust right from the planner without changing the recipe itself. When you add a day or the whole plan to a shopping list, the ingredient quantities follow the serving sizes you've planned, and opening a recipe from the planner shows it at that size too.
 
-[Meal Planner Demo](https://demo.mealie.io/household/mealplan/planner/view){ .md-button .md-button--primary }
-
 ### Planner Rules
 
 The meal planner has the concept of plan rules. These offer a flexible way to use your organizers to customize how a random recipe is inserted into your meal plan. You can set rules to restrict the pool of recipes based on the Tags and/or Categories of a recipe, or on its ingredients. Ingredients can be matched by their Food Label as well, so a "fish day" only takes one rule instead of a list of every fish you cook with. Additionally, since meal plans have a Breakfast, Lunch, Dinner, and Snack labels, you can specifically set a rule to be active for a **specific meal type** or even a **specific day of the week.**
-
-[Planner Settings Demo](https://demo.mealie.io/household/mealplan/settings){ .md-button .md-button--primary }
 
 ### Calendar Feed
 
@@ -147,16 +130,13 @@ Here you will be able to:
 
 [See FAQ for more information](../getting-started/faq.md)
 
-
-[Shopping List Demo](https://demo.mealie.io/shopping-lists){ .md-button .md-button--primary }
-
 ## Integrations
 
-Mealie is designed to integrate with many different external services. There are several ways you can integrate with Mealie to achieve custom IoT automations, data synchronization, and anything else you can think of. [You can work directly with Mealie through the API](./api-usage.md), or leverage other services to make seamless integrations.
+Spork is designed to integrate with many different external services. There are several ways you can integrate with Spork to achieve custom IoT automations, data synchronization, and anything else you can think of. [You can work directly with Spork through the API](./api-usage.md), or leverage other services to make seamless integrations.
 
 ### Notifiers
 
-Notifiers are event-driven notifications sent when specific actions are performed within Mealie. Some actions include:
+Notifiers are event-driven notifications sent when specific actions are performed within Spork. Some actions include:
 
 - Creating / Updating a recipe
 - Adding items to a shopping list
@@ -170,17 +150,13 @@ Notifiers use the [Apprise library](https://github.com/caronc/apprise/wiki), whi
 
 Only users with the **Manage household** permission can view and change notifiers. Notifiers can reach services on your internal network; admins can limit which services are allowed with `APPRISE_ALLOWED_SCHEMAS`. See [Security](./installation/security.md#notifiers-and-webhooks).
 
-[Notifiers Demo](https://demo.mealie.io/household/notifiers){ .md-button .md-button--primary }
-
 ### Webhooks
 
 Unlike notifiers, which are event-driven notifications, Webhooks allow you to send scheduled notifications to your desired endpoint. Webhooks are sent on the day of a scheduled meal plan, at the specified time, and contain the meal plan data in the request. Only users with the **Manage household** permission can view and change webhooks.
 
-[Webhooks Demo](https://demo.mealie.io/household/webhooks){ .md-button .md-button--primary }
-
 ### Recipe Actions
 
-Recipe Actions are custom actions you can add to all recipes in Mealie. This is a great way to add custom integrations that are fired manually. There are two types of recipe actions:
+Recipe Actions are custom actions you can add to all recipes in Spork. This is a great way to add custom integrations that are fired manually. There are two types of recipe actions:
 
 1. link - these actions will take you directly to an external page. Merge fields can be used to customize the URL for each recipe
 2. post - these actions will send a `POST` request to the specified URL, with the recipe JSON in the request body. These can be used, for instance, to manually trigger a webhook in Home Assistant
@@ -216,7 +192,7 @@ To add, modify, or delete Recipe Actions, visit the Data Management page (more o
 
 ## Data Management
 
-Managing a robust collection of recipes inevitably requires a lot of data. Mealie has a robust data management system that allows you to easily export some of the more important data sets in your collection. Here's some of the features that are available in the `group/data/<type>` pages:
+Managing a robust collection of recipes inevitably requires a lot of data. Spork has a robust data management system that allows you to easily export some of the more important data sets in your collection. Here's some of the features that are available in the `group/data/<type>` pages:
 
 - Recipes
     - Bulk Actions
@@ -233,19 +209,17 @@ Managing a robust collection of recipes inevitably requires a lot of data. Meali
     - Merge Units into a single unit entry
     - Export as JSON
 
-[Data Management Demo](https://demo.mealie.io/group/data/foods){ .md-button .md-button--primary }
-
 ## Groups and Households
 
-Mealie lets you fully customize how you organize your users. You can use Groups to host multiple instances (or tenants) of Mealie which are completely isolated from each other. Within each Group you can organize users into Households which allow users to share recipes, but keep other items separate (e.g. meal plans and shopping lists).
+Spork lets you fully customize how you organize your users. You can use Groups to host multiple instances (or tenants) of Spork which are completely isolated from each other. Within each Group you can organize users into Households which allow users to share recipes, but keep other items separate (e.g. meal plans and shopping lists).
 
 ### Groups
 
-Groups are fully isolated instances of Mealie. Think of a group as a completely separate, fully self-contained site. There is no data shared between groups. Each group has its own users, recipes, tags, categories, etc. A user logged-in to one group cannot make any changes to another.
+Groups are fully isolated instances of Spork. Think of a group as a completely separate, fully self-contained site. There is no data shared between groups. Each group has its own users, recipes, tags, categories, etc. A user logged-in to one group cannot make any changes to another.
 
 Common use cases for groups include:
 
-- Hosting multiple instances of Mealie for others who want to keep their data private and secure
+- Hosting multiple instances of Spork for others who want to keep their data private and secure
 - Creating completely isolated recipe pools
 
 ### Households
@@ -260,7 +234,7 @@ Common use cases for households include:
 
 ```mermaid
 flowchart TB
-    mealie[(Mealie)] ==> groups
+    spork[(Spork)] ==> groups
 
     %% Groups
     groups((Groups)) --> ingredients & organizers
@@ -283,25 +257,14 @@ flowchart TB
 
 The site settings page contains general information about your installation like the application version, some configuration details, and some utilities to help you confirm your installation is working as expected. For example, you can use the Email Configuration section to validate that your email credentials are set up correctly and that the email service is working as expected. Additionally, there is a docker-volume utility that will confirm your volumes are configured and shared correctly between the front and backend of the application.
 
-[Settings Demo](https://demo.mealie.io/admin/site-settings){ .md-button .md-button--primary }
-
 ### Users, Households, and Groups
 
 There is a small management area for users, households, and groups.
 
-[Users Demo](https://demo.mealie.io/admin/manage/users){ .md-button .md-button--primary }
-[Households Demo](https://demo.mealie.io/admin/manage/households){ .md-button .md-button--primary }
-[Groups Demo](https://demo.mealie.io/admin/manage/groups){ .md-button .md-button--primary }
-
 ### Backups
 
-The backups page provides a full system backup of your installation including all assets and images related to recipes. These are archived into a zip file and stored on the server but can also be downloaded through the UI. Due to some issues in the past, Mealie no longer performs automatic backups; **it is advised that during setup you also set up a backup strategy to ensure your data is not lost.**
-
-
-[Backups Demo](https://demo.mealie.io/admin/backups){ .md-button .md-button--primary }
+The backups page provides a full system backup of your installation including all assets and images related to recipes. These are archived into a zip file and stored on the server but can also be downloaded through the UI. Due to some issues in the past, Spork no longer performs automatic backups; **it is advised that during setup you also set up a backup strategy to ensure your data is not lost.**
 
 
 !!! note
     This is **NOT** the same as backups in v0.5.4. We've greatly simplified how backups are managed at the database level and we are now taking a full snapshot of the database and restoring it. If you're looking to export your recipes to move to an alternative service, this is likely not the way you'll want to export that data. You'll likely want to handle that through the group data exports page or through the API itself.
-
-    [Group Data Exports](https://demo.mealie.io/group/data/recipes){ .md-button .md-button--primary }

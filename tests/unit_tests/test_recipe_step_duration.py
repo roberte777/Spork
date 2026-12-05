@@ -8,10 +8,10 @@ from pydantic import ValidationError
 from sqlalchemy import Integer
 from sqlalchemy.orm import Session
 
-from mealie.db.models import _all_models  # noqa: F401 - register ORM relationships without DB startup
-from mealie.db.models.recipe.instruction import RecipeInstruction
-from mealie.schema.recipe import RecipeDraft
-from mealie.schema.recipe.recipe_step import RecipeStep
+from spork.db.models import _all_models  # noqa: F401 - register ORM relationships without DB startup
+from spork.db.models.recipe.instruction import RecipeInstruction
+from spork.schema.recipe import RecipeDraft
+from spork.schema.recipe.recipe_step import RecipeStep
 
 
 @pytest.mark.parametrize("value", [None])
@@ -94,7 +94,7 @@ def test_additive_migration_sql_without_database(dialect):
 
     path = (
         Path(__file__).parents[2]
-        / "mealie/alembic/versions/2026-10-21-00.00.00_afdc42353aa4_add_duration_to_recipe_steps.py"
+        / "spork/alembic/versions/2026-10-21-00.00.00_afdc42353aa4_add_duration_to_recipe_steps.py"
     )
     spec = spec_from_file_location("step_duration_migration", path)
     migration = module_from_spec(spec)
@@ -112,7 +112,7 @@ def test_additive_migration_sql_without_database(dialect):
 
 
 def test_raw_json_export_preserves_exact_duration(tmp_path):
-    from mealie.services.recipe.template_service import TemplateService
+    from spork.services.recipe.template_service import TemplateService
 
     recipe = RecipeDraft(name="Timed steps", recipeInstructions=[{"text": "Rest", "durationSeconds": 3661}])
     path = TemplateService(temp=tmp_path).render(recipe, "raw")
@@ -123,7 +123,7 @@ def test_raw_json_export_preserves_exact_duration(tmp_path):
 def test_existing_instruction_update_and_clear_without_database():
     from unittest.mock import Mock
 
-    from mealie.db.models._model_utils.auto_init import handle_one_to_many_list
+    from spork.db.models._model_utils.auto_init import handle_one_to_many_list
 
     with Session() as unbound:
         instruction = RecipeInstruction(session=unbound, text="Rest", duration_seconds=3661)

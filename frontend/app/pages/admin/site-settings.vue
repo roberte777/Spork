@@ -44,7 +44,7 @@
             color="gray"
             secondary
             target="_blank"
-            href="https://github.com/mealie-recipes/mealie/issues/new/choose"
+            href="https://github.com/roberte777/Spork/issues/new/choose"
           >
             <template #icon>
               {{ $globals.icons.github }}
@@ -219,7 +219,7 @@
                   <a
                     class="text-primary"
                     target="_blank"
-                    :href="`https://github.com/mealie-recipes/mealie/commit/${property.value}`"
+                    :href="`https://github.com/roberte777/Spork/commit/${property.value}`"
                   >
                     {{ property.value }}
                   </a>
@@ -230,7 +230,7 @@
                   <a
                     class="text-primary"
                     target="_blank"
-                    :href="`https://github.com/mealie-recipes/mealie/releases/tag/${property.value}`"
+                    :href="`https://github.com/roberte777/Spork/releases/tag/${property.value}`"
                   >
                     {{ property.value }}
                   </a>
@@ -449,7 +449,7 @@ const simpleChecks = computed<SimpleCheck[]>(() => {
       text: i18n.t("settings.application-version"),
       status: appConfig.value.isUpToDate,
       errorText: i18n.t("settings.application-version-error-text", [rawAppInfo.value.version, rawAppInfo.value.versionLatest]),
-      successText: i18n.t("settings.mealie-is-up-to-date"),
+      successText: i18n.t("settings.spork-is-up-to-date"),
       color: appConfig.value.isUpToDate ? goodColor : warningColor,
       icon: appConfig.value.isUpToDate ? goodIcon : warningIcon,
     },

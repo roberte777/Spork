@@ -85,7 +85,7 @@ const emit = defineEmits<{
   selected: [recipe: RecipeSummary];
 }>();
 
-const auth = useMealieAuth();
+const auth = useSporkAuth();
 const loading = ref(false);
 const selectedIndex = ref(-1);
 const router = useRouter();

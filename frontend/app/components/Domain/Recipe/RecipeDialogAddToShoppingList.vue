@@ -286,7 +286,7 @@ const emit = defineEmits<{
 const dialog = defineModel<boolean>({ default: false });
 
 const i18n = useI18n();
-const auth = useMealieAuth();
+const auth = useSporkAuth();
 const api = useUserApi();
 const preferences = useShoppingListPreferences();
 const { parseIngredientText } = useIngredientTextParser();

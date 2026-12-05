@@ -20,7 +20,7 @@
           dark
         >
           <v-toolbar-title class="text-h4 text-center">
-            Mealie
+            Spork
           </v-toolbar-title>
         </v-toolbar>
         <AppLogo />

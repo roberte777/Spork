@@ -2,12 +2,12 @@
 
 ## Getting a Token
 
-Mealie supports long-live api tokens in the user frontend. These can be created on the `/user/profile/api-tokens` page.
+Spork supports long-live api tokens in the user frontend. These can be created on the `/user/profile/api-tokens` page.
 
 ## Key Components
 
 ### Exploring Your Local API
-On your local installation you can access interactive API documentation that provides `curl` examples and expected results. This allows you to easily test and interact with your API to identify places to include your own functionality. You can visit the documentation at `http://<your-mealie-site>/docs` or see the example at the [Demo Site](https://demo.mealie.io/docs).
+On your local installation you can access interactive API documentation that provides `curl` examples and expected results. This allows you to easily test and interact with your API to identify places to include your own functionality. You can visit the documentation at `http://<your-spork-site>/docs`.
 
 ### Meal Plan Ordering
 
@@ -39,18 +39,18 @@ Include every entry currently in each bucket you submit, including an empty ID l
 
 Successful requests return `204 No Content`. An empty request, repeated buckets, or repeated IDs returns `422`. If the IDs do not match the entries currently in the submitted buckets, the API returns `409`. Fetch the affected buckets again before retrying.
 
-New meal entries are placed after the last entry of the same meal type. If there are none, Mealie uses the meal type order: breakfast, lunch, dinner, side, snack, drink, dessert. This also applies when changing an entry's date through the regular update endpoint. Existing entries keep their relative order.
+New meal entries are placed after the last entry of the same meal type. If there are none, Spork uses the meal type order: breakfast, lunch, dinner, side, snack, drink, dessert. This also applies when changing an entry's date through the regular update endpoint. Existing entries keep their relative order.
 
 ### Extras
 #### Recipe Extras
-Recipes extras are a key feature of the Mealie API. They allow you to create custom json key/value pairs within a recipe to reference from 3rd part applications. You can use these keys to contain information to trigger automation or custom messages to relay to your desired device.
+Recipes extras are a key feature of the Spork API. They allow you to create custom json key/value pairs within a recipe to reference from 3rd part applications. You can use these keys to contain information to trigger automation or custom messages to relay to your desired device.
 
-For example you could add `{"message": "Remember to thaw the chicken"}` to a recipe and use the webhooks built into mealie to send that message payload to a destination to be processed.
+For example you could add `{"message": "Remember to thaw the chicken"}` to a recipe and use the webhooks built into spork to send that message payload to a destination to be processed.
 
 #### Shopping List and Food Extras
-Similarly to recipes, extras are supported on shopping lists, shopping list items, and foods. At this time they are only accessible through the API. Extras for these objects allow for rich integrations between the Mealie shopping list and your favorite list manager, such as Todoist, Trello, or any other list manager with an API.
+Similarly to recipes, extras are supported on shopping lists, shopping list items, and foods. At this time they are only accessible through the API. Extras for these objects allow for rich integrations between the Spork shopping list and your favorite list manager, such as Todoist, Trello, or any other list manager with an API.
 
-To keep shopping lists in sync, for instance, you can store your Trello list id on your Mealie shopping list: <br />
+To keep shopping lists in sync, for instance, you can store your Trello list id on your Spork shopping list: <br />
 `{"trello_list_id": "5abbe4b7ddc1b351ef961414"}`
 
 Now if an update is made to your shopping list, you know which Trello list also needs to be updated. Similarly, you can also keep track of individual cards on your Trello list by storing data on shopping list items: <br />
@@ -67,7 +67,7 @@ Most document types share a uniform pagination and filtering API (e.g. `GET /api
 #### Pagination
 The pagination API allows you to limit how many documents you return in each call. This is important when serving data to an application, as you don't want to wait for a huge payload every time you load a page. You may also not want to render all documents at once, opting to render only a few at a time.
 
-The `perPage` parameter tells Mealie how many documents to return (this is similar to `LIMIT` in SQL). If you want to keep fetching more data in batches, first determine your batch size (in other words: how many documents you want per-page), then make additional calls by changing the `page` parameter. If your `perPage` size is 30, then page 1 will return the first 30 documents, page 2 will return the next 30 documents, etc.
+The `perPage` parameter tells Spork how many documents to return (this is similar to `LIMIT` in SQL). If you want to keep fetching more data in batches, first determine your batch size (in other words: how many documents you want per-page), then make additional calls by changing the `page` parameter. If your `perPage` size is 30, then page 1 will return the first 30 documents, page 2 will return the next 30 documents, etc.
 
 Many applications will keep track of the query and adjust the page parameter appropriately, but some applications can't do this, or a particular implementation may make this difficult. The response includes pagination guides to help you find the next page and previous page. Here is a sample response:
 ```json
@@ -81,7 +81,7 @@ Many applications will keep track of the query and adjust the page parameter app
   "previous": "/recipes?page=1&per_page=5&order_by=name&order_direction=asc"
 }
 ```
-Notice that the route does not contain the baseurl (e.g. `https://mymealieapplication.com/api`).
+Notice that the route does not contain the baseurl (e.g. `https://mysporkapplication.com/api`).
 
 There are a few shorthands available to reduce the number of calls for certain common requests:
 

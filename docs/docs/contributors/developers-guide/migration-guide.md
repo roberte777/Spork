@@ -1,6 +1,6 @@
 # Migration Guide
 
-This guide is a reference for developers maintaining custom integrations with Mealie. While we aim to keep breaking changes to a minimum, major versions are likely to contain at least *some* breaking changes. To clarify: *most users do not need to worry about this, this is **only** for those maintaining integrations and/or leveraging the API*.
+This guide is a reference for developers maintaining custom integrations with Spork. While we aim to keep breaking changes to a minimum, major versions are likely to contain at least *some* breaking changes. To clarify: *most users do not need to worry about this, this is **only** for those maintaining integrations and/or leveraging the API*.
 
 While this guide aims to simplify the migration process for developers, it's not necessarily a comprehensive list of breaking changes. Starting with v2, a comprehensive list of breaking changes are highlighted in the release notes.
 
@@ -24,7 +24,7 @@ AI recipe creation is now a single endpoint that takes content and images togeth
 | `translateLanguage` | Optional language to translate the recipe into |
 | `createNewOrganizers` | Whether to create tags, categories, and tools that don't already exist |
 
-At least one of `content`, `url`, or `images` is required. Every field you send is used: passing a `url` and `content` together compiles both and merges them, rather than one replacing the other. There is also a `/recipes/create/ai/stream` variant that reports progress over SSE, which is what the Mealie frontend uses.
+At least one of `content`, `url`, or `images` is required. Every field you send is used: passing a `url` and `content` together compiles both and merges them, rather than one replacing the other. There is also a `/recipes/create/ai/stream` variant that reports progress over SSE, which is what the Spork frontend uses.
 
 Note that `/recipes/create/html-or-json` is **not** deprecated. It remains the way to import raw data without involving AI.
 

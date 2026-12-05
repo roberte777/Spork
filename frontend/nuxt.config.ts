@@ -1,7 +1,7 @@
 import { fileURLToPath } from "node:url";
 import { defineNuxtConfig } from "nuxt/config";
 
-const AUTH_TOKEN = "mealie.access_token";
+const AUTH_TOKEN = "spork.access_token";
 
 export default defineNuxtConfig({
   // Global page headers: https://go.nuxtjs.dev/config-head
@@ -30,25 +30,25 @@ export default defineNuxtConfig({
     baseURL: process.env.SUB_PATH || "/",
 
     head: {
-      title: "Mealie",
+      title: "Spork",
       meta: [
         { property: "og:type", content: "website" },
-        { property: "og:title", content: "Mealie" },
-        { property: "og:site_name", content: "Mealie" },
+        { property: "og:title", content: "Spork" },
+        { property: "og:site_name", content: "Spork" },
         {
           property: "og:description",
-          content: "Mealie is a recipe management app for your kitchen.",
+          content: "Spork is a recipe management app for your kitchen.",
         },
         {
           property: "og:image",
           content:
-            "https://raw.githubusercontent.com/mealie-recipes/mealie/9571816ac4eed5beacfc0abf6c03eff1427fd0eb/frontend/static/icons/android-chrome-512x512.png",
+            "https://raw.githubusercontent.com/roberte777/Spork/9571816ac4eed5beacfc0abf6c03eff1427fd0eb/frontend/static/icons/android-chrome-512x512.png",
         },
         { charset: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1" },
         {
           name: "description",
-          content: "Mealie is a recipe management app for your kitchen.",
+          content: "Spork is a recipe management app for your kitchen.",
         },
       ],
       script: [
@@ -133,13 +133,13 @@ export default defineNuxtConfig({
   vite: {
     server: {
       fs: {
-        // app/lang/locales/*.ts import the seeded unit names from mealie/, which is outside
+        // app/lang/locales/*.ts import the seeded unit names from spork/, which is outside
         // this project. Vite's fs.allow *replaces* its default rather than extending it, and
         // the default here resolves to frontend/ itself — there's no pnpm-workspace.yaml or
         // root package.json for vite to detect — so the project root has to be listed too.
         allow: [
           fileURLToPath(new URL(".", import.meta.url)),
-          fileURLToPath(new URL("../mealie/repos/seed/resources/units/locales", import.meta.url)),
+          fileURLToPath(new URL("../spork/repos/seed/resources/units/locales", import.meta.url)),
         ],
       },
     },
@@ -249,7 +249,7 @@ export default defineNuxtConfig({
       periodicSyncForUpdates: 120,
     },
     includeAssets: ["favicon.ico", "apple-touch-icon.png", "safari-pinned-tab.svg"],
-    manifest: false, // This is served via the backend, see mealie/routes/spa/manifest.py
+    manifest: false, // This is served via the backend, see spork/routes/spa/manifest.py
   },
 
   // Vuetify module configuration: https://go.nuxtjs.dev/config-vuetify

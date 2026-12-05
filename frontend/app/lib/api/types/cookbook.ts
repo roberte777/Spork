@@ -67,4 +67,4 @@ export interface CookBookUpdate {
   householdId: string;
   id: string;
 }
-export interface MealieOutModel {}
+export interface SporkOutModel {}

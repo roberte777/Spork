@@ -7,10 +7,10 @@
     "context": ".."
   },
   "mounts": [
-    "source=mealie-devcontainer-workspace,target=/workspaces/mealie/frontend/node_modules,type=volume",
-    "source=mealie-venv,target=/workspaces/mealie/.venv,type=volume",
-    "source=mealie-bashhistory,target=/home/vscode/commandhistory,type=volume",
-    "source=mealie-gh-config,target=/home/vscode/.config/gh,type=volume"
+    "source=spork-devcontainer-workspace,target=/workspaces/spork/frontend/node_modules,type=volume",
+    "source=spork-venv,target=/workspaces/spork/.venv,type=volume",
+    "source=spork-bashhistory,target=/home/vscode/commandhistory,type=volume",
+    "source=spork-gh-config,target=/home/vscode/.config/gh,type=volume"
   ],
   "customizations": {
     "vscode": {
@@ -41,7 +41,7 @@
     51204, // used for test coverage report
     24678 // used by nuxt when hot-reloading using polling
   ],
-  "onCreateCommand": "sudo chown vscode:vscode /workspaces/mealie/.venv /workspaces/mealie/frontend/node_modules && mise install && mise run setup --force",
+  "onCreateCommand": "sudo chown vscode:vscode /workspaces/spork/.venv /workspaces/spork/frontend/node_modules && mise install && mise run setup --force",
   "remoteUser": "vscode",
   "features": {
     "ghcr.io/devcontainers/features/github-cli:1": {},

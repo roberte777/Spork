@@ -8,7 +8,7 @@ import { readTokenCookie } from "../use-token-cookie";
 vi.mock("~/composables/store", () => ({ clearAllStores: vi.fn() }));
 vi.mock("~/composables/use-clear-composable-caches", () => ({ clearComposableCaches: vi.fn() }));
 
-const TOKEN_NAME = "mealie.access_token";
+const TOKEN_NAME = "spork.access_token";
 
 function encodeToken(payload: Record<string, unknown>): string {
   const body = btoa(JSON.stringify(payload)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");

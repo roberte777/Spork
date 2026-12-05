@@ -8,7 +8,7 @@ Ordering, base factors, dimensions, and the fraction flag are all derived.
 This is build-time tooling, not application code. `gen_ts_unit_systems.py` emits the table
 below to TypeScript so the client can render conversions without duplicating any factors; the
 backend never evaluates it. If conversions ever need to happen server-side, this module moves
-into `mealie/services/` and gains a caller — until then it stays out of the shipped package.
+into `spork/services/` and gains a caller — until then it stays out of the shipped package.
 """
 
 from __future__ import annotations
@@ -20,7 +20,7 @@ from functools import cache
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
-from mealie.schema.recipe.recipe_ingredient import StandardizedUnitType
+from spork.schema.recipe.recipe_ingredient import StandardizedUnitType
 
 if TYPE_CHECKING:
     from pint import UnitRegistry
@@ -89,10 +89,10 @@ SELECTION: dict[tuple[UnitSystem, UnitDimension], dict[str, float]] = {
 
 
 #: Display names are not authored here. They come from the ingredient unit seed data, which is
-#: already translated into every locale Mealie ships and is managed in Crowdin. The frontend
+#: already translated into every locale Spork ships and is maintained by translators. The frontend
 #: loads the same files, so this only has to emit the key to look up.
 SEED_UNITS_FILE = (
-    Path(__file__).parents[2] / "mealie" / "repos" / "seed" / "resources" / "units" / "locales" / "en-US.json"
+    Path(__file__).parents[2] / "spork" / "repos" / "seed" / "resources" / "units" / "locales" / "en-US.json"
 )
 
 

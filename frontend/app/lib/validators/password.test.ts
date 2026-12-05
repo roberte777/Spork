@@ -3,7 +3,7 @@ import { scorePassword } from "./password";
 
 describe("scorePassword tests", () => {
   test("flagged words should return negative number", () => {
-    const flaggedWords = ["password", "mealie", "admin", "qwerty", "login"];
+    const flaggedWords = ["password", "spork", "admin", "qwerty", "login"];
 
     for (const word of flaggedWords) {
       expect(scorePassword(word)).toBe(0);

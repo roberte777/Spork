@@ -56,7 +56,7 @@
           dark
         >
           <v-toolbar-title class="text-h4 text-center">
-            Mealie
+            Spork
           </v-toolbar-title>
         </v-toolbar>
         <AppLogo :size="100" />
@@ -183,19 +183,14 @@
           <div
             v-for="link in [
               {
-                text: $t('about.sponsor'),
-                icon: $globals.icons.heart,
-                href: 'https://github.com/sponsors/hay-kot',
-              },
-              {
                 text: $t('about.github'),
                 icon: $globals.icons.github,
-                href: 'https://github.com/mealie-recipes/mealie',
+                href: 'https://github.com/roberte777/Spork',
               },
               {
                 text: $t('about.docs'),
                 icon: $globals.icons.folderOutline,
-                href: 'https://docs.mealie.io/',
+                href: 'https://roberte777.github.io/Spork/',
               },
             ]"
             :key="link.text"
@@ -236,7 +231,7 @@ const isDark = useDark();
 const router = useRouter();
 const route = useRoute();
 const i18n = useI18n();
-const auth = useMealieAuth();
+const auth = useSporkAuth();
 const { $appInfo, $axios } = useNuxtApp();
 const { loggedIn } = useLoggedInState();
 const groupSlug = computed(() => auth.user.value?.groupSlug);

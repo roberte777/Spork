@@ -5,10 +5,10 @@ import httpx
 import pytest
 from PIL import UnidentifiedImageError
 
-from mealie.pkgs import safehttp
-from mealie.schema.recipe.recipe import RecipeOut
-from mealie.services.recipe import recipe_data_service
-from mealie.services.recipe.recipe_data_service import (
+from spork.pkgs import safehttp
+from spork.schema.recipe.recipe import RecipeOut
+from spork.services.recipe import recipe_data_service
+from spork.services.recipe.recipe_data_service import (
     InvalidDomainError,
     NotAnImageError,
     RecipeDataService,

@@ -1,7 +1,7 @@
 import pytest
 
-from mealie.lang.providers import get_locale_provider
-from mealie.services.scraper import scraper
+from spork.lang.providers import get_locale_provider
+from spork.services.scraper import scraper
 from tests.utils.recipe_data import RecipeSiteTestCase, get_recipe_test_cases
 
 test_cases = get_recipe_test_cases()

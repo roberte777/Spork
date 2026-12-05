@@ -9,13 +9,13 @@ import pytest
 from PIL import Image
 from pytest import MonkeyPatch, Session
 
-from mealie.core.config import get_app_settings
-from mealie.core.exceptions import MissingClaimException
-from mealie.core.security.providers import openid_provider
-from mealie.core.security.providers.openid_provider import OpenIDProvider
-from mealie.pkgs.safehttp import transport as safehttp_transport
-from mealie.repos.all_repositories import get_repositories
-from mealie.schema.user import PrivateUser
+from spork.core.config import get_app_settings
+from spork.core.exceptions import MissingClaimException
+from spork.core.security.providers import openid_provider
+from spork.core.security.providers.openid_provider import OpenIDProvider
+from spork.pkgs.safehttp import transport as safehttp_transport
+from spork.repos.all_repositories import get_repositories
+from spork.schema.user import PrivateUser
 from tests.utils.factories import random_email, random_string
 from tests.utils.fixture_schemas import TestUser
 
@@ -39,7 +39,7 @@ def test_empty_required_claims():
         "preferred_username": "dude1",
         "email": "",  # Empty required claim
         "name": "Firstname Lastname",
-        "groups": ["mealie_user"],
+        "groups": ["spork_user"],
     }
     auth_provider = OpenIDProvider(None, data)
 
@@ -56,7 +56,7 @@ def test_missing_claims():
 
 
 def test_missing_groups_claim(monkeypatch: MonkeyPatch):
-    monkeypatch.setenv("OIDC_USER_GROUP", "mealie_user")
+    monkeypatch.setenv("OIDC_USER_GROUP", "spork_user")
     get_app_settings.cache_clear()
 
     data = {
@@ -72,7 +72,7 @@ def test_missing_groups_claim(monkeypatch: MonkeyPatch):
 
 
 def test_missing_groups_claim_admin(monkeypatch: MonkeyPatch):
-    monkeypatch.setenv("OIDC_ADMIN_GROUP", "mealie_admin")
+    monkeypatch.setenv("OIDC_ADMIN_GROUP", "spork_admin")
     get_app_settings.cache_clear()
 
     data = {
@@ -88,7 +88,7 @@ def test_missing_groups_claim_admin(monkeypatch: MonkeyPatch):
 
 
 def test_missing_groups_claim_with_default(monkeypatch: MonkeyPatch):
-    monkeypatch.setenv("OIDC_USER_GROUP", "mealie_user")
+    monkeypatch.setenv("OIDC_USER_GROUP", "spork_user")
     get_app_settings.cache_clear()
 
     data = {
@@ -103,7 +103,7 @@ def test_missing_groups_claim_with_default(monkeypatch: MonkeyPatch):
 
 
 def test_missing_groups_claim_admin_group_with_default(monkeypatch: MonkeyPatch, unique_user: TestUser):
-    monkeypatch.setenv("OIDC_ADMIN_GROUP", "mealie_admin")
+    monkeypatch.setenv("OIDC_ADMIN_GROUP", "spork_admin")
     get_app_settings.cache_clear()
 
     data = {
@@ -118,7 +118,7 @@ def test_missing_groups_claim_admin_group_with_default(monkeypatch: MonkeyPatch,
 
 
 def test_missing_user_group(monkeypatch: MonkeyPatch):
-    monkeypatch.setenv("OIDC_USER_GROUP", "mealie_user")
+    monkeypatch.setenv("OIDC_USER_GROUP", "spork_user")
     get_app_settings.cache_clear()
 
     data = {
@@ -126,7 +126,7 @@ def test_missing_user_group(monkeypatch: MonkeyPatch):
         "email": "email@email.com",
         "email_verified": True,
         "name": "Firstname Lastname",
-        "groups": ["not_mealie_user"],
+        "groups": ["not_spork_user"],
     }
     auth_provider = OpenIDProvider(None, data)
 
@@ -134,7 +134,7 @@ def test_missing_user_group(monkeypatch: MonkeyPatch):
 
 
 def test_has_user_group_existing_user(monkeypatch: MonkeyPatch, unique_user: TestUser):
-    monkeypatch.setenv("OIDC_USER_GROUP", "mealie_user")
+    monkeypatch.setenv("OIDC_USER_GROUP", "spork_user")
     get_app_settings.cache_clear()
 
     data = {
@@ -142,7 +142,7 @@ def test_has_user_group_existing_user(monkeypatch: MonkeyPatch, unique_user: Tes
         "email": unique_user.email,
         "email_verified": True,
         "name": "Firstname Lastname",
-        "groups": ["mealie_user"],
+        "groups": ["spork_user"],
     }
     auth_provider = OpenIDProvider(unique_user.repos.session, data)
 
@@ -150,8 +150,8 @@ def test_has_user_group_existing_user(monkeypatch: MonkeyPatch, unique_user: Tes
 
 
 def test_has_admin_group_existing_user(monkeypatch: MonkeyPatch, unique_user: TestUser):
-    monkeypatch.setenv("OIDC_USER_GROUP", "mealie_user")
-    monkeypatch.setenv("OIDC_ADMIN_GROUP", "mealie_admin")
+    monkeypatch.setenv("OIDC_USER_GROUP", "spork_user")
+    monkeypatch.setenv("OIDC_ADMIN_GROUP", "spork_admin")
     get_app_settings.cache_clear()
 
     data = {
@@ -159,7 +159,7 @@ def test_has_admin_group_existing_user(monkeypatch: MonkeyPatch, unique_user: Te
         "email": unique_user.email,
         "email_verified": True,
         "name": "Firstname Lastname",
-        "groups": ["mealie_admin"],
+        "groups": ["spork_admin"],
     }
     auth_provider = OpenIDProvider(unique_user.repos.session, data)
 
@@ -167,8 +167,8 @@ def test_has_admin_group_existing_user(monkeypatch: MonkeyPatch, unique_user: Te
 
 
 def test_has_user_group_new_user(monkeypatch: MonkeyPatch, session: Session):
-    monkeypatch.setenv("OIDC_USER_GROUP", "mealie_user")
-    monkeypatch.setenv("OIDC_ADMIN_GROUP", "mealie_admin")
+    monkeypatch.setenv("OIDC_USER_GROUP", "spork_user")
+    monkeypatch.setenv("OIDC_ADMIN_GROUP", "spork_admin")
     get_app_settings.cache_clear()
 
     data = {
@@ -176,7 +176,7 @@ def test_has_user_group_new_user(monkeypatch: MonkeyPatch, session: Session):
         "email": "dude1@email.com",
         "email_verified": True,
         "name": "Firstname Lastname",
-        "groups": ["mealie_user"],
+        "groups": ["spork_user"],
     }
     auth_provider = OpenIDProvider(session, data)
 
@@ -189,8 +189,8 @@ def test_has_user_group_new_user(monkeypatch: MonkeyPatch, session: Session):
 
 
 def test_has_admin_group_new_user(monkeypatch: MonkeyPatch, session: Session):
-    monkeypatch.setenv("OIDC_USER_GROUP", "mealie_user")
-    monkeypatch.setenv("OIDC_ADMIN_GROUP", "mealie_admin")
+    monkeypatch.setenv("OIDC_USER_GROUP", "spork_user")
+    monkeypatch.setenv("OIDC_ADMIN_GROUP", "spork_admin")
     get_app_settings.cache_clear()
 
     data = {
@@ -198,7 +198,7 @@ def test_has_admin_group_new_user(monkeypatch: MonkeyPatch, session: Session):
         "email": "dude2@email.com",
         "email_verified": True,
         "name": "Firstname Lastname",
-        "groups": ["mealie_admin"],
+        "groups": ["spork_admin"],
     }
     auth_provider = OpenIDProvider(session, data)
 
@@ -215,8 +215,8 @@ def test_has_admin_group_new_user(monkeypatch: MonkeyPatch, session: Session):
 def test_ldap_user_creation_invalid_group_or_household(
     monkeypatch: MonkeyPatch, session: Session, valid_group: bool, valid_household: bool
 ):
-    monkeypatch.setenv("OIDC_USER_GROUP", "mealie_user")
-    monkeypatch.setenv("OIDC_ADMIN_GROUP", "mealie_admin")
+    monkeypatch.setenv("OIDC_USER_GROUP", "spork_user")
+    monkeypatch.setenv("OIDC_ADMIN_GROUP", "spork_admin")
     if not valid_group:
         monkeypatch.setenv("DEFAULT_GROUP", random_string())
     if not valid_household:
@@ -228,7 +228,7 @@ def test_ldap_user_creation_invalid_group_or_household(
         "email": random_email(),
         "email_verified": True,
         "name": random_string(),
-        "groups": ["mealie_user"],
+        "groups": ["spork_user"],
     }
     auth_provider = OpenIDProvider(session, data)
 
@@ -333,7 +333,7 @@ def test_claims_logging(monkeypatch: MonkeyPatch, caplog, session: Session):
         "email": "test@example.com",
         "email_verified": True,
         "name": "Test User",
-        "groups": ["mealie_user"],
+        "groups": ["spork_user"],
     }
     auth_provider = OpenIDProvider(session, data)
     auth_provider.authenticate()

@@ -32,7 +32,7 @@ if _WORKER_ID:
         # Postgres workers get their own database too, because test_database_restore drops every table.
         from sqlalchemy import create_engine, text
 
-        from mealie.core.settings.db_providers import PostgresProvider
+        from spork.core.settings.db_providers import PostgresProvider
 
         provider = PostgresProvider()
         worker_db = f"{provider.POSTGRES_DB}_{_WORKER_ID}"
@@ -43,10 +43,10 @@ if _WORKER_ID:
 
 from fastapi.testclient import TestClient
 
-from mealie.app import app
-from mealie.core import config
-from mealie.db.db_setup import SessionLocal, generate_session
-from mealie.db.init_db import main
+from spork.app import app
+from spork.core import config
+from spork.db.db_setup import SessionLocal, generate_session
+from spork.db.init_db import main
 from tests import data as test_data
 from tests.fixtures import *  # noqa: F403 F401
 

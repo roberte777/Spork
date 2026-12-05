@@ -1,6 +1,6 @@
 ---
 name: Bug Report
-description: "Submit a bug for the latest version of Mealie"
+description: "Submit a bug for the latest version of Spork"
 title: "[BUG] - YOUR DESCRIPTIVE TITLE GOES HERE"
 labels: ["bug", "triage"]
 body:
@@ -18,12 +18,10 @@ body:
           required: true
         - label: I used the GitHub search to find a similar issue and didn't find it.
           required: true
-        - label: I searched the Mealie documentation, with the integrated search.
+        - label: I searched the Spork documentation, with the integrated search.
           required: true
         - label: I already read the docs and didn't find an answer.
           required: true
-        - label: This issue can be replicated on the demo site (https://demo.mealie.io/).
-          required: false
   - type: textarea
     id: description
     attributes:
@@ -48,8 +46,8 @@ body:
   - type: textarea
     id: version
     attributes:
-      label: Mealie Version
-      placeholder: Docker image, as well as 'Build' tag from https://yourmealieurl/admin/site-settings, if UI is working
+      label: Spork Version
+      placeholder: Docker image, as well as 'Build' tag from https://yoursporkurl/admin/site-settings, if UI is working
   - type: dropdown
     id: os
     attributes:

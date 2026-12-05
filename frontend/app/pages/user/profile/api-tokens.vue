@@ -118,7 +118,7 @@ definePageMeta({
 });
 
 const i18n = useI18n();
-const auth = useMealieAuth();
+const auth = useSporkAuth();
 
 useSeoMeta({
   title: i18n.t("settings.token.api-tokens"),

@@ -3,8 +3,8 @@ from uuid import UUID
 import pytest
 from fastapi.testclient import TestClient
 
-from mealie.schema.meal_plan.plan_rules import PlanRulesOut
-from mealie.schema.recipe.recipe_organizers import CategoryOut, CategorySave
+from spork.schema.meal_plan.plan_rules import PlanRulesOut
+from spork.schema.recipe.recipe_organizers import CategoryOut, CategorySave
 from tests import utils
 from tests.utils import api_routes
 from tests.utils.factories import random_string

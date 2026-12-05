@@ -22,7 +22,7 @@ type RetriableConfig = InternalAxiosRequestConfig & { _retriedAfterRefresh?: boo
 /**
  * Whether a failed request needs the generic notice because nothing else reports it.
  *
- * Mealie's own errors carry a message the interceptor shows. A write rejected before it reaches Mealie
+ * Spork's own errors carry a message the interceptor shows. A write rejected before it reaches Spork
  * (by a reverse proxy, a dropped connection, a redirect the browser cannot follow) carries none, and the
  * user would otherwise see nothing happen. A 401 is left to the session handling.
  */
@@ -84,7 +84,7 @@ export default defineNuxtPlugin((nuxtApp) => {
       // The server writes the session cookie now, but can't tell it's being framed — and an embedded
       // deployment needs SameSite=None and a partitioned cookie. So the client flags it.
       if (window.self !== window.top) {
-        config.headers["X-Mealie-Embedded"] = "true";
+        config.headers["X-Spork-Embedded"] = "true";
       }
       return config;
     },

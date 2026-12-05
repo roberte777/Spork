@@ -6,7 +6,7 @@ definePageMeta({
 });
 
 const route = useRoute();
-const auth = useMealieAuth();
+const auth = useSporkAuth();
 
 await navigateTo(getFavoritesRoute(auth.user.value?.groupSlug || "", route.params.id as string), { replace: true });
 </script>

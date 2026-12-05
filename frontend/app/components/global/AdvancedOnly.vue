@@ -7,7 +7,7 @@
  * Renderless component that only renders if the user is logged in.
  * and has advanced options toggled.
  */
-const auth = useMealieAuth();
+const auth = useSporkAuth();
 
 const advanced = auth.user.value?.advanced || false;
 </script>

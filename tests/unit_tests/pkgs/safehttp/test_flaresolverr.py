@@ -1,7 +1,7 @@
 import httpx
 import pytest
 
-from mealie.pkgs.safehttp import flaresolverr
+from spork.pkgs.safehttp import flaresolverr
 
 
 class _FakeHTTPResponse:

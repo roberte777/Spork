@@ -3,7 +3,7 @@ from pathlib import Path
 
 from pytest import MonkeyPatch
 
-from mealie.routes.auth import auth as auth_routes
+from spork.routes.auth import auth as auth_routes
 
 TEST_CERT = """-----BEGIN CERTIFICATE-----
 MIIDBTCCAe2gAwIBAgIUA/xvUb9Kfht66Q/ZCuc0TlFcRuUwDQYJKoZIhvcNAQEL

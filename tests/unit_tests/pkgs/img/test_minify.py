@@ -2,7 +2,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from mealie.pkgs.img.minify import PillowMinifier
+from spork.pkgs.img.minify import PillowMinifier
 from tests import data as test_data
 
 

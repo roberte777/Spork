@@ -362,7 +362,7 @@ async function createAssignFood() {
 
 // Recipes
 const route = useRoute();
-const auth = useMealieAuth();
+const auth = useSporkAuth();
 const groupSlug = computed(() => route.params.groupSlug as string || auth.user.value?.groupSlug || "");
 
 const { isOwnGroup } = useLoggedInState();

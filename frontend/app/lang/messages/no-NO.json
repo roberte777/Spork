@@ -42,7 +42,7 @@
     "event-delete-confirmation": "Er du sikker på at du ønsker å slette denne hendelsen?",
     "event-deleted": "Hendelse slettet",
     "event-updated": "Hendelse oppdatert",
-    "new-notification-form-description": "Mealie bruker Apprise biblioteket til å generere varsler. De tilbyr mange alternativer for varsler. Se wikien for en omfattende guide om hvordan du oppretter URL-adressen for tjenesten din. Hvis tilgjengelig, kan valg av type varsel inkludere ekstra funksjoner.",
+    "new-notification-form-description": "Spork bruker Apprise biblioteket til å generere varsler. De tilbyr mange alternativer for varsler. Se wikien for en omfattende guide om hvordan du oppretter URL-adressen for tjenesten din. Hvis tilgjengelig, kan valg av type varsel inkludere ekstra funksjoner.",
     "something-went-wrong": "Noe gikk galt!",
     "test-message-sent": "Testmelding sendt",
     "message-sent": "Melding sendt",
@@ -269,7 +269,7 @@
     },
     "ai-prompts": {
       "ai-prompts": "KI-instruksjoner",
-      "ai-prompts-description": "Tilpass instruksjonene Mealie gir KI-leverandøren din for hver oppgave. Mealies standardinstruksjoner er skrevet på engelsk, men dette påvirker ikke språket i oppskriftene dine. De beholder originalspråket med mindre du velger å oversette dem. Du kan skrive dine egne instruksjoner på hvilket som helst språk.",
+      "ai-prompts-description": "Tilpass instruksjonene Spork gir KI-leverandøren din for hver oppgave. Sporks standardinstruksjoner er skrevet på engelsk, men dette påvirker ikke språket i oppskriftene dine. De beholder originalspråket med mindre du velger å oversette dem. Du kan skrive dine egne instruksjoner på hvilket som helst språk.",
       "global-instructions": "Instruksjoner for alle prompter",
       "global-instructions-description": "Legges til i alle instruksjoner som genererer oppskriftsdata, for eksempel opprettelse av oppskrifter, tolkning av ingredienser og oversettelse. Systeminstruksjoner påvirkes ikke.",
       "global-instructions-placeholder": "f.eks. Bruk alltid metriske måleenheter.",
@@ -281,9 +281,9 @@
       "mode-default": "Standard",
       "mode-append": "Legg til",
       "mode-override": "Overstyring",
-      "append-description": "Disse instruksjonene legges til Mealies standardinstruksjoner og har forrang dersom de er i konflikt med hverandre.",
-      "override-description": "Din instruksjon erstatter Mealies standardinstruksjon fullstendig. Fremtidige oppdateringer av Mealies standardinstruksjon vil derfor ikke gjelde. Eventuelle data oppgaven trenger, for eksempel listen over måleenheter, legges fortsatt til etter din instruksjon.",
-      "default-changed": "Mealies standardinstruksjon er endret siden du erstattet den. Sammenlign den nye versjonen med din egen, eller gå tilbake til standardinstruksjonen for å ta i bruk den oppdaterte versjonen.",
+      "append-description": "Disse instruksjonene legges til Sporks standardinstruksjoner og har forrang dersom de er i konflikt med hverandre.",
+      "override-description": "Din instruksjon erstatter Sporks standardinstruksjon fullstendig. Fremtidige oppdateringer av Sporks standardinstruksjon vil derfor ikke gjelde. Eventuelle data oppgaven trenger, for eksempel listen over måleenheter, legges fortsatt til etter din instruksjon.",
+      "default-changed": "Sporks standardinstruksjon er endret siden du erstattet den. Sammenlign den nye versjonen med din egen, eller gå tilbake til standardinstruksjonen for å ta i bruk den oppdaterte versjonen.",
       "view-default-prompt": "Vis standardinstruksjon",
       "hide-default-prompt": "Skjul standardinstruksjon",
       "default-prompt": "Standardinstruksjon",
@@ -415,7 +415,7 @@
     "recipe-migration": "Oppskriftsoverføring",
     "chowdown": {
       "description": "Overfør data fra Chowdown",
-      "description-long": "Mealie støtter Chowdown-arkivformatet. Last ned kodearkivet som en .zip-fil og last den opp nedenfor.",
+      "description-long": "Spork støtter Chowdown-arkivformatet. Last ned kodearkivet som en .zip-fil og last den opp nedenfor.",
       "title": "Chowdown"
     },
     "nextcloud": {
@@ -424,11 +424,11 @@
       "title": "Nextcloud kokebok"
     },
     "copymethat": {
-      "description-long": "Mealie kan importere oppskrifter fra Copy Me That. Eksporter oppskrifter i HTML-format, last deretter opp .zip-filen under.",
+      "description-long": "Spork kan importere oppskrifter fra Copy Me That. Eksporter oppskrifter i HTML-format, last deretter opp .zip-filen under.",
       "title": "Copy Me That - oppskriftsbehandler"
     },
     "paprika": {
-      "description-long": "Mealie kan importere oppskrifter fra Paprika. Eksporter oppskriftene fra Paprika, endre filnavnutvidelsen til .zip og last den opp nedenfor.",
+      "description-long": "Spork kan importere oppskrifter fra Paprika. Eksporter oppskriftene fra Paprika, endre filnavnutvidelsen til .zip og last den opp nedenfor.",
       "title": "Paprika Recipe Manager"
     },
     "mealie-pre-v1": {
@@ -436,15 +436,15 @@
       "title": "Mealie Pre v1.0"
     },
     "tandoor": {
-      "description-long": "Mealie kan importere oppskrifter fra Tandoor. Eksporter dataene i \"Standard\"-formatet, last deretter opp zip-filen nedenfor.",
+      "description-long": "Spork kan importere oppskrifter fra Tandoor. Eksporter dataene i \"Standard\"-formatet, last deretter opp zip-filen nedenfor.",
       "title": "Tandoor Recipes"
     },
     "cookn": {
-      "description-long": "Mealie kan importere oppskrifter fra DVO Cook'n X3. Eksporter en kokebok eller meny i «Cook'n»-formatet, endre filendelsen til .zip og last opp .zip-filen nedenfor.",
+      "description-long": "Spork kan importere oppskrifter fra DVO Cook'n X3. Eksporter en kokebok eller meny i «Cook'n»-formatet, endre filendelsen til .zip og last opp .zip-filen nedenfor.",
       "title": "DVO Cook'n X3"
     },
     "recipe-data-migrations": "Overføring av oppskrifter",
-    "recipe-data-migrations-explanation": "Oppskrifter kan overføres fra et annet støttet program til Mealie. Dette er en god måte å komme i gang med Mealie på. Flytting av data mellom Mealie-instanser, eller gjenoppretting av en tidligere Mealie-sikkerhetskopi, gjøres i stedet med verktøyene for sikkerhetskopiering og gjenoppretting.",
+    "recipe-data-migrations-explanation": "Oppskrifter kan overføres fra et annet støttet program til Spork. Dette er en god måte å komme i gang med Spork på. Flytting av data mellom Spork-instanser, eller gjenoppretting av en tidligere Spork-sikkerhetskopi, gjøres i stedet med verktøyene for sikkerhetskopiering og gjenoppretting.",
     "migration-description": "Kommer du fra et annet program, eller en versjon av Mealie eldre enn v1.0? Sjekk ut migrasjoner og se om dine data kan importeres.",
     "choose-migration-type": "Velg type overføring",
     "tag-all-recipes": "Merk alle oppskrifter med emneordet {tag-name}",
@@ -452,24 +452,24 @@
     "recipe-2": "Oppskrift 2",
     "plantoeat": {
       "title": "Plan to Eat",
-      "description-long": "Mealie kan importere oppskrifter fra Plan to Eat. Last opp et ZIP-arkiv, en CSV- eller TXT-fil eksportert fra Plan to Eat."
+      "description-long": "Spork kan importere oppskrifter fra Plan to Eat. Last opp et ZIP-arkiv, en CSV- eller TXT-fil eksportert fra Plan to Eat."
     },
     "myrecipebox": {
       "title": "My Recipe Box",
-      "description-long": "Mealie kan importere oppskrifter fra My Recipe Box. Eksporter oppskrifter i CSV-format, og last deretter opp .csv-filen nedenfor."
+      "description-long": "Spork kan importere oppskrifter fra My Recipe Box. Eksporter oppskrifter i CSV-format, og last deretter opp .csv-filen nedenfor."
     },
     "recipekeeper": {
       "title": "Recipe Keeper",
-      "description-long": "Mealie kan importere oppskrifter fra Recipe Keeper. Eksporter oppskriftene i ZIP-format, og last deretter opp .zip-filen nedenfor."
+      "description-long": "Spork kan importere oppskrifter fra Recipe Keeper. Eksporter oppskriftene i ZIP-format, og last deretter opp .zip-filen nedenfor."
     }
   },
   "new-recipe": {
     "bulk-add": "Legg til flere",
-    "error-details": "Bare nettsteder som inneholder ld+json eller mikrodata kan importeres av Mealie. De største oppskriftsnettstedene støtter denne datastrukturen. Dersom nettstedet ditt ikke kan importeres, men det er json-data i loggen, må du rapportere et GitHub-problem med nettadressen og data.",
+    "error-details": "Bare nettsteder som inneholder ld+json eller mikrodata kan importeres av Spork. De største oppskriftsnettstedene støtter denne datastrukturen. Dersom nettstedet ditt ikke kan importeres, men det er json-data i loggen, må du rapportere et GitHub-problem med nettadressen og data.",
     "error-title": "Ser ut til at ingenting ble funnet",
     "github-issues": "GitHub Issues",
     "google-ld-json-info": "Google ld+json-informasjon",
-    "html-or-json-error-details": "Mealie fant ingen oppskrift i dataene du oppga. Bare ld+json eller mikrodata som inneholder en schema.org-oppskrift, kan importeres. Hvis du limer inn JSON, må du kontrollere at den angir både \"@context\": \"https://schema.org/\" og \"@type\": \"Recipe\".",
+    "html-or-json-error-details": "Spork fant ingen oppskrift i dataene du oppga. Bare ld+json eller mikrodata som inneholder en schema.org-oppskrift, kan importeres. Hvis du limer inn JSON, må du kontrollere at den angir både \"@context\": \"https://schema.org/\" og \"@type\": \"Recipe\".",
     "paste-in-your-recipe-data-each-line-will-be-treated-as-an-item-in-a-list": "Lim inn oppskriftsdataene. Hver linje blir behandlet som et element i en liste",
     "recipe-markup-specification": "Spesifikasjon for oppskriftsmerking",
     "recipe-url": "Nettadresse til oppskrift",
@@ -612,7 +612,7 @@
     "failed-to-add-to-timeline": "Kunne ikke legge til på tidslinjen",
     "failed-to-update-recipe": "Kunne ikke oppdatere oppskriften",
     "added-to-timeline-but-failed-to-add-image": "Lagt til i tidslinjen, men klarte ikke å legge til bilde",
-    "api-extras-description": "Oppskriftstillegg er en nøkkelfunksjon i Mealie-API-et. De lar deg opprette egendefinerte JSON-nøkkel/verdi-par i en oppskrift som tredjepartsapper kan referere til. Du kan bruke disse nøklene til å formidle informasjon, for eksempel for å utløse automatiseringer eller sende egendefinerte meldinger til ønsket enhet.",
+    "api-extras-description": "Oppskriftstillegg er en nøkkelfunksjon i Spork-API-et. De lar deg opprette egendefinerte JSON-nøkkel/verdi-par i en oppskrift som tredjepartsapper kan referere til. Du kan bruke disse nøklene til å formidle informasjon, for eksempel for å utløse automatiseringer eller sende egendefinerte meldinger til ønsket enhet.",
     "message-key": "Meldingsnøkkel",
     "parse": "Analyser",
     "ingredients-not-parsed-description": "Det ser ut til at ingrediensene dine ikke er analysert ennå. Klikk på «{parse}»-knappen nedenfor for å analysere ingrediensene dine til strukturerte matvarer.",
@@ -630,12 +630,12 @@
     "import-with-ai": "Importer med KI",
     "import-with-ai-description": "Create a recipe from just about anything using AI. Give it a link, upload photos of a recipe or a document, paste a recipe as text, HTML, or JSON, or use any combination of these. Everything you provide is read together as a single recipe.",
     "import-with-ai-subtitle": "Importer fra tekst, bilder eller URL",
-    "import-with-ai-video-description": "Du kan også importere fra videoer, for eksempel på Instagram eller YouTube. Lim inn videoens URL, så transkriberer Mealie den sammen med alt annet du oppgir.",
+    "import-with-ai-video-description": "Du kan også importere fra videoer, for eksempel på Instagram eller YouTube. Lim inn videoens URL, så transkriberer Spork den sammen med alt annet du oppgir.",
     "import-with-ai-without-ai-question": "Vil du opprette en oppskrift uten å bruke KI?",
     "import-with-ai-use-url-import": "Bruk import fra nettadresse",
     "import-with-ai-url-hint": "Valgfritt. Lagres som oppskriftens kilde. Videoer transkriberes, mens andre sider leses for innholdet sitt.",
     "import-with-ai-content": "Oppskriftstekst, HTML, JSON eller notater",
-    "import-with-ai-content-hint": "Valgfritt. Lim inn en oppskrift eller innholdet fra en side Mealie ikke kan nå. Det kombineres med alt annet du oppgir, så du kan også bruke feltet til notater, for eksempel hva oppskriften skal hete eller en detalj som skal rettes.",
+    "import-with-ai-content-hint": "Valgfritt. Lim inn en oppskrift eller innholdet fra en side Spork ikke kan nå. Det kombineres med alt annet du oppgir, så du kan også bruke feltet til notater, for eksempel hva oppskriften skal hete eller en detalj som skal rettes.",
     "import-with-ai-provider-required": "For å importere oppskrifter med KI må du konfigurere en standardleverandør i gruppens KI-innstillinger.",
     "import-with-ai-image-provider-required": "For å opprette oppskrifter fra bilder må du konfigurere en bildeleverandør i gruppens KI-innstillinger.",
     "import-with-ai-error-details": "KI kunne ikke opprette en oppskrift ut fra det du oppga. Kontroller at det inneholder en oppskrift, og prøv igjen.",
@@ -656,8 +656,8 @@
     "create-a-recipe-by-providing-the-name-all-recipes-must-have-unique-names": "Opprett en oppskrift ved å angi navnet. Alle oppskrifter må ha unike navn.",
     "new-recipe-names-must-be-unique": "Navn på nye oppskrifter må være unike",
     "scrape-recipe": "Skrap oppskrift",
-    "scrape-recipe-description": "Hent en oppskrift fra en url. Oppgi Url-en til nettstedet du vil hente fra, og Mealie vil forsøke å hente oppskriften fra det nettstedet og legge den til i samlingen din.",
-    "scrape-recipe-description-transcription": "Du kan også oppgi Url-en til en video og Mealie vil forsøke å transkribere den til en oppskrift.",
+    "scrape-recipe-description": "Hent en oppskrift fra en url. Oppgi Url-en til nettstedet du vil hente fra, og Spork vil forsøke å hente oppskriften fra det nettstedet og legge den til i samlingen din.",
+    "scrape-recipe-description-transcription": "Du kan også oppgi Url-en til en video og Spork vil forsøke å transkribere den til en oppskrift.",
     "scrape-recipe-have-a-lot-of-recipes": "Har du mange oppskrifter du ønsker å skrape samtidig?",
     "scrape-recipe-suggest-bulk-importer": "Prøv masseimportering",
     "scrape-recipe-have-ai-read-the-page": "Vil du at KI skal lese siden i stedet?",
@@ -671,21 +671,21 @@
     "stay-in-edit-mode": "Forbli i redigeringsmodus",
     "parse-recipe-ingredients-after-import": "Analyser oppskriftens ingredienser etter at importen er fullført",
     "import-from-zip": "Importer fra zip-fil",
-    "import-from-zip-description": "Importer en enkelt oppskrift som ble eksportert fra en annen Mealie-instans.",
+    "import-from-zip-description": "Importer en enkelt oppskrift som ble eksportert fra en annen Spork-instans.",
     "import-from-html-or-json": "Importer fra HTML eller JSON",
-    "import-from-html-or-json-description": "Importer én enkelt oppskrift fra rå HTML eller JSON. Dette er nyttig hvis du har en oppskrift fra et nettsted som Mealie ikke kan skrape på normal måte, eller fra en annen ekstern kilde.",
+    "import-from-html-or-json-description": "Importer én enkelt oppskrift fra rå HTML eller JSON. Dette er nyttig hvis du har en oppskrift fra et nettsted som Spork ikke kan skrape på normal måte, eller fra en annen ekstern kilde.",
     "json-import-format-description-colon": "For å importere via JSON, må det være i gyldig format:",
     "json-editor": "JSON-redigerer",
-    "zip-files-must-have-been-exported-from-mealie": ".zip-filer må ha blitt eksportert fra Mealie",
+    "zip-files-must-have-been-exported-from-spork": ".zip-filer må ha blitt eksportert fra Spork",
     "recipe-bulk-importer": "Masseimport av oppskrifter",
-    "recipe-bulk-importer-description": "Masseimport av oppskrifter lar deg importere flere oppskrifter samtidig ved å sette opp nettstedene i kø på serveren og kjøre oppgaven i bakgrunnen. Dette kan være nyttig når du først migrerer til Mealie, eller når du ønsker å importere et stort antall oppskrifter.",
+    "recipe-bulk-importer-description": "Masseimport av oppskrifter lar deg importere flere oppskrifter samtidig ved å sette opp nettstedene i kø på serveren og kjøre oppgaven i bakgrunnen. Dette kan være nyttig når du først migrerer til Spork, eller når du ønsker å importere et stort antall oppskrifter.",
     "set-categories-and-tags": "Angi kategorier og emneord",
     "bulk-imports": "Masseimport",
     "bulk-import-process-has-started": "Masseimport har startet",
     "bulk-import-process-has-failed": "Masseimport mislyktes",
     "report-deletion-failed": "Sletting av rapport mislyktes",
     "recipe-debugger": "Oppskriftsfeilsøker",
-    "recipe-debugger-description": "Hent nettadressen til oppskriften du vil feilsøke og lim den inn her. Nettsiden vil bli skrapt og resultatene vil bli vist. Hvis du ikke ser noen data returnert, er ikke nettstedet du prøver å skrape støttet av Mealie eller skraper-biblioteket.",
+    "recipe-debugger-description": "Hent nettadressen til oppskriften du vil feilsøke og lim den inn her. Nettsiden vil bli skrapt og resultatene vil bli vist. Hvis du ikke ser noen data returnert, er ikke nettstedet du prøver å skrape støttet av Spork eller skraper-biblioteket.",
     "use-ai": "Bruk KI",
     "recipe-debugger-use-ai-description": "Bruk KI til å tolke resultatene i stedet for å bruke skrapebiblioteket. Når du oppretter en oppskrift fra en URL, skjer dette automatisk hvis skrapebiblioteket mislykkes, men du kan teste det manuelt her.",
     "debug": "Feilsøk",
@@ -788,7 +788,7 @@
       "create-heading": "Opprett en sikkerhetskopi",
       "delete-backup": "Slett sikkerhetskopi",
       "error-creating-backup-see-log-file": "Feil ved oppretting av sikkerhetskopi. Se loggfil",
-      "experimental-description": "Sikkerhetskopier er komplette øyeblikksbilder av databasen og datamappen til nettstedet. Dette inkluderer all data og kan ikke settes til å ekskludere delsett av data. Du kan tenke på dette som et øyeblikksbilde av Mealie på et bestemt tidspunkt. Disse fungerer som en databasesystemuavhengig måte å eksportere og importere data på, eller sikkerhetskopiere nettstedet til en ekstern plassering.",
+      "experimental-description": "Sikkerhetskopier er komplette øyeblikksbilder av databasen og datamappen til nettstedet. Dette inkluderer all data og kan ikke settes til å ekskludere delsett av data. Du kan tenke på dette som et øyeblikksbilde av Spork på et bestemt tidspunkt. Disse fungerer som en databasesystemuavhengig måte å eksportere og importere data på, eller sikkerhetskopiere nettstedet til en ekstern plassering.",
       "backup-restore": "Gjenoppretting av sikkerhetskopi",
       "back-restore-description": "Gjenoppretting av denne sikkerhetskopien vil overskrive alle gjeldende data i databasen og i datamappen og erstatte dem med innholdet i denne sikkerhetskopien. {cannot-be-undone} Hvis gjenopprettingen er vellykket, vil du bli logget ut.",
       "cannot-be-undone": "Denne handlingen kan ikke angres – bruk med forsiktighet.",
@@ -843,7 +843,7 @@
     "general-about": "Generelt om",
     "application-version": "Programversjon",
     "application-version-error-text": "Din nåværende versjon ({0}) samsvarer ikke med den nyeste utgivelsen. Vurder å oppdatere til siste versjon ({1}).",
-    "mealie-is-up-to-date": "Mealie er oppdatert",
+    "spork-is-up-to-date": "Spork er oppdatert",
     "secure-site": "Sikkert nettsted",
     "secure-site-error-text": "Kjør via localhost eller bruk en sikker HTTPS-tilkobling. Utklippstavlen og ytterligere nettleser-API-er fungerer kanskje ikke.",
     "secure-site-success-text": "Tjenesten er tilgjengelig via localhost eller https",
@@ -984,7 +984,7 @@
     "user-details": "Brukerdetaljer",
     "user-name": "Brukernavn",
     "authentication-method": "Autentiseringsmetode",
-    "authentication-method-hint": "Dette angir hvordan en bruker skal autentisere seg med Mealie. Hvis du er usikker, velger du «Mealie».",
+    "authentication-method-hint": "Dette angir hvordan en bruker skal autentisere seg med Spork. Hvis du er usikker, velger du «Spork».",
     "permissions": "Rettigheter",
     "administrator": "Administrator",
     "administrator-hint": "Full tilgang til alle grupper og husholdninger i denne instansen.",
@@ -1010,7 +1010,7 @@
   "language-dialog": {
     "translated": "oversatt",
     "choose-language": "Velg språk",
-    "select-description": "Velg språk for Mealie-brukergrensesnittet. Innstillingen gjelder bare for deg, ikke andre brukere.",
+    "select-description": "Velg språk for Spork-brukergrensesnittet. Innstillingen gjelder bare for deg, ikke andre brukere.",
     "how-to-contribute-description": "Er noe ikke oversatt, feil oversatt, eller mangler språket ditt i listen? {read-the-docs-link} for å finne ut hvordan du kan bidra!",
     "read-the-docs": "Les dokumentasjonen"
   },
@@ -1173,7 +1173,7 @@
     "group-details": "Gruppedetaljer",
     "group-details-description": "Før du oppretter en konto, må du opprette en gruppe. Gruppen din vil bare inneholde deg, men du kan invitere andre senere. Medlemmer i gruppen kan dele måltidsplaner, handlelister, oppskrifter og mer!",
     "use-seed-data": "Bruk startdata",
-    "use-seed-data-description": "Mealie leveres med en samling av matvarer, enheter og etiketter som kan fylle gruppen din med nyttige data for å organisere oppskriftene. De er oversatt til språket du har valgt. Du kan alltid legge til eller endre disse dataene senere.",
+    "use-seed-data-description": "Spork leveres med en samling av matvarer, enheter og etiketter som kan fylle gruppen din med nyttige data for å organisere oppskriftene. De er oversatt til språket du har valgt. Du kan alltid legge til eller endre disse dataene senere.",
     "account-details": "Kontodetaljer"
   },
   "validation": {
@@ -1241,7 +1241,7 @@
       "actions-title": "Handlinger"
     },
     "ingredients-natural-language-processor": "Analyse av ingredienser med naturlig språk",
-    "ingredients-natural-language-processor-explanation": "Mealie bruker Conditional Random Fields (CRFs) for å analysere og behandle ingredienser. Modellen som brukes til ingredienser er basert på et datasett med over 100 000 ingredienser satt sammen av New York Times. Vær oppmerksom på at siden modellen kun er trent på engelsk, kan resultatene variere når du bruker modellen på andre språk. På denne siden kan du teste modellen.",
+    "ingredients-natural-language-processor-explanation": "Spork bruker Conditional Random Fields (CRFs) for å analysere og behandle ingredienser. Modellen som brukes til ingredienser er basert på et datasett med over 100 000 ingredienser satt sammen av New York Times. Vær oppmerksom på at siden modellen kun er trent på engelsk, kan resultatene variere når du bruker modellen på andre språk. På denne siden kan du teste modellen.",
     "ingredients-natural-language-processor-explanation-2": "Modellen er ikke perfekt, men den gir generelt sett gode resultater og er et godt utgangspunkt for å analysere ingredienser manuelt i individuelle felt. Alternativt kan du også bruke «Brute»-prosessoren, som bruker mønstergjenkjenning til å identifisere ingredienser.",
     "nlp": "NLP",
     "brute": "Brute",
@@ -1253,13 +1253,13 @@
     "parser": "Parser",
     "setup": {
       "first-time-setup": "Førstegangsoppsett",
-      "welcome-to-mealie-get-started": "Velkommen til Mealie! La oss begynne",
-      "previous-mealie-instance": "Har du hatt en tidligere Mealie instans?",
+      "welcome-to-spork-get-started": "Velkommen til Spork! La oss begynne",
+      "previous-spork-instance": "Har du hatt en tidligere Spork instans?",
       "already-set-up-bring-to-homepage": "Jeg er allerede satt opp, bare ta meg med til hjemmesiden",
       "common-settings-for-new-sites": "Her er noen vanlige innstillinger for nye sider",
       "setup-complete": "Oppsett fullført!",
-      "here-are-a-few-things-to-help-you-get-started": "Her er noen ting som kan hjelpe deg å komme i gang med Mealie",
-      "restore-from-v1-backup": "Har du en sikkerhetskopi fra en tidligere forekomst av Mealie v1? Du kan gjenopprette den her.",
+      "here-are-a-few-things-to-help-you-get-started": "Her er noen ting som kan hjelpe deg å komme i gang med Spork",
+      "restore-from-v1-backup": "Har du en sikkerhetskopi fra en tidligere forekomst av Spork v1? Du kan gjenopprette den her.",
       "manage-profile-or-get-invite-link": "Administrer din egen profil, eller hent en invitasjonslenke for å dele med andre."
     },
     "debug-ai-providers": "Feilsøk KI-leverandører",
@@ -1277,7 +1277,7 @@
     "account-summary": "Kontosammendrag",
     "account-summary-description": "Her er en oppsummering av informasjonen til gruppen din.",
     "household-statistics": "Husholdningsstatistikk",
-    "household-statistics-description": "Husholdningsstatistikken din gir deg et innblikk i hvordan du bruker Mealie.",
+    "household-statistics-description": "Husholdningsstatistikken din gir deg et innblikk i hvordan du bruker Spork.",
     "personal": "Personlig",
     "personal-description": "Dette er personlige innstillinger. Endringer gjort her påvirker ikke andre brukere.",
     "user-settings": "Brukerinnstillinger",
@@ -1296,7 +1296,7 @@
     "notifiers": "Varslingsagenter",
     "notifiers-description": "Sett opp e-post- og pushvarsler som utløses av spesifikke hendelser.",
     "manage-data": "Administrer data",
-    "manage-data-description": "Administrer Mealie-dataene dine: matvarer, enheter, kategorier, emneord og mer.",
+    "manage-data-description": "Administrer Spork-dataene dine: matvarer, enheter, kategorier, emneord og mer.",
     "data-migrations": "Dataoverføringer",
     "data-migrations-description": "Overfør eksisterende data fra andre programmer som Nextcloud Recipes og Chowdown.",
     "email-sent": "E-post sendt",
@@ -1320,7 +1320,7 @@
     "hide-cookbooks-from-other-households": "Skjul kokebøker fra andre husholdninger",
     "hide-cookbooks-from-other-households-description": "Når denne er aktivert, vil bare kokebøker fra husstanden din vises i sidefeltet",
     "public-cookbook": "Offentlig kokebok",
-    "public-cookbook-description": "Offentlige kokebøker kan deles med ikke-Mealie-brukere og vises på gruppesiden din.",
+    "public-cookbook-description": "Offentlige kokebøker kan deles med ikke-Spork-brukere og vises på gruppesiden din.",
     "cookbook-name": "Navn på kokebok",
     "household-cookbook-name": "{0} kokebok {1}",
     "create-a-cookbook": "Opprett en kokebok",
@@ -1368,7 +1368,7 @@
     "announcements": "Kunngjøringer",
     "all-announcements": "Alle kunngjøringer",
     "mark-all-as-read": "Marker alle som lest",
-    "show-announcements-from-mealie": "Vis kunngjøringer fra Mealie",
-    "show-announcements-setting-description": "Velg om brukere skal kunne se kunngjøringer fra Mealie. Når innstillingen er aktivert, kan brukere fortsatt velge å ikke se dem i brukerinnstillingene sine."
+    "show-announcements-from-spork": "Vis kunngjøringer fra Spork",
+    "show-announcements-setting-description": "Velg om brukere skal kunne se kunngjøringer fra Spork. Når innstillingen er aktivert, kan brukere fortsatt velge å ikke se dem i brukerinnstillingene sine."
   }
 }

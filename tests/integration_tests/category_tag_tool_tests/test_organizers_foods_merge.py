@@ -7,7 +7,7 @@ Integration tests for:
 
 from fastapi.testclient import TestClient
 
-from mealie.schema.recipe.recipe_ingredient import IngredientFoodCreate, IngredientFoodSave
+from spork.schema.recipe.recipe_ingredient import IngredientFoodCreate, IngredientFoodSave
 from tests.utils import api_routes
 from tests.utils.factories import random_string
 from tests.utils.fixture_schemas import TestUser

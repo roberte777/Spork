@@ -42,7 +42,7 @@
     "event-delete-confirmation": "Weet je zeker dat je deze gebeurtenis wilt verwijderen?",
     "event-deleted": "Gebeurtenis verwijderd",
     "event-updated": "Gebeurtenis bijgewerkt",
-    "new-notification-form-description": "Mealie gebruikt de notificatieservices van Apprise om meldingen te genereren. Apprise biedt diverse services aan om meldingen te versturen. Raadpleeg hun wiki voor een uitgebreide handleiding over het creëren van een link voor je service. Afhankelijk van de gekozen service zijn er mogelijk extra functionaliteiten beschikbaar.",
+    "new-notification-form-description": "Spork gebruikt de notificatieservices van Apprise om meldingen te genereren. Apprise biedt diverse services aan om meldingen te versturen. Raadpleeg hun wiki voor een uitgebreide handleiding over het creëren van een link voor je service. Afhankelijk van de gekozen service zijn er mogelijk extra functionaliteiten beschikbaar.",
     "something-went-wrong": "Er is iets fout gegaan!",
     "test-message-sent": "Testbericht verzonden",
     "message-sent": "Bericht verstuurd",
@@ -269,7 +269,7 @@
     },
     "ai-prompts": {
       "ai-prompts": "AI-prompts",
-      "ai-prompts-description": "Pas de instructies aan die Mealie aan uw AI-provider geeft voor elke taak. Mealie aanwijzingen worden in het Engels geschreven, maar dat verandert de taal van je recepten: ze houden de taal van hun bron tenzij je ervoor kiest om ze te vertalen. U kunt uw eigen instructies in elke taal schrijven.",
+      "ai-prompts-description": "Pas de instructies aan die Spork aan uw AI-provider geeft voor elke taak. Spork aanwijzingen worden in het Engels geschreven, maar dat verandert de taal van je recepten: ze houden de taal van hun bron tenzij je ervoor kiest om ze te vertalen. U kunt uw eigen instructies in elke taal schrijven.",
       "global-instructions": "Instructies voor alle prompts",
       "global-instructions-description": "Toegevoegd aan elke prompt die recept data produceert, zoals recepten maken, parsen van ingrediënten en vertalen. Systeem-prompts worden niet beïnvloed.",
       "global-instructions-placeholder": "bijv. gebruik altijd metrische eenheden.",
@@ -281,9 +281,9 @@
       "mode-default": "Standaard",
       "mode-append": "Voeg toe",
       "mode-override": "Overschrijf",
-      "append-description": "These instructions are added to Mealie's prompt, and take priority wherever the two conflict.",
-      "override-description": "Your prompt replaces Mealie's prompt entirely, so future updates to Mealie's prompt won't apply to it. Any data the task needs, such as your list of units, is still added after your prompt.",
-      "default-changed": "Mealie's prompt has changed since you overrode it. Compare it with yours, or switch back to the default to use the new version.",
+      "append-description": "These instructions are added to Spork's prompt, and take priority wherever the two conflict.",
+      "override-description": "Your prompt replaces Spork's prompt entirely, so future updates to Spork's prompt won't apply to it. Any data the task needs, such as your list of units, is still added after your prompt.",
+      "default-changed": "Spork's prompt has changed since you overrode it. Compare it with yours, or switch back to the default to use the new version.",
       "view-default-prompt": "Toon standaard prompt",
       "hide-default-prompt": "Verberg standaard prompt",
       "default-prompt": "Standaard prompt",
@@ -415,7 +415,7 @@
     "recipe-migration": "Receptmigratie",
     "chowdown": {
       "description": "Migreer gegevens uit Chowdown",
-      "description-long": "Mealie ondersteunt het formaat van de chowdown repository. Download de repository als een .zip-bestand en upload deze hieronder.",
+      "description-long": "Spork ondersteunt het formaat van de chowdown repository. Download de repository als een .zip-bestand en upload deze hieronder.",
       "title": "Chowdown"
     },
     "nextcloud": {
@@ -424,11 +424,11 @@
       "title": "Nextcloud kookboek"
     },
     "copymethat": {
-      "description-long": "Mealie kan recepten importeren uit Copy Me That. Exporteer je recepten in HTML-formaat, upload daarna de .zip hieronder.",
+      "description-long": "Spork kan recepten importeren uit Copy Me That. Exporteer je recepten in HTML-formaat, upload daarna de .zip hieronder.",
       "title": "Receptenbeheerder Copy Me That"
     },
     "paprika": {
-      "description-long": "Mealie kan recepten uit het programma Paprika importeren. Exporteer je recepten uit Paprika, hernoem de extentie van het geëxporteerde bestand naar .zip en upload dat bestand hieronder.",
+      "description-long": "Spork kan recepten uit het programma Paprika importeren. Exporteer je recepten uit Paprika, hernoem de extentie van het geëxporteerde bestand naar .zip en upload dat bestand hieronder.",
       "title": "Paprika receptenbeheerder"
     },
     "mealie-pre-v1": {
@@ -436,15 +436,15 @@
       "title": "Oude versies van Mealie (vóór versie 1.0)"
     },
     "tandoor": {
-      "description-long": "Mealie kan recepten importeren van Tandoor. Exporteer je gegevens in het \"Standaardformaat\" (\"Default\") en upload het .zip bestand hieronder.",
+      "description-long": "Spork kan recepten importeren van Tandoor. Exporteer je gegevens in het \"Standaardformaat\" (\"Default\") en upload het .zip bestand hieronder.",
       "title": "Tandoor-recepten"
     },
     "cookn": {
-      "description-long": "Mealie kan recepten importeren van DVO Cook'n X3. Exporteer een cookboek of menu in het \"Cook'n\" formaat. Verander de naam van de export extensie naar .zip. En upload daarna de .zip.",
+      "description-long": "Spork kan recepten importeren van DVO Cook'n X3. Exporteer een cookboek of menu in het \"Cook'n\" formaat. Verander de naam van de export extensie naar .zip. En upload daarna de .zip.",
       "title": "DVO Cook'n X3"
     },
     "recipe-data-migrations": "Receptmigratie",
-    "recipe-data-migrations-explanation": "Recepten kunnen vanuit een andere ondersteunde applicatie naar Mealie worden overgezet. Dat is een uitstekende manier om met Mealie aan de slag te gaan. Gegevens overzetten tussen Mealie instanties of een eerdere Mealie back-up terugzetten doe je met de tools voor back-up en herstel.",
+    "recipe-data-migrations-explanation": "Recepten kunnen vanuit een andere ondersteunde applicatie naar Spork worden overgezet. Dat is een uitstekende manier om met Spork aan de slag te gaan. Gegevens overzetten tussen Spork instanties of een eerdere Spork back-up terugzetten doe je met de tools voor back-up en herstel.",
     "migration-description": "Kom je van een andere toepassing of een oudere versie van Mealie? Kijk eens naar de migraties. Misschien kunnen we je gegevens importeren.",
     "choose-migration-type": "Kies het migratietype",
     "tag-all-recipes": "Label alle recepten met het label {tag-name}",
@@ -452,24 +452,24 @@
     "recipe-2": "Tweede recept",
     "plantoeat": {
       "title": "Plan to Eat",
-      "description-long": "Mealie kan recepten importeren van Plan to Eat."
+      "description-long": "Spork kan recepten importeren van Plan to Eat."
     },
     "myrecipebox": {
       "title": "My Recipe Box",
-      "description-long": "Mealie kan recepten importeren uit My Recipe Box. Exporteer je recepten in CSV-formaat, upload daarna het .csv bestand hieronder."
+      "description-long": "Spork kan recepten importeren uit My Recipe Box. Exporteer je recepten in CSV-formaat, upload daarna het .csv bestand hieronder."
     },
     "recipekeeper": {
       "title": "Recipe Keeper",
-      "description-long": "Mealie kan recepten importeren van Recipe Keeper. Exporteer de recepten als .zip. Dat bestand kan je hier dan uploaden."
+      "description-long": "Spork kan recepten importeren van Recipe Keeper. Exporteer de recepten als .zip. Dat bestand kan je hier dan uploaden."
     }
   },
   "new-recipe": {
     "bulk-add": "Toevoegen in bulk",
-    "error-details": "Alleen websites met ld+json of microdata kunnen worden geïmporteerd door Mealie. De meeste grote receptenwebsites ondersteunen deze gegevensstructuur. Als je site niet kan worden geïmporteerd, maar er zijn json-gegevens in de log, maak dan een github issue aan met de URL en gegevens.",
+    "error-details": "Alleen websites met ld+json of microdata kunnen worden geïmporteerd door Spork. De meeste grote receptenwebsites ondersteunen deze gegevensstructuur. Als je site niet kan worden geïmporteerd, maar er zijn json-gegevens in de log, maak dan een github issue aan met de URL en gegevens.",
     "error-title": "Het lijkt erop dat we niets konden vinden",
     "github-issues": "GitHub Issues",
     "google-ld-json-info": "Google ld+json Info",
-    "html-or-json-error-details": "Mealie kon geen recept vinden in de gegevens die u heeft verstrekt. Alleen ld+json of microdata met een schema.org recept kunnen worden geïmporteerd. Als je de JSON plakt, zorg er dan voor dat deze zowel \"@context\": \"https://schema.org/\" en \"@type\": \"Recipe\" bevat.",
+    "html-or-json-error-details": "Spork kon geen recept vinden in de gegevens die u heeft verstrekt. Alleen ld+json of microdata met een schema.org recept kunnen worden geïmporteerd. Als je de JSON plakt, zorg er dan voor dat deze zowel \"@context\": \"https://schema.org/\" en \"@type\": \"Recipe\" bevat.",
     "paste-in-your-recipe-data-each-line-will-be-treated-as-an-item-in-a-list": "Plak je receptgegevens. Elke regel wordt behandeld als een item in een lijst",
     "recipe-markup-specification": "Opmaakspecificatie recept",
     "recipe-url": "Recept-URL",
@@ -612,10 +612,10 @@
     "failed-to-add-to-timeline": "Toegevoegd aan tijdlijn",
     "failed-to-update-recipe": "Updaten recept mislukt",
     "added-to-timeline-but-failed-to-add-image": "Toegevoegd aan tijdlijn maar afbeelding is niet gelukt",
-    "api-extras-description": "Extra's bij recepten zijn een belangrijke functie van de Mealie API. Hiermee kun je aangepaste JSON key/value paren maken bij een recept om naar te verwijzen vanuit applicaties van derden. Je kunt deze sleutels gebruiken om extra informatie te bieden, bijvoorbeeld om automatisering aan te sturen of aangepaste berichten naar je gewenste apparaat te laten versturen.",
+    "api-extras-description": "Extra's bij recepten zijn een belangrijke functie van de Spork API. Hiermee kun je aangepaste JSON key/value paren maken bij een recept om naar te verwijzen vanuit applicaties van derden. Je kunt deze sleutels gebruiken om extra informatie te bieden, bijvoorbeeld om automatisering aan te sturen of aangepaste berichten naar je gewenste apparaat te laten versturen.",
     "message-key": "Berichtsleutel",
     "parse": "Ontleed",
-    "ingredients-not-parsed-description": "Mealie heeft je ingrediënten nog niet verwerkt. Klik op de '{parse}' knop om je ingrediënten te verwerken als gestructureerde levensmiddelen.",
+    "ingredients-not-parsed-description": "Spork heeft je ingrediënten nog niet verwerkt. Klik op de '{parse}' knop om je ingrediënten te verwerken als gestructureerde levensmiddelen.",
     "attach-images-hint": "Voeg afbeeldingen toe door ze te slepen en in de editor te plaatsen",
     "drop-image": "Afbeelding toevoegen",
     "failed-to-attach-image": "Kon afbeelding niet toevoegen",
@@ -630,12 +630,12 @@
     "import-with-ai": "Import with AI",
     "import-with-ai-description": "Create a recipe from just about anything using AI. Give it a link, upload photos of a recipe or a document, paste a recipe as text, HTML, or JSON, or use any combination of these. Everything you provide is read together as a single recipe.",
     "import-with-ai-subtitle": "Import from text, photos, or URL",
-    "import-with-ai-video-description": "You can import from videos too, like those on Instagram or YouTube. Paste the video's URL and Mealie will transcribe it, along with anything else you provide.",
+    "import-with-ai-video-description": "You can import from videos too, like those on Instagram or YouTube. Paste the video's URL and Spork will transcribe it, along with anything else you provide.",
     "import-with-ai-without-ai-question": "Want to create a recipe without using AI?",
     "import-with-ai-use-url-import": "Use the URL importer",
     "import-with-ai-url-hint": "Optional. Saved as the recipe's source. Videos are transcribed; other pages are read for their content.",
     "import-with-ai-content": "Recipe text, HTML, JSON, or notes",
-    "import-with-ai-content-hint": "Optional. Paste a recipe, or the contents of a page Mealie can't reach. Combined with anything else you provide, so you can also use it for notes, like what to name the recipe or a detail to correct.",
+    "import-with-ai-content-hint": "Optional. Paste a recipe, or the contents of a page Spork can't reach. Combined with anything else you provide, so you can also use it for notes, like what to name the recipe or a detail to correct.",
     "import-with-ai-provider-required": "To import recipes with AI, configure a default provider in your group's AI settings.",
     "import-with-ai-image-provider-required": "To create recipes from photos, configure an image provider in your group's AI settings.",
     "import-with-ai-error-details": "AI was unable to create a recipe from what you provided. Check that it contains a recipe, and try again.",
@@ -656,8 +656,8 @@
     "create-a-recipe-by-providing-the-name-all-recipes-must-have-unique-names": "Maak een recept door het een naam te geven. Alle recepten moeten unieke namen hebben.",
     "new-recipe-names-must-be-unique": "Nieuwe receptnamen moeten uniek zijn",
     "scrape-recipe": "Scrape recept",
-    "scrape-recipe-description": "Een recept ophalen via de url. Voer de url in van de website waarvan je het recept wilt ophalen en Mealie zal proberen het recept van die website op te halen en aan je verzameling toe te voegen.",
-    "scrape-recipe-description-transcription": "Je kunt ook de url naar een video geven en Mealie zal proberen deze in een recept om te zetten.",
+    "scrape-recipe-description": "Een recept ophalen via de url. Voer de url in van de website waarvan je het recept wilt ophalen en Spork zal proberen het recept van die website op te halen en aan je verzameling toe te voegen.",
+    "scrape-recipe-description-transcription": "Je kunt ook de url naar een video geven en Spork zal proberen deze in een recept om te zetten.",
     "scrape-recipe-have-a-lot-of-recipes": "Heb je veel recepten die je in één keer wil importeren?",
     "scrape-recipe-suggest-bulk-importer": "Probeer importeren in bulk",
     "scrape-recipe-have-ai-read-the-page": "Want AI to read the page instead?",
@@ -671,21 +671,21 @@
     "stay-in-edit-mode": "Blijf in bewerkingsmodus",
     "parse-recipe-ingredients-after-import": "Ontleed de ingrediënten van het recept na importeren",
     "import-from-zip": "Importeren uit zip",
-    "import-from-zip-description": "Importeer een recept dat geëxporteerd was uit een andere Mealie instantie.",
+    "import-from-zip-description": "Importeer een recept dat geëxporteerd was uit een andere Spork instantie.",
     "import-from-html-or-json": "Importeer van HTML of JSON",
-    "import-from-html-or-json-description": "Importeer een enkel recept van ruwe HTML of JSON. Dit is handig als je een recept hebt van een site dat Mealie niet normaal kan scrapen, of van een andere externe bron.",
+    "import-from-html-or-json-description": "Importeer een enkel recept van ruwe HTML of JSON. Dit is handig als je een recept hebt van een site dat Spork niet normaal kan scrapen, of van een andere externe bron.",
     "json-import-format-description-colon": "Om via JSON te kunnen importeren, moet deze in geldig formaat zijn:",
     "json-editor": "JSON-bewerker",
-    "zip-files-must-have-been-exported-from-mealie": ".zip-bestanden moeten uit Mealie geëxporteerd zijn",
+    "zip-files-must-have-been-exported-from-spork": ".zip-bestanden moeten uit Spork geëxporteerd zijn",
     "recipe-bulk-importer": "Recepten in bulk importeren",
-    "recipe-bulk-importer-description": "Met recepten in bulk importeren kunt u meerdere recepten tegelijk importeren door de sites op de backend in een wachtrij te plaatsen en de taak op de achtergrond uit te voeren. Dit kan handig zijn bij een eerste migratie naar Mealie, of wanneer u een groot aantal recepten wilt importeren.",
+    "recipe-bulk-importer-description": "Met recepten in bulk importeren kunt u meerdere recepten tegelijk importeren door de sites op de backend in een wachtrij te plaatsen en de taak op de achtergrond uit te voeren. Dit kan handig zijn bij een eerste migratie naar Spork, of wanneer u een groot aantal recepten wilt importeren.",
     "set-categories-and-tags": "Categorieën en tags instellen",
     "bulk-imports": "Importeren in bulk",
     "bulk-import-process-has-started": "Bulk importproces is gestart",
     "bulk-import-process-has-failed": "Bulk-importproces is mislukt",
     "report-deletion-failed": "Rapport verwijderen is mislukt",
     "recipe-debugger": "Recept debugger",
-    "recipe-debugger-description": "Pak de URL van het recept dat u wilt debuggen en plak die hier. De URL zal door de receptenscraper worden gescrapet en de resultaten zullen worden weergegeven. Als u geen gegevens ziet, wordt de site die u probeert te scrapen niet ondersteund door Mealie of zijn scraperbibliotheek.",
+    "recipe-debugger-description": "Pak de URL van het recept dat u wilt debuggen en plak die hier. De URL zal door de receptenscraper worden gescrapet en de resultaten zullen worden weergegeven. Als u geen gegevens ziet, wordt de site die u probeert te scrapen niet ondersteund door Spork of zijn scraperbibliotheek.",
     "use-ai": "Gebruik AI",
     "recipe-debugger-use-ai-description": "Gebruik AI om de resultaten te parsen in plaats van te vertrouwen op de scraper-bibliotheek. Bij het maken van een recept via een URL wordt dit automatisch gedaan als de scraper-bibliotheek mislukt, maar u kunt het hier handmatig testen.",
     "debug": "Debug",
@@ -717,8 +717,8 @@
       "ai-parser": "AI Parser",
       "missing-unit": "Maak ontbrekende eenheid aan: {unit}",
       "missing-food": "Ontbrekend levensmiddel maken: {food}",
-      "this-unit-could-not-be-parsed-automatically": "Mealie kon deze meeteenheid niet automatisch verwerken",
-      "this-food-could-not-be-parsed-automatically": "Mealie kon dit soort voedsel niet automatisch verwerken",
+      "this-unit-could-not-be-parsed-automatically": "Spork kon deze meeteenheid niet automatisch verwerken",
+      "this-food-could-not-be-parsed-automatically": "Spork kon dit soort voedsel niet automatisch verwerken",
       "review-parsed-ingredients": "Controleer ingrediënten na de ontleding",
       "confidence-score": "Betrouwbaarheids-score",
       "ingredient-parser-headline": "Ingredients Parsed",
@@ -788,7 +788,7 @@
       "create-heading": "Back-up maken",
       "delete-backup": "Back-up verwijderen",
       "error-creating-backup-see-log-file": "Fout bij aanmaken van back-up. Zie logbestand",
-      "experimental-description": "Back-ups zijn een complete kopie van de database en de data map. Je kunt niet kiezen wat wel of niet in de reservekopie zit. Het is een kopie van Mealie van dat moment. Je kunt de back-up gebruiken om data te importeren of exporteren. Of om de hele site op een andere plek te bewaren.",
+      "experimental-description": "Back-ups zijn een complete kopie van de database en de data map. Je kunt niet kiezen wat wel of niet in de reservekopie zit. Het is een kopie van Spork van dat moment. Je kunt de back-up gebruiken om data te importeren of exporteren. Of om de hele site op een andere plek te bewaren.",
       "backup-restore": "Back-up maken/terugzetten",
       "back-restore-description": "Het terugzetten van deze back-up overschrijft alle huidige gegevens in je database en in de gegevensmap. {cannot-be-undone} Als het terugzetten is gelukt wordt je afgemeld.",
       "cannot-be-undone": "Deze actie kan niet ongedaan worden gemaakt – gebruik met voorzichtigheid.",
@@ -843,7 +843,7 @@
     "general-about": "Algemene informatie",
     "application-version": "Applicatieversie",
     "application-version-error-text": "De huidige versie ({0}) komt niet overeen met de nieuwste versie. Overweeg bijwerken naar de laatste versie ({1}).",
-    "mealie-is-up-to-date": "Laatste versie van Mealie",
+    "spork-is-up-to-date": "Laatste versie van Spork",
     "secure-site": "Beveiligde website",
     "secure-site-error-text": "Benader via localhost of beveiligd met https. Clipboard en extra browser-API's werken mogelijk niet.",
     "secure-site-success-text": "Site wordt geopend door localhost of https",
@@ -984,7 +984,7 @@
     "user-details": "Gebruikersdetails",
     "user-name": "Gebruikersnaam",
     "authentication-method": "Verificatiemethode",
-    "authentication-method-hint": "Dit bepaalt hoe een gebruiker zich aanmeldt bij Mealie. Als je het niet zeker weet, kies dan voor 'Mealie'",
+    "authentication-method-hint": "Dit bepaalt hoe een gebruiker zich aanmeldt bij Spork. Als je het niet zeker weet, kies dan voor 'Spork'",
     "permissions": "Gebruikersrechten",
     "administrator": "Beheerder",
     "administrator-hint": "Full access across every group and household on this instance.",
@@ -1010,7 +1010,7 @@
   "language-dialog": {
     "translated": "vertaald",
     "choose-language": "Taal kiezen",
-    "select-description": "Kies de taal voor Mealie UI. De instelling is alleen voor jou van toepassing, niet voor andere gebruikers.",
+    "select-description": "Kies de taal voor Spork UI. De instelling is alleen voor jou van toepassing, niet voor andere gebruikers.",
     "how-to-contribute-description": "Is iets nog niet, of verkeerd vertaald, of ontbreekt je taal in de lijst? {read-the-docs-link} over hoe je een bijdrage levert!",
     "read-the-docs": "Lees de documentatie"
   },
@@ -1173,7 +1173,7 @@
     "group-details": "Groepsdetails",
     "group-details-description": "Voordat je een account aanmaakt moet je eerst een groep aanmaken. Jij bent het enige lid van de groep, maar je kunt later anderen uitnodigen. Leden van je groep kunnen maaltijdplannen, boodschappenlijstjes, recepten en nog veel meer delen!",
     "use-seed-data": "Gebruik voorbeeldgegevens",
-    "use-seed-data-description": "Mealie komt standaard met lijsten voor Voedsel, Eenheden en Labels. Die gebruik je om je recepten handig in te delen. Of om je groep handige informatie te geven. Ze zijn vertaald in de taal die je voor Mealie hebt ingesteld. Je kunt deze lijsten altijd aanvullen of aanpassen.",
+    "use-seed-data-description": "Spork komt standaard met lijsten voor Voedsel, Eenheden en Labels. Die gebruik je om je recepten handig in te delen. Of om je groep handige informatie te geven. Ze zijn vertaald in de taal die je voor Spork hebt ingesteld. Je kunt deze lijsten altijd aanvullen of aanpassen.",
     "account-details": "Accountgegevens"
   },
   "validation": {
@@ -1241,7 +1241,7 @@
       "actions-title": "Acties"
     },
     "ingredients-natural-language-processor": "Natuurlijke taalprocessor voor ingrediënten",
-    "ingredients-natural-language-processor-explanation": "Mealie gebruikt willekeurige voorwaardelijke velden (Conditional Random Fields, CRFs) voor het ontleden en verwerken van ingrediënten. Het model is gebaseerd op een gegevensset van meer dan 100.000 ingrediënten. Die komen uit een dataset die is samengesteld door de New York Times. Aangezien het model alleen in het Engels wordt getraind, kan het resultaat van het model in andere talen wisselend zijn. Deze pagina is een speeltuin om het model te testen.",
+    "ingredients-natural-language-processor-explanation": "Spork gebruikt willekeurige voorwaardelijke velden (Conditional Random Fields, CRFs) voor het ontleden en verwerken van ingrediënten. Het model is gebaseerd op een gegevensset van meer dan 100.000 ingrediënten. Die komen uit een dataset die is samengesteld door de New York Times. Aangezien het model alleen in het Engels wordt getraind, kan het resultaat van het model in andere talen wisselend zijn. Deze pagina is een speeltuin om het model te testen.",
     "ingredients-natural-language-processor-explanation-2": "Het is niet perfect, maar het levert over het algemeen uitstekende resultaten op en is een goed uitgangspunt voor het handmatig ontleden van ingrediënten in afzonderlijke velden. Je kunt ook de \"Ruwe\" ontleder gebruiken die een patroonovereenkomende techniek gebruikt om ingrediënten te identificeren.",
     "nlp": "NLP",
     "brute": "Ruw",
@@ -1253,13 +1253,13 @@
     "parser": "Ontleder",
     "setup": {
       "first-time-setup": "Instellingen eerste gebruik",
-      "welcome-to-mealie-get-started": "Welkom bij Mealie! Laten we beginnen",
-      "previous-mealie-instance": "Heb je een vorige Mealie instantie gehad?",
+      "welcome-to-spork-get-started": "Welkom bij Spork! Laten we beginnen",
+      "previous-spork-instance": "Heb je een vorige Spork instantie gehad?",
       "already-set-up-bring-to-homepage": "Ik ben al ingesteld, breng me naar de startpagina",
       "common-settings-for-new-sites": "Hier zijn enkele algemene instellingen voor nieuwe sites",
       "setup-complete": "Installatie voltooid!",
-      "here-are-a-few-things-to-help-you-get-started": "Hier zijn een aantal dingen om je op weg te helpen met Mealie",
-      "restore-from-v1-backup": "Heb je een back-up van een vorig exemplaar van Mealie v1? Deze kan je hier terugzetten.",
+      "here-are-a-few-things-to-help-you-get-started": "Hier zijn een aantal dingen om je op weg te helpen met Spork",
+      "restore-from-v1-backup": "Heb je een back-up van een vorig exemplaar van Spork v1? Deze kan je hier terugzetten.",
       "manage-profile-or-get-invite-link": "Beheer je eigen profiel, of gebruik een uitnodigingslink om te delen met anderen."
     },
     "debug-ai-providers": "Debug AI Providers",
@@ -1277,7 +1277,7 @@
     "account-summary": "Accountoverzicht",
     "account-summary-description": "Hier is een samenvatting van jouw groep.",
     "household-statistics": "Statistieken huishouden",
-    "household-statistics-description": "De statistieken van je huishouden bieden inzicht in hoe je Mealie gebruikt.",
+    "household-statistics-description": "De statistieken van je huishouden bieden inzicht in hoe je Spork gebruikt.",
     "personal": "Persoonlijk",
     "personal-description": "Dit zijn jouw persoonlijke instellingen. Aanpassingen hier hebben geen invloed op andere gebruikers.",
     "user-settings": "Gebruikersinstellingen",
@@ -1296,7 +1296,7 @@
     "notifiers": "Melders",
     "notifiers-description": "Stel e-mail en push-meldingen in die worden getriggerd bij specifieke gebeurtenissen.",
     "manage-data": "Gegevensbeheer",
-    "manage-data-description": "Beheer je Mealie-gegevens: levensmiddelen, eenheden, categorieën, labels en meer.",
+    "manage-data-description": "Beheer je Spork-gegevens: levensmiddelen, eenheden, categorieën, labels en meer.",
     "data-migrations": "Gegevensmigraties",
     "data-migrations-description": "Importeer jouw bestaande gegevens van andere applicaties, zoals Nextcloud recepten en Chowdown.",
     "email-sent": "E-mail verzonden",
@@ -1320,7 +1320,7 @@
     "hide-cookbooks-from-other-households": "Verberg kookboeken van andere huishoudens",
     "hide-cookbooks-from-other-households-description": "Wanneer ingeschakeld, worden alleen kookboeken van uw huishouden op de zijbalk weergegeven",
     "public-cookbook": "Openbaar kookboek",
-    "public-cookbook-description": "Openbare kookboeken kunnen worden gedeeld met niet-Mealie-gebruikers en zullen worden weergegeven op jouw groepspagina.",
+    "public-cookbook-description": "Openbare kookboeken kunnen worden gedeeld met niet-Spork-gebruikers en zullen worden weergegeven op jouw groepspagina.",
     "cookbook-name": "Naam van het kookboek",
     "household-cookbook-name": "{0} Kookboek {1}",
     "create-a-cookbook": "Maak een kookboek",
@@ -1368,7 +1368,7 @@
     "announcements": "Aankondigingen",
     "all-announcements": "Alle aankondigingen",
     "mark-all-as-read": "Alles markeren als gelezen",
-    "show-announcements-from-mealie": "Aankondigingen van Mealie weergeven",
-    "show-announcements-setting-description": "Of je gebruikers wel of niet meldingen van Mealie wilt laten zien. Wanneer ingeschakeld kunnen gebruikers nog steeds afzien van het bekijken van hen in hun gebruikersinstellingen"
+    "show-announcements-from-spork": "Aankondigingen van Spork weergeven",
+    "show-announcements-setting-description": "Of je gebruikers wel of niet meldingen van Spork wilt laten zien. Wanneer ingeschakeld kunnen gebruikers nog steeds afzien van het bekijken van hen in hun gebruikersinstellingen"
   }
 }

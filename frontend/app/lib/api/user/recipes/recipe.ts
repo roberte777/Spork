@@ -153,7 +153,7 @@ export class RecipeAPI extends BaseCRUDAPI<RecipeCreate, RecipeOut, RecipeDraft,
 
   private streamRecipeCreate(streamRoute: string, payload: object | FormData, onProgress?: (message: string) => void): Promise<RequestResponse<string>> {
     return new Promise((resolve) => {
-      const { token } = useMealieAuth();
+      const { token } = useSporkAuth();
       const { locale } = useGlobalI18n();
       const isFormData = payload instanceof FormData;
 

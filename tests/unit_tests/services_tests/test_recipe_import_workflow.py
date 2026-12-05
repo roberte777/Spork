@@ -5,29 +5,29 @@ from pathlib import Path
 import httpx
 import pytest
 
-import mealie
-from mealie.lang import get_locale_provider
-from mealie.lang.providers import TRANSLATIONS
-from mealie.pkgs.safehttp.fetch import FetchResult
-from mealie.schema.openai.compiled_source import OpenAICompiledSource
-from mealie.services.openai.content import (
+import spork
+from spork.lang import get_locale_provider
+from spork.lang.providers import TRANSLATIONS
+from spork.pkgs.safehttp.fetch import FetchResult
+from spork.schema.openai.compiled_source import OpenAICompiledSource
+from spork.services.openai.content import (
     MAX_SOURCE_CONTENT_LENGTH,
     TRUNCATION_NOTICE,
     truncate_source_content,
     truncate_source_parts,
 )
-from mealie.services.recipe.import_workflow.compilers import DEFAULT_SOURCE_COMPILERS
-from mealie.services.recipe.import_workflow.compilers.base import SourceCompiler, SourceType
-from mealie.services.recipe.import_workflow.context import WorkflowInput
-from mealie.services.recipe.import_workflow.recipe_conversion import (
+from spork.services.recipe.import_workflow.compilers import DEFAULT_SOURCE_COMPILERS
+from spork.services.recipe.import_workflow.compilers.base import SourceCompiler, SourceType
+from spork.services.recipe.import_workflow.context import WorkflowInput
+from spork.services.recipe.import_workflow.recipe_conversion import (
     DEFAULT_RECIPE_NAME,
     DEFAULT_RECIPE_SLUG,
     resolve_name_and_slug,
 )
-from mealie.services.recipe.import_workflow.steps.compile_source import CompileSourceStep
-from mealie.services.recipe.import_workflow.workflow import DEFAULT_WORKFLOW_STEPS
+from spork.services.recipe.import_workflow.steps.compile_source import CompileSourceStep
+from spork.services.recipe.import_workflow.workflow import DEFAULT_WORKFLOW_STEPS
 
-MEALIE_DIR = Path(mealie.__file__).parent
+SPORK_DIR = Path(spork.__file__).parent
 PROGRESS_KEY_PATTERN = re.compile(r"[\"'](recipe\.create-progress\.[a-zA-Z0-9-]+)[\"']")
 IMPORT_ERROR_KEY_PATTERN = re.compile(r"[\"'](recipe\.import-errors\.[a-zA-Z0-9-]+)[\"']")
 
@@ -52,7 +52,7 @@ def keys_in_source(pattern: re.Pattern) -> list[str]:
     """Every matching translation key referenced as a literal anywhere in the backend."""
 
     keys: set[str] = set()
-    for path in MEALIE_DIR.rglob("*.py"):
+    for path in SPORK_DIR.rglob("*.py"):
         keys.update(pattern.findall(path.read_text()))
 
     return sorted(keys)
@@ -224,7 +224,7 @@ async def test_a_failing_url_compiler_falls_back_to_reading_the_page(monkeypatch
     was perfectly readable.
     """
     monkeypatch.setattr(
-        "mealie.services.recipe.import_workflow.steps.compile_source.resilient_fetch",
+        "spork.services.recipe.import_workflow.steps.compile_source.resilient_fetch",
         _fake_fetch,
     )
 

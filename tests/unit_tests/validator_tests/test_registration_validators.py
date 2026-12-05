@@ -1,6 +1,6 @@
 import pytest
 
-from mealie.schema.user.registration import UserRegistrationCreate
+from spork.schema.user.registration import UserRegistrationCreate
 
 
 def test_create_user_registration() -> None:

@@ -187,7 +187,7 @@
           <v-checkbox
             v-model="userCopy.showAnnouncements"
             hide-details
-            :label="$t('announcements.show-announcements-from-mealie')"
+            :label="$t('announcements.show-announcements-from-spork')"
             color="primary"
             @change="updateUser"
           />
@@ -239,7 +239,7 @@ definePageMeta({
 });
 
 const i18n = useI18n();
-const auth = useMealieAuth();
+const auth = useSporkAuth();
 const { getDefaultActivityLabels, getActivityLabel, getActivityKey } = useDefaultActivity();
 const user = computed(() => auth.user.value);
 

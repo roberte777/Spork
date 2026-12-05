@@ -7,8 +7,8 @@ from zipfile import ZipFile
 
 import pytest
 
-from mealie.schema.recipe import RecipeDraft
-from mealie.services.recipe.template_service import TemplateService
+from spork.schema.recipe import RecipeDraft
+from spork.services.recipe.template_service import TemplateService
 from tests.utils import api_routes
 
 

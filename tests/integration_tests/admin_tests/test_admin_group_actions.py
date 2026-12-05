@@ -1,10 +1,10 @@
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
-from mealie.core.config import get_app_settings
-from mealie.repos.repository_factory import AllRepositories
-from mealie.schema.group.ai_providers import AIProviderCreate, AIProviderSettingsUpdate
-from mealie.schema.user.user import GroupOut
+from spork.core.config import get_app_settings
+from spork.repos.repository_factory import AllRepositories
+from spork.schema.group.ai_providers import AIProviderCreate, AIProviderSettingsUpdate
+from spork.schema.user.user import GroupOut
 from tests.fixtures.fixture_users import build_unique_user
 from tests.utils import api_routes
 from tests.utils.assertion_helpers import assert_ignore_keys

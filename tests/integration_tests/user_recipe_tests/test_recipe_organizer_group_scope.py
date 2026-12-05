@@ -3,9 +3,9 @@ from uuid import uuid4
 import pytest
 from fastapi.testclient import TestClient
 
-from mealie.schema.recipe.recipe import RecipeDraft
-from mealie.schema.recipe.recipe_ingredient import IngredientFoodSave, IngredientUnitSave
-from mealie.schema.recipe.recipe_organizers import CategorySave, TagSave, ToolSave
+from spork.schema.recipe.recipe import RecipeDraft
+from spork.schema.recipe.recipe_ingredient import IngredientFoodSave, IngredientUnitSave
+from spork.schema.recipe.recipe_organizers import CategorySave, TagSave, ToolSave
 from tests.utils import api_routes
 from tests.utils.factories import random_string
 from tests.utils.fixture_schemas import TestUser

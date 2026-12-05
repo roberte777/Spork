@@ -4,13 +4,13 @@ from unittest.mock import MagicMock
 import httpx
 import pytest
 
-import mealie.services.scraper.recipe_scraper as recipe_scraper_module
-from mealie.lang.providers import get_locale_provider
-from mealie.pkgs.safehttp.fetch import FetchResult
-from mealie.schema.openai.recipe import OpenAIRecipe, OpenAIRecipeIngredient, OpenAIRecipeInstruction
-from mealie.services.openai import OpenAIService, transcription
-from mealie.services.scraper.recipe_scraper import RecipeScraper
-from mealie.services.scraper.scraper_strategies import (
+import spork.services.scraper.recipe_scraper as recipe_scraper_module
+from spork.lang.providers import get_locale_provider
+from spork.pkgs.safehttp.fetch import FetchResult
+from spork.schema.openai.recipe import OpenAIRecipe, OpenAIRecipeIngredient, OpenAIRecipeInstruction
+from spork.services.openai import OpenAIService, transcription
+from spork.services.scraper.recipe_scraper import RecipeScraper
+from spork.services.scraper.scraper_strategies import (
     ABCScraperStrategy,
     RecipeScraperOpenAI,
     RecipeScraperOpenAITranscription,
@@ -87,7 +87,7 @@ async def test_transcription_downloads_landing_url_and_keeps_org_url(monkeypatch
     def mock_download_video(url: str, temp_path: Path):
         downloaded.append(url)
         return {
-            "audio": temp_path / "mealie.mp3",
+            "audio": temp_path / "spork.mp3",
             "subtitle": None,
             "title": "A reel",
             "description": "desc",

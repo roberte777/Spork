@@ -4,7 +4,7 @@ This document is open to improvement; please share any insights you have/develop
 
 ## Overview
 
-When modifying the database, you will most likely need to change the files under `/mealie/db/models/`.
+When modifying the database, you will most likely need to change the files under `/spork/db/models/`.
 How exactly you need to modify it is of course highly contextual to the change you're making.
 
 ## Using Alembic to generate upgrade script

@@ -1,10 +1,10 @@
-# Updating Mealie
+# Updating Spork
 
 !!! warning "Read The Release Notes"
-    You MUST read the release notes prior to upgrading your container. Mealie has a robust backup and restore system for managing your data. Pre-v1.0.0 versions of Mealie use a different database structure, so if you are upgrading from pre-v1.0.0 to v1.0.0, you MUST backup your data and then re-import it. Even if you are already on v1.0.0, it is strongly recommended to backup all data before updating.
+    You MUST read the release notes prior to upgrading your container. Spork has a robust backup and restore system for managing your data. Pre-v1.0.0 versions of Spork use a different database structure, so if you are upgrading from pre-v1.0.0 to v1.0.0, you MUST backup your data and then re-import it. Even if you are already on v1.0.0, it is strongly recommended to backup all data before updating.
 
     ### Before Upgrading
-     - [Read The Release Notes](https://github.com/mealie-recipes/mealie/releases)
+     - [Read The Release Notes](https://github.com/roberte777/Spork/releases)
      - Identify Breaking Changes
      - Create a Backup and Download from the UI
      - Upgrade
@@ -13,8 +13,8 @@
     Starting with :octicons-tag-24: v3.7.0, we updated our image processing algorithm to improve image quality and compression. New image processing can be up to 40%-50% smaller on disk while providing higher resolution thumbnails. To take advantage of these improvements on older recipes, you can run our image-processing script:
 
     ```shell
-    docker exec -it mealie bash
-    python /opt/mealie/lib64/python3.14/site-packages/mealie/scripts/reprocess_images.py
+    docker exec -it spork bash
+    python /opt/spork/lib64/python3.14/site-packages/spork/scripts/reprocess_images.py
     ```
 
     ### Options
@@ -23,10 +23,10 @@
 
     ### Example
     ```shell
-    python /opt/mealie/lib64/python3.14/site-packages/mealie/scripts/reprocess_images.py --workers 8
+    python /opt/spork/lib64/python3.14/site-packages/spork/scripts/reprocess_images.py --workers 8
     ```
 
-## Upgrading to Mealie v1 or later
+## Upgrading to Spork v1 or later
 If you are upgrading from pre-v1.0.0 to v1.0.0 or later (v2.0.0, etc.), make sure you read [Migrating to Mealie v1](./migrating-to-mealie-v1.md)!
 
 ## Backing Up Your Data

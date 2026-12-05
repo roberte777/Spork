@@ -1,6 +1,6 @@
 from requests import Response
 
-from mealie.schema.recipe.recipe_organizers import TagOut, TagSave
+from spork.schema.recipe.recipe_organizers import TagOut, TagSave
 from tests import utils
 from tests.multitenant_tests.case_abc import ABCMultiTenantTestCase
 from tests.utils import api_routes

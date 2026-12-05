@@ -1,7 +1,7 @@
 <template>
   <div>
     <p>
-      To harden Mealie against malicious content, <code>&lt;iframe&gt;</code> embeds in recipe
+      To harden Spork against malicious content, <code>&lt;iframe&gt;</code> embeds in recipe
       instructions, notes, and descriptions are now restricted to a trusted set of hosts.
     </p>
     <div class="mb-2">
@@ -25,7 +25,7 @@
         <v-btn
           class="mt-2"
           color="primary"
-          href="https://docs.mealie.io/documentation/getting-started/installation/backend-config/"
+          href="https://roberte777.github.io/Spork/documentation/getting-started/installation/backend-config/"
           target="_blank"
         >
           Backend Configuration
@@ -38,7 +38,7 @@
 <script setup lang="ts">
 import type { AnnouncementMeta } from "~/composables/use-announcements";
 
-const { user } = useMealieAuth();
+const { user } = useSporkAuth();
 </script>
 
 <script lang="ts">

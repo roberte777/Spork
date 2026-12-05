@@ -11,7 +11,7 @@ export function resetHouseholdSelf() {
 
 export const useHouseholdSelf = function () {
   const api = useUserApi();
-  const auth = useMealieAuth();
+  const auth = useSporkAuth();
 
   async function refreshHouseholdSelf() {
     if (!auth.user.value) {

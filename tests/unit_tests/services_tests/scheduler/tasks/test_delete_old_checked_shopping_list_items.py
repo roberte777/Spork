@@ -1,7 +1,7 @@
 from datetime import UTC, datetime
 
-from mealie.schema.household.group_shopping_list import ShoppingListItemCreate, ShoppingListItemOut, ShoppingListSave
-from mealie.services.scheduler.tasks.delete_old_checked_shopping_list_items import (
+from spork.schema.household.group_shopping_list import ShoppingListItemCreate, ShoppingListItemOut, ShoppingListSave
+from spork.services.scheduler.tasks.delete_old_checked_shopping_list_items import (
     MAX_CHECKED_ITEMS,
     delete_old_checked_list_items,
 )

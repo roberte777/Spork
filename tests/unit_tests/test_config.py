@@ -7,8 +7,8 @@ from typing import Any
 import pytest
 from pydantic import ValidationError
 
-from mealie.core.config import get_app_settings
-from mealie.core.settings.settings import AppSettings, determine_secrets
+from spork.core.config import get_app_settings
+from spork.core.settings.settings import AppSettings, determine_secrets
 
 
 def test_non_default_settings(monkeypatch):
@@ -94,16 +94,16 @@ def test_default_connection_args(monkeypatch):
     monkeypatch.setenv("DB_ENGINE", "sqlite")
     get_app_settings.cache_clear()
     app_settings = get_app_settings()
-    assert re.match(r"sqlite:////.*mealie*.db", app_settings.DB_URL)
+    assert re.match(r"sqlite:////.*spork*.db", app_settings.DB_URL)
 
 
 def test_pg_connection_args(monkeypatch):
     monkeypatch.setenv("DB_ENGINE", "postgres")
     monkeypatch.setenv("POSTGRES_SERVER", "postgres")
-    monkeypatch.setenv("POSTGRES_DB", "mealie")
+    monkeypatch.setenv("POSTGRES_DB", "spork")
     get_app_settings.cache_clear()
     app_settings = get_app_settings()
-    assert app_settings.DB_URL == "postgresql+psycopg2://mealie:mealie@postgres:5432/mealie"
+    assert app_settings.DB_URL == "postgresql+psycopg2://spork:spork@postgres:5432/spork"
 
 
 def test_unknown_db_engine_is_rejected(monkeypatch):
@@ -126,16 +126,16 @@ psql_validation_cases = [
         "unencoded_to_encoded_url",
         [
             "POSTGRES_URL_OVERRIDE",
-            "postgresql://mealie:P@ssword!@#$%%^^&&**()+;'\"'<>?{}[]@postgres:5432/mealie",
-            "postgresql+psycopg2://mealie:P%40ssword%21%40%23%24%25%25%5E%5E%26%26%2A%2A%28%29%2B%3B%27%22%27%3C%3E%3F%7B%7D%5B%5D@postgres:5432/mealie",
+            "postgresql://spork:P@ssword!@#$%%^^&&**()+;'\"'<>?{}[]@postgres:5432/spork",
+            "postgresql+psycopg2://spork:P%40ssword%21%40%23%24%25%25%5E%5E%26%26%2A%2A%28%29%2B%3B%27%22%27%3C%3E%3F%7B%7D%5B%5D@postgres:5432/spork",
         ],
     ),
     (
         "unencoded_to_encoded_no_port_url",
         [
             "POSTGRES_URL_OVERRIDE",
-            "postgresql://mealie:P@ssword!@#$%%^^&&**()+;'\"'<>?{}[]@postgres/mealie",
-            "postgresql+psycopg2://mealie:P%40ssword%21%40%23%24%25%25%5E%5E%26%26%2A%2A%28%29%2B%3B%27%22%27%3C%3E%3F%7B%7D%5B%5D@postgres/mealie",
+            "postgresql://spork:P@ssword!@#$%%^^&&**()+;'\"'<>?{}[]@postgres/spork",
+            "postgresql+psycopg2://spork:P%40ssword%21%40%23%24%25%25%5E%5E%26%26%2A%2A%28%29%2B%3B%27%22%27%3C%3E%3F%7B%7D%5B%5D@postgres/spork",
         ],
     ),
     (
@@ -150,48 +150,48 @@ psql_validation_cases = [
         "no_encode_needed_url",
         [
             "POSTGRES_URL_OVERRIDE",
-            "postgresql://mealie:MyPassword@postgres:5432/mealie",
-            "postgresql+psycopg2://mealie:MyPassword@postgres:5432/mealie",
+            "postgresql://spork:MyPassword@postgres:5432/spork",
+            "postgresql+psycopg2://spork:MyPassword@postgres:5432/spork",
         ],
     ),
     (
         "no_password_url",
         [
             "POSTGRES_URL_OVERRIDE",
-            "postgresql://mealie@postgres:5432/mealie",
-            "postgresql+psycopg2://mealie@postgres:5432/mealie",
+            "postgresql://spork@postgres:5432/spork",
+            "postgresql+psycopg2://spork@postgres:5432/spork",
         ],
     ),
     (
         "no_password_no_port_url",
         [
             "POSTGRES_URL_OVERRIDE",
-            "postgresql://mealie@postgres/mealie",
-            "postgresql+psycopg2://mealie@postgres/mealie",
+            "postgresql://spork@postgres/spork",
+            "postgresql+psycopg2://spork@postgres/spork",
         ],
     ),
     (
         "unix_socket_with_empty_password",
         [
             "POSTGRES_URL_OVERRIDE",
-            "postgresql://mealie:@/mealie?host=/run/postgresql",
-            "postgresql+psycopg2://mealie:@/mealie?host=/run/postgresql",
+            "postgresql://spork:@/spork?host=/run/postgresql",
+            "postgresql+psycopg2://spork:@/spork?host=/run/postgresql",
         ],
     ),
     (
         "unix_socket_no_password",
         [
             "POSTGRES_URL_OVERRIDE",
-            "postgresql://mealie@/mealie?host=/run/postgresql",
-            "postgresql+psycopg2://mealie@/mealie?host=/run/postgresql",
+            "postgresql://spork@/spork?host=/run/postgresql",
+            "postgresql+psycopg2://spork@/spork?host=/run/postgresql",
         ],
     ),
     (
         "no_credentials_at_all",
         [
             "POSTGRES_URL_OVERRIDE",
-            "postgresql:///mealie?host=/run/postgresql",
-            "postgresql+psycopg2:///mealie?host=/run/postgresql",
+            "postgresql:///spork?host=/run/postgresql",
+            "postgresql+psycopg2:///spork?host=/run/postgresql",
         ],
     ),
     (
@@ -250,49 +250,51 @@ smtp_validation_cases = [
     ),
     (
         "no_auth",
-        SMTPValidationCase("email.mealie.io", "25", "none", "Mealie", "mealie@mealie.io", "", "", True),
+        SMTPValidationCase("email.example.com", "25", "none", "Spork", "spork@example.com", "", "", True),
     ),
     (
         "tls_without_credentials",
-        SMTPValidationCase("email.mealie.io", "587", "tls", "Mealie", "mealie@mealie.io", None, None, True),
+        SMTPValidationCase("email.example.com", "587", "tls", "Spork", "spork@example.com", None, None, True),
     ),
     (
         "ssl_without_credentials",
-        SMTPValidationCase("email.mealie.io", "465", "ssl", "Mealie", "mealie@mealie.io", "", "", True),
+        SMTPValidationCase("email.example.com", "465", "ssl", "Spork", "spork@example.com", "", "", True),
     ),
     (
         "tls_with_username_only",
         SMTPValidationCase(
-            "email.mealie.io", "587", "tls", "Mealie", "mealie@mealie.io", "mealie@mealie.io", "", False
+            "email.example.com", "587", "tls", "Spork", "spork@example.com", "spork@example.com", "", False
         ),
     ),
     (
         "ssl_with_password_only",
-        SMTPValidationCase("email.mealie.io", "465", "ssl", "Mealie", "mealie@mealie.io", "", "mealie-password", False),
+        SMTPValidationCase(
+            "email.example.com", "465", "ssl", "Spork", "spork@example.com", "", "spork-password", False
+        ),
     ),
     (
         "good_data_tls",
         SMTPValidationCase(
-            "email.mealie.io",
+            "email.example.com",
             "587",
             "tls",
-            "Mealie",
-            "mealie@mealie.io",
-            "mealie@mealie.io",
-            "mealie-password",
+            "Spork",
+            "spork@example.com",
+            "spork@example.com",
+            "spork-password",
             True,
         ),
     ),
     (
         "good_data_ssl",
         SMTPValidationCase(
-            "email.mealie.io",
+            "email.example.com",
             "465",
             "ssl",
-            "Mealie",
-            "mealie@mealie.io",
-            "mealie@mealie.io",
-            "mealie-password",
+            "Spork",
+            "spork@example.com",
+            "spork@example.com",
+            "spork-password",
             True,
         ),
     ),

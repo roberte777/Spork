@@ -42,7 +42,7 @@
     "event-delete-confirmation": "Vai tiešām vēlaties dzēst šo notikumu?",
     "event-deleted": "Notikums dzēsts",
     "event-updated": "Notikums atjaunināts",
-    "new-notification-form-description": "Mealie izmanto Apprise bibliotēku, lai ģenerētu paziņojumus. Tie piedāvā daudzas iespējas pakalpojumiem, ko izmantot paziņojumiem. Skatiet viņu wiki, lai iegūtu visaptverošu rokasgrāmatu par to, kā izveidot URL savam pakalpojumam. Ja iespējams, paziņojuma veida atlasīšana var ietvert papildu funkcijas.",
+    "new-notification-form-description": "Spork izmanto Apprise bibliotēku, lai ģenerētu paziņojumus. Tie piedāvā daudzas iespējas pakalpojumiem, ko izmantot paziņojumiem. Skatiet viņu wiki, lai iegūtu visaptverošu rokasgrāmatu par to, kā izveidot URL savam pakalpojumam. Ja iespējams, paziņojuma veida atlasīšana var ietvert papildu funkcijas.",
     "something-went-wrong": "Kaut kas nogāja greizi!",
     "test-message-sent": "Pārbaudes ziņojums nosūtīts",
     "message-sent": "Ziņojums nosūtīts",
@@ -269,7 +269,7 @@
     },
     "ai-prompts": {
       "ai-prompts": "AI Prompts",
-      "ai-prompts-description": "Customize the instructions Mealie gives your AI provider for each task. Mealie's prompts are written in English, but that doesn't change the language of your recipes: they keep the language of their source unless you choose to translate them. You can write your own instructions in any language.",
+      "ai-prompts-description": "Customize the instructions Spork gives your AI provider for each task. Spork's prompts are written in English, but that doesn't change the language of your recipes: they keep the language of their source unless you choose to translate them. You can write your own instructions in any language.",
       "global-instructions": "Instructions for All Prompts",
       "global-instructions-description": "Added to every prompt that produces recipe data, such as building recipes, parsing ingredients, and translating. System prompts aren't affected.",
       "global-instructions-placeholder": "e.g. Always use metric units.",
@@ -281,9 +281,9 @@
       "mode-default": "Default",
       "mode-append": "Append",
       "mode-override": "Override",
-      "append-description": "These instructions are added to Mealie's prompt, and take priority wherever the two conflict.",
-      "override-description": "Your prompt replaces Mealie's prompt entirely, so future updates to Mealie's prompt won't apply to it. Any data the task needs, such as your list of units, is still added after your prompt.",
-      "default-changed": "Mealie's prompt has changed since you overrode it. Compare it with yours, or switch back to the default to use the new version.",
+      "append-description": "These instructions are added to Spork's prompt, and take priority wherever the two conflict.",
+      "override-description": "Your prompt replaces Spork's prompt entirely, so future updates to Spork's prompt won't apply to it. Any data the task needs, such as your list of units, is still added after your prompt.",
+      "default-changed": "Spork's prompt has changed since you overrode it. Compare it with yours, or switch back to the default to use the new version.",
       "view-default-prompt": "View Default Prompt",
       "hide-default-prompt": "Hide Default Prompt",
       "default-prompt": "Default Prompt",
@@ -415,7 +415,7 @@
     "recipe-migration": "Recepšu migrācija",
     "chowdown": {
       "description": "Migrēt datus no Chowdown",
-      "description-long": "Mealie sākotnēji atbalsta chowdown krātuves formātu. Lejupielādējiet kodu krātuvi kā.zip failu un augšupielādējiet to zemāk.",
+      "description-long": "Spork sākotnēji atbalsta chowdown krātuves formātu. Lejupielādējiet kodu krātuvi kā.zip failu un augšupielādējiet to zemāk.",
       "title": "Chowdown"
     },
     "nextcloud": {
@@ -424,11 +424,11 @@
       "title": "Nextcloud pavārgrāmata"
     },
     "copymethat": {
-      "description-long": "Mealie var importēt receptes no Copy Me That. Eksportējiet savas receptes HTML formātā, pēc tam augšupielādējiet zemāk esošu.zip.",
+      "description-long": "Spork var importēt receptes no Copy Me That. Eksportējiet savas receptes HTML formātā, pēc tam augšupielādējiet zemāk esošu.zip.",
       "title": "Kopējiet man šo recepšu pārvaldnieku"
     },
     "paprika": {
-      "description-long": "Mealie var importēt receptes no Paprika lietojumprogrammas. Eksportējiet savas receptes no paprikas, pārdēvējiet eksporta paplašinājumu uz.zip un augšupielādējiet to zemāk.",
+      "description-long": "Spork var importēt receptes no Paprika lietojumprogrammas. Eksportējiet savas receptes no paprikas, pārdēvējiet eksporta paplašinājumu uz.zip un augšupielādējiet to zemāk.",
       "title": "Paprikas recepšu vadītājs"
     },
     "mealie-pre-v1": {
@@ -436,15 +436,15 @@
       "title": "Mealie Pre v1.0"
     },
     "tandoor": {
-      "description-long": "Mealie var importēt receptes no Tandoor. Eksportējiet savus datus formātā “Noklusējums”, pēc tam augšupielādējiet zemāk esošu.zip.",
+      "description-long": "Spork var importēt receptes no Tandoor. Eksportējiet savus datus formātā “Noklusējums”, pēc tam augšupielādējiet zemāk esošu.zip.",
       "title": "Tandoor receptes"
     },
     "cookn": {
-      "description-long": "Mealie can import recipes from DVO Cook'n X3. Export a cookbook or menu in the \"Cook'n\" format, rename the export extension to .zip, then upload the .zip below.",
+      "description-long": "Spork can import recipes from DVO Cook'n X3. Export a cookbook or menu in the \"Cook'n\" format, rename the export extension to .zip, then upload the .zip below.",
       "title": "DVO Cook'n X3"
     },
     "recipe-data-migrations": "Recepšu datu migrācija",
-    "recipe-data-migrations-explanation": "Recipes can be migrated from another supported application to Mealie. This is a great way to get started with Mealie. Moving data between Mealie instances, or restoring an earlier Mealie backup, is done with the backup and restore tools instead.",
+    "recipe-data-migrations-explanation": "Recipes can be migrated from another supported application to Spork. This is a great way to get started with Spork. Moving data between Spork instances, or restoring an earlier Spork backup, is done with the backup and restore tools instead.",
     "migration-description": "Coming from another application, or a version of Mealie older than v1.0? Check out migrations and see if your data can be imported.",
     "choose-migration-type": "Izvēlieties migrācijas veidu",
     "tag-all-recipes": "Atzīmējiet visas receptes ar {tag-name} tagu",
@@ -452,24 +452,24 @@
     "recipe-2": "2. recepte",
     "plantoeat": {
       "title": "Plānojiet ēst",
-      "description-long": "Mealie var importēt receptes no Plan to Eat."
+      "description-long": "Spork var importēt receptes no Plan to Eat."
     },
     "myrecipebox": {
       "title": "Mana recepšu kaste",
-      "description-long": "Mealie var importēt receptes no My Recipe Box. Eksportējiet savas receptes CSV formātā, pēc tam augšupielādējiet zemāk esošo.csv failu."
+      "description-long": "Spork var importēt receptes no My Recipe Box. Eksportējiet savas receptes CSV formātā, pēc tam augšupielādējiet zemāk esošo.csv failu."
     },
     "recipekeeper": {
       "title": "Recepšu turētājs",
-      "description-long": "Mealie var importēt receptes no Recipe Keeper. Eksportējiet savas receptes zip formātā, pēc tam augšupielādējiet zemāk esošo.zip failu."
+      "description-long": "Spork var importēt receptes no Recipe Keeper. Eksportējiet savas receptes zip formātā, pēc tam augšupielādējiet zemāk esošo.zip failu."
     }
   },
   "new-recipe": {
     "bulk-add": "Lielapjoma pievienošana",
-    "error-details": "Mealie var importēt tikai vietnes, kas satur ld+json vai mikrodatus. Lielākā daļa lielāko recepšu vietņu atbalsta šo datu struktūru. Ja jūsu vietni nevar importēt, bet žurnālā ir json dati, lūdzu, iesniedziet github problēmu ar URL un datiem.",
+    "error-details": "Spork var importēt tikai vietnes, kas satur ld+json vai mikrodatus. Lielākā daļa lielāko recepšu vietņu atbalsta šo datu struktūru. Ja jūsu vietni nevar importēt, bet žurnālā ir json dati, lūdzu, iesniedziet github problēmu ar URL un datiem.",
     "error-title": "Izskatās, ka mēs neko nevarējām atrast",
     "github-issues": "GitHub problēmas",
     "google-ld-json-info": "Google ld+json informācija",
-    "html-or-json-error-details": "Mealie could not find a recipe in the data you provided. Only ld+json or microdata containing a schema.org Recipe can be imported. If you're pasting JSON, make sure it declares both \"@context\": \"https://schema.org/\" and \"@type\": \"Recipe\".",
+    "html-or-json-error-details": "Spork could not find a recipe in the data you provided. Only ld+json or microdata containing a schema.org Recipe can be imported. If you're pasting JSON, make sure it declares both \"@context\": \"https://schema.org/\" and \"@type\": \"Recipe\".",
     "paste-in-your-recipe-data-each-line-will-be-treated-as-an-item-in-a-list": "Ielīmējiet receptes datus. Katra rinda tiks uzskatīta par vienumu sarakstā",
     "recipe-markup-specification": "Receptes marķēšanas specifikācija",
     "recipe-url": "Receptes URL",
@@ -612,7 +612,7 @@
     "failed-to-add-to-timeline": "Failed to add to timeline",
     "failed-to-update-recipe": "Failed to update recipe",
     "added-to-timeline-but-failed-to-add-image": "Added to timeline, but failed to add image",
-    "api-extras-description": "Recepšu ekstras ir galvenā Mealie API iezīme. Tie ļauj jums izveidot pielāgotus JSON atslēgu/vērtību pārus receptē, lai atsaucotos no trešo pušu lietojumprogrammām. Varat izmantot šos taustiņus, lai sniegtu informāciju, piemēram, aktivizētu automatizāciju vai pielāgotus ziņojumus, lai tos pārsūtītu uz vēlamo ierīci.",
+    "api-extras-description": "Recepšu ekstras ir galvenā Spork API iezīme. Tie ļauj jums izveidot pielāgotus JSON atslēgu/vērtību pārus receptē, lai atsaucotos no trešo pušu lietojumprogrammām. Varat izmantot šos taustiņus, lai sniegtu informāciju, piemēram, aktivizētu automatizāciju vai pielāgotus ziņojumus, lai tos pārsūtītu uz vēlamo ierīci.",
     "message-key": "Ziņojuma atslēga",
     "parse": "Parsēšana",
     "ingredients-not-parsed-description": "It looks like your ingredients aren't parsed yet. Click the \"{parse}\" button below to parse your ingredients into structured foods.",
@@ -630,12 +630,12 @@
     "import-with-ai": "Import with AI",
     "import-with-ai-description": "Create a recipe from just about anything using AI. Give it a link, upload photos of a recipe or a document, paste a recipe as text, HTML, or JSON, or use any combination of these. Everything you provide is read together as a single recipe.",
     "import-with-ai-subtitle": "Import from text, photos, or URL",
-    "import-with-ai-video-description": "You can import from videos too, like those on Instagram or YouTube. Paste the video's URL and Mealie will transcribe it, along with anything else you provide.",
+    "import-with-ai-video-description": "You can import from videos too, like those on Instagram or YouTube. Paste the video's URL and Spork will transcribe it, along with anything else you provide.",
     "import-with-ai-without-ai-question": "Want to create a recipe without using AI?",
     "import-with-ai-use-url-import": "Use the URL importer",
     "import-with-ai-url-hint": "Optional. Saved as the recipe's source. Videos are transcribed; other pages are read for their content.",
     "import-with-ai-content": "Recipe text, HTML, JSON, or notes",
-    "import-with-ai-content-hint": "Optional. Paste a recipe, or the contents of a page Mealie can't reach. Combined with anything else you provide, so you can also use it for notes, like what to name the recipe or a detail to correct.",
+    "import-with-ai-content-hint": "Optional. Paste a recipe, or the contents of a page Spork can't reach. Combined with anything else you provide, so you can also use it for notes, like what to name the recipe or a detail to correct.",
     "import-with-ai-provider-required": "To import recipes with AI, configure a default provider in your group's AI settings.",
     "import-with-ai-image-provider-required": "To create recipes from photos, configure an image provider in your group's AI settings.",
     "import-with-ai-error-details": "AI was unable to create a recipe from what you provided. Check that it contains a recipe, and try again.",
@@ -656,8 +656,8 @@
     "create-a-recipe-by-providing-the-name-all-recipes-must-have-unique-names": "Izveidojiet recepti, norādot nosaukumu. Visām receptēm jābūt unikāliem nosaukumiem.",
     "new-recipe-names-must-be-unique": "Jaunajiem recepšu nosaukumiem jābūt unikāliem",
     "scrape-recipe": "Sasmalcināšanas recepte",
-    "scrape-recipe-description": "Scrape a recipe by url. Provide the url for the site you want to scrape, and Mealie will attempt to scrape the recipe from that site and add it to your collection.",
-    "scrape-recipe-description-transcription": "You can also provide the url to a video and Mealie will attempt to transcribe it into a recipe.",
+    "scrape-recipe-description": "Scrape a recipe by url. Provide the url for the site you want to scrape, and Spork will attempt to scrape the recipe from that site and add it to your collection.",
+    "scrape-recipe-description-transcription": "You can also provide the url to a video and Spork will attempt to transcribe it into a recipe.",
     "scrape-recipe-have-a-lot-of-recipes": "Vai jums ir daudz recepšu, kuras vēlaties uzreiz nokasīt?",
     "scrape-recipe-suggest-bulk-importer": "Izmēģiniet lielapjoma importētāju",
     "scrape-recipe-have-ai-read-the-page": "Want AI to read the page instead?",
@@ -671,21 +671,21 @@
     "stay-in-edit-mode": "Palieciet rediģēšanas režīmā",
     "parse-recipe-ingredients-after-import": "Parse recipe ingredients after import",
     "import-from-zip": "Importēt no Zip",
-    "import-from-zip-description": "Importējiet vienu recepti, kas tika eksportēta no cita Mealie gadījuma.",
+    "import-from-zip-description": "Importējiet vienu recepti, kas tika eksportēta no cita Spork gadījuma.",
     "import-from-html-or-json": "Importēt no HTML vai JSON",
-    "import-from-html-or-json-description": "Importējiet vienu recepti no neapstrādāta HTML vai JSON. Tas ir noderīgi, ja jums ir recepte no vietnes, kuru Mealie nevar normāli nokasīt, vai no kāda cita ārēja avota.",
+    "import-from-html-or-json-description": "Importējiet vienu recepti no neapstrādāta HTML vai JSON. Tas ir noderīgi, ja jums ir recepte no vietnes, kuru Spork nevar normāli nokasīt, vai no kāda cita ārēja avota.",
     "json-import-format-description-colon": "Lai importētu, izmantojot JSON, tam jābūt derīgā formātā:",
     "json-editor": "JSON redaktors",
-    "zip-files-must-have-been-exported-from-mealie": ".zip failiem jābūt eksportētiem no Mealie",
+    "zip-files-must-have-been-exported-from-spork": ".zip failiem jābūt eksportētiem no Spork",
     "recipe-bulk-importer": "Recepšu lielapjoma importētājs",
-    "recipe-bulk-importer-description": "Lielapjoma recepšu importētājs ļauj importēt vairākas receptes vienlaikus, rindojot vietnes aizmugurē un palaižot uzdevumu fonā. Tas var būt noderīgi, sākotnēji migrējot uz Mealie vai ja vēlaties importēt lielu skaitu recepšu.",
+    "recipe-bulk-importer-description": "Lielapjoma recepšu importētājs ļauj importēt vairākas receptes vienlaikus, rindojot vietnes aizmugurē un palaižot uzdevumu fonā. Tas var būt noderīgi, sākotnēji migrējot uz Spork vai ja vēlaties importēt lielu skaitu recepšu.",
     "set-categories-and-tags": "Iestatiet kategorijas un tagus",
     "bulk-imports": "Lielapjoma imports",
     "bulk-import-process-has-started": "Ir sācies lielapjoma importa process",
     "bulk-import-process-has-failed": "Lielapjoma importēšanas process nav bijis veiksmīgs",
     "report-deletion-failed": "Ziņojuma dzēšana neizdevās",
     "recipe-debugger": "Recepšu atkļūdotājs",
-    "recipe-debugger-description": "Paņemiet tās receptes URL, kuru vēlaties atkļūdot, un ielīmējiet to šeit. URL tiks nokasīts ar recepšu skrāpi, un tiks parādīti rezultāti. Ja neredzat atgrieztos datus, vietni, kuru mēģināt nokasīt, neatbalsta Mealie vai tās skrāpju bibliotēka.",
+    "recipe-debugger-description": "Paņemiet tās receptes URL, kuru vēlaties atkļūdot, un ielīmējiet to šeit. URL tiks nokasīts ar recepšu skrāpi, un tiks parādīti rezultāti. Ja neredzat atgrieztos datus, vietni, kuru mēģināt nokasīt, neatbalsta Spork vai tās skrāpju bibliotēka.",
     "use-ai": "Use AI",
     "recipe-debugger-use-ai-description": "Use AI to parse the results instead of relying on the scraper library. When creating a recipe via URL, this is done automatically if the scraper library fails, but you may test it manually here.",
     "debug": "Atkļūdošana",
@@ -788,7 +788,7 @@
       "create-heading": "Izveidojiet dublējumu",
       "delete-backup": "Dzēst dublējumu",
       "error-creating-backup-see-log-file": "Kļūda, izveidojot dublējumu. Skatīt žurnāla failu",
-      "experimental-description": "Dublējumi ir kopējie vietnes datu bāzes un datu direktorija momentuzņēmumi. Tas ietver visus datus, un to nevar iestatīt, lai izslēgtu datu apakškopas. Jūs to varat iedomāties kā Mealie momentuzņēmumu noteiktā laikā. Tie kalpo kā datu bāzes agnostisks veids, kā eksportēt un importēt datus vai dublēt vietni ārējā vietā.",
+      "experimental-description": "Dublējumi ir kopējie vietnes datu bāzes un datu direktorija momentuzņēmumi. Tas ietver visus datus, un to nevar iestatīt, lai izslēgtu datu apakškopas. Jūs to varat iedomāties kā Spork momentuzņēmumu noteiktā laikā. Tie kalpo kā datu bāzes agnostisks veids, kā eksportēt un importēt datus vai dublēt vietni ārējā vietā.",
       "backup-restore": "Dublēšanas atjaunošana",
       "back-restore-description": "Atjaunojot šo dublējumu, tiks pārrakstīti visi pašreizējie dati jūsu datu bāzē un datu direktorijā un aizstāti tos ar šīs dublējuma saturu. {cannot-be-undone}Ja atjaunošana būs veiksmīga, jūs izrakstīsities.",
       "cannot-be-undone": "Šo darbību nevar atsaukt - lietojiet piesardzīgi.",
@@ -843,7 +843,7 @@
     "general-about": "Vispārīgi Par",
     "application-version": "Lietojumprogrammas versija",
     "application-version-error-text": "Jūsu pašreizējā versija ({0}) neatbilst jaunākajai versijai. Apsverot atjaunināšanu uz jaunāko versiju ({1}).",
-    "mealie-is-up-to-date": "Mealie ir atjaunināta",
+    "spork-is-up-to-date": "Spork ir atjaunināta",
     "secure-site": "Droša vietne",
     "secure-site-error-text": "Apkalpojiet, izmantojot localhost vai droši, izmantojot https. Starpliktuve un papildu pārlūkprogrammas API var nedarboties.",
     "secure-site-success-text": "Vietnei piekļūst localhost vai https",
@@ -984,7 +984,7 @@
     "user-details": "Informācija par lietotāju",
     "user-name": "Lietotāja vārds",
     "authentication-method": "Autentifikācijas metode",
-    "authentication-method-hint": "This specifies how a user will authenticate with Mealie. If you're not sure, choose 'Mealie",
+    "authentication-method-hint": "This specifies how a user will authenticate with Spork. If you're not sure, choose 'Spork",
     "permissions": "Atļaujas",
     "administrator": "Administrators",
     "administrator-hint": "Full access across every group and household on this instance.",
@@ -1010,7 +1010,7 @@
   "language-dialog": {
     "translated": "tulkots",
     "choose-language": "Izvēlieties valodu",
-    "select-description": "Izvēlieties valodu Mealie lietotāja saskarnei. Iestatījums attiecas tikai uz jums, nevis citiem lietotājiem.",
+    "select-description": "Izvēlieties valodu Spork lietotāja saskarnei. Iestatījums attiecas tikai uz jums, nevis citiem lietotājiem.",
     "how-to-contribute-description": "Vai kaut kas vēl nav tulkots, nepareizi tulkots vai sarakstā trūkst jūsu valodas? {read-the-docs-link}par to, kā dot ieguldījumu!",
     "read-the-docs": "Izlasiet dokumentus"
   },
@@ -1173,7 +1173,7 @@
     "group-details": "Grupas informācija",
     "group-details-description": "Pirms konta izveides jums būs jāizveido grupa. Jūsu grupā būs tikai jūs, bet vēlāk varēsiet uzaicināt citus. Jūsu grupas dalībnieki var dalīties maltīšu plānos, iepirkumu sarakstos, receptēs un daudz ko citu!",
     "use-seed-data": "Izmantojiet sēklu datus",
-    "use-seed-data-description": "Mealie ships with a collection of Foods, Units, and Labels that can be used to populate your group with helpful data for organizing your recipes. These are translated into the language you currently have selected. You can always add to or modify this data later.",
+    "use-seed-data-description": "Spork ships with a collection of Foods, Units, and Labels that can be used to populate your group with helpful data for organizing your recipes. These are translated into the language you currently have selected. You can always add to or modify this data later.",
     "account-details": "Konta informācija"
   },
   "validation": {
@@ -1241,7 +1241,7 @@
       "actions-title": "Darbības"
     },
     "ingredients-natural-language-processor": "Sastāvdaļas Dabiskās valodas procesors",
-    "ingredients-natural-language-processor-explanation": "Mealie izmanto nosacītos izlases laukus (CRF) sastāvdaļu parsēšanai un apstrādei. Sastāvdaļām izmantotais modelis ir balstīts uz datu kopu, kurā ir vairāk nekā 100 000 sastāvdaļu no datu kopas, ko apkopojis New York Times. Ņemiet vērā, ka, tā kā modelis ir apmācīts tikai angļu valodā, var būt dažādi rezultāti, lietojot modeli citās valodās. Šī lapa ir rotaļu laukums modeļa pārbaudei.",
+    "ingredients-natural-language-processor-explanation": "Spork izmanto nosacītos izlases laukus (CRF) sastāvdaļu parsēšanai un apstrādei. Sastāvdaļām izmantotais modelis ir balstīts uz datu kopu, kurā ir vairāk nekā 100 000 sastāvdaļu no datu kopas, ko apkopojis New York Times. Ņemiet vērā, ka, tā kā modelis ir apmācīts tikai angļu valodā, var būt dažādi rezultāti, lietojot modeli citās valodās. Šī lapa ir rotaļu laukums modeļa pārbaudei.",
     "ingredients-natural-language-processor-explanation-2": "Tas nav ideāls, taču kopumā tas dod lieliskus rezultātus un ir labs sākumpunkts sastāvdaļu manuālai parsēšanai atsevišķos laukos. Alternatīvi, varat izmantot arī “Brute” procesoru, kas izmanto modeļu saskaņošanas paņēmienu, lai identificētu sastāvdaļas.",
     "nlp": "NLP",
     "brute": "Brutāls",
@@ -1253,13 +1253,13 @@
     "parser": "Parsētājs",
     "setup": {
       "first-time-setup": "Pirmo reizi iestatīšana",
-      "welcome-to-mealie-get-started": "Laipni lūdzam Mealie! Sāksim",
-      "previous-mealie-instance": "Did you have a previous Mealie instance?",
+      "welcome-to-spork-get-started": "Laipni lūdzam Spork! Sāksim",
+      "previous-spork-instance": "Did you have a previous Spork instance?",
       "already-set-up-bring-to-homepage": "Es jau esmu iestatīts, vienkārši nogādājiet mani mājaslapā",
       "common-settings-for-new-sites": "Šeit ir daži kopīgi iestatījumi jaunām vietnēm",
       "setup-complete": "Iestatīšana pabeigta!",
-      "here-are-a-few-things-to-help-you-get-started": "Šeit ir dažas lietas, kas palīdzēs jums sākt darbu ar Mealie",
-      "restore-from-v1-backup": "Vai jums ir dublējums no iepriekšējā Mealie v1 gadījuma? Jūs varat to atjaunot šeit.",
+      "here-are-a-few-things-to-help-you-get-started": "Šeit ir dažas lietas, kas palīdzēs jums sākt darbu ar Spork",
+      "restore-from-v1-backup": "Vai jums ir dublējums no iepriekšējā Spork v1 gadījuma? Jūs varat to atjaunot šeit.",
       "manage-profile-or-get-invite-link": "Pārvaldiet savu profilu vai paņemiet uzaicinājuma saiti, lai kopīgotu ar citiem."
     },
     "debug-ai-providers": "Debug AI Providers",
@@ -1277,7 +1277,7 @@
     "account-summary": "Konta kopsavilkums",
     "account-summary-description": "Šeit ir jūsu grupas informācijas kopsavilkums.",
     "household-statistics": "Mājsaimniecību statistika",
-    "household-statistics-description": "Jūsu mājsaimniecības statistika sniedz zināmu ieskatu, kā jūs izmantojat Mealie.",
+    "household-statistics-description": "Jūsu mājsaimniecības statistika sniedz zināmu ieskatu, kā jūs izmantojat Spork.",
     "personal": "Personīgais",
     "personal-description": "Šie ir iestatījumi, kas jums ir personiski. Izmaiņas šeit neietekmēs citus lietotājus.",
     "user-settings": "Lietotāja iestatījumi",
@@ -1368,7 +1368,7 @@
     "announcements": "Announcements",
     "all-announcements": "All announcements",
     "mark-all-as-read": "Mark All as Read",
-    "show-announcements-from-mealie": "Show announcements from Mealie",
-    "show-announcements-setting-description": "Whether or not you want to allow users to see announcements from Mealie. When enabled users can still opt-out from seeing them in their user settings"
+    "show-announcements-from-spork": "Show announcements from Spork",
+    "show-announcements-setting-description": "Whether or not you want to allow users to see announcements from Spork. When enabled users can still opt-out from seeing them in their user settings"
   }
 }

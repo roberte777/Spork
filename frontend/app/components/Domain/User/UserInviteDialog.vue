@@ -87,7 +87,7 @@ import { useAdminHouseholds } from "~/composables/use-households";
 const inviteDialog = defineModel<boolean>("modelValue", { type: Boolean, default: false });
 
 const i18n = useI18n();
-const auth = useMealieAuth();
+const auth = useSporkAuth();
 
 const isAdmin = computed(() => auth.user.value?.admin);
 const token = ref("");

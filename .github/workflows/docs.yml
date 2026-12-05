@@ -2,7 +2,7 @@ name: Deploy Documentation
 
 on:
   push:
-    branches: [mealie-next]
+    branches: [main]
     paths:
       - 'docs/**'
       - 'CONTRIBUTING.md'

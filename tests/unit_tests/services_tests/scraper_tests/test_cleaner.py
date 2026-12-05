@@ -5,13 +5,13 @@ from pathlib import Path
 import pytest
 from recipe_scrapers import scrape_html
 
-from mealie.lang.providers import get_locale_provider
-from mealie.schema.recipe.recipe import RecipeDraft
-from mealie.schema.recipe.recipe_ingredient import RecipeIngredient
-from mealie.schema.recipe.recipe_notes import RecipeNote
-from mealie.schema.recipe.recipe_step import IngredientReferences, NoteReference, RecipeStep
-from mealie.services.scraper import cleaner
-from mealie.services.scraper.scraper_strategies import RecipeScraperOpenGraph, RecipeScraperPackage
+from spork.lang.providers import get_locale_provider
+from spork.schema.recipe.recipe import RecipeDraft
+from spork.schema.recipe.recipe_ingredient import RecipeIngredient
+from spork.schema.recipe.recipe_notes import RecipeNote
+from spork.schema.recipe.recipe_step import IngredientReferences, NoteReference, RecipeStep
+from spork.services.scraper import cleaner
+from spork.services.scraper.scraper_strategies import RecipeScraperOpenGraph, RecipeScraperPackage
 from tests import data as test_data
 
 # https://github.com/django/django/blob/stable/1.3.x/django/core/validators.py#L45

@@ -2,9 +2,9 @@ from datetime import UTC, datetime
 
 from fastapi.testclient import TestClient
 
-from mealie.core.config import get_app_settings
-from mealie.db.models.users.users import AuthMethod
-from mealie.schema.meal_plan.new_meal import PlanEntryCreate
+from spork.core.config import get_app_settings
+from spork.db.models.users.users import AuthMethod
+from spork.schema.meal_plan.new_meal import PlanEntryCreate
 from tests import utils
 from tests.utils import api_routes
 from tests.utils.factories import random_email, random_string
@@ -59,7 +59,7 @@ def test_create_user(api_client: TestClient, admin_token):
     assert user_data["email"] == create_data["email"]
     assert user_data["group"] == create_data["group"]
     assert user_data["admin"] == create_data["admin"]
-    assert user_data["authMethod"] == AuthMethod.MEALIE.value
+    assert user_data["authMethod"] == AuthMethod.SPORK.value
 
 
 def test_create_user_as_non_admin(api_client: TestClient, user_token):

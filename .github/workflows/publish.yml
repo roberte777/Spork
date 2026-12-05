@@ -12,11 +12,6 @@ on:
       ref:
         required: false
         type: string
-    secrets:
-      DOCKERHUB_USERNAME:
-        required: true
-      DOCKERHUB_TOKEN:
-        required: true
 
 jobs:
   publish:
@@ -34,21 +29,18 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Log in to the Container registry (dockerhub)
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
-        with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4
 
-      - uses: depot/setup-action@91bc8495a33ebfc504ffc89e5674379ccf23c29c # v1
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
 
       - name: Generate Docker metadata
         id: meta
         uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6
         with:
           images: |
-            hkotel/mealie
-            ghcr.io/${{ github.repository }}
+            ghcr.io/roberte777/spork
           # Overwrite the image.version label with our tag
           labels: |
             org.opencontainers.image.version=${{ inputs.tag }}
@@ -60,10 +52,9 @@ jobs:
           name: backend-dist
           path: dist
 
-      - name: Build and push Docker image, via Depot.dev
-        uses: depot/build-push-action@0f27be7c41d76663a98518dfe68f1c46582242c4 # v1
+      - name: Build and push Docker image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
         with:
-          project: srzjb6mhzm
           file: ./docker/Dockerfile
           context: .
           build-contexts: |
@@ -71,9 +62,9 @@ jobs:
           platforms: linux/amd64,linux/arm64
           push: true
           tags: |
-            hkotel/mealie:${{ inputs.tag }}
-            ghcr.io/${{ github.repository }}:${{ inputs.tag }}
+            ghcr.io/roberte777/spork:${{ inputs.tag }}
             ${{ inputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
           build-args: |
             COMMIT=${{ inputs.ref || github.sha }}

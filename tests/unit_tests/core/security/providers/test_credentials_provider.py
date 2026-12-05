@@ -1,6 +1,6 @@
-from mealie.core.security.providers.credentials_provider import CredentialsProvider
-from mealie.db.models.users.users import AuthMethod
-from mealie.schema.user.auth import CredentialsRequest
+from spork.core.security.providers.credentials_provider import CredentialsProvider
+from spork.db.models.users.users import AuthMethod
+from spork.schema.user.auth import CredentialsRequest
 from tests.utils.fixture_schemas import TestUser
 
 

@@ -103,7 +103,7 @@ import type { CookBookOut } from "~/lib/api/types/cookbook";
 
 const i18n = useI18n();
 const { $globals } = useNuxtApp();
-const auth = useMealieAuth();
+const auth = useSporkAuth();
 const { isOwnGroup } = useLoggedInState();
 const { group } = useGroupSelf();
 

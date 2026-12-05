@@ -1,14 +1,14 @@
 services:
-  mealie:
-    container_name: mealie
-    image: mealie:dev
+  spork:
+    container_name: spork
+    image: spork:dev
     build:
       context: ../
       target: production
       dockerfile: ./docker/Dockerfile
     restart: always
     volumes:
-      - mealie-data:/app/data/
+      - spork-data:/app/data/
     ports:
       - 9091:9000
     environment:
@@ -18,21 +18,21 @@ services:
       DB_ENGINE: sqlite # Optional: 'sqlite', 'postgres'
       # =====================================
       # Postgres Config
-      POSTGRES_USER: mealie
-      POSTGRES_PASSWORD: mealie
+      POSTGRES_USER: spork
+      POSTGRES_PASSWORD: spork
       POSTGRES_SERVER: postgres
       POSTGRES_PORT: 5432
-      POSTGRES_DB: mealie
+      POSTGRES_DB: spork
       # =====================================
       # Email Configuration
       # SMTP_HOST=
       # SMTP_PORT=587
-      # SMTP_FROM_NAME=Mealie
+      # SMTP_FROM_NAME=Spork
       # SMTP_AUTH_STRATEGY=TLS # Options: 'TLS', 'SSL', 'NONE'
       # SMTP_FROM_EMAIL=
       # SMTP_USER=
       # SMTP_PASSWORD=
 
 volumes:
-  mealie-data:
+  spork-data:
     driver: local

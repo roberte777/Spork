@@ -1,6 +1,6 @@
 from fastapi.testclient import TestClient
 
-from mealie.schema.response.pagination import PaginationQuery
+from spork.schema.response.pagination import PaginationQuery
 from tests.utils import api_routes
 from tests.utils.fixture_schemas import TestUser
 from tests.utils.seed_data import seeded_food_names, seeded_label_names, seeded_unit_names

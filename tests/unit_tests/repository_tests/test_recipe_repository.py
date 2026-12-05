@@ -6,15 +6,15 @@ import pytest
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from mealie.repos.all_repositories import get_repositories
-from mealie.repos.repository_factory import AllRepositories
-from mealie.repos.repository_generic import RepositoryGeneric
-from mealie.schema.household.household import HouseholdCreate, HouseholdRecipeCreate
-from mealie.schema.recipe import IngredientFoodSave, RecipeIngredient
-from mealie.schema.recipe.recipe import RecipeDraft, RecipeOut
-from mealie.schema.recipe.recipe_organizers import CategorySave, TagSave, ToolSave
-from mealie.schema.response import OrderDirection, PaginationQuery
-from mealie.schema.user.user import GroupBase, UserRatingSave
+from spork.repos.all_repositories import get_repositories
+from spork.repos.repository_factory import AllRepositories
+from spork.repos.repository_generic import RepositoryGeneric
+from spork.schema.household.household import HouseholdCreate, HouseholdRecipeCreate
+from spork.schema.recipe import IngredientFoodSave, RecipeIngredient
+from spork.schema.recipe.recipe import RecipeDraft, RecipeOut
+from spork.schema.recipe.recipe_organizers import CategorySave, TagSave, ToolSave
+from spork.schema.response import OrderDirection, PaginationQuery
+from spork.schema.user.user import GroupBase, UserRatingSave
 from tests.utils.factories import random_email, random_string
 from tests.utils.fixture_schemas import TestUser
 
@@ -1049,8 +1049,8 @@ def test_recipe_inject_organizer_group_id(unique_user: TestUser, route: str):
 
 def test_recipe_note_step_references(unique_user: TestUser) -> None:
     """Note references on a step round-trip through save and load."""
-    from mealie.schema.recipe.recipe_notes import RecipeNote
-    from mealie.schema.recipe.recipe_step import NoteReference, RecipeStep
+    from spork.schema.recipe.recipe_notes import RecipeNote
+    from spork.schema.recipe.recipe_step import NoteReference, RecipeStep
 
     database = unique_user.repos
 

@@ -1,18 +1,18 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from mealie.core.config import get_app_settings
-from mealie.schema.household.group_events import GroupEventNotifierCreate, GroupEventNotifierOptions
-from mealie.services.event_bus_service.event_bus_listeners import AppriseEventListener
-from mealie.services.event_bus_service.event_bus_service import Event
-from mealie.services.event_bus_service.event_types import (
+from spork.core.config import get_app_settings
+from spork.schema.household.group_events import GroupEventNotifierCreate, GroupEventNotifierOptions
+from spork.services.event_bus_service.event_bus_listeners import AppriseEventListener
+from spork.services.event_bus_service.event_bus_service import Event
+from spork.services.event_bus_service.event_types import (
     EventBusMessage,
     EventDocumentDataBase,
     EventDocumentType,
     EventOperation,
     EventTypes,
 )
-from mealie.services.event_bus_service.publisher import ApprisePublisher
+from spork.services.event_bus_service.publisher import ApprisePublisher
 from tests.utils import api_routes
 from tests.utils.assertion_helpers import assert_ignore_keys
 from tests.utils.factories import random_bool, random_email, random_int, random_string

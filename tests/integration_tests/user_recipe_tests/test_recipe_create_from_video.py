@@ -5,14 +5,14 @@ import httpx
 import pytest
 from fastapi.testclient import TestClient
 
-import mealie.services.openai.transcription as transcription_module
-import mealie.services.scraper.recipe_scraper as recipe_scraper_module
-from mealie.core import exceptions
-from mealie.pkgs.safehttp.fetch import FetchResult
-from mealie.schema.group.ai_providers import AIProviderCreate, AIProviderSettingsUpdate
-from mealie.schema.openai.recipe import OpenAIRecipe, OpenAIRecipeIngredient, OpenAIRecipeInstruction
-from mealie.services.openai import OpenAIService
-from mealie.services.scraper.scraper_strategies import RecipeScraperOpenAITranscription
+import spork.services.openai.transcription as transcription_module
+import spork.services.scraper.recipe_scraper as recipe_scraper_module
+from spork.core import exceptions
+from spork.pkgs.safehttp.fetch import FetchResult
+from spork.schema.group.ai_providers import AIProviderCreate, AIProviderSettingsUpdate
+from spork.schema.openai.recipe import OpenAIRecipe, OpenAIRecipeIngredient, OpenAIRecipeInstruction
+from spork.services.openai import OpenAIService
+from spork.services.scraper.scraper_strategies import RecipeScraperOpenAITranscription
 from tests.utils import api_routes
 from tests.utils.factories import random_int, random_string
 from tests.utils.fixture_schemas import TestUser
@@ -62,7 +62,7 @@ def test_create_recipe_from_video(
 
     def mock_download_video(url: str, temp_path: Path):
         return {
-            "audio": temp_path / "mealie.mp3",
+            "audio": temp_path / "spork.mp3",
             "subtitle": None,
             "title": random_string(),
             "description": random_string(),
@@ -98,12 +98,12 @@ def test_create_recipe_from_video_uses_subtitle_over_transcription(
     openai_recipe = _make_openai_recipe()
 
     subtitle_text = random_string()
-    subtitle_file = tmp_path / "mealie.en.vtt"
+    subtitle_file = tmp_path / "spork.en.vtt"
     subtitle_file.write_text(f"WEBVTT\n\n1\n00:00:01.000 --> 00:00:03.000\n{subtitle_text}\n")
 
     def mock_download_video(url: str, temp_path: Path):
         return {
-            "audio": temp_path / "mealie.mp3",
+            "audio": temp_path / "spork.mp3",
             "subtitle": subtitle_file,
             "title": random_string(),
             "description": random_string(),
@@ -162,7 +162,7 @@ def test_create_recipe_from_video_transcription_error(
 ):
     def mock_download_video(url: str, temp_path: Path):
         return {
-            "audio": temp_path / "mealie.mp3",
+            "audio": temp_path / "spork.mp3",
             "subtitle": None,
             "title": random_string(),
             "description": random_string(),
@@ -187,7 +187,7 @@ def test_create_recipe_from_video_empty_openai_response(
 ):
     def mock_download_video(url: str, temp_path: Path):
         return {
-            "audio": temp_path / "mealie.mp3",
+            "audio": temp_path / "spork.mp3",
             "subtitle": None,
             "title": random_string(),
             "description": random_string(),

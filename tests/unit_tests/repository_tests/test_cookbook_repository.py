@@ -3,7 +3,7 @@ from uuid import UUID
 import pytest
 from slugify import slugify
 
-from mealie.schema.cookbook.cookbook import CookBookSave
+from spork.schema.cookbook.cookbook import CookBookSave
 from tests.utils.factories import random_string
 from tests.utils.fixture_schemas import TestUser
 

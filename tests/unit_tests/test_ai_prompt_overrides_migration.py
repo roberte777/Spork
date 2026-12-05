@@ -2,7 +2,7 @@ import sqlalchemy as sa
 from alembic.migration import MigrationContext
 from alembic.operations import Operations
 
-from mealie.services.openai import OpenAIService
+from spork.services.openai import OpenAIService
 from tests.utils.alembic_reader import ALEMBIC_MIGRATIONS, import_file
 
 

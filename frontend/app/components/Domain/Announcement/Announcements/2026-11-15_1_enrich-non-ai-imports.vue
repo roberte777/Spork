@@ -1,7 +1,7 @@
 <template>
   <div>
     <p>
-      AI can now enrich recipes that were imported without it. When a recipe is imported from a site Mealie
+      AI can now enrich recipes that were imported without it. When a recipe is imported from a site Spork
       can read on its own, your AI provider can fill in details the site doesn't provide, such as which
       ingredients each step uses and how long each step takes.
     </p>
@@ -32,7 +32,7 @@
 import { useGroupSelf } from "~/composables/use-groups";
 import type { AnnouncementMeta } from "~/composables/use-announcements";
 
-const { user } = useMealieAuth();
+const { user } = useSporkAuth();
 const { group } = useGroupSelf();
 </script>
 

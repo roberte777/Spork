@@ -4,8 +4,8 @@ from pytest import fixture
 from sqlalchemy.orm import Session
 from starlette.testclient import TestClient
 
-from mealie.core.config import get_app_settings
-from mealie.repos.all_repositories import get_repositories
+from spork.core.config import get_app_settings
+from spork.repos.all_repositories import get_repositories
 from tests import utils
 from tests.utils import api_routes
 

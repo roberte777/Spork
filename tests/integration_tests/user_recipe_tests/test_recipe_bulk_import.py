@@ -4,13 +4,13 @@ import pytest
 from fastapi.testclient import TestClient
 from pytest import MonkeyPatch
 
-from mealie.lang.providers import Translator
-from mealie.repos.repository_factory import AllRepositories
-from mealie.schema.recipe.recipe import RecipeDraft
-from mealie.services.recipe.recipe_data_service import RecipeDataService
-from mealie.services.scraper import recipe_bulk_scraper
-from mealie.services.scraper.scraped_extras import ScrapedExtras
-from mealie.services.scraper.scraper_strategies import RecipeScraperPackage
+from spork.lang.providers import Translator
+from spork.repos.repository_factory import AllRepositories
+from spork.schema.recipe.recipe import RecipeDraft
+from spork.services.recipe.recipe_data_service import RecipeDataService
+from spork.services.scraper import recipe_bulk_scraper
+from spork.services.scraper.scraped_extras import ScrapedExtras
+from spork.services.scraper.scraper_strategies import RecipeScraperPackage
 from tests.utils import api_routes
 from tests.utils.fixture_schemas import TestUser
 

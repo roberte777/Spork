@@ -70,7 +70,7 @@ describe("RecipeCardSection", () => {
   beforeEach(() => {
     mocks.fetchMore.mockReset().mockResolvedValue([]);
     vi.stubGlobal("useDisplay", () => ({ smAndDown: ref(false) }));
-    vi.stubGlobal("useMealieAuth", () => ({ user: ref({ groupSlug: "family" }) }));
+    vi.stubGlobal("useSporkAuth", () => ({ user: ref({ groupSlug: "family" }) }));
     vi.stubGlobal("useNuxtApp", () => ({ $globals: { icons: {} } }));
     vi.stubGlobal("useRoute", () => reactive({ path: "/g/family", params: { groupSlug: "family" } }));
     vi.stubGlobal("useRouter", () => ({ push: vi.fn() }));

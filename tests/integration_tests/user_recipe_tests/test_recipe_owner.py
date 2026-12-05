@@ -4,10 +4,10 @@ from uuid import UUID, uuid4
 import pytest
 from fastapi.testclient import TestClient
 
-from mealie.repos.repository_factory import AllRepositories
-from mealie.schema.recipe.recipe import RecipeDraft, RecipeOut
-from mealie.schema.recipe.recipe_settings import RecipeSettings
-from mealie.services.recipe.recipe_service import RecipeDataService
+from spork.repos.repository_factory import AllRepositories
+from spork.schema.recipe.recipe import RecipeDraft, RecipeOut
+from spork.schema.recipe.recipe_settings import RecipeSettings
+from spork.services.recipe.recipe_service import RecipeDataService
 from tests import data
 from tests.utils import api_routes
 from tests.utils.factories import random_string

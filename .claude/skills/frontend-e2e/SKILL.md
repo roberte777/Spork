@@ -1,6 +1,6 @@
 ---
 name: frontend-e2e
-description: Run Mealie's backend and frontend dev servers and drive the UI in a real browser with the Playwright MCP. Use when building or debugging a frontend feature, reproducing a UI bug, checking a change visually (desktop or mobile), taking screenshots for a PR, or writing and running a Playwright spec in tests/e2e.
+description: Run Spork's backend and frontend dev servers and drive the UI in a real browser with the Playwright MCP. Use when building or debugging a frontend feature, reproducing a UI bug, checking a change visually (desktop or mobile), taking screenshots for a PR, or writing and running a Playwright spec in tests/e2e.
 ---
 
 # Frontend end-to-end work
@@ -119,12 +119,12 @@ The API reference is at `http://localhost:9000/docs` (`API_DOCS` is on in dev). 
 - `browser_wait_for` with text after actions that trigger a fetch, instead of re-snapshotting in a loop.
 - Dark mode: `browser_emulate_media` with `colorScheme: "dark"`, or toggle it in the user menu.
 
-Mealie uses Vuetify, so many inputs are composites: the snapshot shows the label on a wrapper and the real `<input>` inside. If a click on a select or autocomplete doesn't open it, click the ref for the inner combobox or the field's label text instead.
+Spork uses Vuetify, so many inputs are composites: the snapshot shows the label on a wrapper and the real `<input>` inside. If a click on a select or autocomplete doesn't open it, click the ref for the inner combobox or the field's label text instead.
 
 ## 6. Edit, reload, verify
 
 - **Frontend** (`frontend/app/**`): Nuxt HMR applies most changes without a reload. After changes to plugins, middleware, `nuxt.config.ts`, or layouts, `browser_navigate` to the same URL to reload. The MCP blocks service workers, so the PWA cache won't serve stale bundles.
-- **Backend** (`mealie/**`): uvicorn reloads on save with a 2s delay. Check the backend task output for import errors before blaming the UI.
+- **Backend** (`spork/**`): uvicorn reloads on save with a 2s delay. Check the backend task output for import errors before blaming the UI.
 - **Pydantic schema changes**: run `mise run dev:generate` so the TypeScript types in `frontend/app/lib/api/types/` match, then reload the page.
 - **New UI strings**: add them only to `frontend/app/lang/messages/en-US.json`.
 

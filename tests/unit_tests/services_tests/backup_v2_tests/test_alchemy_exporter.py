@@ -1,9 +1,9 @@
 import json
 
-from mealie.core.config import get_app_settings
-from mealie.db.models._model_base import SqlAlchemyBase
-from mealie.db.models._model_utils.datetime import NaiveDateTime
-from mealie.services.backups_v2.alchemy_exporter import AlchemyExporter
+from spork.core.config import get_app_settings
+from spork.db.models._model_base import SqlAlchemyBase
+from spork.db.models._model_utils.datetime import NaiveDateTime
+from spork.services.backups_v2.alchemy_exporter import AlchemyExporter
 from tests.utils.alembic_reader import alembic_versions
 
 

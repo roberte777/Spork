@@ -27,8 +27,7 @@ venv
 */dist
 /dist/
 */data/db
-*/mealie/test
-*/mealie/.temp
-/mealie/frontend/
+*/spork/test
+*/spork/.temp
+/spork/frontend/
 
-crowdin.yml

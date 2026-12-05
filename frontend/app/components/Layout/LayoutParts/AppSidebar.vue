@@ -189,7 +189,7 @@ const props = defineProps({
 
 const modelValue = defineModel<boolean>({ default: false });
 
-const auth = useMealieAuth();
+const auth = useSporkAuth();
 const sessionUser = computed(() => auth.user.value);
 const { loggedIn, isOwnGroup } = useLoggedInState();
 const isAdmin = computed(() => auth.user.value?.admin);

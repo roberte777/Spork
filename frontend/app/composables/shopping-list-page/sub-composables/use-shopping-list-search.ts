@@ -12,7 +12,7 @@ export const SEARCH_MIN_LIST_SIZE = 20;
  * Composable for searching the items on a shopping list.
  *
  * Matching is delegated to `useSearch`, so the shopping list tolerates typos and
- * ranks matches the same way every other search box in Mealie does. Only the
+ * ranks matches the same way every other search box in Spork does. Only the
  * *set* of matches is used and not its order: the list stays grouped by label in
  * the user's aisle order, and non-matching items are hidden where they sit.
  *

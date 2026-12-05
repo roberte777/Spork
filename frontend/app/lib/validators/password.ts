@@ -1,4 +1,4 @@
-const flaggedWords = ["password", "mealie", "admin", "qwerty", "login"];
+const flaggedWords = ["password", "spork", "admin", "qwerty", "login"];
 
 /**
  * scorePassword returns a score for a given password between 0 and 100.

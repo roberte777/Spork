@@ -4,10 +4,10 @@ from collections.abc import Generator
 import sqlalchemy
 from pytest import fixture
 
-from mealie.schema.recipe.recipe import RecipeDraft, RecipeOut
-from mealie.schema.recipe.recipe_ingredient import RecipeIngredient
-from mealie.schema.recipe.recipe_organizers import CategoryOut, CategorySave
-from mealie.schema.recipe.recipe_step import RecipeStep
+from spork.schema.recipe.recipe import RecipeDraft, RecipeOut
+from spork.schema.recipe.recipe_ingredient import RecipeIngredient
+from spork.schema.recipe.recipe_organizers import CategoryOut, CategorySave
+from spork.schema.recipe.recipe_step import RecipeStep
 from tests.utils.factories import random_string
 from tests.utils.fixture_schemas import TestUser
 from tests.utils.recipe_data import get_raw_no_image, get_raw_recipe, get_recipe_test_cases

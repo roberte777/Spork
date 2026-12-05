@@ -9,12 +9,12 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for your interest in Mealie! 🚀
+        Thanks for your interest in Spork! 🚀
 
-        This is a place for Mealie contributors to find tasks that need to get done around the repository. Tasks are different than issues as they are generally related to providing a new feature or improving an existing feature. They are _generally_ not related to an issue.
+        This is a place for Spork contributors to find tasks that need to get done around the repository. Tasks are different than issues as they are generally related to providing a new feature or improving an existing feature. They are _generally_ not related to an issue.
 
         **DO NOT** create a task unless
-        - You are a contributor who has prior approval via discord/discussions
+        - You are a contributor who has prior approval via discussions
         - You have otherwise been given approval to post the tasks
 
         Otherwise, your post will be closed/deleted.

@@ -4,8 +4,8 @@ import pytest
 from fastapi.testclient import TestClient
 from pydantic import UUID4
 
-from mealie.repos.repository_factory import AllRepositories
-from mealie.schema.recipe.recipe import RecipeDraft, RecipeOut
+from spork.repos.repository_factory import AllRepositories
+from spork.schema.recipe.recipe import RecipeDraft, RecipeOut
 from tests.utils import api_routes
 from tests.utils.factories import random_string
 from tests.utils.fixture_schemas import TestUser

@@ -1,5 +1,5 @@
 import { BaseAPI } from "../base/base-clients";
-import type { MealieAnalytics } from "~/lib/api/types/analytics";
+import type { SporkAnalytics } from "~/lib/api/types/analytics";
 
 const prefix = "/api";
 
@@ -9,6 +9,6 @@ const routes = {
 
 export class AdminAnalyticsApi extends BaseAPI {
   async getAnalytics() {
-    return await this.requests.get<MealieAnalytics>(routes.base);
+    return await this.requests.get<SporkAnalytics>(routes.base);
   }
 }

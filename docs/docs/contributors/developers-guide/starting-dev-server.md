@@ -1,7 +1,7 @@
 # Development: Getting Started
 
 !!! warning
-    Be sure to use the [Nightly version](https://nightly.mealie.io/) of the docs to ensure you're up to date with
+    Be sure to use the [Nightly version](https://roberte777.github.io/Spork/) of the docs to ensure you're up to date with
     the latest changes.
 
 After reading through the [Code Contributions Guide](../developers-guide/code-contributions.md) and forking the repo you can start working. This project is developed with :whale: docker and as such you will be greatly aided by using docker for development. It's not necessary but it is helpful.
@@ -21,7 +21,7 @@ The dev container installs its tools with [mise](https://mise.jdx.dev/) from `mi
 
 ### Windows
 
-Make sure the VSCode Dev Containers extension is installed, then select "Dev Containers: Clone Repository in Container Volume..." in the command palette (F1). Select your forked repo and choose the `mealie-next` branch, which contains the latest changes. This mounts your repository directly in WSL2, which [greatly improves the performance of the container](https://code.visualstudio.com/docs/devcontainers/containers#_quick-start-open-a-git-repository-or-github-pr-in-an-isolated-container-volume), and enables hot-reloading for the frontend. Running the container on a mounted volume may not work correctly on Windows due to WSL permission mapping issues.
+Make sure the VSCode Dev Containers extension is installed, then select "Dev Containers: Clone Repository in Container Volume..." in the command palette (F1). Select your forked repo and choose the `main` branch, which contains the latest changes. This mounts your repository directly in WSL2, which [greatly improves the performance of the container](https://code.visualstudio.com/docs/devcontainers/containers#_quick-start-open-a-git-repository-or-github-pr-in-an-isolated-container-volume), and enables hot-reloading for the frontend. Running the container on a mounted volume may not work correctly on Windows due to WSL permission mapping issues.
 
 !!! tip
     For slow terminal checkout the solution in this [GitHub Issue](https://github.com/microsoft/vscode/issues/133215)
@@ -34,7 +34,7 @@ Make sure the VSCode Dev Containers extension is installed, then select "Dev Con
 
 ### Prerequisites
 
-[`mise.toml`](https://github.com/mealie-recipes/mealie/blob/mealie-next/mise.toml) at the root of the repo lists the tools and versions the project needs. The easiest way to install them is [mise](https://mise.jdx.dev/getting-started.html):
+[`mise.toml`](https://github.com/roberte777/Spork/blob/main/mise.toml) at the root of the repo lists the tools and versions the project needs. The easiest way to install them is [mise](https://mise.jdx.dev/getting-started.html):
 
 ```bash
 cd /path/to/project
@@ -83,11 +83,11 @@ Now you're ready to start the servers. You'll need two shells open, One for the 
 
 ### Frontend
 
-We use vue-i18n package for internationalization. Translations are stored in json format located in [frontend/app/lang/messages](https://github.com/mealie-recipes/mealie/tree/mealie-next/frontend/app/lang/messages).
+We use vue-i18n package for internationalization. Translations are stored in json format located in [frontend/app/lang/messages](https://github.com/roberte777/Spork/tree/main/frontend/app/lang/messages).
 
 ### Backend
 
-Translations are stored in json format located in [mealie/lang/messages](https://github.com/mealie-recipes/mealie/tree/mealie-next/mealie/lang/messages).
+Translations are stored in json format located in [spork/lang/messages](https://github.com/roberte777/Spork/tree/main/spork/lang/messages).
 
 ### Quick frontend localization with VS Code
 

@@ -6,13 +6,13 @@ import pytest
 from dateutil.tz import tzlocal
 from fastapi.testclient import TestClient
 
-from mealie.schema.household.household import HouseholdSummary
-from mealie.schema.labels.multi_purpose_label import MultiPurposeLabelSave, MultiPurposeLabelSummary
-from mealie.schema.meal_plan.new_meal import PlanEntryCreate
-from mealie.schema.meal_plan.plan_rules import PlanRulesDay, PlanRulesOut, PlanRulesSave, PlanRulesType
-from mealie.schema.recipe.recipe import RecipeDraft
-from mealie.schema.recipe.recipe_ingredient import IngredientFoodOut, IngredientFoodSave, RecipeIngredient
-from mealie.schema.recipe.recipe_organizers import CategoryOut, CategorySave, TagOut, TagSave
+from spork.schema.household.household import HouseholdSummary
+from spork.schema.labels.multi_purpose_label import MultiPurposeLabelSave, MultiPurposeLabelSummary
+from spork.schema.meal_plan.new_meal import PlanEntryCreate
+from spork.schema.meal_plan.plan_rules import PlanRulesDay, PlanRulesOut, PlanRulesSave, PlanRulesType
+from spork.schema.recipe.recipe import RecipeDraft
+from spork.schema.recipe.recipe_ingredient import IngredientFoodOut, IngredientFoodSave, RecipeIngredient
+from spork.schema.recipe.recipe_organizers import CategoryOut, CategorySave, TagOut, TagSave
 from tests.utils import api_routes
 from tests.utils.factories import random_string
 from tests.utils.fixture_schemas import TestUser

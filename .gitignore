@@ -15,7 +15,7 @@ frontend/.yarn/*
 frontend/.yarnrc.yml
 
 dev/code-generation/generated/*
-dev/data/mealie.db-journal
+dev/data/spork.db-journal
 dev/data/backups/*
 dev/data/debug/*
 dev/data/img/*
@@ -74,10 +74,10 @@ wheels/
 *.egg
 
 # packaged output - temporarily written here by `uv build`
-/mealie-*
+/spork-*
 
 # frontend copied into Python module for packaging purposes
-/mealie/frontend
+/spork/frontend
 
 # PyInstaller
 #  Usually these files are written by a python script from a template

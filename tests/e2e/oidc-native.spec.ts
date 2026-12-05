@@ -9,7 +9,7 @@ const REDIRECT_URI = 'http://localhost:9999/native-callback';
 const NATIVE_CONFIG_URL = '/api/auth/oauth/native/config';
 const NATIVE_TOKEN_URL = '/api/auth/oauth/native/token';
 
-test('oidc native flow exchanges an app-captured code for a mealie token', async ({ page, request }) => {
+test('oidc native flow exchanges an app-captured code for a spork token', async ({ page, request }) => {
     const configResp = await request.get(NATIVE_CONFIG_URL);
     expect(configResp.status()).toBe(200);
     const config = await configResp.json();
@@ -64,7 +64,7 @@ test('oidc native flow exchanges an app-captured code for a mealie token', async
     const token = await tokenResp.json();
     expect(token.access_token).toBeTruthy();
 
-    // The minted token is a usable Mealie token.
+    // The minted token is a usable Spork token.
     const selfResp = await request.get('/api/users/self', {
         headers: { Authorization: `Bearer ${token.access_token}` },
     });

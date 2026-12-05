@@ -2,7 +2,7 @@ import type { AxiosInstance, InternalAxiosRequestConfig } from "axios";
 import { describe, expect, test, vi, beforeEach, afterEach } from "vitest";
 import { i18n } from "~/tests/setup";
 
-const TOKEN_NAME = "mealie.access_token";
+const TOKEN_NAME = "spork.access_token";
 const toastMocks = vi.hoisted(() => ({
   error: vi.fn(),
   info: vi.fn(),
@@ -25,7 +25,7 @@ function ok(config: InternalAxiosRequestConfig) {
   return Promise.resolve({ data: { ok: true }, status: 200, statusText: "OK", headers: {}, config });
 }
 
-/** A response that never came from Mealie, such as a reverse proxy's HTML error page. */
+/** A response that never came from Spork, such as a reverse proxy's HTML error page. */
 function rejectedByProxy(config: InternalAxiosRequestConfig, status: number) {
   const error = new Error(`Request failed with status code ${status}`) as Error & Record<string, unknown>;
   error.config = config;
@@ -192,7 +192,7 @@ describe("request headers", () => {
   test("flags embedded deployments, which the server cannot detect", async () => {
     let seen: unknown;
     const client = await buildClient(async (config) => {
-      seen = config.headers["X-Mealie-Embedded"];
+      seen = config.headers["X-Spork-Embedded"];
       return ok(config);
     });
 
@@ -254,13 +254,13 @@ describe("error alerts", () => {
   });
 });
 
-describe("failures without a Mealie error message", () => {
+describe("failures without a Spork error message", () => {
   test.each([
     ["put", 403],
     ["patch", 403],
     ["post", 502],
     ["delete", 500],
-  ] as const)("reports a %s rejected with %s by something in front of Mealie", async (method, status) => {
+  ] as const)("reports a %s rejected with %s by something in front of Spork", async (method, status) => {
     const client = await buildClient(config => rejectedByProxy(config, status));
 
     await expect(client[method]("/api/recipes/test-recipe")).rejects.toBeDefined();
@@ -294,7 +294,7 @@ describe("failures without a Mealie error message", () => {
     expect(toastMocks.error).toHaveBeenCalledWith("The request failed with status 502. Your changes may not have been saved.");
   });
 
-  test("shows only Mealie's message when there is one", async () => {
+  test("shows only Spork's message when there is one", async () => {
     const client = await buildClient(config => unprocessable(config, { message: "Recipe could not be saved" }));
 
     await expect(client.put("/api/recipes/test-recipe", {})).rejects.toBeDefined();

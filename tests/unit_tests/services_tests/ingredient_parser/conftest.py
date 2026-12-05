@@ -2,9 +2,9 @@ import pytest
 from pydantic import UUID4
 from sqlalchemy.orm import Session
 
-from mealie.repos.all_repositories import get_repositories
-from mealie.repos.repository_factory import AllRepositories
-from mealie.schema.recipe.recipe_ingredient import (
+from spork.repos.all_repositories import get_repositories
+from spork.repos.repository_factory import AllRepositories
+from spork.schema.recipe.recipe_ingredient import (
     IngredientFoodAliasCreate,
     IngredientFoodOut,
     IngredientFoodSave,
@@ -12,7 +12,7 @@ from mealie.schema.recipe.recipe_ingredient import (
     IngredientUnitOut,
     IngredientUnitSave,
 )
-from mealie.schema.user.user import GroupBase
+from spork.schema.user.user import GroupBase
 from tests.utils.factories import random_int, random_string
 
 

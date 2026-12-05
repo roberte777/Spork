@@ -135,7 +135,7 @@ defineEmits<{
   itemSelected: [item: TagOut, urlPrefix: UrlPrefixParam];
 }>();
 
-const auth = useMealieAuth();
+const auth = useSporkAuth();
 const { isOwnGroup } = useLoggedInState();
 
 const route = useRoute();

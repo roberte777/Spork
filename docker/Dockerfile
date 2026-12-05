@@ -14,7 +14,7 @@ COPY frontend .
 # The lang files import the seeded ingredient unit names, which live with the backend rather
 # than in frontend/. Copy them to the same path they occupy in the repo, so the relative import
 # in app/lang/locales/*.ts resolves identically here and in local dev.
-COPY mealie/repos/seed/resources/units/locales /mealie/repos/seed/resources/units/locales
+COPY spork/repos/seed/resources/units/locales /spork/repos/seed/resources/units/locales
 
 RUN pnpm clean-install
 
@@ -26,22 +26,22 @@ RUN pnpm generate
 FROM python:3.14-slim@sha256:a2b82f3c48559aa0a8446d9af49826b6e2b2016f4cd2afabfe6013ec53729170 \
     AS python-base
 
-ENV MEALIE_HOME="/app"
+ENV SPORK_HOME="/app"
 
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     PIP_NO_CACHE_DIR=off \
     PIP_DISABLE_PIP_VERSION_CHECK=on \
     PIP_DEFAULT_TIMEOUT=100 \
-    VENV_PATH="/opt/mealie"
+    VENV_PATH="/opt/spork"
 
 # prepend venv to path
 ENV PATH="$VENV_PATH/bin:$PATH"
 
 # create user account
-RUN useradd -u 911 -U -d $MEALIE_HOME -s /bin/bash abc \
+RUN useradd -u 911 -U -d $SPORK_HOME -s /bin/bash abc \
     && usermod -G users abc \
-    && mkdir $MEALIE_HOME
+    && mkdir $SPORK_HOME
 
 ###############################################
 # Backend Package Build
@@ -60,14 +60,14 @@ RUN pip install uv==0.13.10
 # `uv export` below re-resolve and fail on in-window pins.
 ENV UV_FROZEN=1
 
-WORKDIR /mealie
+WORKDIR /spork
 
 # copy project files here to ensure they will be cached.
 COPY uv.lock pyproject.toml ./
-COPY mealie ./mealie
+COPY spork ./spork
 
 # Copy frontend to package it into the wheel
-COPY --from=frontend-builder /frontend/dist ./mealie/frontend
+COPY --from=frontend-builder /frontend/dist ./spork/frontend
 
 # Build the source and binary package
 RUN uv build --out-dir dist
@@ -77,18 +77,18 @@ RUN uv build --out-dir dist
 # install from it gets that exact one.
 RUN uv export --no-dev --no-editable --no-emit-project --extra pgsql --format requirements-txt --output-file dist/dependencies.txt \
     && cp dist/dependencies.txt dist/requirements.txt \
-    && MEALIE_VERSION=$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])") \
-    && echo "mealie[pgsql]==${MEALIE_VERSION} \\" >> dist/requirements.txt \
-    && pip hash dist/mealie-${MEALIE_VERSION}-py3-none-any.whl | tail -n1 | tr -d '\n' >> dist/requirements.txt \
+    && SPORK_VERSION=$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])") \
+    && echo "spork[pgsql]==${SPORK_VERSION} \\" >> dist/requirements.txt \
+    && pip hash dist/spork-${SPORK_VERSION}-py3-none-any.whl | tail -n1 | tr -d '\n' >> dist/requirements.txt \
     && echo " \\" >> dist/requirements.txt \
-    && pip hash dist/mealie-${MEALIE_VERSION}.tar.gz | tail -n1 >> dist/requirements.txt
+    && pip hash dist/spork-${SPORK_VERSION}.tar.gz | tail -n1 >> dist/requirements.txt
 
 ###############################################
 # Package Container
 # Only role is to hold the packages, or be overridden by a --build-context flag.
 ###############################################
 FROM scratch AS packages
-COPY --from=backend-builder /mealie/dist /
+COPY --from=backend-builder /spork/dist /
 
 ###############################################
 # Python Virtual Environment Build
@@ -110,7 +110,7 @@ RUN python3 -m venv --upgrade-deps $VENV_PATH
 # Install the wheel and all dependencies into the venv
 FROM venv-builder-base AS venv-builder
 
-# Cache key is dependencies.txt, so a mealie-only commit reuses this layer.
+# Cache key is dependencies.txt, so a spork-only commit reuses this layer.
 COPY --from=packages dependencies.txt /dist/dependencies.txt
 RUN . $VENV_PATH/bin/activate \
     && pip install --require-hashes -r /dist/dependencies.txt
@@ -118,7 +118,7 @@ RUN . $VENV_PATH/bin/activate \
 # Copy built package (wheel) and its dependency requirements
 COPY --from=packages * /dist/
 
-# The dependencies are already in place, so pip only installs mealie itself.
+# The dependencies are already in place, so pip only installs spork itself.
 RUN . $VENV_PATH/bin/activate \
     && pip install --require-hashes -r /dist/requirements.txt --find-links /dist
 
@@ -146,27 +146,27 @@ RUN apt-get update \
 # create directory used for Docker Secrets
 RUN mkdir -p /run/secrets
 
-# Copy venv into image. It contains a fully-installed mealie backend and frontend.
+# Copy venv into image. It contains a fully-installed spork backend and frontend.
 COPY --from=venv-builder $VENV_PATH $VENV_PATH
 
 # install nltk data for the ingredient parser
 ENV NLTK_DATA="/nltk_data/"
-COPY ./docker/setup_nltk_data.sh $MEALIE_HOME/setup_nltk_data.sh
-RUN chmod +x $MEALIE_HOME/setup_nltk_data.sh && $MEALIE_HOME/setup_nltk_data.sh
+COPY ./docker/setup_nltk_data.sh $SPORK_HOME/setup_nltk_data.sh
+RUN chmod +x $SPORK_HOME/setup_nltk_data.sh && $SPORK_HOME/setup_nltk_data.sh
 
-VOLUME [ "$MEALIE_HOME/data/" ]
+VOLUME [ "$SPORK_HOME/data/" ]
 ENV APP_PORT=9000
 
 EXPOSE ${APP_PORT}
 
-COPY ./docker/healthcheck.sh $MEALIE_HOME/healthcheck.sh
-RUN chmod +x $MEALIE_HOME/healthcheck.sh
-HEALTHCHECK CMD $MEALIE_HOME/healthcheck.sh
+COPY ./docker/healthcheck.sh $SPORK_HOME/healthcheck.sh
+RUN chmod +x $SPORK_HOME/healthcheck.sh
+HEALTHCHECK CMD $SPORK_HOME/healthcheck.sh
 
 ENV HOST=0.0.0.0
 
 EXPOSE ${APP_PORT}
-COPY ./docker/entry.sh $MEALIE_HOME/run.sh
+COPY ./docker/entry.sh $SPORK_HOME/run.sh
 
-RUN chmod +x $MEALIE_HOME/run.sh
+RUN chmod +x $SPORK_HOME/run.sh
 ENTRYPOINT ["/app/run.sh"]

@@ -5,10 +5,10 @@ from dateutil.parser import parse as parse_dt
 from fastapi.testclient import TestClient
 from sqlalchemy import select
 
-from mealie.db.models.recipe.recipe import RecipeModel
-from mealie.schema.cookbook.cookbook import CookBookSave
-from mealie.schema.recipe.recipe import RecipeDraft
-from mealie.schema.recipe.recipe_organizers import TagSave
+from spork.db.models.recipe.recipe import RecipeModel
+from spork.schema.cookbook.cookbook import CookBookSave
+from spork.schema.recipe.recipe import RecipeDraft
+from spork.schema.recipe.recipe_organizers import TagSave
 from tests import data
 from tests.utils import api_routes
 from tests.utils.factories import random_string

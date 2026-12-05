@@ -4,8 +4,8 @@ from uuid import UUID
 from dateutil.parser import parse as parse_dt
 from fastapi.testclient import TestClient
 
-from mealie.db.models.household import HouseholdToRecipe
-from mealie.schema.recipe.recipe import RecipeDraft
+from spork.db.models.household import HouseholdToRecipe
+from spork.schema.recipe.recipe import RecipeDraft
 from tests.utils import api_routes
 from tests.utils.factories import random_string
 from tests.utils.fixture_schemas import TestUser

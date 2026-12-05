@@ -3,7 +3,7 @@ from uuid import uuid4
 
 from freezegun import freeze_time
 
-from mealie.schema.recipe.recipe_timeline_events import RecipeTimelineEventIn, TimelineEventType
+from spork.schema.recipe.recipe_timeline_events import RecipeTimelineEventIn, TimelineEventType
 
 
 @freeze_time("2020-01-01 12:00:00")

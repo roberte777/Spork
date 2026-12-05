@@ -3,14 +3,14 @@ from fastapi.testclient import TestClient
 from joserfc.errors import InvalidClaimError
 from pytest import MonkeyPatch
 
-from mealie.app import app
-from mealie.routes.auth import auth as auth_routes
+from spork.app import app
+from spork.routes.auth import auth as auth_routes
 from tests.utils import api_routes
 
 native_token_request = {
     "code": "expired-authorization-code",
     "code_verifier": "code-verifier",
-    "redirect_uri": "mealie://oidc-callback",
+    "redirect_uri": "spork://oidc-callback",
     "nonce": "nonce",
 }
 

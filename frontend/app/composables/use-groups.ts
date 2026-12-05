@@ -11,7 +11,7 @@ export function resetGroupSelf() {
 
 export const useGroupSelf = function () {
   const api = useUserApi();
-  const auth = useMealieAuth();
+  const auth = useSporkAuth();
   async function refreshGroupSelf() {
     if (!auth.user.value) {
       groupSelfRef.value = null;

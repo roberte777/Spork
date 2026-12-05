@@ -3,15 +3,15 @@ import random
 import pytest
 from fastapi.testclient import TestClient
 
-from mealie.schema.household.group_shopping_list import (
+from spork.schema.household.group_shopping_list import (
     ShoppingListAddRecipeParamsBulk,
     ShoppingListItemOut,
     ShoppingListItemUpdate,
     ShoppingListItemUpdateBulk,
     ShoppingListOut,
 )
-from mealie.schema.recipe.recipe import RecipeDraft, RecipeOut
-from mealie.schema.recipe.recipe_ingredient import IngredientFoodSave, RecipeIngredient
+from spork.schema.recipe.recipe import RecipeDraft, RecipeOut
+from spork.schema.recipe.recipe_ingredient import IngredientFoodSave, RecipeIngredient
 from tests import utils
 from tests.utils import api_routes
 from tests.utils.assertion_helpers import assert_deserialize

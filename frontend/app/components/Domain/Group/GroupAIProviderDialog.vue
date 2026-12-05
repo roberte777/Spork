@@ -159,7 +159,7 @@ const defaultForm = () => ({
 const formData = reactive(defaultForm());
 
 // The API returns this in place of stored header and param values (REDACTED_VALUE in
-// mealie/schema/group/ai_providers.py). Sending it back means "keep the stored value".
+// spork/schema/group/ai_providers.py). Sending it back means "keep the stored value".
 const REDACTED_VALUE = "********";
 
 // Stored secrets are bound to the base URL they were saved with, so the backend only reuses

@@ -52,7 +52,7 @@ definePageMeta({
 });
 
 const i18n = useI18n();
-const auth = useMealieAuth();
+const auth = useSporkAuth();
 const { $globals } = useNuxtApp();
 const { group } = useGroupSelf();
 

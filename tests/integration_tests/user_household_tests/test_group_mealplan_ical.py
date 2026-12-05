@@ -3,13 +3,13 @@ from uuid import UUID
 
 from fastapi.testclient import TestClient
 
-from mealie.core.config import get_app_settings
-from mealie.lang.providers import get_all_translations
-from mealie.schema.household.household_preferences import HouseholdPreferencesUpdate
-from mealie.schema.meal_plan.new_meal import PlanEntryCreate
-from mealie.schema.recipe.recipe import RecipeDraft
-from mealie.schema.recipe.recipe_organizers import CategorySave
-from mealie.services.household_services.mealplan_ical_service import FEED_HISTORY_DAYS
+from spork.core.config import get_app_settings
+from spork.lang.providers import get_all_translations
+from spork.schema.household.household_preferences import HouseholdPreferencesUpdate
+from spork.schema.meal_plan.new_meal import PlanEntryCreate
+from spork.schema.recipe.recipe import RecipeDraft
+from spork.schema.recipe.recipe_organizers import CategorySave
+from spork.services.household_services.mealplan_ical_service import FEED_HISTORY_DAYS
 from tests.utils import api_routes
 from tests.utils.factories import random_string
 from tests.utils.fixture_schemas import TestUser
@@ -159,7 +159,7 @@ def test_ical_feed_lang(api_client: TestClient, unique_user_fn_scoped: TestUser)
     create_entry(api_client, user, date=JULY_1, entry_type="dinner", title=random_string())
     token = enable_feed(api_client, user)
 
-    # read the German string from the locale file, since Crowdin owns its exact wording
+    # read the German string from the locale file, since translators own its exact wording
     expected_de = get_all_translations("mealplan.entry-type.dinner")["de-DE"]
     assert expected_de != "Dinner"
 

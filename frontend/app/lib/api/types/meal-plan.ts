@@ -157,4 +157,4 @@ export interface RandomPlanEntryCreate {
   endDate?: string | null;
   entryType?: PlanEntryType;
 }
-export interface MealieOutModel {}
+export interface SporkOutModel {}

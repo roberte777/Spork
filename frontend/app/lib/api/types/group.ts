@@ -152,4 +152,4 @@ export interface GroupStorage {
 export interface SeederConfig {
   locale: string;
 }
-export interface MealieOutModel {}
+export interface SporkOutModel {}

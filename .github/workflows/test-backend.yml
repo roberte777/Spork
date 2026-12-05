@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-        # Database ENV Variables as Specified by Mealie
+        # Database ENV Variables as Specified by Spork
         Database: [sqlite, postgres]
 
     # Services
@@ -29,9 +29,9 @@ jobs:
       postgres:
         image: postgres
         env:
-          POSTGRES_USER: mealie
-          POSTGRES_PASSWORD: mealie
-          POSTGRES_DB: mealie
+          POSTGRES_USER: spork
+          POSTGRES_PASSWORD: spork
+          POSTGRES_DB: spork
         options: --health-cmd pg_isready --health-interval 2s --health-timeout 5s --health-retries 15
         ports:
           - 5432:5432

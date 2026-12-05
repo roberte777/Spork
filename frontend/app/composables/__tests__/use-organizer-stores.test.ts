@@ -22,7 +22,7 @@ const { useOrganizerStores } = await import("../store");
 
 beforeEach(() => {
   vi.stubGlobal("useRoute", () => ({ params: { groupSlug: "home" } }));
-  vi.stubGlobal("useMealieAuth", () => ({ user: { value: null } }));
+  vi.stubGlobal("useSporkAuth", () => ({ user: { value: null } }));
 });
 
 describe("useOrganizerStores", () => {

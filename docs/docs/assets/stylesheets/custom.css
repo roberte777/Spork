@@ -1,4 +1,4 @@
-[data-md-color-scheme="mealie"] {
+[data-md-color-scheme="spork"] {
   --md-primary-fg-color: #e58325;
   --md-primary-fg-color--light: #e58325;
   --md-accent-fg-color: #e58325;
@@ -33,9 +33,9 @@
  * pill, and the announce banner on its default indigo accent (the latter two
  * via --md-accent-fg-color--transparent), which clashes with the orange. The
  * [scheme][primary] selector matches the theme's own (0,2,0) accent rules so
- * the override wins in both light (mealie) and dark (slate) modes.
+ * the override wins in both light (spork) and dark (slate) modes.
  */
-[data-md-color-scheme="mealie"][data-md-color-primary="indigo"],
+[data-md-color-scheme="spork"][data-md-color-primary="indigo"],
 [data-md-color-scheme="slate"][data-md-color-primary="indigo"] {
   --md-typeset-a-color: var(--md-primary-fg-color);
   --md-accent-fg-color: #e58325;

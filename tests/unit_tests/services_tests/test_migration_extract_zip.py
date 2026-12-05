@@ -3,8 +3,8 @@ from zipfile import ZipFile
 
 import pytest
 
-from mealie.pkgs.archive import ArchiveBudget, ArchiveTooLargeError
-from mealie.services.migrations.utils.migration_helpers import extract_zip
+from spork.pkgs.archive import ArchiveBudget, ArchiveTooLargeError
+from spork.services.migrations.utils.migration_helpers import extract_zip
 
 
 def _make_zip(path: Path, files: dict[str, bytes]) -> Path:
