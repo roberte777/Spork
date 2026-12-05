@@ -118,11 +118,12 @@
                 density="comfortable"
                 color="primary"
               >
+                <!-- The desktop sidebar has its own favorites heart -->
                 <v-list-item
-                  v-if="isOwnGroup && favoritesLink"
+                  v-if="!isDesktop && isOwnGroup && favoritesLink"
                   :to="favoritesLink"
                   :active="favoritesActive"
-                  :prepend-icon="$globals.icons.heartOutline"
+                  :prepend-icon="favoritesActive ? $globals.icons.heart : $globals.icons.heartOutline"
                   :title="$t('user.favorite-recipes')"
                 />
                 <v-list-item
