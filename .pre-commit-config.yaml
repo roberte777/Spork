@@ -5,7 +5,7 @@ repos:
       - id: check-yaml
         exclude: (mkdocs.yml|pnpm-lock.yaml)
       - id: check-json
-        exclude: (.vscode|.devcontainer)
+        exclude: .vscode
       - id: check-toml
       - id: end-of-file-fixer
         exclude: ^(tests/data/|docs/docs/news/surveys/)

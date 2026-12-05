@@ -4,49 +4,22 @@
     Be sure to use the [Nightly version](https://roberte777.github.io/Spork/) of the docs to ensure you're up to date with
     the latest changes.
 
-After reading through the [Code Contributions Guide](../developers-guide/code-contributions.md) and forking the repo you can start working. This project is developed with :whale: docker and as such you will be greatly aided by using docker for development. It's not necessary but it is helpful.
+After reading through the [Code Contributions Guide](../developers-guide/code-contributions.md) and forking the repo you can start working.
 
-## With [VSCode Dev Containers](https://code.visualstudio.com/docs/remote/containers)
+## Prerequisites
 
-Prerequisites
-
-- Docker
-- Visual Studio Code
-
-### Linux and MacOS
-
-First ensure that docker is running. Then when you clone the repo and open with VS Code you should see a popup asking you to reopen the project inside a development container. Click yes and it will build the development container and run the setup required to run both the backend API and the frontend webserver. This also pre-configures pre-commit hooks to ensure that the code is up to date before committing.
-
-The dev container installs its tools with [mise](https://mise.jdx.dev/) from `mise.toml`, so it uses the same tool versions as a local setup. Python comes from the container's base image.
-
-### Windows
-
-Make sure the VSCode Dev Containers extension is installed, then select "Dev Containers: Clone Repository in Container Volume..." in the command palette (F1). Select your forked repo and choose the `main` branch, which contains the latest changes. This mounts your repository directly in WSL2, which [greatly improves the performance of the container](https://code.visualstudio.com/docs/devcontainers/containers#_quick-start-open-a-git-repository-or-github-pr-in-an-isolated-container-volume), and enables hot-reloading for the frontend. Running the container on a mounted volume may not work correctly on Windows due to WSL permission mapping issues.
-
-!!! tip
-    For slow terminal checkout the solution in this [GitHub Issue](https://github.com/microsoft/vscode/issues/133215)
-
-    ```bash
-    git config oh-my-zsh.hide-info 1
-    ```
-
-## Without Dev Containers
-
-### Prerequisites
-
-[`mise.toml`](https://github.com/roberte777/Spork/blob/main/mise.toml) at the root of the repo lists the tools and versions the project needs. The easiest way to install them is [mise](https://mise.jdx.dev/getting-started.html):
+The development tools come from the Nix flake at the root of the repo. Install [Nix](https://nixos.org/download/) with flakes enabled, then enter the dev shell:
 
 ```bash
 cd /path/to/project
-mise trust      # first time only
-mise install
+nix develop
 ```
 
-If you'd rather install them yourself, use the versions in `mise.toml`.
+With [direnv](https://direnv.net), run `direnv allow` once and the shell loads whenever you enter the directory. Run `just` to list the development tasks.
 
 ### Installing Dependencies
 
-Once the prerequisites are installed you can cd into the project base directory and run `mise run setup` to install the python and node dependencies, and download the NLP model.
+Once the prerequisites are installed you can cd into the project base directory and run `just setup` to install the python and node dependencies.
 
 === "Linux / macOS"
 
@@ -55,15 +28,15 @@ Once the prerequisites are installed you can cd into the project base directory 
     cd /path/to/project
 
     # Install Python and frontend dependencies
-    mise run setup
+    just setup
     ```
 
 ## Postgres
 
 There are two tasks that need to be run to run the development environment against a postgres database.
 
-- `mise run dev:services` - This will start the postgres database, and a smtp server for email testing.
-- `mise run py:postgres` - This will run that backend API configured for the local postgres database.
+- `just services` - This will start the postgres database, and a smtp server for email testing, with [process-compose](https://github.com/F1bonacc1/process-compose).
+- `just py-postgres` - This will run that backend API configured for the local postgres database.
 
 ## Starting The Server
 
@@ -73,10 +46,10 @@ Now you're ready to start the servers. You'll need two shells open, One for the 
 
     ```bash
     # Terminal #1
-    mise run py
+    just py
 
     # Terminal #2
-    mise run ui
+    just ui
     ```
 
 ## Internationalization

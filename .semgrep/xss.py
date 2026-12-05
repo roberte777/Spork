@@ -1,4 +1,4 @@
-# Test cases for xss.yml. Run with `mise run py:semgrep`.
+# Test cases for xss.yml. Run with `just py-semgrep`.
 import json
 
 import jinja2

@@ -35,6 +35,8 @@ export {};
 
 CWD = Path(__file__).parent
 PROJECT_DIR = Path(__file__).parent.parent.parent
+# json-schema-to-typescript, a frontend dev dependency
+JSON2TS = str(PROJECT_DIR / "frontend" / "node_modules" / ".bin" / "json2ts")
 
 
 @contextmanager
@@ -229,7 +231,9 @@ def generate_typescript_types() -> None:  # noqa: C901
     with forbid_extra_fields(models):
         for module, path_as_module, out_path, _ in generator_inputs:
             try:
-                generate_typescript_defs(path_as_module, str(out_path), exclude=("SporkModel"))  # type: ignore
+                generate_typescript_defs(  # type: ignore
+                    path_as_module, str(out_path), exclude=("SporkModel"), json2ts_cmd=JSON2TS
+                )
                 clean_output_file(out_path)
                 out_paths.append(out_path)
             except Exception:

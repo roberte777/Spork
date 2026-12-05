@@ -1,4 +1,4 @@
-# Test cases for authz.yml. Run with `mise run py:semgrep`.
+# Test cases for authz.yml. Run with `just py-semgrep`.
 from fastapi import HTTPException, status
 
 from spork.routes._base.permissions import forbidden, not_found

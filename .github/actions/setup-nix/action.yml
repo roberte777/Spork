@@ -1,0 +1,46 @@
+name: Set up Nix
+description: Install Nix, restore the Nix store cache, and build a dev shell from flake.nix. Run later commands with `nix develop --command`.
+inputs:
+  cache-key:
+    description: Name for this job's Nix store cache, so jobs with different needs keep separate caches.
+    required: true
+  shell:
+    description: Dev shell from flake.nix to build (default or e2e).
+    required: false
+    default: default
+  cache-pnpm-store:
+    description: Restore and save the pnpm store, keyed on every pnpm-lock.yaml in the repo.
+    required: false
+    default: "false"
+runs:
+  using: composite
+  steps:
+    - name: Install Nix
+      uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+      with:
+        determinate: false
+
+    - name: Cache Nix store
+      uses: nix-community/cache-nix-action@7df957e333c1e5da7721f60227dbba6d06080569 # v7.0.2
+      with:
+        primary-key: nix-${{ inputs.cache-key }}-${{ runner.os }}-${{ hashFiles('flake.lock', 'flake.nix') }}
+        restore-prefixes-first-match: nix-${{ inputs.cache-key }}-${{ runner.os }}-
+        gc-max-store-size-linux: 6G
+
+    - name: Build the dev shell
+      shell: bash
+      run: nix develop .#${{ inputs.shell }} --command true
+
+    - name: Find pnpm store
+      id: pnpm-store
+      if: inputs.cache-pnpm-store == 'true'
+      shell: bash
+      run: echo "path=$(nix develop .#${{ inputs.shell }} --command pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+
+    - name: Cache pnpm store
+      if: inputs.cache-pnpm-store == 'true'
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+      with:
+        path: ${{ steps.pnpm-store.outputs.path }}
+        key: pnpm-store-${{ runner.os }}-${{ hashFiles('**/pnpm-lock.yaml') }}
+        restore-keys: pnpm-store-${{ runner.os }}-

@@ -53,7 +53,7 @@ Spork is a self hosted recipe manager, meal planner and shopping list with a Res
 Contributions are what make the open source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**. If you're going to be working on the code-base, you'll want to use the nightly documentation to ensure you get the latest information.
 
 - See the [Contributors Guide](https://roberte777.github.io/Spork/contributors/developers-guide/code-contributions/) for help getting started.
-- We use [VSCode Dev Containers](https://code.visualstudio.com/docs/remote/containers) to make it easy for contributors to get started!
+- A [Nix](https://nixos.org) flake provides the development tools; run `nix develop` to get started.
 
 ### Translations
 

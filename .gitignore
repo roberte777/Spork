@@ -178,3 +178,7 @@ frontend/eslint.config.deprecated.js
 
 # Playwright MCP screenshots, snapshots, and console logs
 .playwright-mcp/
+
+# Nix and direnv
+.direnv/
+result

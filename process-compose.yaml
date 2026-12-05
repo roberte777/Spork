@@ -1,0 +1,27 @@
+# Local services for development: `just services`. Run from the repository root.
+version: "0.5"
+
+processes:
+  postgres:
+    command: |
+      set -e
+      export PGDATA="$PWD/dev/data/postgres"
+      if [ ! -f "$PGDATA/PG_VERSION" ]; then
+        initdb --username=spork --auth=trust --no-instructions
+        echo "CREATE DATABASE spork;" | postgres --single -D "$PGDATA" postgres > /dev/null
+      fi
+      # UTC like the official Postgres image
+      exec postgres -c listen_addresses=localhost -c port=5432 -c unix_socket_directories='' -c timezone=UTC
+    readiness_probe:
+      exec:
+        command: pg_isready --host=localhost --port=5432 --username=spork
+      initial_delay_seconds: 1
+      period_seconds: 2
+    shutdown:
+      signal: 2
+
+  mailpit:
+    command: mailpit --listen localhost:8025 --smtp localhost:1025
+    environment:
+      - MP_SMTP_AUTH_ACCEPT_ANY=true
+      - MP_SMTP_AUTH_ALLOW_INSECURE=true
