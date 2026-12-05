@@ -118,9 +118,9 @@
                 density="comfortable"
                 color="primary"
               >
-                <!-- The desktop sidebar has its own favorites heart -->
+                <!-- The open desktop sidebar has its own favorites heart -->
                 <v-list-item
-                  v-if="!isDesktop && isOwnGroup && favoritesLink"
+                  v-if="(!isDesktop || !sidebar) && isOwnGroup && favoritesLink"
                   :to="favoritesLink"
                   :active="favoritesActive"
                   :prepend-icon="favoritesActive ? $globals.icons.heart : $globals.icons.heartOutline"
@@ -182,6 +182,7 @@ const sessionUser = computed(() => auth.user.value);
 const { loggedIn, isOwnGroup } = useLoggedInState();
 const groupSlug = useShellGroupSlug();
 const isDesktop = useIsDesktopShell();
+const { sidebar } = useSidebarState();
 const accountLinks = useAccountLinks();
 const { link: favoritesLink, active: favoritesActive } = useFavoritesLink();
 const { isDark, toggle: toggleTheme } = useThemeToggle();
