@@ -30,8 +30,6 @@ jobs:
 
       - name: Set up Nix
         uses: ./.github/actions/setup-nix
-        with:
-          cache-key: docs
 
       - name: Install dependencies
         run: nix develop --command uv sync --only-group docs --no-install-project

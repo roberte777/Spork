@@ -20,7 +20,6 @@ jobs:
       - name: Set up Nix
         uses: ./.github/actions/setup-nix
         with:
-          cache-key: frontend
           cache-pnpm-store: true
 
       - name: Install dependencies 👨🏻‍💻

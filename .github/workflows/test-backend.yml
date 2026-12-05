@@ -45,8 +45,6 @@ jobs:
 
       - name: Set up Nix
         uses: ./.github/actions/setup-nix
-        with:
-          cache-key: backend
 
       # Catches a lockfile resolved by an out-of-date uv, which silently ignores
       # the `exclude-newer` cooling window instead of erroring. UV_FROZEN must be
