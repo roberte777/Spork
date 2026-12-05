@@ -69,6 +69,10 @@ COPY spork ./spork
 # Copy frontend to package it into the wheel
 COPY --from=frontend-builder /frontend/dist ./spork/frontend
 
+# The release tag, reported by the server and web app
+ARG SPORK_VERSION=develop
+RUN echo "__version__ = \"${SPORK_VERSION}\"" > spork/__init__.py
+
 # Build the source and binary package
 RUN uv build --out-dir dist
 

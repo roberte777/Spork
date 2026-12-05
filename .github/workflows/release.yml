@@ -1,135 +1,36 @@
-name: Docker Build Production
+name: Release
 
+# Name the run after the PR that triggered it. The new version is in the run's step summary.
+run-name: "Release for PR #${{ github.event.pull_request.number }}"
+
+# Every PR merged into main cuts a release. An unlabeled merge is a patch bump, the
+# `minor version` label makes it a minor bump, and `no release` skips it. An unlabeled
+# PR that only changes docs, Markdown, or .github/ is skipped too. Commits pushed straight
+# to main never release. The first release (v0.1.0) is created by hand.
 on:
-  release:
-    types: [published]
+  pull_request_target:
+    types: [closed]
+
+# Serialize on the base branch so two merges never compute the same tag
+concurrency:
+  group: release-${{ github.event.pull_request.base.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  # Dispatches the Docker workflow after the release is created
+  actions: write
+  # Lists the merged PR's changed files for the docs/CI skip check
+  pull-requests: read
 
 jobs:
-  commit-version-bump:
-    name: Commit version bump to repository
+  create-release:
+    name: create release
+    if: >
+      github.event.pull_request.merged == true &&
+      github.event.pull_request.base.ref == 'main'
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    outputs:
-      commit-sha: ${{ steps.commit.outputs.commit-sha }}
     steps:
-      - name: Generate GitHub App Token
-        id: app-token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
+      - uses: seamus-sloan/gh-actions/release@374c9abb7f23758ff04e5cd5544c4f572d4a21f1 # release-v1
         with:
-          app-id: ${{ secrets.COMMIT_BOT_APP_ID }}
-          private-key: ${{ secrets.COMMIT_BOT_APP_PRIVATE_KEY }}
-
-      - name: Checkout 🛎
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          token: ${{ steps.app-token.outputs.token }}
-
-      - name: Extract Version From Tag Name
-        run: echo "VERSION_NUM=$(echo ${{ github.event.release.tag_name }} | sed 's/^v//')" >> $GITHUB_ENV
-
-      - name: Configure Git
-        run: |
-          git config user.name "spork-commit-bot[bot]"
-          git config user.email "spork-commit-bot[bot]@users.noreply.github.com"
-
-      - name: Update all version strings
-        run: |
-          sed -i 's/^version = "[^"]*"/version = "${{ env.VERSION_NUM }}"/' pyproject.toml
-          sed -i '/^name = "spork"$/,/^version = / s/^version = "[^"]*"/version = "${{ env.VERSION_NUM }}"/' uv.lock
-          sed -i '0,/"version": "/{s/\("version": "\)[^"]*"/\1${{ env.VERSION_NUM }}"/}' frontend/package.json
-          sed -i 's/:v[0-9]*\.[0-9]*\.[0-9]*/:v${{ env.VERSION_NUM }}/' docs/docs/documentation/getting-started/installation/installation-checklist.md
-          sed -i 's/:v[0-9]*\.[0-9]*\.[0-9]*/:v${{ env.VERSION_NUM }}/' docs/docs/documentation/getting-started/installation/sqlite.md
-          sed -i 's/:v[0-9]*\.[0-9]*\.[0-9]*/:v${{ env.VERSION_NUM }}/' docs/docs/documentation/getting-started/installation/postgres.md
-
-      - name: Commit and push changes
-        id: commit
-        run: |
-          git add pyproject.toml frontend/package.json uv.lock docs/
-          git commit -m "chore: bump version to ${{ github.event.release.tag_name }}"
-          git push origin HEAD:${{ github.event.repository.default_branch }}
-          echo "commit-sha=$(git rev-parse HEAD)" >> $GITHUB_OUTPUT
-
-      - name: Move release tag to new commit
-        run: |
-          git tag -f ${{ github.event.release.tag_name }}
-          git push -f origin ${{ github.event.release.tag_name }}
-
-  backend-tests:
-    name: "Backend Server Tests"
-    uses: ./.github/workflows/test-backend.yml
-    needs:
-      - commit-version-bump
-    with:
-      ref: ${{ needs.commit-version-bump.outputs.commit-sha }}
-
-  frontend-tests:
-    name: "Frontend Tests"
-    uses: ./.github/workflows/test-frontend.yml
-    needs:
-      - commit-version-bump
-    with:
-      ref: ${{ needs.commit-version-bump.outputs.commit-sha }}
-
-  build-package:
-    name: Build Package
-    uses: ./.github/workflows/build-package.yml
-    needs:
-      - commit-version-bump
-    with:
-      tag: ${{ github.event.release.tag_name }}
-      ref: ${{ needs.commit-version-bump.outputs.commit-sha }}
-
-  publish:
-    permissions:
-      contents: read
-      packages: write
-    name: Build Tagged Release
-    uses: ./.github/workflows/publish.yml
-    needs:
-      - backend-tests
-      - frontend-tests
-      - build-package
-      - commit-version-bump
-    with:
-      ref: ${{ needs.commit-version-bump.outputs.commit-sha }}
-      tag: ${{ github.event.release.tag_name }}
-      tags: |
-          ghcr.io/roberte777/spork:latest
-
-  rollback-on-failure:
-    name: Rollback version commit if deployment fails
-    needs:
-      - commit-version-bump
-      - publish
-    if: always() && needs.publish.result == 'failure'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - name: Generate GitHub App Token
-        id: app-token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
-        with:
-          app-id: ${{ secrets.COMMIT_BOT_APP_ID }}
-          private-key: ${{ secrets.COMMIT_BOT_APP_PRIVATE_KEY }}
-
-      - name: Checkout 🛎
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          token: ${{ steps.app-token.outputs.token }}
-          fetch-depth: 0
-
-      - name: Configure Git
-        run: |
-          git config user.name "spork-commit-bot[bot]"
-          git config user.email "spork-commit-bot[bot]@users.noreply.github.com"
-
-      - name: Delete release tag
-        run: |
-          git push --delete origin ${{ github.event.release.tag_name }}
-
-      - name: Revert version bump commit
-        run: |
-          git revert --no-edit ${{ needs.commit-version-bump.outputs.commit-sha }}
-          git push origin HEAD:${{ github.event.repository.default_branch }}
+          docker-workflow: docker.yml

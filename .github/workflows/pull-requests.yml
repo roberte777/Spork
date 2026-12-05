@@ -63,7 +63,7 @@ jobs:
     permissions:
       contents: read
       packages: write
-    needs: build-package
-    uses: ./.github/workflows/publish.yml
+      actions: write
+    uses: ./.github/workflows/docker.yml
     with:
       tag: pr-${{ github.event.pull_request.number }}

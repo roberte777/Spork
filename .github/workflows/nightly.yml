@@ -1,4 +1,4 @@
-name: Docker Nightly Production
+name: Nightly
 
 on:
   workflow_dispatch:
@@ -60,15 +60,15 @@ jobs:
           cache-to: type=gha,mode=max
 
   publish:
-    permissions:
-      contents: read
-      packages: write
-    name: Build Tagged Release
+    name: Publish nightly image
     if: github.repository == 'roberte777/Spork'
-    uses: ./.github/workflows/publish.yml
     needs:
       - frontend-tests
       - backend-tests
-      - build-package
+    permissions:
+      contents: read
+      packages: write
+      actions: write
+    uses: ./.github/workflows/docker.yml
     with:
       tag: nightly

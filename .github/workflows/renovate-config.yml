@@ -1,0 +1,31 @@
+name: Renovate Config
+
+# The hosted Renovate app stops opening PRs on an invalid config and says so only on the
+# Dependency Dashboard, so a broken renovate.json fails here instead.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "renovate.json"
+      - ".github/workflows/renovate-config.yml"
+  pull_request:
+    paths:
+      - "renovate.json"
+      - ".github/workflows/renovate-config.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: renovate-config-validator
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Validate renovate.json
+        run: npx --yes --package renovate@45.15.3 -- renovate-config-validator --strict
