@@ -37,7 +37,7 @@ New or changed strings in `frontend/app/lang/messages/en-US.json` are what users
 - Add new strings to `en-US.json`.
 
 ### Visual Design
-Changes to anything users see follow the [design guide](frontend/DESIGN.md).
+Changes to anything users see follow the [design guide](https://github.com/roberte777/Spork/blob/main/frontend/DESIGN.md).
 
 ### Tooltips and Hover
 Tooltips and controls that only appear on hover don't work on touch screens, or need an awkward tap to reveal. Never make them the only way to use a feature or see a piece of information.
