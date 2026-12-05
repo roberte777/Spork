@@ -307,11 +307,9 @@ async function deleteBackup() {
 const state = reactive({
   confirmImport: false,
   deleteDialog: false,
-  createDialog: false,
   importDialog: false,
   runningBackup: false,
   runningRestore: false,
-  search: "",
   headers: [
     { title: i18n.t("general.name"), value: "name" },
     { title: i18n.t("general.created"), value: "date" },
@@ -338,8 +336,12 @@ const dropArea = ref<HTMLElement | null>(null);
 const uploading = ref(false);
 
 async function uploadBackup(files: File[] | null) {
-  const file = files?.find(f => f.name.toLowerCase().endsWith(".zip"));
+  if (!files?.length) {
+    return;
+  }
+  const file = files.find(f => f.name.toLowerCase().endsWith(".zip"));
   if (!file) {
+    alert.error(i18n.t("settings.backup.drop-not-a-zip"));
     return;
   }
   uploading.value = true;
@@ -348,6 +350,10 @@ async function uploadBackup(files: File[] | null) {
   try {
     await userApi.upload.file("/api/admin/backups/upload", formData);
     await refreshBackups();
+  }
+  catch (error) {
+    console.error(error);
+    alert.error(i18n.t("settings.backup.upload-failed"));
   }
   finally {
     uploading.value = false;

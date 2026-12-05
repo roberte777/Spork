@@ -63,7 +63,7 @@
           class="sp-tokens__generate"
           :prepend-icon="$globals.icons.createAlt"
           :disabled="name == ''"
-          :loading="loading && !createdToken"
+          :loading="loading"
           type="submit"
         >
           {{ $t('settings.token.generate') }}
@@ -193,20 +193,24 @@ function resetCreate() {
 
 async function createToken(name: string) {
   if (loading.value) {
-    resetCreate();
     return;
   }
 
   loading.value = true;
+  try {
+    const validation = await domNewTokenForm.value?.validate();
+    if (validation && !validation.valid) {
+      return;
+    }
 
-  if (!domNewTokenForm?.value?.validate()) {
-    return;
+    const { data } = await api.users.createAPIToken({ name });
+
+    if (data) {
+      createdToken.value = data.token;
+    }
   }
-
-  const { data } = await api.users.createAPIToken({ name });
-
-  if (data) {
-    createdToken.value = data.token;
+  finally {
+    loading.value = false;
   }
 }
 

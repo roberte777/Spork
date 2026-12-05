@@ -92,6 +92,7 @@
       v-model="selected"
       v-model:sort-by="sortBy"
       :headers="activeHeaders"
+      :title-key="cardTitleKey"
       :items="data || []"
       :search="search || ''"
       :show-select="bulkActions.length > 0"
@@ -243,6 +244,13 @@ const activeHeaders = computed(() =>
     .filter(header => header.show)
     .map(header => ({ ...header, title: header.text, key: header.value })),
 );
+
+// Phone cards are titled by the row's name, never its ID chip (whose copy button can't sit inside the title button)
+const cardTitleKey = computed(() => {
+  const keys = activeHeaders.value.map(header => header.value);
+  if (keys.includes("name")) return "name";
+  return keys.find(key => key !== "id") ?? "";
+});
 
 const selected = ref<any[]>([]);
 

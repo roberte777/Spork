@@ -167,18 +167,6 @@ const state = reactive({
   confirmDialog: false,
   deleteTarget: "",
   search: "",
-  headers: [
-    {
-      title: i18n.t("group.group"),
-      align: "start",
-      sortable: false,
-      value: "id",
-    },
-    { title: i18n.t("general.name"), value: "name" },
-    { title: i18n.t("group.total-households"), value: "households" },
-    { title: i18n.t("user.total-users"), value: "users" },
-    { title: i18n.t("general.delete"), value: "actions" },
-  ],
   updateMode: false,
   createGroupForm: {
     items: [

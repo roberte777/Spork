@@ -1010,6 +1010,8 @@
       "upload-a-backup-description": "Bring in a backup made on another Spork server, then restore it from the list above.",
       "drop-a-zip": "Drop a backup .zip here",
       "drop-it-here": "Let go to upload",
+      "drop-not-a-zip": "Backups are .zip files. Drop a .zip to upload it",
+      "upload-failed": "Upload failed. Check your server logs for more details",
       "choose-a-file": "Choose a file"
     },
     "backup-and-exports": "Backups",

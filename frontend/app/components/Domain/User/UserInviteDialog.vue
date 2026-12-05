@@ -5,7 +5,10 @@
     :icon="$globals.icons.accountPlusOutline"
     color="primary"
   >
-    <v-form class="sp-invite">
+    <v-form
+      class="sp-invite"
+      @submit.prevent="validEmail && !loading ? sendInvite() : undefined"
+    >
       <template v-if="(groups && groups.length) || (households && households.length)">
         <v-select
           v-if="groups && groups.length"
@@ -59,7 +62,6 @@
           :prepend-inner-icon="$globals.icons.email"
           :rules="[validators.email]"
           type="email"
-          @keydown.enter="sendInvite"
         />
       </section>
     </v-form>

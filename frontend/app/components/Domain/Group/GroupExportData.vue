@@ -6,8 +6,6 @@
     :items-per-page="15"
     :hide-default-footer="exports.length <= 15"
     class="sp-exports"
-    hover
-    @click:row="downloadData"
   >
     <template #no-data>
       <BaseEmptyState
@@ -53,10 +51,6 @@ function getTimeToExpire(timeString: string) {
   return formatDistanceToNow(expiresAt, {
     addSuffix: false,
   });
-}
-
-function downloadData(_: any) {
-  console.log("Downloading data...");
 }
 </script>
 
