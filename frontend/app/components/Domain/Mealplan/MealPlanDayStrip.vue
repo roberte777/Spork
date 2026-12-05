@@ -42,12 +42,14 @@
  * A sticky row of day chips for phones: the weekday letter, the date and a dot when something is
  * planned. Tapping a chip scrolls to that day's card; the chip for the day in view is highlighted.
  */
-import { useResizeObserver } from "@vueuse/core";
+import { useMutationObserver, useResizeObserver } from "@vueuse/core";
 import { isSameDay } from "date-fns";
 import { getDayElementId, getDayKey, isPastDay, useMealPlanDateFormat } from "~/composables/use-mealplan-dates";
 
 const props = defineProps<{
   days: { date: Date; count: number }[];
+  /** The element that holds the day cards; when they are swapped for new ones, the strip follows the new ones */
+  container?: HTMLElement | null;
 }>();
 
 const { weekday, weekdayLetter, monthDay } = useMealPlanDateFormat();
@@ -66,10 +68,12 @@ function jumpTo(date: Date) {
 // Highlight the day whose card is nearest the top of the screen
 let observer: IntersectionObserver | null = null;
 const visible = new Map<string, number>();
+const observed = new Map<string, HTMLElement>();
 
 function observe() {
   observer?.disconnect();
   visible.clear();
+  observed.clear();
   if (typeof IntersectionObserver === "undefined") return;
   observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
@@ -82,12 +86,24 @@ function observe() {
   }, { rootMargin: "-140px 0px -45% 0px" });
   for (const day of props.days) {
     const el = document.getElementById(getDayElementId(day.date));
-    if (el) observer.observe(el);
+    if (el) {
+      observer.observe(el);
+      observed.set(getDayKey(day.date), el);
+    }
   }
 }
 
 onMounted(() => nextTick(observe));
 watch(() => props.days.map(d => getDayKey(d.date)).join(), () => nextTick(observe));
+
+// Switching between viewing and editing the plan rebuilds the day cards for the same dates, so follow the new ones
+useMutationObserver(() => props.container, () => {
+  const replaced = props.days.some((day) => {
+    const el = document.getElementById(getDayElementId(day.date));
+    return (el ?? undefined) !== observed.get(getDayKey(day.date));
+  });
+  if (replaced) observe();
+}, { childList: true, subtree: true });
 onBeforeUnmount(() => observer?.disconnect());
 
 // keep the highlighted chip in view when there are more days than fit and the strip scrolls sideways

@@ -119,10 +119,10 @@
             <v-btn
               variant="text"
               size="small"
-              :prepend-icon="editState[rule.id] ? $globals.icons.close : $globals.icons.edit"
-              @click="toggleEditState(rule.id)"
+              :prepend-icon="drafts[rule.id] ? $globals.icons.close : $globals.icons.edit"
+              @click="drafts[rule.id] ? stopEditing(rule.id) : startEditing(rule)"
             >
-              {{ editState[rule.id] ? $t("general.cancel") : $t("general.edit") }}
+              {{ drafts[rule.id] ? $t("general.cancel") : $t("general.edit") }}
             </v-btn>
             <v-btn
               variant="text"
@@ -137,7 +137,22 @@
         </header>
 
         <div class="mp-rule__body">
-          <template v-if="!editState[rule.id]">
+          <template v-if="drafts[rule.id]">
+            <GroupMealPlanRuleForm
+              v-model:day="drafts[rule.id]!.day"
+              v-model:entry-type="drafts[rule.id]!.entryType"
+              v-model:query-filter-string="drafts[rule.id]!.queryFilterString"
+              :query-filter="drafts[rule.id]!.queryFilter"
+            />
+            <div class="mp-rule__actions">
+              <BaseButton
+                update
+                :disabled="!drafts[rule.id]!.queryFilterString"
+                @click="updateRule(drafts[rule.id]!)"
+              />
+            </div>
+          </template>
+          <template v-else>
             <p class="mp-rule__label">
               {{ $t("meal-plan.rule-recipes-it-can-pick") }}
             </p>
@@ -145,21 +160,6 @@
               <GroupMealPlanRuleForm
                 :query-filter="rule.queryFilter"
                 readonly
-              />
-            </div>
-          </template>
-          <template v-else>
-            <GroupMealPlanRuleForm
-              v-model:day="allRules[idx].day"
-              v-model:entry-type="allRules[idx].entryType"
-              v-model:query-filter-string="allRules[idx].queryFilterString"
-              :query-filter="allRules[idx].queryFilter"
-            />
-            <div class="mp-rule__actions">
-              <BaseButton
-                update
-                :disabled="!allRules[idx].queryFilterString"
-                @click="updateRule(rule)"
               />
             </div>
           </template>
@@ -189,12 +189,17 @@ useSeoMeta({
 
 // ======================================================
 // Manage All
-const editState = ref<{ [key: string]: boolean }>({});
 const allRules = ref<PlanRulesOut[]>([]);
 
-function toggleEditState(id: string) {
-  editState.value[id] = !editState.value[id];
-  editState.value = { ...editState.value };
+// The form edits a copy of the rule, so Cancel leaves the saved rule as it was
+const drafts = ref<Record<string, PlanRulesOut>>({});
+
+function startEditing(rule: PlanRulesOut) {
+  drafts.value[rule.id] = JSON.parse(JSON.stringify(rule)) as PlanRulesOut;
+}
+
+function stopEditing(id: string) {
+  drafts.value = Object.fromEntries(Object.entries(drafts.value).filter(([key]) => key !== id));
 }
 
 async function refreshAll() {
@@ -253,8 +258,9 @@ async function deleteRule(ruleId: string) {
 async function updateRule(rule: PlanRulesOut) {
   const { data } = await api.mealplanRules.updateOne(rule.id, rule);
   if (data) {
-    refreshAll();
-    toggleEditState(rule.id);
+    // refresh first, so the closed card shows the saved rule rather than the old one
+    await refreshAll();
+    stopEditing(rule.id);
   }
 }
 </script>

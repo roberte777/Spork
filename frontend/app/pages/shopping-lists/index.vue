@@ -241,8 +241,7 @@ async function countItems(listId: string, onlyChecked: boolean) {
   return data?.total ?? null;
 }
 
-async function fetchCounts() {
-  const ids = (shoppingLists.value ?? []).map(list => list.id);
+async function fetchCounts(ids: string[]) {
   let next = 0;
   async function worker() {
     while (next < ids.length) {
@@ -255,9 +254,6 @@ async function fetchCounts() {
   }
   await Promise.all(Array.from({ length: Math.min(COUNT_CONCURRENCY, ids.length) }, worker));
 }
-watch(shoppingLists, (lists) => {
-  if (lists?.length) fetchCounts();
-}, { immediate: true });
 
 function hasCount(id: string) {
   return counts.value.has(id);
@@ -297,6 +293,15 @@ watch(
     deep: true,
   },
 );
+
+// Count only the lists on screen, and none when the page is about to open the only list.
+// After the redirect watcher, so a list toggle has already turned the redirect off.
+const shownListIds = computed(() => shoppingListChoices.value.map(list => list.id));
+watch(shownListIds, (ids) => {
+  const willRedirect = !disableRedirect.value && ids.length === 1;
+  const missing = ids.filter(id => !counts.value.has(id));
+  if (!willRedirect && missing.length) fetchCounts(missing);
+}, { immediate: true });
 
 async function fetchShoppingLists() {
   const { data } = await userApi.shopping.lists.getAll(1, -1, { orderBy: "name", orderDirection: "asc" });

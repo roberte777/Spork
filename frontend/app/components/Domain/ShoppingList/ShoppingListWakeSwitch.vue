@@ -32,41 +32,10 @@
  * "Keep my screen on while I shop": the same screen wake lock as the recipe page (and the same saved
  * preference), worded for the shopping list.
  */
-import { useWakeLock } from "@vueuse/core";
-import { useUserExperiencePreferences } from "~/composables/use-users/preferences";
+import { useScreenWakeLock } from "~/composables/use-screen-wake-lock";
 
 const inputId = useId();
-const { isSupported, isActive, request, release } = useWakeLock();
-const preferences = useUserExperiencePreferences();
-
-async function apply() {
-  if (!isSupported.value) return;
-  try {
-    if (preferences.value.lockScreen) {
-      await request("screen");
-    }
-    else if (isActive.value) {
-      await release();
-    }
-  }
-  catch (error) {
-    // the browser can refuse (battery saver, a hidden tab); the switch stays as the user set it
-    console.debug("Wake Lock refused", error);
-  }
-}
-
-const wakeLock = computed({
-  get: () => preferences.value.lockScreen,
-  set: (value: boolean | null) => {
-    preferences.value.lockScreen = !!value;
-    apply();
-  },
-});
-
-onMounted(apply);
-onUnmounted(() => {
-  if (isActive.value) release();
-});
+const { isSupported, keepScreenOn: wakeLock } = useScreenWakeLock();
 </script>
 
 <style scoped>

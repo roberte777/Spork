@@ -47,8 +47,7 @@
 </template>
 
 <script setup lang="ts">
-import { useWakeLock } from "@vueuse/core";
-import { useUserExperiencePreferences } from "~/composables/use-users/preferences";
+import { useScreenWakeLock } from "~/composables/use-screen-wake-lock";
 
 withDefaults(defineProps<{
   /** A labelled row that says in plain words what the switch does (recipe page, cook mode) */
@@ -63,45 +62,7 @@ withDefaults(defineProps<{
 const inputId = useId();
 const hintId = useId();
 
-const { isSupported: wakeIsSupported, isActive, request, release } = useWakeLock();
-const userExperiencePreferences = useUserExperiencePreferences();
-
-function handleLock() {
-  if (userExperiencePreferences.value.lockScreen) {
-    lockScreen();
-  }
-  else {
-    unlockScreen();
-  }
-}
-
-const wakeLock = computed({
-  get: () => userExperiencePreferences.value.lockScreen,
-  set: () => {
-    userExperiencePreferences.value.lockScreen = !userExperiencePreferences.value.lockScreen;
-    handleLock();
-  },
-});
-async function lockScreen() {
-  if (wakeIsSupported) {
-    console.debug("Wake Lock Requested");
-    try {
-      await request("screen");
-    }
-    catch (error) {
-      // the browser can refuse (battery saver, a hidden tab); the switch stays as the user set it
-      console.debug("Wake Lock refused", error);
-    }
-  }
-}
-async function unlockScreen() {
-  if (wakeIsSupported || isActive.value) {
-    console.debug("Wake Lock Released");
-    await release();
-  }
-}
-onMounted(() => handleLock());
-onUnmounted(() => unlockScreen());
+const { isSupported: wakeIsSupported, keepScreenOn: wakeLock } = useScreenWakeLock();
 </script>
 
 <style scoped>

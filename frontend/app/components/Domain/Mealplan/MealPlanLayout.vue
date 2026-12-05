@@ -44,13 +44,18 @@ type Cell
 
 /**
  * Lays the plans out as a grid of cards. In weeks mode the planner passes each week's days followed by the
- * week itself, so the whole-week card comes after the seven days (the 8th slot of a four-column grid). With
- * more than one week on screen, each week gets a heading.
+ * week itself, so the whole-week card comes after the seven days (the 8th slot of a four-column grid). In one
+ * column (phones) the whole-week card moves to the top of its days instead. With more than one week on
+ * screen, each week gets a heading.
+ *
+ * Each week takes a block of 100 `order` values: its heading, then (in one column) its whole-week card, then
+ * its days by their place in the week, then (in more columns) its whole-week card.
  */
 const cells = computed<Cell[]>(() => {
   const weekCount = props.mealplans.filter(plan => plan.endDate).length;
   const result: Cell[] = [];
   let week = 0;
+  let dayInWeek = 0;
   let position = 0;
   let needsDivider = weekCount > 1;
 
@@ -63,7 +68,7 @@ const cells = computed<Cell[]>(() => {
           kind: "divider",
           key: `divider-${index}`,
           label: i18n.t("meal-plan.week-of", { date: monthDay(weekPlan.date) }),
-          style: { order: base },
+          style: { "--mp-order": base },
         });
       }
       needsDivider = false;
@@ -75,9 +80,10 @@ const cells = computed<Cell[]>(() => {
         key: `week-${plan.date.toISOString()}`,
         plan,
         index,
-        style: { "order": base + 99, "--i": position++ },
+        style: { "--mp-order": base + 99, "--mp-order-one-column": base + 1, "--i": position++ },
       });
       week += 1;
+      dayInWeek = 0;
       needsDivider = weekCount > 1;
     }
     else {
@@ -87,7 +93,7 @@ const cells = computed<Cell[]>(() => {
         id: getDayElementId(plan.date),
         plan,
         index,
-        style: { "order": base + 2 + index, "--i": position++ },
+        style: { "--mp-order": base + 2 + dayInWeek++, "--i": position++ },
       });
     }
   });
@@ -130,6 +136,12 @@ function getDay(day: MealsByDate): Days {
 .mp-layout__cell,
 .mp-layout__divider {
   min-width: 0;
+  order: var(--mp-order, 0);
+}
+
+/* in one column the whole-week card leads its days */
+.mp-layout__cell--week {
+  order: var(--mp-order-one-column, 0);
 }
 
 .mp-layout__cell {
@@ -162,6 +174,10 @@ function getDay(day: MealsByDate): Days {
 @container (min-width: 600px) {
   .mp-layout__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mp-layout__cell--week {
+    order: var(--mp-order, 0);
   }
 }
 

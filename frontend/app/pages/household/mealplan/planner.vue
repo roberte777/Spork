@@ -160,9 +160,13 @@
     <MealPlanDayStrip
       v-if="!isWideGrid"
       :days="stripDays"
+      :container="planRef"
     />
 
-    <div class="mp-page__plan">
+    <div
+      ref="planRef"
+      class="mp-page__plan"
+    >
       <NuxtPage
         :mealplans="plans"
         :actions="actions"
@@ -172,6 +176,7 @@
 </template>
 
 <script setup lang="ts">
+import { useElementSize } from "@vueuse/core";
 import { addDays, addWeeks, differenceInCalendarDays, endOfDay, format, isSameDay, isValid, isWithinInterval, parseISO, startOfDay } from "date-fns";
 import { VBottomSheet, VMenu } from "vuetify/components";
 import GroupMealPlanCalendarDialog from "~/components/Domain/Household/GroupMealPlanCalendarDialog.vue";
@@ -199,9 +204,14 @@ const route = useRoute();
 const router = useRouter();
 const i18n = useI18n();
 const isDesktop = useIsDesktopShell();
-// one column of days below this width, where the day strip helps to get around
+// MealPlanLayout shows one column of days while the plan is narrower than this (a container query on its
+// width, which matches this element's), and that's where the day strip helps to get around
+const ONE_COLUMN_MAX_WIDTH = 600;
+const planRef = ref<HTMLElement | null>(null);
 const { width: viewportWidth } = useDisplay();
-const isWideGrid = computed(() => viewportWidth.value >= 600);
+// before the plan is measured, the screen width is the closest guess
+const { width: planWidth } = useElementSize(planRef, { width: viewportWidth.value, height: 0 });
+const isWideGrid = computed(() => planWidth.value >= ONE_COLUMN_MAX_WIDTH);
 const dateFormat = useMealPlanDateFormat();
 const { household, actions: householdActions } = useHouseholdSelf();
 const { shoppingLists, open: shoppingListDialog, addAllToList, addShoppingList } = useAddToShoppingListDialog();
