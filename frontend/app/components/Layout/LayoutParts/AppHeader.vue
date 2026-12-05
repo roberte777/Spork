@@ -119,6 +119,13 @@
                 color="primary"
               >
                 <v-list-item
+                  v-if="isOwnGroup && favoritesLink"
+                  :to="favoritesLink"
+                  :active="favoritesActive"
+                  :prepend-icon="$globals.icons.heartOutline"
+                  :title="$t('user.favorite-recipes')"
+                />
+                <v-list-item
                   v-for="link in accountLinks"
                   :key="link.title"
                   :to="link.to"
@@ -151,7 +158,7 @@
 
 <script setup lang="ts">
 import { useLoggedInState } from "~/composables/use-logged-in-state";
-import { useAccountLinks, useIsDesktopShell, useShellGroupSlug, useThemeToggle } from "~/composables/use-app-navigation";
+import { useAccountLinks, useFavoritesLink, useIsDesktopShell, useShellGroupSlug, useThemeToggle } from "~/composables/use-app-navigation";
 import UserAvatar from "~/components/Domain/User/UserAvatar.vue";
 import type RecipeDialogSearch from "~/components/Domain/Recipe/RecipeDialogSearch.vue";
 
@@ -171,10 +178,11 @@ const emit = defineEmits<{ "toggle-sidebar": [] }>();
 
 const auth = useSporkAuth();
 const sessionUser = computed(() => auth.user.value);
-const { loggedIn } = useLoggedInState();
+const { loggedIn, isOwnGroup } = useLoggedInState();
 const groupSlug = useShellGroupSlug();
 const isDesktop = useIsDesktopShell();
 const accountLinks = useAccountLinks();
+const { link: favoritesLink, active: favoritesActive } = useFavoritesLink();
 const { isDark, toggle: toggleTheme } = useThemeToggle();
 
 const routerLink = computed(() => (groupSlug.value ? `/g/${groupSlug.value}` : "/"));

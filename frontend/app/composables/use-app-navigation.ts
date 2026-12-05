@@ -1,6 +1,7 @@
 import { useDark } from "@vueuse/core";
 import { useLoggedInState } from "~/composables/use-logged-in-state";
 import { useGroupSelf } from "~/composables/use-groups";
+import { getFavoritesRoute } from "~/composables/use-recipe-explorer-search";
 import { DESKTOP_MIN_WIDTH } from "~/lib/theme/breakpoints";
 import type { SideBarLink } from "~/types/application-types";
 
@@ -146,6 +147,21 @@ export function useAccountLinks() {
     }
     return links;
   });
+}
+
+/** The signed-in user's favorite recipes (the recipe explorer filtered to them) and whether it's open */
+export function useFavoritesLink() {
+  const auth = useSporkAuth();
+  const route = useRoute();
+
+  const link = computed(() => (auth.user.value ? getFavoritesRoute(auth.user.value.groupSlug, auth.user.value.id) : undefined));
+
+  // The router ignores the query when it marks links as active, so the plain explorer would count as favorites
+  const active = computed(() => !!link.value
+    && route.path === link.value.path
+    && route.query.queryFilter === link.value.query.queryFilter);
+
+  return { link, active };
 }
 
 /** Light/dark mode, as stored by plugins/dark-mode.client.ts */

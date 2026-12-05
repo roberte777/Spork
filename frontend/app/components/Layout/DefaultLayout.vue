@@ -2,7 +2,7 @@
   <AppShell
     :top-links="topLinks"
     :secondary-links="cookbookLinks"
-    :secondary-header="$t('sidebar.your-cookbooks')"
+    :secondary-header="$t('sidebar.cookbooks')"
   />
 </template>
 

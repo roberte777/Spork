@@ -24,6 +24,15 @@
                 <span class="sp-more__sub">{{ $t("user.view-profile") }}</span>
               </span>
             </NuxtLink>
+            <v-btn
+              v-if="isOwnGroup && favoritesLink"
+              :to="favoritesLink"
+              :active="favoritesActive"
+              :icon="favoritesActive ? $globals.icons.heart : $globals.icons.heartOutline"
+              :aria-label="$t('user.favorite-recipes')"
+              variant="tonal"
+              color="primary"
+            />
           </template>
           <div
             v-else
@@ -162,7 +171,7 @@
 import UserAvatar from "~/components/Domain/User/UserAvatar.vue";
 import { useLoggedInState } from "~/composables/use-logged-in-state";
 import { useAnnouncements } from "~/composables/use-announcements";
-import { useAccountLinks, useTabLinks, useThemeToggle } from "~/composables/use-app-navigation";
+import { useAccountLinks, useFavoritesLink, useTabLinks, useThemeToggle } from "~/composables/use-app-navigation";
 import type { SideBarLink } from "~/types/application-types";
 
 /** Everything from the desktop sidebar that isn't already a tab */
@@ -187,6 +196,7 @@ const sessionUser = computed(() => auth.user.value);
 const { loggedIn, isOwnGroup } = useLoggedInState();
 const tabs = useTabLinks();
 const accountLinks = useAccountLinks();
+const { link: favoritesLink, active: favoritesActive } = useFavoritesLink();
 const { isDark, toggle: toggleTheme } = useThemeToggle();
 const { announcementsEnabled, newAnnouncements } = useAnnouncements();
 

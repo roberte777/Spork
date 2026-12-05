@@ -51,7 +51,7 @@
 /**
  * An empty state: a floating doodle, a short handwritten line and an optional action.
  *
- *   <BaseEmptyState doodle="calendar" :message="$t('meal-plan.nothing-planned')">
+ *   <BaseEmptyState doodle="calendar" :message="$t('meal-plan.nothing-planned-yet')">
  *     <template #actions><BaseButton create @click="add" /></template>
  *   </BaseEmptyState>
  */

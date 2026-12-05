@@ -280,11 +280,10 @@
 
 <script setup lang="ts">
 import { useLoggedInState } from "~/composables/use-logged-in-state";
-import { getFavoritesRoute } from "~/composables/use-recipe-explorer-search";
 import type { SideBarLink } from "~/types/application-types";
 import UserAvatar from "~/components/Domain/User/UserAvatar.vue";
 import { useAnnouncements } from "~/composables/use-announcements";
-import { useAccountLinks, useShellGroupSlug, useThemeToggle } from "~/composables/use-app-navigation";
+import { useAccountLinks, useFavoritesLink, useShellGroupSlug, useThemeToggle } from "~/composables/use-app-navigation";
 import type { CreateLink } from "~/composables/use-app-navigation";
 
 const props = withDefaults(defineProps<{
@@ -322,13 +321,7 @@ const openGroups = ref<string[]>(
   [...props.topLinks, ...props.secondaryLinks].filter(link => link.childrenStartExpanded).map(link => link.title),
 );
 
-const userFavoritesLink = computed(() => auth.user.value ? getFavoritesRoute(auth.user.value.groupSlug, auth.user.value.id) : undefined);
-
-// The router ignores the query when it marks links as active, so the plain explorer would count as favorites
-const route = useRoute();
-const userFavoritesActive = computed(() => !!userFavoritesLink.value
-  && route.path === userFavoritesLink.value.path
-  && route.query.queryFilter === userFavoritesLink.value.query.queryFilter);
+const { link: userFavoritesLink, active: userFavoritesActive } = useFavoritesLink();
 </script>
 
 <style scoped>

@@ -26,6 +26,11 @@
     transition: none !important;
   }
 
+  /* Scroll-reveal content below the fold hasn't been revealed yet */
+  [data-reveal] {
+    opacity: 1 !important;
+  }
+
   .v-card {
     border-color: #ccc !important;
   }

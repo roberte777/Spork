@@ -1,8 +1,8 @@
 ## Summary
-- 
+-
 
 ## Test plan
-- [ ] 
+- [ ]
 
 <!--
 Generally, patch versions are sufficient. Use a minor version only when:
@@ -25,7 +25,7 @@ Unlabeled PRs that only touch docs (`*.md`, `docs/`) or CI (`.github/`) skip the
 release automatically.
 
 ## Notes
-- 
+-
 
 <!--
 Use the following for callouts:

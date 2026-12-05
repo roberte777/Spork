@@ -27,7 +27,7 @@
     </v-main>
 
     <template v-if="!isDesktop">
-      <AppBottomNav
+      <TheBottomNav
         @create="createOpen = true"
         @more="moreOpen = true"
       />
@@ -50,7 +50,7 @@
 import AnnouncementDialog from "~/components/Domain/Announcement/AnnouncementDialog.vue";
 import AppHeader from "~/components/Layout/LayoutParts/AppHeader.vue";
 import AppSidebar from "~/components/Layout/LayoutParts/AppSidebar.vue";
-import AppBottomNav from "~/components/Layout/LayoutParts/AppBottomNav.vue";
+import TheBottomNav from "~/components/Layout/LayoutParts/TheBottomNav.vue";
 import AppCreateSheet from "~/components/Layout/LayoutParts/AppCreateSheet.vue";
 import AppMoreSheet from "~/components/Layout/LayoutParts/AppMoreSheet.vue";
 import TheSnackbar from "~/components/Layout/LayoutParts/TheSnackbar.vue";
