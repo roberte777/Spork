@@ -1,45 +1,18 @@
 <template>
-  <v-app dark>
-    <TheSnackbar />
-
-    <AppHeader>
-      <v-btn
-        icon
-        @click.stop="toggleSidebar"
-      >
-        <v-icon> {{ $globals.icons.menu }}</v-icon>
-      </v-btn>
-    </AppHeader>
-
-    <AppSidebar
-      v-model="sidebar"
-      :top-link="topLinks"
-      :user="{ data: true }"
-      :secondary-header="$t('sidebar.developer')"
-      :secondary-links="developerLinks"
-    />
-
-    <v-main>
-      <v-scroll-x-transition>
-        <div>
-          <NuxtPage />
-        </div>
-      </v-scroll-x-transition>
-    </v-main>
-  </v-app>
+  <AppShell
+    :top-links="topLinks"
+    :secondary-links="developerLinks"
+    :secondary-header="$t('sidebar.developer')"
+  />
 </template>
 
 <script setup lang="ts">
-import AppHeader from "@/components/Layout/LayoutParts/AppHeader.vue";
-import AppSidebar from "@/components/Layout/LayoutParts/AppSidebar.vue";
-import TheSnackbar from "~/components/Layout/LayoutParts/TheSnackbar.vue";
+import AppShell from "~/components/Layout/AppShell.vue";
 import type { SidebarLinks } from "~/types/application-types";
 import { useGlobalI18n } from "~/composables/use-global-i18n";
 
 const i18n = useGlobalI18n();
 const { $globals } = useNuxtApp();
-
-const { sidebar, toggleSidebar } = useSidebarState();
 
 const topLinks: SidebarLinks = [
   {

@@ -17,7 +17,7 @@
         <div class="d-flex flex-wrap justify-end mt-3">
           <BaseButton
             class="mb-1"
-            color="info"
+            color="secondary"
             @click="toggleIsParsing(true)"
           >
             <template #icon>

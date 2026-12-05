@@ -1,0 +1,145 @@
+/*
+ * Base: the page itself, element type, focus and selection.
+ *
+ * Element defaults go in Vuetify's lowest layer (vuetify-core.base) so any component style or
+ * utility class still wins over them. The few unlayered rules below are deliberate: they must beat
+ * Vuetify everywhere (focus ring, type-size floor, page background).
+ */
+
+@layer vuetify-core.base {
+  html {
+    background-color: var(--sp-bg);
+    scrollbar-color: rgba(var(--v-theme-on-surface), 0.22) transparent;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: var(--sp-font-body);
+    color: var(--sp-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  p {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--sp-font-display);
+    font-variation-settings: var(--sp-title-variation);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+
+  h5,
+  h6 {
+    font-family: var(--sp-font-body);
+    font-weight: 800;
+  }
+
+  /* Bare links in running text; buttons and list items rendered as <a> keep their own colours */
+  a:not([class]) {
+    color: var(--sp-primary);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.18em;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    transition: text-decoration-color var(--sp-dur-fast) var(--sp-ease-out);
+  }
+
+  a:not([class]):hover {
+    text-decoration-style: wavy;
+    text-decoration-color: currentColor;
+  }
+
+  kbd {
+    font-family: var(--sp-font-body);
+    font-weight: 700;
+    font-size: 0.8125rem;
+    padding: 0.05em 0.45em;
+    border-radius: var(--sp-radius-xs);
+    background: var(--sp-foam);
+    border: 1px solid var(--sp-line);
+    box-shadow: inset 0 -1px 0 var(--sp-line);
+  }
+
+  ::selection {
+    background: var(--sp-primary-soft);
+    color: var(--sp-ink);
+  }
+}
+
+/* ---- Page background: cream, faint paper grain and a few soft colour blobs ---- */
+.v-application {
+  font-family: var(--sp-font-body);
+  background: var(--sp-bg);
+  isolation: isolate;
+}
+
+.v-application::before,
+.v-application::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.v-application::before {
+  background:
+    radial-gradient(
+      circle 46vmax at -6% -8%,
+      color-mix(in srgb, var(--sp-primary-soft) var(--sp-blob-strength), transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      circle 38vmax at 104% 14%,
+      color-mix(in srgb, var(--sp-secondary-soft) var(--sp-blob-strength), transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      circle 44vmax at 78% 112%,
+      color-mix(in srgb, var(--sp-caramel-soft) var(--sp-blob-strength), transparent),
+      transparent 70%
+    );
+}
+
+.v-application::after {
+  opacity: var(--sp-grain-opacity);
+  background-image: url("../images/grain.png");
+  background-size: 128px 128px;
+  /* Vuetify's reset turns repeat off for pseudo-elements */
+  background-repeat: repeat;
+}
+
+/* Vuetify's smallest type sizes are below the 13px floor */
+.text-body-small,
+.text-label-medium,
+.text-label-small {
+  font-size: 0.8125rem;
+}
+
+/* ---- Focus: a rose ring, offset from the element ---- */
+:focus-visible {
+  outline: 2.5px solid var(--sp-primary);
+  outline-offset: 2px;
+}
+
+/* List items often sit in scrolling containers that would clip a ring drawn outside them */
+.v-list-item:focus-visible,
+.v-expansion-panel-title:focus-visible {
+  outline-offset: -2.5px;
+}
+
+/* Text inputs show focus with the field's own ring (vuetify.scss) */
+.v-field input:focus-visible,
+.v-field textarea:focus-visible,
+.v-field__input:focus-visible,
+.v-selection-control input:focus-visible {
+  outline: none;
+}

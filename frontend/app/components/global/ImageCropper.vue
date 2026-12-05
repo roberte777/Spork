@@ -20,7 +20,7 @@
         />
         <v-menu offset-y :close-on-content-click="false" location="bottom center">
           <template #activator="{ props: slotProps }">
-            <v-btn color="info" v-bind="slotProps" :icon="$globals.icons.edit" :disabled="submitted" />
+            <v-btn color="secondary" v-bind="slotProps" :icon="$globals.icons.edit" :disabled="submitted" />
           </template>
           <v-list class="mt-1">
             <template v-for="(row, keyRow) in controls" :key="keyRow">
@@ -122,24 +122,24 @@ async function rotate(angle: number) {
 const controls = ref<Control[][]>([
   [
     {
-      color: "info",
+      color: "secondary",
       icon: $globals.icons.flipHorizontal,
       callback: () => flip(true, false),
     },
     {
-      color: "info",
+      color: "secondary",
       icon: $globals.icons.flipVertical,
       callback: () => flip(false, true),
     },
   ],
   [
     {
-      color: "info",
+      color: "secondary",
       icon: $globals.icons.rotateLeft,
       callback: () => rotate(-90),
     },
     {
-      color: "info",
+      color: "secondary",
       icon: $globals.icons.rotateRight,
       callback: () => rotate(90),
     },

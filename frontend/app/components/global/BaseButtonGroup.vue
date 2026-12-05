@@ -1,5 +1,5 @@
 <template>
-  <v-item-group>
+  <v-item-group class="sp-btn-group">
     <template v-for="btn in buttons">
       <BaseMenu
         v-if="btn.children"
@@ -20,14 +20,14 @@
       >
         <template #activator="{ props: tooltipProps }">
           <v-btn
-            tile
             icon
             :color="btn.color"
-            :large="large"
             :disabled="btn.disabled"
             :loading="btn.loading"
             :style="stretch ? `width: ${maxButtonWidth};` : ''"
-            variant="plain"
+            :aria-label="btn.text"
+            variant="text"
+            class="sp-group-btn"
             v-bind="tooltipProps"
             @click="$emit(btn.event)"
           >
@@ -61,3 +61,19 @@ const props = defineProps({
 
 const maxButtonWidth = computed(() => `${100 / props.buttons.length}%`);
 </script>
+
+<style scoped>
+.sp-btn-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.sp-group-btn :deep(.v-icon) {
+  opacity: 0.8;
+}
+
+.sp-group-btn:hover :deep(.v-icon) {
+  opacity: 1;
+}
+</style>

@@ -1,19 +1,13 @@
 <template>
-  <v-fade-transition>
+  <Transition name="sp-scroll-top">
     <v-btn
       v-if="showButton"
-      icon
-      position="fixed"
-      location="bottom right"
-      class="ma-4"
-      color="primary"
-      elevation="4"
-      style="z-index: 999;"
+      :icon="$globals.icons.arrowUp"
+      class="sp-scroll-top d-print-none"
+      :aria-label="$t('general.back-to-top')"
       @click="scrollToTop"
-    >
-      <v-icon>{{ $globals.icons.arrowUp }}</v-icon>
-    </v-btn>
-  </v-fade-transition>
+    />
+  </Transition>
 </template>
 
 <script setup lang="ts">
@@ -25,14 +19,41 @@ function onScroll() {
 }
 
 function scrollToTop() {
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
 }
 
 onMounted(() => {
-  window.addEventListener("scroll", onScroll);
+  window.addEventListener("scroll", onScroll, { passive: true });
 });
 
 onUnmounted(() => {
   window.removeEventListener("scroll", onScroll);
 });
 </script>
+
+<style scoped>
+/* Sits above the mobile tab bar (--sp-bottom-inset is 0 on desktop) */
+.sp-scroll-top.v-btn {
+  position: fixed;
+  right: 16px;
+  bottom: calc(var(--sp-bottom-inset) + 16px);
+  z-index: 999;
+  background: var(--sp-surface);
+  color: var(--sp-primary);
+  border: 1px solid var(--sp-line);
+  box-shadow: var(--sp-shadow-md);
+}
+
+.sp-scroll-top-enter-active {
+  animation: sp-pop-in var(--sp-dur-slow) var(--sp-ease-out) both;
+}
+
+.sp-scroll-top-leave-active {
+  transition: opacity var(--sp-dur) var(--sp-ease-out);
+}
+
+.sp-scroll-top-leave-to {
+  opacity: 0;
+}
+</style>

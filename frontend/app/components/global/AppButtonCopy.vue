@@ -16,6 +16,7 @@
         retain-focus-on-click
         :class="btnClass"
         :disabled="copyText !== '' ? false : true"
+        :aria-label="icon ? $t('general.copy') : undefined"
         v-bind="hoverProps"
         @click="textToClipboard()"
       >

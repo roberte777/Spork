@@ -106,7 +106,7 @@
             <v-spacer />
             <BaseButton
               class="mr-1 mb-1"
-              color="info"
+              color="secondary"
               @click="bulkUrls.push({ url: '', categories: [], tags: [] })"
             >
               <template #icon>

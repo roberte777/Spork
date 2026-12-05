@@ -38,7 +38,7 @@
                   <v-btn
                     icon
                     variant="tonal"
-                    base-color="info"
+                    base-color="secondary"
                     :title="$t('general.run')"
                     @click="util.action"
                   >

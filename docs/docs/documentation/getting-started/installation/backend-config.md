@@ -232,26 +232,28 @@ Setting the following environmental variables will change the theme of the front
 !!! info
     If you're setting these variables but not seeing these changes persist, try removing the `#` character. Also, depending on which syntax you're using, double-check you're using quotes correctly.
 
-    If using YAML mapping syntax, be sure to include quotes around these values, otherwise they will be treated as comments in your YAML file:<br>`THEME_LIGHT_PRIMARY: '#E58325'` or  `THEME_LIGHT_PRIMARY: 'E58325'`
+    If using YAML mapping syntax, be sure to include quotes around these values, otherwise they will be treated as comments in your YAML file:<br>`THEME_LIGHT_PRIMARY: '#BF4563'` or  `THEME_LIGHT_PRIMARY: 'BF4563'`
 
-    If using YAML sequence syntax, don't include any quotes:<br>`THEME_LIGHT_PRIMARY=#E58325` or `THEME_LIGHT_PRIMARY=E58325`
+    If using YAML sequence syntax, don't include any quotes:<br>`THEME_LIGHT_PRIMARY=#BF4563` or `THEME_LIGHT_PRIMARY=BF4563`
 
 | Variables             | Default | Description                        |
 | --------------------- | :-----: | ---------------------------------- |
-| THEME_LIGHT_PRIMARY   | #E58325 | Main brand color and headers       |
-| THEME_LIGHT_ACCENT    | #007A99 | Buttons and interactive elements   |
-| THEME_LIGHT_SECONDARY | #973542 | Secondary UI elements and interactive accents |
-| THEME_LIGHT_SUCCESS   | #43A047 | Success messages and confirmations |
-| THEME_LIGHT_INFO      | #1976D2 | Information alerts and tooltips    |
-| THEME_LIGHT_WARNING   | #FF6D00 | Warning notifications              |
-| THEME_LIGHT_ERROR     | #EF5350 | Error messages and alerts          |
-| THEME_DARK_PRIMARY    | #E58325 | Main brand color and headers       |
-| THEME_DARK_ACCENT     | #007A99 | Buttons and interactive elements   |
-| THEME_DARK_SECONDARY  | #973542 | Secondary UI elements and interactive accents |
-| THEME_DARK_SUCCESS    | #43A047 | Success messages and confirmations |
-| THEME_DARK_INFO       | #1976D2 | Information alerts and tooltips    |
-| THEME_DARK_WARNING    | #FF6D00 | Warning notifications              |
-| THEME_DARK_ERROR      | #EF5350 | Error messages and alerts          |
+| THEME_LIGHT_PRIMARY   | #BF4563 | Main brand color: primary buttons, links and the active navigation item |
+| THEME_LIGHT_ACCENT    | #A75721 | Accents and highlights             |
+| THEME_LIGHT_SECONDARY | #547857 | Tags and secondary actions         |
+| THEME_LIGHT_SUCCESS   | #3E7C5A | Success messages and confirmations |
+| THEME_LIGHT_INFO      | #6D62B5 | Information alerts                 |
+| THEME_LIGHT_WARNING   | #9E5C00 | Warning notifications              |
+| THEME_LIGHT_ERROR     | #C23B3B | Error messages and alerts          |
+| THEME_DARK_PRIMARY    | #F291A8 | Main brand color: primary buttons, links and the active navigation item |
+| THEME_DARK_ACCENT     | #EBA869 | Accents and highlights             |
+| THEME_DARK_SECONDARY  | #A9CBA4 | Tags and secondary actions         |
+| THEME_DARK_SUCCESS    | #8FCBA5 | Success messages and confirmations |
+| THEME_DARK_INFO       | #B5ADEA | Information alerts                 |
+| THEME_DARK_WARNING    | #F0BD6A | Warning notifications              |
+| THEME_DARK_ERROR      | #F08A85 | Error messages and alerts          |
+
+The page background, card surfaces and text colors are fixed (cream and espresso in light mode, a warm dark brown in dark mode), and soft tints of each color above are derived automatically. In dark mode, pick light, pastel colors so text drawn in them stays readable on the dark background.
 
 #### Theming Examples
 

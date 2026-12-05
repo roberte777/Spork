@@ -1,64 +1,44 @@
 <template>
-  <v-container
-    fill-height
-    fluid
-    class="d-flex justify-center align-center"
+  <AppAuthCard
+    :eyebrow="$t('user.forgot-password-eyebrow')"
+    :title="$t('user.forgot-password')"
+    :subtitle="$t('user.forgot-password-text')"
   >
-    <v-card
-      color="background d-flex flex-column align-center"
-      flat
-      width="600px"
+    <v-form
+      ref="form"
+      @submit.prevent="requestLink()"
     >
-      <v-card-title class="headline justify-center">
-        {{ $t('user.forgot-password') }}
-      </v-card-title>
-      <BaseDivider />
-      <v-card-text>
-        <v-form ref="form" @submit.prevent="requestLink()">
-          <v-text-field
-            v-model="state.email"
-            :prepend-inner-icon="$globals.icons.email"
-            variant="solo-filled"
-            flat
-            autofocus
-            name="login"
-            :label="$t('user.email')"
-            type="text"
-            :rules="[validators.email]"
-          />
-          <p class="text-center">
-            {{ $t('user.forgot-password-text') }}
-          </p>
-          <v-card-actions class="justify-center">
-            <div class="max-button">
-              <v-btn
-                :loading="state.loading"
-                color="primary"
-                type="submit"
-                size="large"
-                rounded
-                class="rounded-xl"
-                block
-              >
-                <v-icon start>
-                  {{ $globals.icons.email }}
-                </v-icon>
-                {{ $t("user.reset-password") }}
-              </v-btn>
-            </div>
-          </v-card-actions>
-        </v-form>
-      </v-card-text>
+      <v-text-field
+        v-model="state.email"
+        :prepend-inner-icon="$globals.icons.email"
+        autofocus
+        name="login"
+        :label="$t('user.email')"
+        type="text"
+        :rules="[validators.email]"
+      />
       <v-btn
-        class="mx-auto"
+        :loading="state.loading"
+        color="primary"
+        variant="flat"
+        type="submit"
+        size="large"
+        block
+        :prepend-icon="$globals.icons.email"
+      >
+        {{ $t("user.reset-password") }}
+      </v-btn>
+    </v-form>
+    <div class="d-flex justify-center mt-4">
+      <v-btn
         variant="text"
-        nuxt
+        :prepend-icon="$globals.icons.arrowLeftBold"
         to="/login"
       >
         {{ $t("user.login") }}
       </v-btn>
-    </v-card>
-  </v-container>
+    </div>
+  </AppAuthCard>
 </template>
 
 <script setup lang="ts">
@@ -68,7 +48,7 @@ import { validators } from "~/composables/use-validators";
 import type { VForm } from "~/types/auto-forms";
 
 definePageMeta({
-  layout: "basic",
+  layout: "blank",
 });
 
 const form = ref<VForm | null>(null);
@@ -115,9 +95,3 @@ async function requestLink() {
   }
 }
 </script>
-
-<style lang="css">
-.max-button {
-  width: 300px;
-}
-</style>

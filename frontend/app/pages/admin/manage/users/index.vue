@@ -39,7 +39,7 @@
         <BaseButton
           v-if="$appInfo.allowPasswordLogin"
           class="mr-2"
-          color="info"
+          color="secondary"
           :icon="$globals.icons.link"
           @click="inviteDialog = true"
         >

@@ -120,22 +120,22 @@ const buttonOptions = {
   create: {
     text: i18n.t("general.create"),
     icon: $globals.icons.createAlt,
-    color: "success",
+    color: "primary",
   },
   update: {
     text: i18n.t("general.update"),
     icon: $globals.icons.edit,
-    color: "success",
+    color: "primary",
   },
   save: {
     text: i18n.t("general.save"),
     icon: $globals.icons.save,
-    color: "success",
+    color: "primary",
   },
   edit: {
     text: i18n.t("general.edit"),
     icon: $globals.icons.edit,
-    color: "info",
+    color: "secondary",
   },
   delete: {
     text: i18n.t("general.delete"),
@@ -145,12 +145,12 @@ const buttonOptions = {
   cancel: {
     text: i18n.t("general.cancel"),
     icon: $globals.icons.close,
-    color: "grey",
+    color: undefined,
   },
   download: {
     text: i18n.t("general.download"),
     icon: $globals.icons.download,
-    color: "info",
+    color: "secondary",
   },
 };
 

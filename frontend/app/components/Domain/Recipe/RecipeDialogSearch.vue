@@ -8,47 +8,41 @@
       :scrollable="false"
     >
       <v-card
-        :rounded="!$vuetify.display.xs"
         :loading="loading"
+        class="sp-search-dialog"
       >
-        <v-toolbar
-          dark
-          color="primary-lighten-1"
-        >
+        <div class="sp-search-dialog__head">
           <v-text-field
             id="arrow-search"
             v-model="search.query.value"
             autofocus
-            variant="solo"
+            variant="solo-filled"
             flat
+            rounded
             autocomplete="off"
-            bg-color="primary-lighten-1"
-            color="white"
-            density="compact"
-            class="mx-2 arrow-search"
+            class="arrow-search"
             hide-details
             single-line
-            :placeholder="$t('search.search')"
+            :placeholder="$t('search.search-recipes')"
             :prepend-inner-icon="$globals.icons.search"
           />
 
           <v-btn
             v-if="$vuetify.display.xs"
             icon
-            size="x-small"
+            variant="text"
+            :aria-label="$t('general.close')"
             @click="dialog = false"
           >
             <v-icon>
               {{ $globals.icons.close }}
             </v-icon>
           </v-btn>
-        </v-toolbar>
+        </div>
 
-        <v-card-actions>
-          <div class="mr-auto">
-            {{ $t("search.results") }}
-          </div>
-        </v-card-actions>
+        <div class="sp-search-dialog__label">
+          {{ $t("search.results") }}
+        </div>
 
         <div class="scroll pa-1" style="max-height: 700px;">
           <RecipeCardMobile
@@ -219,7 +213,25 @@ defineExpose({
 }
 
 .keyboard-selected {
-  outline: 2px solid rgb(var(--v-theme-primary));
-  border-radius: 4px;
+  outline: 2.5px solid var(--sp-primary);
+  outline-offset: 2px;
+}
+
+.sp-search-dialog__head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 14px 6px;
+}
+
+.sp-search-dialog__head :deep(.v-field) {
+  font-size: 1.0625rem;
+}
+
+.sp-search-dialog__label {
+  padding: 6px 22px 2px;
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: var(--sp-ink-muted);
 }
 </style>

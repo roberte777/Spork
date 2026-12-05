@@ -1,5 +1,5 @@
 <template>
-  <v-app dark>
+  <v-app>
     <TheSnackbar />
 
     <v-banner
@@ -12,11 +12,7 @@
     </v-banner>
 
     <v-main>
-      <v-scroll-x-transition>
-        <div>
-          <NuxtPage />
-        </div>
-      </v-scroll-x-transition>
+      <NuxtPage />
     </v-main>
   </v-app>
 </template>

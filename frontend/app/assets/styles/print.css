@@ -1,0 +1,32 @@
+/*
+ * Print: plain ink on white paper. No cream, blobs, grain, shadows or doodles.
+ */
+@media print {
+  html,
+  body,
+  .v-application,
+  .v-main {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .v-application::before,
+  .v-application::after,
+  .sp-doodle,
+  .sp-awning,
+  .sp-squiggle,
+  .sp-no-print {
+    display: none !important;
+  }
+
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .v-card {
+    border-color: #ccc !important;
+  }
+}

@@ -43,7 +43,7 @@
     <v-card-actions>
       <v-btn
         variant="text"
-        color="info"
+        color="secondary"
         :to="link.to"
       >
         {{ link.text }}

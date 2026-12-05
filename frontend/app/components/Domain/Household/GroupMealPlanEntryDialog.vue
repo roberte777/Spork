@@ -119,7 +119,7 @@
                 <v-btn
                   class="mt-2"
                   size="small"
-                  color="info"
+                  color="secondary"
                   variant="tonal"
                   @click="ignoreRules = true"
                 >

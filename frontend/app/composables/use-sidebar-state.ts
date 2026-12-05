@@ -1,5 +1,6 @@
 import { StorageSerializers, useLocalStorage } from "@vueuse/core";
 import { ref } from "vue";
+import { DESKTOP_MIN_WIDTH } from "~/lib/theme/breakpoints";
 import { useRouteQuery } from "~/composables/use-router";
 
 /**
@@ -8,6 +9,7 @@ import { useRouteQuery } from "~/composables/use-router";
  */
 export function useSidebarState() {
   const display = useDisplay();
+  const isDesktop = computed(() => display.width.value >= DESKTOP_MIN_WIDTH);
   const drawerState = ref(false);
   const preference = useLocalStorage<boolean | null>("sidebar-open", null, {
     serializer: StorageSerializers.boolean,
@@ -22,7 +24,7 @@ export function useSidebarState() {
       if (sidebarQuery.value === "false") {
         return false;
       }
-      if (!display.lgAndUp.value) {
+      if (!isDesktop.value) {
         return drawerState.value;
       }
       return preference.value ?? true;
@@ -36,7 +38,7 @@ export function useSidebarState() {
   function toggleSidebar() {
     const value = !sidebar.value;
     sidebar.value = value;
-    if (display.lgAndUp.value) {
+    if (isDesktop.value) {
       preference.value = value;
     }
     if (sidebarQuery.value === "true" || sidebarQuery.value === "false") {

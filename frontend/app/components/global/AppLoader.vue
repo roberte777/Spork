@@ -1,27 +1,24 @@
 <template>
   <div
-    class="mx-auto my-3 justify-center"
-    style="display: flex;"
+    class="sp-loader"
+    :class="`sp-loader--${variant}`"
+    role="status"
+    :aria-label="waitingTextCalculated || $t('general.loading')"
   >
-    <div class="text-center">
-      <v-progress-circular
-        :width="size.width"
-        :size="size.size"
-        color="primary-lighten-2"
-        indeterminate
-      >
-        <v-icon
-          :size="size.icon"
-          color="primary-lighten-2"
-        >
-          {{ $globals.icons.primary }}
-        </v-icon>
-      </v-progress-circular>
-      <div :class="large ? 'text-title-large mt-5' : 'text-body-large mt-3'">
-        <slot>
-          {{ (small || tiny) ? "" : waitingTextCalculated }}
-        </slot>
-      </div>
+    <div class="sp-loader__cup">
+      <BaseDoodle
+        name="cup"
+        :size="cupSize"
+        tint="caramel"
+      />
+    </div>
+    <div
+      v-if="$slots.default || (variant !== 'tiny' && variant !== 'small')"
+      class="sp-loader__text"
+    >
+      <slot>
+        {{ waitingTextCalculated }}
+      </slot>
     </div>
   </div>
 </template>
@@ -54,35 +51,49 @@ const props = defineProps({
   },
 });
 
-const size = computed(() => {
-  if (props.tiny) {
-    return {
-      width: 2,
-      icon: 0,
-      size: 25,
-    };
-  }
-  if (props.small) {
-    return {
-      width: 2,
-      icon: 30,
-      size: 50,
-    };
-  }
-  else if (props.large) {
-    return {
-      width: 4,
-      icon: 120,
-      size: 200,
-    };
-  }
-  return {
-    width: 3,
-    icon: 75,
-    size: 125,
-  };
+const variant = computed(() => {
+  if (props.tiny) return "tiny";
+  if (props.small) return "small";
+  if (props.large) return "large";
+  return "medium";
 });
+
+const cupSize = computed(() => ({ tiny: 26, small: 44, medium: 80, large: 128 })[variant.value]);
 
 const i18n = useI18n();
 const waitingTextCalculated = props.waitingText == null ? i18n.t("general.loading") : props.waitingText;
 </script>
+
+<style scoped>
+.sp-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 12px auto;
+  color: var(--sp-ink);
+  animation: sp-fade-in var(--sp-dur-slow) var(--sp-ease-out) both;
+}
+
+.sp-loader--tiny {
+  margin: 0 auto;
+}
+
+.sp-loader__cup {
+  animation: sp-bob 2.4s var(--sp-ease-in-out) infinite;
+}
+
+.sp-loader__text {
+  font-family: var(--sp-font-hand);
+  font-weight: 600;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  color: var(--sp-ink-muted);
+  transform: rotate(-1.5deg);
+}
+
+.sp-loader--large .sp-loader__text {
+  font-size: 1.9rem;
+}
+</style>

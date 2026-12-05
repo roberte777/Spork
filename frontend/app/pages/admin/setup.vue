@@ -2,21 +2,10 @@
   <v-container
     fluid
     class="d-flex justify-center  align-start  fill-height"
-    :class="{
-      'bg-off-white': !$vuetify.theme.current.dark && !isDark,
-    }"
   >
-    <!-- Header Toolbar -->
+    <!-- Header: the café awning, as on the sign-in card -->
     <v-card class="elevation-4" width="1200" :class="{ 'my-10': $vuetify.display.mdAndUp }">
-      <v-toolbar
-        color="primary"
-        class="d-flex justify-center"
-        dark
-      >
-        <v-toolbar-title class="headline text-h4 text-center mx-0">
-          Spork
-        </v-toolbar-title>
-      </v-toolbar>
+      <BaseAwning :stripes="21" />
 
       <!-- Stepper Wizard -->
       <v-stepper v-model="currentPage" mobile-breakpoint="sm" alt-labels>
@@ -80,7 +69,9 @@
           <!-- LANDING -->
           <v-stepper-window-item :value="Pages.LANDING">
             <v-container class="mb-12">
-              <AppLogo />
+              <div class="d-flex justify-center">
+                <AppLogo />
+              </div>
               <v-card-title class="text-headline-medium my-5 justify-center text-center text-break text-pre-wrap">
                 {{ $t('admin.setup.welcome-to-spork-get-started') }}
               </v-card-title>
@@ -290,7 +281,6 @@
 </template>
 
 <script setup lang="ts">
-import { useDark } from "@vueuse/core";
 import { useAdminApi, useUserApi } from "~/composables/api";
 import { useLocales } from "~/composables/use-locales";
 import { alert } from "~/composables/use-toast";
@@ -354,7 +344,6 @@ async function handleDeleteProvider(id: string) {
 const { locale } = useLocales();
 const router = useRouter();
 const isSubmitting = ref(false);
-const isDark = useDark();
 
 useSeoMeta({
   title: i18n.t("admin.setup.first-time-setup"),
@@ -371,7 +360,7 @@ enum Pages {
 
 function getStepperColor(currentPage: Pages, page: Pages) {
   if (currentPage == page) {
-    return "info";
+    return "primary";
   }
   if (currentPage > page) {
     return "success";
@@ -651,10 +640,6 @@ async function onFinish() {
 .icon-avatar {
   border-color: rgba(0, 0, 0, 0.12);
   border: 2px;
-}
-
-.bg-off-white {
-  background: #f5f8fa;
 }
 
 .v-stepper-item__avatar.v-avatar.v-stepper-item__avatar.v-avatar {

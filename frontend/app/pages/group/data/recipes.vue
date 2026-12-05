@@ -166,7 +166,7 @@
         <BaseOverflowButton
           :disabled="selected.length < 1"
           mode="event"
-          color="info"
+          color="secondary"
           variant="elevated"
           :items="actions"
           @export-selected="openDialog(MODES.export)"
@@ -202,7 +202,7 @@
         />
         <v-card-actions class="justify-end">
           <BaseButton
-            color="info"
+            color="secondary"
             @click="
               selectAll();
               openDialog(MODES.export);

@@ -16,7 +16,7 @@ describe("useSidebarState", () => {
     localStorage.clear();
     mocks.sidebarQuery.value = "";
     mocks.largeScreen = true;
-    vi.stubGlobal("useDisplay", () => ({ lgAndUp: ref(mocks.largeScreen) }));
+    vi.stubGlobal("useDisplay", () => ({ width: ref(mocks.largeScreen ? 1400 : 400) }));
   });
 
   afterEach(() => vi.unstubAllGlobals());

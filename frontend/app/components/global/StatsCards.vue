@@ -2,29 +2,22 @@
   <v-card
     :min-width="minWidth"
     :to="to"
-    :hover="to ? true : false"
+    class="sp-stat"
   >
-    <div class="d-flex flex-no-wrap">
-      <v-avatar
-        class="ml-3 mr-0 mt-3"
-        color="primary"
-        size="36"
-      >
+    <div class="sp-stat__row">
+      <span class="sp-icon-tile sp-stat__icon">
         <v-icon
-          color="white"
-          class="pa-1"
-          size="x-large"
-        >
-          {{ activeIcon }}
-        </v-icon>
-      </v-avatar>
-      <div>
-        <v-card-title class="text-subtitle-1 pt-2 pb-2">
-          <slot name="title" />
-        </v-card-title>
-        <v-card-subtitle class="pb-2">
+          size="22"
+          :icon="activeIcon"
+        />
+      </span>
+      <div class="sp-stat__text">
+        <span class="sp-stat__value">
           <slot name="value" />
-        </v-card-subtitle>
+        </span>
+        <span class="sp-stat__title">
+          <slot name="title" />
+        </span>
       </div>
     </div>
   </v-card>
@@ -53,4 +46,34 @@ const activeIcon = computed(() => {
 });
 </script>
 
-<style scoped></style>
+<style scoped>
+.sp-stat__row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px 14px 14px;
+}
+
+.sp-stat__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sp-stat__value {
+  font-family: var(--sp-font-display);
+  font-variation-settings: var(--sp-display-variation);
+  font-weight: 600;
+  font-size: 1.75rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.sp-stat__title {
+  margin-top: 4px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--sp-ink-muted);
+  white-space: nowrap;
+}
+</style>

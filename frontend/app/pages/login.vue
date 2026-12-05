@@ -1,220 +1,168 @@
 <template>
-  <v-container
-    fluid
-    class="d-flex justify-center align-center flex-column fill-height"
-    :class="{
-      'bg-off-white': !$vuetify.theme.current.dark && !isDark,
-    }"
+  <div
+    v-if="reverseProxyLoggingIn"
+    class="d-flex justify-center align-center fill-height"
   >
-    <v-progress-circular
-      v-if="reverseProxyLoggingIn"
-      indeterminate
-      color="primary"
-      size="64"
-    />
-    <template v-else>
-      <v-alert
-        v-if="isFirstLogin"
-        class="my-4"
-        type="info"
-        :icon="$globals.icons.information"
-        :style="{ flex: 'none' }"
-      >
-        <div>
-          <p class="mb-3">
-            {{ $t('user.it-looks-like-this-is-your-first-time-logging-in') }}
-          </p>
-          <p class="mb-1">
-            <strong>{{ $t('user.username') }}: </strong>changeme@example.com
-            <AppButtonCopy
-              copy-text="changeme@example.com"
-              color="info"
-              btn-class="h-auto"
-            />
-          </p>
-          <p class="mb-3">
-            <strong>{{ $t('user.password') }}: </strong>MyPassword
-            <AppButtonCopy
-              copy-text="MyPassword"
-              color="info"
-              btn-class="h-auto"
-            />
-          </p>
-          <p>
-            {{ $t('user.dont-want-to-see-this-anymore-be-sure-to-change-your-email') }}
-          </p>
-        </div>
-      </v-alert>
-      <v-card
-        tag="section"
-        class="d-flex flex-column align-center w-100"
-        max-width="600"
-      >
-        <v-toolbar
-          color="primary"
-          class="d-flex justify-center mb-4"
-          dark
-        >
-          <v-toolbar-title class="text-h4 text-center">
-            Spork
-          </v-toolbar-title>
-        </v-toolbar>
-        <AppLogo :size="100" />
-        <v-card-title class="text-h5 justify-center pb-3">
-          {{ $t('user.sign-in') }}
-        </v-card-title>
-        <v-card-text class="w-100">
-          <v-form @submit.prevent="authenticate">
-            <v-text-field
-              v-if="$appInfo.allowPasswordLogin"
-              id="username"
-              v-model="form.email"
-              :prepend-inner-icon="$globals.icons.email"
-              variant="solo-filled"
-              flat
-              width="100%"
-              autofocus
-              autocomplete="username"
-              name="username"
-              :label="$t('user.email-or-username')"
-              type="text"
-            />
-            <v-text-field
-              v-if="$appInfo.allowPasswordLogin"
-              id="password"
-              v-model="form.password"
-              :prepend-inner-icon="$globals.icons.lock"
-              :append-inner-icon="passwordIcon"
-              variant="solo-filled"
-              flat
-              autocomplete="current-password"
-              name="password"
-              :label="$t('user.password')"
-              :type="inputType"
-              @click:append-inner="togglePasswordShow"
-            />
-            <v-checkbox
-              v-if="$appInfo.allowPasswordLogin"
-              v-model="form.remember"
-              class="ml-2 mt-n2"
-              :label="$t('user.remember-me')"
-            />
-            <v-card-actions v-if="$appInfo.allowPasswordLogin" class="justify-center pt-0">
-              <div class="max-button">
-                <v-btn
-                  :loading="loggingIn"
-                  :disabled="oidcLoggingIn"
-                  variant="elevated"
-                  color="primary"
-                  type="submit"
-                  size="large"
-                  rounded
-                  class="rounded-xl"
-                  block
-                >
-                  {{ $t("user.login") }}
-                </v-btn>
-              </div>
-            </v-card-actions>
-
-            <div
-              v-if="$appInfo.enableOidc && $appInfo.allowPasswordLogin"
-              class="d-flex my-4 justify-center align-center"
-              width="80%"
-            >
-              <v-divider class="div-width" />
-              <span
-                class="absolute px-2"
-                :class="{
-                  'bg-white': !$vuetify.theme.current.dark && !isDark,
-                  'bg-grey-darken-4': $vuetify.theme.current.dark || isDark,
-                }"
-              >
-                {{ $t("user.or") }}
-              </span>
-            </div>
-            <v-card-actions
-              v-if="$appInfo.enableOidc"
-              class="justify-center"
-            >
-              <div class="max-button">
-                <v-btn
-                  :loading="oidcLoggingIn"
-                  color="primary"
-                  size="large"
-                  variant="elevated"
-                  rounded
-                  class="rounded-xl"
-                  block
-                  @click="() => oidcAuthenticate()"
-                >
-                  {{ $t("user.login-oidc") }} {{ $appInfo.oidcProviderName }}
-                </v-btn>
-              </div>
-            </v-card-actions>
-          </v-form>
-        </v-card-text>
-        <v-card-actions class="d-flex justify-center flex-column flex-sm-row">
-          <v-btn
-            v-if="$appInfo.allowSignup && $appInfo.allowPasswordLogin"
-            variant="text"
-            to="/register"
-          >
-            {{ $t("user.register") }}
-          </v-btn>
-          <v-btn
-            v-else
-            variant="text"
-            disabled
-          >
-            {{ $t("user.invite-only") }}
-          </v-btn>
-          <v-btn
-            v-if="$appInfo.allowPasswordLogin"
-            class="mr-auto"
-            variant="text"
-            to="/forgot-password"
-          >
-            {{ $t("user.reset-password") }}
-          </v-btn>
-        </v-card-actions>
-
-        <v-card-text class="d-flex justify-center flex-column flex-sm-row">
-          <div
-            v-for="link in [
-              {
-                text: $t('about.github'),
-                icon: $globals.icons.github,
-                href: 'https://github.com/roberte777/Spork',
-              },
-              {
-                text: $t('about.docs'),
-                icon: $globals.icons.folderOutline,
-                href: 'https://roberte777.github.io/Spork/',
-              },
-            ]"
-            :key="link.text"
-            class="text-center"
-          >
-            <v-btn
-              variant="text"
-              :href="link.href"
-              target="_blank"
-            >
-              <v-icon start>
-                {{ link.icon }}
-              </v-icon>
-              {{ link.text }}
-            </v-btn>
-          </div>
-        </v-card-text>
-      </v-card>
+    <AppLoader large />
+  </div>
+  <AppAuthCard
+    v-else
+    :eyebrow="$t('user.welcome-back')"
+    :title="$t('user.sign-in')"
+    :subtitle="$t('user.sign-in-subtitle')"
+  >
+    <template
+      v-if="isFirstLogin"
+      #above
+    >
+      <aside class="sp-note">
+        <p class="sp-note__heading">
+          {{ $t('user.it-looks-like-this-is-your-first-time-logging-in') }}
+        </p>
+        <p class="sp-note__line">
+          <span><strong>{{ $t('user.username') }}:</strong> changeme@example.com</span>
+          <AppButtonCopy
+            copy-text="changeme@example.com"
+            btn-class="sp-note__copy"
+          />
+        </p>
+        <p class="sp-note__line">
+          <span><strong>{{ $t('user.password') }}:</strong> MyPassword</span>
+          <AppButtonCopy
+            copy-text="MyPassword"
+            btn-class="sp-note__copy"
+          />
+        </p>
+        <p class="sp-note__small">
+          {{ $t('user.dont-want-to-see-this-anymore-be-sure-to-change-your-email') }}
+        </p>
+      </aside>
     </template>
-  </v-container>
+
+    <v-form
+      class="sp-login-form"
+      @submit.prevent="authenticate"
+    >
+      <template v-if="$appInfo.allowPasswordLogin">
+        <v-text-field
+          id="username"
+          v-model="form.email"
+          :prepend-inner-icon="$globals.icons.email"
+          autofocus
+          autocomplete="username"
+          name="username"
+          :label="$t('user.email-or-username')"
+          type="text"
+        />
+        <v-text-field
+          id="password"
+          v-model="form.password"
+          :prepend-inner-icon="$globals.icons.lock"
+          :append-inner-icon="passwordIcon"
+          autocomplete="current-password"
+          name="password"
+          :label="$t('user.password')"
+          :type="inputType"
+          @click:append-inner="togglePasswordShow"
+        />
+        <div class="sp-login-form__row">
+          <v-checkbox
+            v-model="form.remember"
+            :label="$t('user.remember-me')"
+            hide-details
+            density="comfortable"
+          />
+          <v-btn
+            variant="text"
+            size="small"
+            to="/forgot-password"
+            class="sp-login-form__forgot"
+          >
+            {{ $t("user.forgot-password") }}
+          </v-btn>
+        </div>
+        <v-btn
+          :loading="loggingIn"
+          :disabled="oidcLoggingIn"
+          variant="flat"
+          color="primary"
+          type="submit"
+          size="large"
+          block
+          class="sp-login-form__submit"
+        >
+          {{ $t("user.login") }}
+        </v-btn>
+      </template>
+
+      <div
+        v-if="$appInfo.enableOidc && $appInfo.allowPasswordLogin"
+        class="sp-or"
+      >
+        <span>{{ $t("user.or") }}</span>
+      </div>
+      <v-btn
+        v-if="$appInfo.enableOidc"
+        :loading="oidcLoggingIn"
+        :color="$appInfo.allowPasswordLogin ? undefined : 'primary'"
+        size="large"
+        :variant="$appInfo.allowPasswordLogin ? 'outlined' : 'flat'"
+        block
+        @click="() => oidcAuthenticate()"
+      >
+        {{ $t("user.login-oidc") }} {{ $appInfo.oidcProviderName }}
+      </v-btn>
+    </v-form>
+
+    <div class="sp-login-links">
+      <template v-if="$appInfo.allowSignup && $appInfo.allowPasswordLogin">
+        <span>{{ $t("user.new-here") }}</span>
+        <v-btn
+          variant="text"
+          color="primary"
+          size="small"
+          to="/register"
+        >
+          {{ $t("user.register") }}
+        </v-btn>
+      </template>
+      <span
+        v-else
+        class="sp-sticker sp-sticker--foam"
+      >
+        {{ $t("user.invite-only") }}
+      </span>
+    </div>
+
+    <template #footer>
+      <v-btn
+        v-for="link in [
+          {
+            text: $t('about.github'),
+            icon: $globals.icons.github,
+            href: 'https://github.com/roberte777/Spork',
+          },
+          {
+            text: $t('about.docs'),
+            icon: $globals.icons.folderOutline,
+            href: 'https://roberte777.github.io/Spork/',
+          },
+        ]"
+        :key="link.text"
+        variant="text"
+        size="small"
+        :href="link.href"
+        target="_blank"
+        :prepend-icon="link.icon"
+      >
+        {{ link.text }}
+      </v-btn>
+    </template>
+  </AppAuthCard>
 </template>
 
 <script setup lang="ts">
-import { useDark, useSessionStorage, whenever } from "@vueuse/core";
+import { useSessionStorage, whenever } from "@vueuse/core";
 import { useLoggedInState } from "~/composables/use-logged-in-state";
 import { usePasswordField } from "~/composables/use-passwords";
 import { alert } from "~/composables/use-toast";
@@ -226,7 +174,6 @@ import { useUserActivityPreferences } from "~/composables/use-users/preferences"
 definePageMeta({
   layout: "blank",
 });
-const isDark = useDark();
 
 const router = useRouter();
 const route = useRoute();
@@ -454,49 +401,106 @@ function alertOnError(error: any) {
 :deep(.v-field__input) {
   opacity: 1 !important;
 }
-</style>
 
-<style lang="css">
-.max-button {
-  width: 300px;
-}
-
-.icon-white {
-  fill: white;
-}
-
-.icon-container {
+.sp-login-form__row {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  width: 100%;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: -6px 0 14px;
+}
+
+.sp-login-form__forgot {
+  color: var(--sp-ink-muted);
+}
+
+.sp-login-form__submit {
+  box-shadow: 0 10px 22px -12px color-mix(in srgb, var(--sp-primary) 85%, transparent);
+}
+
+/* "or", handwritten, between two hairlines */
+.sp-or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0;
+  font-family: var(--sp-font-hand);
+  font-weight: 600;
+  font-size: 1.35rem;
+  color: var(--sp-ink-muted);
+}
+
+.sp-or::before,
+.sp-or::after {
+  content: "";
+  flex: 1;
+  border-top: 1px dashed var(--sp-line-strong);
+}
+
+.sp-login-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2px 4px;
+  margin-top: 18px;
+  font-size: 0.9375rem;
+  color: var(--sp-ink-muted);
+}
+
+/* First sign-in hint: a sticky note taped above the card */
+.sp-note {
   position: relative;
-  margin-top: 3.5rem;
+  padding: 18px 18px 14px;
+  border-radius: 6px 6px 18px 6px;
+  background: var(--sp-caramel-soft);
+  color: var(--sp-ink);
+  box-shadow: var(--sp-shadow-md);
+  transform: rotate(-1deg);
+  animation: sp-pop-in var(--sp-dur-slow) var(--sp-ease-out) both;
 }
 
-.icon-divider {
-  width: 100%;
-  margin-bottom: -3.5rem;
-}
-
-.icon-avatar {
-  border-color: rgba(0, 0, 0, 0.12);
-  border: 2px;
-}
-
-.bg-off-white {
-  background: #f5f8fa;
-}
-
-.absolute {
+.sp-note::before {
+  content: "";
   position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 92px;
+  height: 22px;
+  margin-left: -46px;
+  background: color-mix(in srgb, var(--sp-surface) 70%, transparent);
+  border: 1px solid var(--sp-line);
+  transform: rotate(2deg);
 }
 
-.div-width {
-  max-width: 75%;
+.sp-note__heading {
+  font-family: var(--sp-font-hand);
+  font-weight: 700;
+  font-size: 1.45rem;
+  line-height: 1.15;
+  margin-bottom: 8px;
 }
 
-.bg-white {
-  background-color: #fff;
+.sp-note__line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.9375rem;
+  word-break: break-all;
+}
+
+.sp-note :deep(.sp-note__copy) {
+  width: 36px;
+  height: 36px;
+  color: var(--sp-primary);
+  background: color-mix(in srgb, var(--sp-surface) 70%, transparent);
+}
+
+.sp-note__small {
+  margin-top: 8px;
+  font-size: 0.8125rem;
+  color: var(--sp-ink-muted);
 }
 </style>

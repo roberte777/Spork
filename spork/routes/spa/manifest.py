@@ -17,8 +17,9 @@ def serve_manifest():
         "start_url": sub_path,
         "scope": sub_path,
         "display": "standalone",
-        "background_color": "#1E1E1E",
-        "theme_color": settings.theme.light_primary,
+        # The splash screen and the browser chrome match the cream page and the light top bar
+        "background_color": "#FBF5EC",
+        "theme_color": "#FBF5EC",
         "description": "Spork is a recipe management and meal planning app",
         "lang": "en",
         "display_override": ["standalone", "minimal-ui", "browser", "window-controls-overlay"],

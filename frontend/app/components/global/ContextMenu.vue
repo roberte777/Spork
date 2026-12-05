@@ -15,7 +15,7 @@
         size="small"
         :icon="$globals.icons.dotsVertical"
         variant="text"
-        dark
+        :aria-label="$t('general.actions')"
         v-bind="props"
         @click.prevent
       />

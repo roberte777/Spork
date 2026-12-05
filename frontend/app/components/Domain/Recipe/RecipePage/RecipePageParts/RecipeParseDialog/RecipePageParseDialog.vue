@@ -37,7 +37,7 @@
       <SwipeTransition direction="left">
         <BaseButton
           v-if="state.step === ParseStep.INFO"
-          color="info"
+          color="secondary"
           icon-right
           :icon="$globals.icons.arrowRightBold"
           :text="$t('general.next')"

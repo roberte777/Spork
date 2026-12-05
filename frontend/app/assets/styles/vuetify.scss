@@ -1,0 +1,875 @@
+// Vuetify, restyled for Spork.
+//
+// Everything here sits in the sp-components layer (declared in tokens.css): above Vuetify's own
+// component styles, below its utility classes. So a page can still say class="rounded-0" or
+// class="pa-2" and win, and these rules never need !important.
+//
+// Default props (ripple off, tonal alerts, primary selection controls, inset switches…) are set in
+// nuxt.config.ts under vuetify.vuetifyOptions.defaults.
+
+@layer sp-components {
+  // ---------------------------------------------------------------------------------------------
+  // Buttons
+  // ---------------------------------------------------------------------------------------------
+  .v-btn {
+    border-radius: var(--sp-radius-pill);
+    font-family: var(--sp-font-body);
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-indent: 0;
+    text-transform: none;
+    transition:
+      transform var(--sp-dur-fast) var(--sp-ease-pop),
+      box-shadow var(--sp-dur) var(--sp-ease-out),
+      background-color var(--sp-dur) var(--sp-ease-out),
+      opacity var(--sp-dur) var(--sp-ease-out);
+  }
+
+  .v-btn:active:not(.v-btn--disabled, .v-btn--loading) {
+    transform: scale(var(--sp-press-scale));
+  }
+
+  .v-btn--size-x-small,
+  .v-btn--size-small {
+    --v-btn-size: 0.8125rem;
+  }
+
+  // Taller text buttons; icon buttons keep Vuetify's sizes (48px by default)
+  .v-btn--size-default:not(.v-btn--icon) {
+    --v-btn-size: 0.9375rem;
+    --v-btn-height: 40px;
+  }
+
+  .v-btn--size-large:not(.v-btn--icon) {
+    --v-btn-size: 1rem;
+    --v-btn-height: 48px;
+  }
+
+  .v-btn--icon {
+    border-radius: 50%;
+  }
+
+  .v-btn--variant-elevated {
+    box-shadow: var(--sp-shadow-sm);
+  }
+
+  @media (hover: hover) {
+    .v-btn--variant-elevated:hover {
+      box-shadow: var(--sp-shadow-md);
+    }
+  }
+
+  .v-btn--variant-elevated:hover > .v-btn__overlay,
+  .v-btn--variant-flat:hover > .v-btn__overlay {
+    opacity: 0.1;
+  }
+
+  .v-btn--variant-outlined {
+    border-color: color-mix(in srgb, currentColor 38%, transparent);
+    border-width: 1.5px;
+  }
+
+  // Tinted buttons, chips and alerts: text in a deeper shade of the colour so it passes AA on its tint
+  .v-btn--variant-tonal > :is(.v-btn__content, .v-btn__prepend, .v-btn__append),
+  .v-chip--variant-tonal > :is(.v-chip__content, .v-chip__prepend, .v-chip__append, .v-chip__close),
+  .v-alert--variant-tonal > :is(.v-alert__content, .v-alert__prepend, .v-alert__close) {
+    color: color-mix(in srgb, currentColor var(--sp-ink-mix), var(--sp-ink));
+  }
+
+  .v-btn--variant-tonal > .v-btn__underlay {
+    opacity: 0.14;
+  }
+
+  .v-btn--disabled {
+    opacity: 0.6;
+  }
+
+  .v-btn-group {
+    border-radius: var(--sp-radius-pill);
+  }
+
+  .v-btn-group--border {
+    border-color: var(--sp-line);
+  }
+
+  // Segmented toggle (v-btn-toggle): a foam track with the selected option raised on it
+  .v-btn-toggle.v-btn-group {
+    background: var(--sp-foam);
+    border: 0;
+    padding: 4px;
+    height: auto;
+    gap: 2px;
+    box-shadow: inset 0 1px 2px rgba(var(--sp-shadow-rgb), 0.06);
+  }
+
+  .v-btn-toggle.v-btn-group > .v-btn {
+    border-radius: var(--sp-radius-pill);
+    border: 0;
+    height: 36px;
+    background: transparent;
+    color: var(--sp-ink-muted);
+  }
+
+  .v-btn-toggle.v-btn-group > .v-btn.v-btn--active {
+    background: var(--sp-surface);
+    color: var(--sp-primary);
+    box-shadow: var(--sp-shadow-sm);
+  }
+
+  .v-btn-toggle.v-btn-group > .v-btn.v-btn--active > .v-btn__overlay {
+    opacity: 0;
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Cards and surfaces
+  // ---------------------------------------------------------------------------------------------
+  .v-card {
+    border-radius: var(--sp-radius-lg);
+  }
+
+  .v-card--variant-elevated {
+    border: 1px solid var(--sp-line);
+    box-shadow: var(--sp-shadow-md);
+  }
+
+  // `flat` (and elevation="0") cards are mostly layout wrappers: no frame unless they ask for a border
+  .v-card--flat,
+  .v-card.elevation-0 {
+    box-shadow: none;
+  }
+
+  .v-card--flat:not(.v-card--border, .v-card--variant-outlined),
+  .v-card.elevation-0:not(.v-card--border, .v-card--variant-outlined) {
+    border-color: transparent;
+  }
+
+  .v-card--variant-outlined {
+    border-color: var(--sp-line);
+  }
+
+  .v-card--variant-tonal > .v-card__underlay {
+    opacity: 0.1;
+  }
+
+  .v-card--link,
+  .v-card--hover {
+    transition:
+      transform var(--sp-dur) var(--sp-ease-out),
+      box-shadow var(--sp-dur) var(--sp-ease-out);
+  }
+
+  @media (hover: hover) {
+    .v-card--link:hover,
+    .v-card--hover:hover {
+      transform: translateY(var(--sp-lift)) rotate(var(--sp-tilt));
+      box-shadow: var(--sp-shadow-lg);
+    }
+  }
+
+  .v-card--link:active,
+  .v-card--hover:active {
+    transform: scale(calc((1 + var(--sp-press-scale)) / 2));
+    transition-timing-function: var(--sp-ease-pop);
+  }
+
+  // The hover overlay is a grey wash; the lift is enough
+  .v-card--link > .v-card__overlay {
+    display: none;
+  }
+
+  .v-card-title {
+    font-family: var(--sp-font-display);
+    font-variation-settings: var(--sp-title-variation);
+    font-weight: 600;
+    font-size: 1.25rem;
+    letter-spacing: -0.01em;
+  }
+
+  .v-card-subtitle {
+    font-family: var(--sp-font-body);
+    font-size: 0.9375rem;
+  }
+
+  .v-card-text {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  .v-card-actions {
+    padding: 12px 16px;
+    gap: 8px;
+  }
+
+  .v-sheet--rounded {
+    border-radius: var(--sp-radius-lg);
+  }
+
+  .v-divider {
+    border-color: var(--sp-line);
+    opacity: 1;
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Toolbars and drawers (the app shell styles its own; these are the ones inside pages)
+  // ---------------------------------------------------------------------------------------------
+  .v-toolbar {
+    background: transparent;
+  }
+
+  .v-toolbar-title {
+    font-family: var(--sp-font-display);
+    font-variation-settings: var(--sp-title-variation);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .v-navigation-drawer {
+    background: var(--sp-surface);
+    border-color: var(--sp-line);
+  }
+
+  .v-navigation-drawer--location-bottom {
+    border-radius: var(--sp-radius-xl) var(--sp-radius-xl) 0 0;
+    box-shadow: var(--sp-shadow-lg);
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Text fields, selects, autocompletes, comboboxes, textareas
+  // ---------------------------------------------------------------------------------------------
+  .v-field {
+    border-radius: var(--sp-radius-md);
+    font-family: var(--sp-font-body);
+  }
+
+  .v-field.v-field--rounded,
+  .v-field[class*=" rounded-pill"] {
+    border-radius: var(--sp-radius-pill);
+  }
+
+  .v-field--variant-underlined,
+  .v-field--variant-plain {
+    border-radius: 0;
+  }
+
+  .v-field__outline {
+    border-radius: inherit;
+  }
+
+  .v-label {
+    font-family: var(--sp-font-body);
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  .v-field-label--floating {
+    font-weight: 700;
+  }
+
+  // Filled (the default): a foam field with a hairline that becomes a rose ring on focus
+  .v-field--variant-filled {
+    background: var(--sp-foam);
+  }
+
+  .v-field--variant-filled > .v-field__overlay {
+    opacity: 0;
+  }
+
+  @media (hover: hover) {
+    .v-field--variant-filled:hover > .v-field__overlay {
+      opacity: 0.03;
+    }
+  }
+
+  .v-field--variant-filled.v-field--focused > .v-field__overlay {
+    opacity: 0;
+  }
+
+  .v-field--variant-filled .v-field__outline::before {
+    border-width: 1px;
+    border-radius: inherit;
+    opacity: 0.12;
+  }
+
+  .v-field--variant-filled .v-field__outline::after {
+    border-width: 2px;
+    border-radius: inherit;
+    opacity: 0;
+    transform: none;
+    transition: opacity var(--sp-dur) var(--sp-ease-out);
+  }
+
+  .v-field--variant-filled:hover .v-field__outline::before {
+    opacity: 0.3;
+  }
+
+  .v-field--focused.v-field--variant-filled .v-field__outline::after,
+  .v-input--error .v-field--variant-filled .v-field__outline::after {
+    opacity: 1;
+  }
+
+  .v-field--variant-filled.v-field--focused,
+  .v-field--variant-solo-filled.v-field--focused,
+  .v-field--variant-outlined.v-field--focused {
+    background-color: var(--sp-surface);
+  }
+
+  // Solo fields: a raised pill-ish surface with a warm shadow instead of Material's grey one
+  .v-field--variant-solo,
+  .v-field--variant-solo-inverted {
+    background: var(--sp-surface);
+    box-shadow: var(--sp-shadow-sm);
+  }
+
+  .v-field--variant-solo-filled {
+    background: var(--sp-foam);
+    box-shadow: none;
+  }
+
+  .v-field--variant-solo-filled > .v-field__overlay,
+  .v-field--variant-solo-inverted > .v-field__overlay {
+    opacity: 0;
+  }
+
+  .v-field--variant-solo-filled.v-field--focused,
+  .v-field--variant-solo.v-field--focused {
+    box-shadow:
+      0 0 0 2px var(--sp-primary),
+      var(--sp-shadow-sm);
+  }
+
+  .v-field--variant-outlined .v-field__outline {
+    --v-field-border-opacity: 0.22;
+  }
+
+  .v-field--variant-outlined.v-field--focused .v-field__outline {
+    --v-field-border-opacity: 1;
+  }
+
+  .v-field--variant-underlined .v-field__outline::before {
+    opacity: 0.22;
+  }
+
+  .v-input__details {
+    font-size: 0.8125rem;
+  }
+
+  .v-messages {
+    font-size: 0.8125rem;
+    letter-spacing: 0;
+    line-height: 1.35;
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Overlays: menus, select lists, dialogs, bottom sheets, tooltips
+  // ---------------------------------------------------------------------------------------------
+  // A warm scrim; an overlay's own `opacity` prop still wins (it sets the variable inline)
+  .v-overlay {
+    --v-overlay-opacity: var(--sp-scrim-opacity);
+  }
+
+  .v-overlay__scrim {
+    background: rgb(var(--sp-scrim-rgb));
+  }
+
+  .v-menu > .v-overlay__content,
+  .v-select__content,
+  .v-autocomplete__content,
+  .v-combobox__content {
+    border-radius: var(--sp-radius-md);
+    border: 1px solid var(--sp-line);
+    background: var(--sp-surface);
+    box-shadow: var(--sp-shadow-lg);
+  }
+
+  .v-menu > .v-overlay__content > :is(.v-list, .v-card, .v-sheet),
+  .v-select__content > .v-list,
+  .v-autocomplete__content > .v-list,
+  .v-combobox__content > .v-list {
+    border-radius: inherit;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  .v-menu > .v-overlay__content > .v-list,
+  .v-select__content > .v-list,
+  .v-autocomplete__content > .v-list,
+  .v-combobox__content > .v-list {
+    padding: 6px;
+  }
+
+  .v-overlay__content .v-list-item {
+    border-radius: var(--sp-radius-sm);
+  }
+
+  .v-menu > .v-overlay__content .v-list-item:not(:last-child),
+  .v-select__content .v-list-item:not(:last-child),
+  .v-autocomplete__content .v-list-item:not(:last-child),
+  .v-combobox__content .v-list-item:not(:last-child) {
+    margin-bottom: 2px;
+  }
+
+  // Dialogs
+  .v-dialog > .v-overlay__content > :is(.v-card, .v-sheet) {
+    border-radius: var(--sp-radius-xl);
+    border: 1px solid var(--sp-line);
+    box-shadow: var(--sp-shadow-lg);
+  }
+
+  .v-dialog--fullscreen > .v-overlay__content > :is(.v-card, .v-sheet) {
+    border-radius: 0;
+    border: 0;
+  }
+
+  // Bottom sheets: rounded top with a grabber
+  .v-bottom-sheet > .v-bottom-sheet__content.v-overlay__content {
+    border-radius: var(--sp-radius-xl) var(--sp-radius-xl) 0 0;
+    box-shadow: var(--sp-shadow-lg);
+  }
+
+  .v-bottom-sheet > .v-bottom-sheet__content.v-overlay__content > :is(.v-card, .v-sheet) {
+    border-radius: var(--sp-radius-xl) var(--sp-radius-xl) 0 0;
+    padding-top: 14px;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .v-bottom-sheet > .v-bottom-sheet__content.v-overlay__content > :is(.v-card, .v-sheet)::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    width: 40px;
+    height: 5px;
+    margin-left: -20px;
+    border-radius: 5px;
+    background: var(--sp-line-strong);
+    z-index: 1;
+  }
+
+  // Tooltips: inverted (espresso on cream, cream on espresso), small and rounded
+  .v-tooltip > .v-overlay__content {
+    background: var(--sp-ink);
+    color: var(--sp-surface);
+    border-radius: var(--sp-radius-sm);
+    font-family: var(--sp-font-body);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1.4;
+    padding: 6px 12px;
+    box-shadow: var(--sp-shadow-md);
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Lists
+  // ---------------------------------------------------------------------------------------------
+  .v-list {
+    background: transparent;
+    --v-list-prepend-gap: 16px;
+  }
+
+  .v-card > .v-list,
+  .v-sheet > .v-list {
+    background: transparent;
+  }
+
+  .v-list-item-title {
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  .v-list-item-subtitle {
+    font-size: 0.875rem;
+    letter-spacing: 0;
+  }
+
+  .v-list-subheader {
+    font-weight: 800;
+    font-size: 0.875rem;
+    letter-spacing: 0.01em;
+    color: var(--sp-ink-muted);
+  }
+
+  .v-list--nav .v-list-item {
+    border-radius: var(--sp-radius-pill);
+  }
+
+  .v-list--nav .v-list-item-title {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+  }
+
+  // Active items get a soft rose pill instead of a grey wash
+  .v-list-item--active.text-primary > .v-list-item__overlay {
+    opacity: 0.12;
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Chips
+  // ---------------------------------------------------------------------------------------------
+  .v-chip {
+    font-family: var(--sp-font-body);
+    font-weight: 700;
+    letter-spacing: 0.005em;
+  }
+
+  .v-chip.v-chip--size-x-small,
+  .v-chip.v-chip--size-small {
+    font-size: 0.8125rem;
+  }
+
+  .v-chip.v-chip--size-x-small {
+    --v-chip-height: 22px;
+  }
+
+  .v-chip.v-chip--size-default {
+    font-size: 0.875rem;
+  }
+
+  .v-chip--label {
+    border-radius: var(--sp-radius-sm);
+  }
+
+  .v-chip--variant-tonal > .v-chip__underlay {
+    opacity: 0.14;
+  }
+
+  .v-chip--variant-outlined {
+    border-color: color-mix(in srgb, currentColor 40%, transparent);
+  }
+
+  .v-chip--link {
+    transition: transform var(--sp-dur-fast) var(--sp-ease-pop);
+  }
+
+  .v-chip--link:active {
+    transform: scale(var(--sp-press-scale));
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Tabs
+  // ---------------------------------------------------------------------------------------------
+  .v-tab.v-btn {
+    border-radius: var(--sp-radius-md) var(--sp-radius-md) 0 0;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    min-width: 0;
+  }
+
+  .v-tab:active {
+    transform: none;
+  }
+
+  .v-tab__slider {
+    left: 18%;
+    width: 64%;
+    height: 3px;
+    border-radius: 3px;
+  }
+
+  .v-tabs--vertical .v-tab__slider {
+    top: 22%;
+    left: 0;
+    width: 3px;
+    height: 56%;
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Tables
+  // ---------------------------------------------------------------------------------------------
+  .v-table {
+    background: var(--sp-surface);
+    color: var(--sp-ink);
+    border-radius: var(--sp-radius-lg);
+    font-size: 0.9375rem;
+  }
+
+  .v-table:not(.v-card .v-table, .v-sheet .v-table) {
+    border: 1px solid var(--sp-line);
+  }
+
+  .v-card .v-table,
+  .v-sheet .v-table {
+    background: transparent;
+  }
+
+  .v-table > .v-table__wrapper {
+    border-radius: inherit;
+  }
+
+  .v-table > .v-table__wrapper > table > thead > tr > th {
+    font-weight: 800;
+    font-size: 0.875rem;
+    letter-spacing: 0.01em;
+    color: var(--sp-ink-muted);
+    background: transparent;
+    border-bottom-color: var(--sp-line);
+  }
+
+  .v-table > .v-table__wrapper > table > tbody > tr:not(:last-child) > td,
+  .v-table > .v-table__wrapper > table > tbody > tr:not(:last-child) > th {
+    border-bottom-color: var(--sp-line);
+  }
+
+  .v-data-table__tr--clickable,
+  .v-table--hover > .v-table__wrapper > table > tbody > tr {
+    transition: background-color var(--sp-dur-fast) var(--sp-ease-out);
+  }
+
+  .v-table--hover > .v-table__wrapper > table > tbody > tr > td::after {
+    background: var(--sp-foam);
+  }
+
+  .v-data-table-footer {
+    font-size: 0.875rem;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Alerts, banners, snackbars
+  // ---------------------------------------------------------------------------------------------
+  .v-alert {
+    border-radius: var(--sp-radius-md);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .v-alert--variant-tonal > .v-alert__underlay {
+    opacity: 0.14;
+  }
+
+  .v-alert--variant-elevated {
+    box-shadow: var(--sp-shadow-md);
+  }
+
+  .v-alert-title {
+    font-family: var(--sp-font-display);
+    font-variation-settings: var(--sp-title-variation);
+    font-weight: 600;
+    font-size: 1.0625rem;
+    letter-spacing: -0.005em;
+    line-height: 1.35;
+  }
+
+  .v-alert__border {
+    opacity: 0.6;
+  }
+
+  .v-banner {
+    background: var(--sp-surface);
+    border-color: var(--sp-line);
+    font-size: 0.9375rem;
+  }
+
+  .v-snackbar__wrapper {
+    border-radius: var(--sp-radius-md);
+    box-shadow: var(--sp-shadow-lg);
+  }
+
+  .v-snackbar__content {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Expansion panels: rounded outer corners (Vuetify squares the joins between stacked panels)
+  // ---------------------------------------------------------------------------------------------
+  .v-expansion-panels {
+    border-radius: var(--sp-radius-lg);
+  }
+
+  .v-expansion-panel {
+    border-radius: var(--sp-radius-lg);
+  }
+
+  .v-expansion-panel__shadow {
+    box-shadow: var(--sp-shadow-sm);
+  }
+
+  .v-expansion-panel-title {
+    font-weight: 700;
+    font-size: 1rem;
+  }
+
+  .v-expansion-panel-title__overlay {
+    background: var(--sp-ink);
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Selection controls, sliders, progress
+  // ---------------------------------------------------------------------------------------------
+  .v-selection-control .v-label {
+    font-weight: 600;
+    opacity: 1;
+    color: var(--sp-ink);
+  }
+
+  .v-checkbox-btn .v-selection-control__input > .v-icon,
+  .v-checkbox .v-selection-control__input > .v-icon {
+    transition: transform var(--sp-dur-fast) var(--sp-ease-pop);
+  }
+
+  .v-selection-control--dirty .v-selection-control__input > .v-icon {
+    animation: sp-pop-in var(--sp-dur) var(--sp-ease-out);
+  }
+
+  // Inset switches: a foam track that fills with the colour when on
+  .v-switch--inset .v-switch__track {
+    background: var(--sp-foam);
+    border: 1px solid var(--sp-line-strong);
+    opacity: 1;
+  }
+
+  .v-switch--inset .v-selection-control--dirty .v-switch__track {
+    background: currentColor;
+    border-color: transparent;
+  }
+
+  .v-switch--inset .v-switch__thumb {
+    background: var(--sp-cream);
+    color: var(--sp-cream);
+    box-shadow: var(--sp-shadow-sm);
+    transition: transform var(--sp-dur) var(--sp-ease-pop);
+  }
+
+  .v-switch--inset:not(.v-switch--loading) .v-selection-control--dirty .v-switch__thumb {
+    background: var(--sp-cream);
+  }
+
+  .v-slider-track__background {
+    background-color: var(--sp-foam);
+    opacity: 1;
+  }
+
+  .v-slider-thumb__surface {
+    box-shadow:
+      0 0 0 3px var(--sp-surface),
+      var(--sp-shadow-sm);
+  }
+
+  .v-progress-linear {
+    border-radius: var(--sp-radius-pill);
+  }
+
+  .v-progress-linear__background {
+    opacity: 0.16;
+  }
+
+  .v-progress-circular__underlay {
+    stroke: var(--sp-foam);
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Pagination, avatars, badges, rating
+  // ---------------------------------------------------------------------------------------------
+  .v-pagination__item .v-btn,
+  .v-pagination__prev .v-btn,
+  .v-pagination__next .v-btn,
+  .v-pagination__first .v-btn,
+  .v-pagination__last .v-btn {
+    border-radius: 50%;
+  }
+
+  .v-pagination__item--is-active .v-btn {
+    box-shadow: var(--sp-shadow-sm);
+  }
+
+  .v-avatar {
+    font-family: var(--sp-font-body);
+    font-weight: 800;
+  }
+
+  .v-badge__badge {
+    font-family: var(--sp-font-body);
+    font-weight: 800;
+    font-size: 0.75rem;
+    min-width: 20px;
+    height: 20px;
+    border-radius: var(--sp-radius-pill);
+    box-shadow: 0 0 0 2px var(--sp-surface);
+  }
+
+  .v-badge--dot .v-badge__badge {
+    min-width: 0;
+    height: 10px;
+    width: 10px;
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Date pickers
+  // ---------------------------------------------------------------------------------------------
+  .v-picker.v-sheet {
+    border-radius: var(--sp-radius-lg);
+    background: var(--sp-surface);
+  }
+
+  .v-picker-title {
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+
+  .v-date-picker-header__content {
+    font-family: var(--sp-font-display);
+    font-variation-settings: var(--sp-title-variation);
+    font-weight: 600;
+  }
+
+  .v-date-picker-controls {
+    font-weight: 700;
+  }
+
+  .v-date-picker-month__day .v-btn {
+    font-weight: 700;
+    --v-btn-size: 0.875rem;
+  }
+
+  .v-date-picker-month__day--selected .v-btn {
+    box-shadow: var(--sp-shadow-sm);
+  }
+
+  .v-date-picker-month__weekday {
+    font-weight: 800;
+    color: var(--sp-ink-muted);
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Timeline, skeletons, steppers
+  // ---------------------------------------------------------------------------------------------
+  .v-timeline-divider__dot {
+    box-shadow: var(--sp-shadow-sm);
+  }
+
+  .v-skeleton-loader {
+    background: transparent;
+  }
+
+  .v-skeleton-loader__bone {
+    border-radius: var(--sp-radius-sm);
+  }
+
+  .v-skeleton-loader__bone::after {
+    background: linear-gradient(90deg, transparent, rgba(var(--v-theme-surface), 0.6), transparent);
+  }
+
+  .v-stepper.v-sheet {
+    border-radius: var(--sp-radius-lg);
+  }
+}
+
+// Outside the layer on purpose: Vuetify paints the date picker header with a bg-<color> utility class,
+// which would otherwise beat a layered rule. A quiet header keeps rose for the selected day only.
+.v-picker__header-wrapper,
+.v-picker__header-wrapper .v-date-picker-header {
+  background: transparent;
+  color: var(--sp-ink);
+}
+
+.v-picker__header-wrapper {
+  border-bottom: 1px dashed var(--sp-line-strong);
+}
+
+.v-picker__header-wrapper .v-picker-title {
+  color: var(--sp-ink-muted);
+}

@@ -1,300 +1,255 @@
 <template>
-  <v-container
-    fill-height
-    fluid
-    class="d-flex justify-center align-center flex-column fill-height"
-    :class="{
-      'bg-off-white': !$vuetify.theme.current.dark && !isDark,
-    }"
+  <AppAuthCard
+    wide
+    :eyebrow="$t('user-registration.welcome-eyebrow')"
+    :title="$t('user-registration.user-registration')"
   >
-    <v-card
-      class="d-flex flex-column w-100"
-      max-width="1200px"
-      min-height="700px"
-    >
-      <div>
-        <v-toolbar
-          width="100%"
-          color="primary"
-          style="margin-bottom: 4rem"
-          dark
-        >
-          <v-toolbar-title class="text-h4 text-center">
-            Spork
-          </v-toolbar-title>
-        </v-toolbar>
-        <AppLogo />
-      </div>
+    <div class="sp-register">
+      <template v-if="state.ctx.state === States.Initial">
+        <div class="sp-register__choices">
+          <button
+            type="button"
+            class="sp-choice sp-stagger-item"
+            style="--i: 0"
+            @click="initial.joinGroup"
+          >
+            <span class="sp-icon-tile sp-choice__tile">
+              <v-icon
+                :icon="$globals.icons.group"
+                size="26"
+              />
+            </span>
+            <span class="sp-choice__title">{{ $t("user-registration.join-a-group") }}</span>
+          </button>
+          <button
+            type="button"
+            class="sp-choice sp-stagger-item"
+            style="--i: 1"
+            @click="initial.createGroup"
+          >
+            <span class="sp-icon-tile sp-icon-tile--matcha sp-choice__tile">
+              <v-icon
+                :icon="$globals.icons.user"
+                size="26"
+              />
+            </span>
+            <span class="sp-choice__title">{{ $t("user-registration.create-a-new-group") }}</span>
+          </button>
+        </div>
+      </template>
 
-      <!-- Form Container -->
-      <div class="d-flex justify-center grow items-center my-4">
-        <template v-if="state.ctx.state === States.Initial">
-          <v-container>
-            <v-card-title class="text-h5 my-4 mb-5 pb-0 text-center">
-              {{ $t("user-registration.user-registration") }}
-            </v-card-title>
-
-            <div
-              class="d-flex flex-wrap justify-center flex-md-nowrap pa-4"
-              style="gap: 1em"
+      <template v-else-if="state.ctx.state === States.ProvideToken">
+        <div class="sp-register__step">
+          <v-card-title>
+            <v-icon
+              size="large"
+              class="mr-3"
             >
-              <v-card
-                color="primary"
-                dark
-                hover
-                width="320px"
-                @click="initial.joinGroup"
-              >
-                <v-card-title class="d-flex align-center justify-center py-3">
-                  <v-icon
-                    size="large"
-                    start
-                  >
-                    {{ $globals.icons.group }}
-                  </v-icon>
-                  {{ $t("user-registration.join-a-group") }}
-                </v-card-title>
-              </v-card>
-              <v-card
-                color="primary"
-                dark
-                hover
-                width="320px"
-                @click="initial.createGroup"
-              >
-                <v-card-title class="d-flex align-center justify-center py-3">
-                  <v-icon
-                    size="large"
-                    start
-                  >
-                    {{ $globals.icons.user }}
-                  </v-icon>
-
-                  {{ $t("user-registration.create-a-new-group") }}
-                </v-card-title>
-              </v-card>
-            </div>
-          </v-container>
-        </template>
-
-        <template v-else-if="state.ctx.state === States.ProvideToken">
-          <div>
-            <v-card-title>
-              <v-icon
-                size="large"
-                class="mr-3"
-              >
-                {{ $globals.icons.group }}
-              </v-icon>
-              <span> {{ $t("user-registration.join-a-group") }} </span>
-            </v-card-title>
-            <v-divider />
-            <v-card-text>
-              {{ $t("user-registration.provide-registration-token-description") }}
-              <v-form
-                ref="domTokenForm"
-                class="mt-4"
-                @submit.prevent
-              >
-                <v-text-field
-                  v-model="token"
-                  v-bind="inputAttrs"
-                  :label="$t('group.group-token')"
-                  :rules="[validators.required]"
-                />
-              </v-form>
-            </v-card-text>
-            <v-divider />
-            <v-card-actions class="mt-auto justify-space-between">
-              <BaseButton
-                cancel
-                @click="state.back"
-              >
-                <template #icon>
-                  {{ $globals.icons.back }}
-                </template>
-                {{ $t("general.back") }}
-              </BaseButton>
-              <BaseButton
-                icon-right
-                :disabled="!isTokenValid"
-                @click="provideToken.next"
-              >
-                <template #icon>
-                  {{ $globals.icons.forward }}
-                </template>
-                {{ $t("general.next") }}
-              </BaseButton>
-            </v-card-actions>
-          </div>
-        </template>
-
-        <template v-else-if="state.ctx.state === States.ProvideGroupDetails">
-          <div class="preferred-width">
-            <v-card-title>
-              <v-icon
-                size="large"
-                class="mr-3"
-              >
-                {{ $globals.icons.group }}
-              </v-icon>
-              <span> {{ $t("user-registration.group-details") }}</span>
-            </v-card-title>
-            <v-card-text>
-              {{ $t("user-registration.group-details-description") }}
-            </v-card-text>
-            <v-divider />
-            <v-card-text>
-              <v-form
-                ref="domGroupForm"
-                v-model="isGroupFormValid"
-                @submit.prevent
-              >
-                <v-text-field
-                  v-model="groupDetails.groupName.value"
-                  v-bind="inputAttrs"
-                  :label="$t('group.group-name')"
-                  :rules="[validators.required]"
-                  :error-messages="groupErrorMessages"
-                  @blur="validGroupName"
-                />
-                <div class="mt-n4 px-2">
-                  <v-checkbox
-                    v-model="groupDetails.groupPrivate.value"
-                    hide-details
-                    :label="$t('group.settings.keep-my-recipes-private')"
-                  />
-                  <p class="text-caption mt-1">
-                    {{ $t("group.settings.keep-my-recipes-private-description") }}
-                  </p>
-                  <v-checkbox
-                    v-model="groupDetails.groupSeed.value"
-                    hide-details
-                    :label="$t('data-pages.seed-data')"
-                  />
-                  <p class="text-caption mt-1">
-                    {{ $t("user-registration.use-seed-data-description") }}
-                  </p>
-                </div>
-              </v-form>
-            </v-card-text>
-            <v-divider />
-            <v-card-actions class="justify-space-between">
-              <BaseButton
-                cancel
-                @click="state.back"
-              >
-                <template #icon>
-                  {{ $globals.icons.back }}
-                </template>
-                {{ $t("general.back") }}
-              </BaseButton>
-              <BaseButton
-                icon-right
-                :disabled="!isGroupFormValid || !groupNameValid"
-                @click="groupDetails.next"
-              >
-                <template #icon>
-                  {{ $globals.icons.forward }}
-                </template>
-                {{ $t("general.next") }}
-              </BaseButton>
-            </v-card-actions>
-          </div>
-        </template>
-
-        <template v-else-if="state.ctx.state === States.ProvideAccountDetails">
-          <div>
-            <UserRegistrationForm v-model="isAccountFormValid" />
-            <v-divider />
-            <v-card-actions class="justify-space-between">
-              <BaseButton
-                cancel
-                @click="state.back"
-              >
-                <template #icon>
-                  {{ $globals.icons.back }}
-                </template>
-                {{ $t("general.back") }}
-              </BaseButton>
-              <BaseButton
-                icon-right
-                :disabled="!isAccountFormValid"
-                @click="accountDetailsNext"
-              >
-                <template #icon>
-                  {{ $globals.icons.forward }}
-                </template>
-                {{ $t("general.next") }}
-              </BaseButton>
-            </v-card-actions>
-          </div>
-        </template>
-
-        <template v-else-if="state.ctx.state === States.Confirmation">
-          <div class="preferred-width">
-            <v-card-title class="mb-0 pb-0">
-              <v-icon
-                size="large"
-                class="mr-3"
-              >
-                {{ $globals.icons.user }}
-              </v-icon>
-              <span>{{ $t("general.confirm") }}</span>
-            </v-card-title>
-            <v-list>
-              <template v-for="(item, idx) in confirmationData">
-                <v-list-item
-                  v-if="item.display"
-                  :key="idx"
-                >
-                  <v-list-item-title> {{ item.text }} </v-list-item-title>
-                  <v-list-item-subtitle> {{ item.value }} </v-list-item-subtitle>
-                </v-list-item>
-                <v-divider
-                  v-if="idx !== confirmationData.length - 1"
-                  :key="`divider-${idx}`"
-                />
+              {{ $globals.icons.group }}
+            </v-icon>
+            <span> {{ $t("user-registration.join-a-group") }} </span>
+          </v-card-title>
+          <v-divider />
+          <v-card-text>
+            {{ $t("user-registration.provide-registration-token-description") }}
+            <v-form
+              ref="domTokenForm"
+              class="mt-4"
+              @submit.prevent
+            >
+              <v-text-field
+                v-model="token"
+                v-bind="inputAttrs"
+                :label="$t('group.group-token')"
+                :rules="[validators.required]"
+              />
+            </v-form>
+          </v-card-text>
+          <v-card-actions class="mt-auto justify-space-between">
+            <BaseButton
+              cancel
+              @click="state.back"
+            >
+              <template #icon>
+                {{ $globals.icons.back }}
               </template>
-            </v-list>
+              {{ $t("general.back") }}
+            </BaseButton>
+            <BaseButton
+              icon-right
+              :disabled="!isTokenValid"
+              @click="provideToken.next"
+            >
+              <template #icon>
+                {{ $globals.icons.forward }}
+              </template>
+              {{ $t("general.next") }}
+            </BaseButton>
+          </v-card-actions>
+        </div>
+      </template>
 
-            <v-divider />
-            <v-card-actions class="justify-space-between">
-              <BaseButton
-                cancel
-                @click="state.back"
+      <template v-else-if="state.ctx.state === States.ProvideGroupDetails">
+        <div class="sp-register__step">
+          <v-card-title>
+            <v-icon
+              size="large"
+              class="mr-3"
+            >
+              {{ $globals.icons.group }}
+            </v-icon>
+            <span> {{ $t("user-registration.group-details") }}</span>
+          </v-card-title>
+          <v-card-text>
+            {{ $t("user-registration.group-details-description") }}
+          </v-card-text>
+          <v-divider />
+          <v-card-text>
+            <v-form
+              ref="domGroupForm"
+              v-model="isGroupFormValid"
+              @submit.prevent
+            >
+              <v-text-field
+                v-model="groupDetails.groupName.value"
+                v-bind="inputAttrs"
+                :label="$t('group.group-name')"
+                :rules="[validators.required]"
+                :error-messages="groupErrorMessages"
+                @blur="validGroupName"
+              />
+              <div class="mt-n4 px-2">
+                <v-checkbox
+                  v-model="groupDetails.groupPrivate.value"
+                  hide-details
+                  :label="$t('group.settings.keep-my-recipes-private')"
+                />
+                <p class="text-caption mt-1">
+                  {{ $t("group.settings.keep-my-recipes-private-description") }}
+                </p>
+                <v-checkbox
+                  v-model="groupDetails.groupSeed.value"
+                  hide-details
+                  :label="$t('data-pages.seed-data')"
+                />
+                <p class="text-caption mt-1">
+                  {{ $t("user-registration.use-seed-data-description") }}
+                </p>
+              </div>
+            </v-form>
+          </v-card-text>
+          <v-card-actions class="justify-space-between">
+            <BaseButton
+              cancel
+              @click="state.back"
+            >
+              <template #icon>
+                {{ $globals.icons.back }}
+              </template>
+              {{ $t("general.back") }}
+            </BaseButton>
+            <BaseButton
+              icon-right
+              :disabled="!isGroupFormValid || !groupNameValid"
+              @click="groupDetails.next"
+            >
+              <template #icon>
+                {{ $globals.icons.forward }}
+              </template>
+              {{ $t("general.next") }}
+            </BaseButton>
+          </v-card-actions>
+        </div>
+      </template>
+
+      <template v-else-if="state.ctx.state === States.ProvideAccountDetails">
+        <div class="sp-register__step">
+          <UserRegistrationForm v-model="isAccountFormValid" />
+          <v-card-actions class="justify-space-between">
+            <BaseButton
+              cancel
+              @click="state.back"
+            >
+              <template #icon>
+                {{ $globals.icons.back }}
+              </template>
+              {{ $t("general.back") }}
+            </BaseButton>
+            <BaseButton
+              icon-right
+              :disabled="!isAccountFormValid"
+              @click="accountDetailsNext"
+            >
+              <template #icon>
+                {{ $globals.icons.forward }}
+              </template>
+              {{ $t("general.next") }}
+            </BaseButton>
+          </v-card-actions>
+        </div>
+      </template>
+
+      <template v-else-if="state.ctx.state === States.Confirmation">
+        <div class="sp-register__step">
+          <v-card-title class="mb-0 pb-0">
+            <v-icon
+              size="large"
+              class="mr-3"
+            >
+              {{ $globals.icons.user }}
+            </v-icon>
+            <span>{{ $t("general.confirm") }}</span>
+          </v-card-title>
+          <v-list>
+            <template v-for="(item, idx) in confirmationData">
+              <v-list-item
+                v-if="item.display"
+                :key="idx"
               >
-                <template #icon>
-                  {{ $globals.icons.back }}
-                </template>
-                {{ $t("general.back") }}
-              </BaseButton>
-              <BaseButton @click="submitRegistration">
-                <template #icon>
-                  {{ $globals.icons.check }}
-                </template>
-                {{ $t("general.submit") }}
-              </BaseButton>
-            </v-card-actions>
-          </div>
-        </template>
-      </div>
+                <v-list-item-title> {{ item.text }} </v-list-item-title>
+                <v-list-item-subtitle> {{ item.value }} </v-list-item-subtitle>
+              </v-list-item>
+              <v-divider
+                v-if="idx !== confirmationData.length - 1"
+                :key="`divider-${idx}`"
+              />
+            </template>
+          </v-list>
 
-      <v-card-actions class="justify-center flex-column py-8">
-        <v-btn
-          variant="text"
-          class="mb-2"
-          to="/login"
-        >
-          {{ $t("user.login") }}
-        </v-btn>
-      </v-card-actions>
-    </v-card>
-  </v-container>
+          <v-card-actions class="justify-space-between">
+            <BaseButton
+              cancel
+              @click="state.back"
+            >
+              <template #icon>
+                {{ $globals.icons.back }}
+              </template>
+              {{ $t("general.back") }}
+            </BaseButton>
+            <BaseButton @click="submitRegistration">
+              <template #icon>
+                {{ $globals.icons.check }}
+              </template>
+              {{ $t("general.submit") }}
+            </BaseButton>
+          </v-card-actions>
+        </div>
+      </template>
+    </div>
+
+    <template #footer>
+      <v-btn
+        variant="text"
+        :prepend-icon="$globals.icons.arrowLeftBold"
+        to="/login"
+      >
+        {{ $t("user.login") }}
+      </v-btn>
+    </template>
+  </AppAuthCard>
 </template>
 
 <script setup lang="ts">
-import { useDark } from "@vueuse/core";
 import { States, RegistrationType, useRegistration } from "./states";
 import { useUserRegistrationForm } from "~/composables/use-users/user-registration-form";
 import { useRouteQuery } from "~/composables/use-router";
@@ -317,7 +272,6 @@ const inputAttrs = {
 };
 
 const i18n = useI18n();
-const isDark = useDark();
 
 // Registration Context
 const state = useRegistration();
@@ -502,34 +456,70 @@ async function submitRegistration() {
 </script>
 
 <style lang="css" scoped>
-.icon-white {
-  fill: white;
+.sp-register__choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  padding: 4px 0 8px;
 }
 
-.icon-container {
+.sp-choice {
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 100%;
-  position: relative;
-  margin-top: 2.5rem;
+  justify-content: center;
+  gap: 14px;
+  min-height: 150px;
+  padding: 22px 16px;
+  border-radius: var(--sp-radius-lg);
+  border: 1.5px dashed var(--sp-line-strong);
+  background: var(--sp-bg);
+  color: var(--sp-ink);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    transform var(--sp-dur) var(--sp-ease-pop),
+    border-color var(--sp-dur) var(--sp-ease-out),
+    background-color var(--sp-dur) var(--sp-ease-out);
 }
 
-.icon-divider {
-  width: 100%;
-  margin-bottom: -2.5rem;
+.sp-choice:hover,
+.sp-choice:focus-visible {
+  border-color: var(--sp-primary);
+  border-style: solid;
+  background: var(--sp-surface);
+  transform: translateY(var(--sp-lift)) rotate(var(--sp-tilt));
 }
 
-.icon-avatar {
-  border-color: rgba(0, 0, 0, 0.12);
-  border: 2px;
+.sp-choice:active {
+  transform: scale(var(--sp-press-scale));
 }
 
-.bg-off-white {
-  background: #f5f8fa;
+.sp-choice__tile {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
 }
 
-.preferred-width {
-  width: 840px;
+.sp-choice__title {
+  font-family: var(--sp-font-display);
+  font-variation-settings: var(--sp-title-variation);
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+
+.sp-register__step :deep(.v-card-title) {
+  display: flex;
+  align-items: center;
+  padding-inline: 0;
+  white-space: normal;
+}
+
+.sp-register__step :deep(.v-card-text) {
+  padding-inline: 0;
+}
+
+.sp-register__step :deep(.v-card-actions) {
+  padding-inline: 0;
 }
 </style>

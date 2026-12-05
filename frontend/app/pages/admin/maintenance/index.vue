@@ -30,13 +30,13 @@
     <section>
       <BaseCardSectionTitle class="pb-0" :icon="$globals.icons.wrench" :title="$t('admin.maintenance.summary-title')" />
       <div class="mb-6 d-flex" style="gap: 0.3rem">
-        <BaseButton color="info" @click="getSummary">
+        <BaseButton color="secondary" @click="getSummary">
           <template #icon>
             {{ $globals.icons.tools }}
           </template>
           {{ $t("admin.maintenance.button-label-get-summary") }}
         </BaseButton>
-        <BaseButton color="info" @click="openDetails">
+        <BaseButton color="secondary" @click="openDetails">
           <template #icon>
             {{ $globals.icons.folderOutline }}
           </template>
@@ -82,7 +82,7 @@
               </v-list-item-subtitle>
             </v-list-item-title>
             <template #append>
-              <BaseButton color="info" @click="action.handler">
+              <BaseButton color="secondary" @click="action.handler">
                 <template #icon>
                   {{ $globals.icons.robot }}
                 </template>

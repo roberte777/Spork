@@ -144,7 +144,7 @@
       <template #edit-dialog-custom-action>
         <BaseButton
           :icon="$globals.icons.tags"
-          color="info"
+          color="secondary"
           @click="aliasManagerDialog = true"
         >
           {{ $t('data-pages.manage-aliases') }}

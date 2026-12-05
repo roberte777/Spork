@@ -108,7 +108,7 @@
 
             <div class="d-flex align-center flex-wrap ga-2 pt-2">
               <BaseButton
-                color="info"
+                color="secondary"
                 :icon="drafts[prompt.name]!.showDefault ? $globals.icons.eyeOff : $globals.icons.eye"
                 :text="drafts[prompt.name]!.showDefault
                   ? $t('group.ai-prompts.hide-default-prompt')

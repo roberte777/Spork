@@ -24,7 +24,7 @@
           </v-btn>
           <v-btn
             variant="text"
-            color="info"
+            color="secondary"
             :prepend-icon="$globals.icons.download"
             @click="downloadQrCode"
           >

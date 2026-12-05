@@ -1,0 +1,181 @@
+/*
+ * Decoration: the handwriting accent, stickers and the other small motifs.
+ * The drawn motifs (squiggle, doodles, awning) are components: BaseSquiggle, BaseDoodle, BaseAwning.
+ */
+
+/* Above Vuetify's component styles, below its utility classes (see tokens.css) */
+@layer sp-components {
+  /* Handwritten eyebrow above a title ("this week", "on the menu"). Never for text people must read. */
+  .sp-eyebrow {
+    display: inline-block;
+    font-family: var(--sp-font-hand);
+    font-weight: 600;
+    font-size: 1.4rem;
+    line-height: 1;
+    color: var(--sp-primary);
+    transform: rotate(-2deg);
+    transform-origin: left bottom;
+  }
+
+  /* Handwriting for short notes (empty states, sticker text) */
+  .sp-hand {
+    font-family: var(--sp-font-hand);
+    font-weight: 600;
+    font-size: 1.45rem;
+    line-height: 1.15;
+  }
+
+  /* Display type (Fraunces) for big titles and numerals */
+  .sp-display {
+    font-family: var(--sp-font-display);
+    font-variation-settings: var(--sp-display-variation);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+  }
+
+  /*
+   * Stickers: pastel pills at a small alternating tilt that straighten and pop on hover or focus.
+   * Works on <v-chip class="sp-sticker"> or any inline element. Pick a tint with sp-sticker--<colour>.
+   */
+  .sp-sticker {
+    --sp-sticker-bg: var(--sp-primary-soft);
+    --sp-sticker-ink: var(--sp-primary-ink);
+    --sp-sticker-tilt: -1.5deg;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    padding: 0.3em 0.85em;
+    border-radius: var(--sp-radius-pill);
+    background: var(--sp-sticker-bg);
+    color: var(--sp-sticker-ink);
+    font-family: var(--sp-font-body);
+    font-weight: 700;
+    font-size: 0.8125rem;
+    line-height: 1.3;
+    box-shadow:
+      0 0 0 2px var(--sp-surface),
+      var(--sp-shadow-xs);
+    transform: rotate(var(--sp-sticker-tilt));
+    transition:
+      transform var(--sp-dur) var(--sp-ease-pop),
+      box-shadow var(--sp-dur) var(--sp-ease-out);
+  }
+
+  .sp-sticker:nth-child(even) {
+    --sp-sticker-tilt: 1deg;
+  }
+
+  .sp-sticker:nth-child(3n) {
+    --sp-sticker-tilt: -0.5deg;
+  }
+
+  .sp-sticker:is(:hover, :focus-visible, :focus-within) {
+    transform: rotate(0deg) scale(1.06);
+    box-shadow:
+      0 0 0 2px var(--sp-surface),
+      var(--sp-shadow-sm);
+  }
+
+  .sp-sticker.v-chip {
+    height: auto;
+    min-height: 28px;
+  }
+
+  .sp-sticker.v-chip > .v-chip__underlay,
+  .sp-sticker.v-chip > .v-chip__overlay {
+    display: none;
+  }
+
+  .sp-sticker--matcha {
+    --sp-sticker-bg: var(--sp-secondary-soft);
+    --sp-sticker-ink: var(--sp-secondary-ink);
+  }
+
+  .sp-sticker--caramel {
+    --sp-sticker-bg: var(--sp-caramel-soft);
+    --sp-sticker-ink: color-mix(in srgb, var(--sp-accent) var(--sp-ink-mix), var(--sp-ink));
+  }
+
+  .sp-sticker--lavender {
+    --sp-sticker-bg: var(--sp-info-soft);
+    --sp-sticker-ink: color-mix(in srgb, var(--sp-info) var(--sp-ink-mix), var(--sp-ink));
+  }
+
+  .sp-sticker--foam {
+    --sp-sticker-bg: var(--sp-foam);
+    --sp-sticker-ink: var(--sp-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sp-sticker,
+    .sp-sticker:is(:hover, :focus-visible, :focus-within) {
+      transform: rotate(var(--sp-sticker-tilt));
+    }
+  }
+
+  /*
+   * Icon tile: an icon on a soft, slightly turned square (menus, sheets, settings cards).
+   * <span class="sp-icon-tile sp-icon-tile--matcha"><v-icon :icon="…" /></span>
+   */
+  .sp-icon-tile {
+    --sp-tile-bg: var(--sp-primary-soft);
+    --sp-tile-ink: var(--sp-primary-ink);
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
+    background: var(--sp-tile-bg);
+    color: var(--sp-tile-ink);
+    transform: rotate(-4deg);
+    transition: transform var(--sp-dur) var(--sp-ease-pop);
+  }
+
+  .sp-icon-tile--matcha {
+    --sp-tile-bg: var(--sp-secondary-soft);
+    --sp-tile-ink: var(--sp-secondary-ink);
+  }
+
+  .sp-icon-tile--caramel {
+    --sp-tile-bg: var(--sp-caramel-soft);
+    --sp-tile-ink: color-mix(in srgb, var(--sp-accent) var(--sp-ink-mix), var(--sp-ink));
+  }
+
+  .sp-icon-tile--lavender {
+    --sp-tile-bg: var(--sp-info-soft);
+    --sp-tile-ink: color-mix(in srgb, var(--sp-info) var(--sp-ink-mix), var(--sp-ink));
+  }
+
+  .sp-icon-tile--foam {
+    --sp-tile-bg: var(--sp-foam);
+    --sp-tile-ink: var(--sp-ink);
+  }
+
+  :is(a, button, .v-list-item):is(:hover, :focus-visible) > .sp-icon-tile,
+  :is(a, button, .v-list-item):is(:hover, :focus-visible) .v-list-item__prepend > .sp-icon-tile {
+    transform: rotate(3deg) scale(1.06);
+  }
+
+  /* A warm-white panel: the card look without a v-card */
+  .sp-paper {
+    background: var(--sp-surface);
+    border: 1px solid var(--sp-line);
+    border-radius: var(--sp-radius-lg);
+    box-shadow: var(--sp-shadow-md);
+  }
+
+  /* An inset, foam-coloured area */
+  .sp-inset {
+    background: var(--sp-foam);
+    border-radius: var(--sp-radius-md);
+  }
+
+  /* Dashed "cut here" rule, like the edge of a coupon or a receipt */
+  .sp-rule-dashed {
+    border: 0;
+    border-top: 2px dashed var(--sp-line-strong);
+    margin: 0;
+  }
+}
