@@ -80,8 +80,7 @@
     "user": {
         "user-updated": "Uživatel aktualizován",
         "password-updated": "Heslo aktualizováno",
-        "invalid-current-password": "Nesprávné současné heslo",
-        "ldap-update-password-unavailable": "Nelze aktualizovat heslo, uživatel je spravován protokolem LDAP"
+        "invalid-current-password": "Nesprávné současné heslo"
     },
     "group": {
         "report-deleted": "Sestava odstraněna."

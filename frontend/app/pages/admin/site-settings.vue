@@ -309,8 +309,6 @@ const appConfig = ref<CheckApp>({
   baseUrlSet: true,
   isSiteSecure: true,
   isUpToDate: false,
-  ldapReady: false,
-  ldapDisabled: false,
   oidcReady: false,
   oidcDisabled: false,
   reverseProxyAuthReady: false,
@@ -388,13 +386,13 @@ const badColor = "error";
 const warningColor = "warning";
 const disabledColor = "grey";
 
-// Auth providers (LDAP, OIDC) have three states rather than two: turned off
+// Auth providers (OIDC, reverse proxy) have three states rather than two: turned off
 // entirely, enabled and fully configured, or enabled but missing configuration.
 // When a provider is disabled its incomplete configuration isn't a problem, so
 // it's reported neutrally instead of as a warning.
 interface AuthProvider {
   id: string;
-  // Acronyms such as LDAP and OIDC are shown as-is. Other names are translated.
+  // Acronyms such as OIDC are shown as-is. Other names are translated.
   name: string;
   // Used in the check title when the name alone does not say that the check is about authentication
   title?: string;
@@ -471,13 +469,6 @@ const simpleChecks = computed<SimpleCheck[]>(() => {
       color: appConfig.value.baseUrlSet ? goodColor : badColor,
       icon: appConfig.value.baseUrlSet ? goodIcon : badIcon,
     },
-    authProviderCheck({
-      id: "ldap-ready",
-      name: "LDAP",
-      envVar: "LDAP_AUTH_ENABLED",
-      ready: appConfig.value.ldapReady,
-      disabled: appConfig.value.ldapDisabled,
-    }),
     authProviderCheck({
       id: "oidc-ready",
       name: "OIDC",

@@ -3,7 +3,6 @@ from pydantic import UUID4
 
 from spork.core.security import hash_password
 from spork.core.security.providers.credentials_provider import CredentialsProvider
-from spork.db.models.users.users import AuthMethod
 from spork.routes._base import BaseUserController, controller
 from spork.routes._base.permissions import not_found
 from spork.routes._base.routers import UserAPIRouter
@@ -40,10 +39,6 @@ class UserController(BaseUserController):
     @user_router.put("/password")
     def update_password(self, password_change: ChangePassword):
         """Resets the User Password"""
-        if self.user.auth_method == AuthMethod.LDAP:
-            raise HTTPException(
-                status.HTTP_400_BAD_REQUEST, ErrorResponse.respond(self.t("user.ldap-update-password-unavailable"))
-            )
         if not CredentialsProvider.verify_password(password_change.current_password, self.user.password):
             raise HTTPException(
                 status.HTTP_400_BAD_REQUEST, ErrorResponse.respond(self.t("user.invalid-current-password"))

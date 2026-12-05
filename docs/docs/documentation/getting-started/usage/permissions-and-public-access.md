@@ -2,7 +2,7 @@
 
 Spork provides various levels of user access and permissions. This includes:
 
-- Authentication and registration ([LDAP](../authentication/ldap.md) and [OpenID Connect](../authentication/oidc.md) are both supported)
+- Authentication and registration ([OpenID Connect](../authentication/oidc.md) is supported)
 - Customizable user permissions
 - Fine-tuned public access for non-users
 

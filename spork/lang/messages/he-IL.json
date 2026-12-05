@@ -80,8 +80,7 @@
     "user": {
         "user-updated": "המשתמש עודכן",
         "password-updated": "הסיסמה עודכנה",
-        "invalid-current-password": "סיסמה נוכחית שגויה",
-        "ldap-update-password-unavailable": "כשלון בעדכון סיסמא, המשתמש נשלט ע״י LDAP"
+        "invalid-current-password": "סיסמה נוכחית שגויה"
     },
     "group": {
         "report-deleted": "הדיווח נמחק."

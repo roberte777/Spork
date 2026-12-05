@@ -388,48 +388,6 @@ class AppSettings(AppLoggingSettings):
         return FeatureDetails(enabled=not missing_values, description=description)
 
     # ===============================================
-    # LDAP Configuration
-
-    LDAP_AUTH_ENABLED: bool = False
-    LDAP_SERVER_URL: str | None = None
-    LDAP_TLS_INSECURE: bool = False
-    LDAP_TLS_CACERTFILE: str | None = None
-    LDAP_ENABLE_STARTTLS: bool = False
-    LDAP_BASE_DN: str | None = None
-    LDAP_QUERY_BIND: str | None = None
-    LDAP_QUERY_PASSWORD: MaskedNoneString = None
-    LDAP_USER_FILTER: str | None = None
-    LDAP_ADMIN_FILTER: str | None = None
-    LDAP_ID_ATTRIBUTE: str = "uid"
-    LDAP_MAIL_ATTRIBUTE: str = "mail"
-    LDAP_NAME_ATTRIBUTE: str = "name"
-
-    @property
-    def LDAP_FEATURE(self) -> FeatureDetails:
-        description = None if self.LDAP_AUTH_ENABLED else "LDAP_AUTH_ENABLED is false"
-        required = {
-            "LDAP_SERVER_URL": self.LDAP_SERVER_URL,
-            "LDAP_BASE_DN": self.LDAP_BASE_DN,
-            "LDAP_ID_ATTRIBUTE": self.LDAP_ID_ATTRIBUTE,
-            "LDAP_MAIL_ATTRIBUTE": self.LDAP_MAIL_ATTRIBUTE,
-            "LDAP_NAME_ATTRIBUTE": self.LDAP_NAME_ATTRIBUTE,
-        }
-        not_none = None not in required.values()
-        if not not_none and not description:
-            missing_values = [key for (key, value) in required.items() if value is None]
-            description = f"Missing required values for {missing_values}"
-
-        return FeatureDetails(
-            enabled=self.LDAP_AUTH_ENABLED and not_none,
-            description=description,
-        )
-
-    @property
-    def LDAP_ENABLED(self) -> bool:
-        """Validates LDAP settings are all set"""
-        return self.LDAP_FEATURE.enabled
-
-    # ===============================================
     # OIDC Configuration
     OIDC_AUTH_ENABLED: bool = False
     OIDC_CLIENT_ID: str | None = None

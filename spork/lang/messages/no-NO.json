@@ -80,8 +80,7 @@
     "user": {
         "user-updated": "Bruker oppdatert",
         "password-updated": "Passord oppdatert",
-        "invalid-current-password": "Nåværende passord er feil",
-        "ldap-update-password-unavailable": "Kan ikke oppdatere passordet, brukeren kontrolleres av LDAP"
+        "invalid-current-password": "Nåværende passord er feil"
     },
     "group": {
         "report-deleted": "Rapport slettet."

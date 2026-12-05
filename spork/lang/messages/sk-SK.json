@@ -80,8 +80,7 @@
     "user": {
         "user-updated": "Používateľ bol aktualizovaný",
         "password-updated": "Heslo bolo aktualizované",
-        "invalid-current-password": "Aktuálne heslo je neplatné",
-        "ldap-update-password-unavailable": "Aktualizácia hesla nie je možná, používateľ je spravovaný v LDAPe"
+        "invalid-current-password": "Aktuálne heslo je neplatné"
     },
     "group": {
         "report-deleted": "Hlásenie bolo vymazané."

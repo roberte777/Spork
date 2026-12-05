@@ -80,8 +80,7 @@
     "user": {
         "user-updated": "Notandaupplýsingar uppfærðar",
         "password-updated": "Lykilorð uppfært",
-        "invalid-current-password": "Núverandi lykilorð er rangt",
-        "ldap-update-password-unavailable": "Ekki var hægt að uppfæra lykilorð, notanda er stjórnað af LDAP"
+        "invalid-current-password": "Núverandi lykilorð er rangt"
     },
     "group": {
         "report-deleted": "Skýrslu eytt."

@@ -87,8 +87,6 @@ export interface AppTheme {
 }
 export interface CheckAppConfig {
   emailReady: boolean;
-  ldapReady: boolean;
-  ldapDisabled: boolean;
   oidcReady: boolean;
   oidcDisabled: boolean;
   reverseProxyAuthReady: boolean;

@@ -80,8 +80,7 @@
     "user": {
         "user-updated": "Корисник је ажуриран",
         "password-updated": "Лозинка је ажурирана",
-        "invalid-current-password": "Тренутна лозинка је неисправна",
-        "ldap-update-password-unavailable": "Лозинку није могуће ажурирати, корисник је контролисан од стране LDAP-а"
+        "invalid-current-password": "Тренутна лозинка је неисправна"
     },
     "group": {
         "report-deleted": "Извештај је избрисан."

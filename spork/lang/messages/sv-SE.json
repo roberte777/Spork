@@ -80,8 +80,7 @@
     "user": {
         "user-updated": "Användare uppdaterad",
         "password-updated": "Lösenord uppdaterat",
-        "invalid-current-password": "Det nuvarande lösenordet är felaktigt",
-        "ldap-update-password-unavailable": "Det går inte att ändra lösenordet eftersom kontot hanteras via LDAP"
+        "invalid-current-password": "Det nuvarande lösenordet är felaktigt"
     },
     "group": {
         "report-deleted": "Rapport borttagen."

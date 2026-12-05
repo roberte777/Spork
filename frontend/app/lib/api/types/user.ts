@@ -6,7 +6,7 @@
 */
 
 export type WebhookType = "mealplan";
-export type AuthMethod = "Spork" | "LDAP" | "OIDC" | "ReverseProxy";
+export type AuthMethod = "Spork" | "OIDC" | "ReverseProxy";
 
 export interface ChangePassword {
   currentPassword?: string;

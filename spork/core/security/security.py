@@ -5,11 +5,9 @@ from pathlib import Path
 from sqlalchemy.orm.session import Session
 
 from spork.core import root_logger
-from spork.core.config import get_app_settings
 from spork.core.security.hasher import get_hasher
 from spork.core.security.providers.auth_provider import AuthProvider
 from spork.core.security.providers.credentials_provider import CredentialsProvider
-from spork.core.security.providers.ldap_provider import LDAPProvider
 from spork.core.security.tokens import ALGORITHM, ISS, create_access_token
 from spork.schema.user.auth import CredentialsRequest, CredentialsRequestForm
 
@@ -27,12 +25,7 @@ logger = root_logger.get_logger("security")
 
 
 def get_auth_provider(session: Session, data: CredentialsRequestForm) -> AuthProvider:
-    settings = get_app_settings()
-
     credentials_request = CredentialsRequest(**data.__dict__)
-    if settings.LDAP_ENABLED:
-        return LDAPProvider(session, credentials_request)
-
     return CredentialsProvider(session, credentials_request)
 
 

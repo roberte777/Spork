@@ -52,9 +52,6 @@ load_secrets() {
         "SMTP_USER"
         "SMTP_PASSWORD"
 
-        "LDAP_SERVER_URL"
-        "LDAP_QUERY_PASSWORD"
-
         "OIDC_CONFIGURATION_URL"
         "OIDC_CLIENT_ID"
         "OIDC_NATIVE_CLIENT_ID"

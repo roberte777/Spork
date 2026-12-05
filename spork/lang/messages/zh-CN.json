@@ -80,8 +80,7 @@
     "user": {
         "user-updated": "用户已更新",
         "password-updated": "密码已更新",
-        "invalid-current-password": "当前密码无效",
-        "ldap-update-password-unavailable": "无法更改密码, 用户被LDAP控制"
+        "invalid-current-password": "当前密码无效"
     },
     "group": {
         "report-deleted": "报告已删除"

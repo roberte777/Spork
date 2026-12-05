@@ -80,8 +80,7 @@
     "user": {
         "user-updated": "Lietotājs atjaunināts",
         "password-updated": "Parole atjaunināta",
-        "invalid-current-password": "Nederīga pašreizējā parole",
-        "ldap-update-password-unavailable": "Nevar atjaunināt paroli, lietotāju kontrolē LDAP"
+        "invalid-current-password": "Nederīga pašreizējā parole"
     },
     "group": {
         "report-deleted": "Pārskats izdzēsts."

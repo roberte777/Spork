@@ -80,8 +80,7 @@
     "user": {
         "user-updated": "Gebruiker opgedateer",
         "password-updated": "Wagwoord opgedateer",
-        "invalid-current-password": "Huidige wagwoord ongeldig",
-        "ldap-update-password-unavailable": "Kan nie wagwoord opdateer nie, gebruiker word deur LDAP beheer"
+        "invalid-current-password": "Huidige wagwoord ongeldig"
     },
     "group": {
         "report-deleted": "Resep verwyder."

@@ -80,8 +80,7 @@
     "user": {
         "user-updated": "Date utilizator actualizate",
         "password-updated": "Parola a fost schimbată",
-        "invalid-current-password": "Parola curentă este invalidă",
-        "ldap-update-password-unavailable": "Nu se poate actualiza parola, utilizatorul este controlat de LDAP"
+        "invalid-current-password": "Parola curentă este invalidă"
     },
     "group": {
         "report-deleted": "Raportul a fost șters."

@@ -80,8 +80,7 @@
     "user": {
         "user-updated": "User updated",
         "password-updated": "Password updated",
-        "invalid-current-password": "Invalid current password",
-        "ldap-update-password-unavailable": "Unable to update password, user is controlled by LDAP"
+        "invalid-current-password": "Invalid current password"
     },
     "group": {
         "report-deleted": "Report deleted."

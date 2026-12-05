@@ -6,8 +6,6 @@ from pytest import fixture
 from sqlalchemy.orm import Session
 from starlette.testclient import TestClient
 
-from spork.db.db_setup import session_context
-from spork.db.models.users.users import AuthMethod
 from spork.repos.all_repositories import get_repositories
 from tests import utils
 from tests.utils import api_routes
@@ -369,25 +367,3 @@ def user_token(admin_token, api_client: TestClient):
     # Log in as this user
     form_data = {"username": create_data["email"], "password": "useruser"}
     return utils.login(form_data, api_client)
-
-
-@fixture(scope="module")
-def ldap_user():
-    # Create an LDAP user directly instead of using TestClient since we don't have
-    # a LDAP service set up
-    with session_context() as session:
-        db = get_repositories(session, group_id=None, household_id=None)
-        user = db.users.create(
-            {
-                "username": utils.random_string(10),
-                "password": "LDAP",
-                "full_name": utils.random_string(10),
-                "email": utils.random_string(10),
-                "admin": False,
-                "auth_method": AuthMethod.LDAP,
-            }
-        )
-    yield user
-    with session_context() as session:
-        db = get_repositories(session, group_id=None, household_id=None)
-        db.users.delete(user.id)

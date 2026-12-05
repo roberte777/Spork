@@ -80,8 +80,7 @@
     "user": {
         "user-updated": "使用者資料已更新",
         "password-updated": "密碼已更新",
-        "invalid-current-password": "目前的密碼無效",
-        "ldap-update-password-unavailable": "無法更新密碼，此使用者由 LDAP 管理"
+        "invalid-current-password": "目前的密碼無效"
     },
     "group": {
         "report-deleted": "報告已刪除。"

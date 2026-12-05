@@ -138,7 +138,7 @@ class OpenIDProvider(AuthProvider[UserInfo]):
 
             return self.get_access_token(user, settings.OIDC_REMEMBER_ME)  # type: ignore
 
-        # A matched account is adopted here (including local/LDAP accounts). This is
+        # A matched account is adopted here (including local accounts). This is
         # safe because the email that produced the match was verified by the IdP
         # above, unless the admin has explicitly disabled that requirement.
         if settings.OIDC_ADMIN_GROUP and user.admin != is_admin:

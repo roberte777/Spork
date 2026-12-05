@@ -36,12 +36,6 @@
           pkgs.mailpit
         ];
 
-        # Headers for python-ldap, which uv builds from source
-        buildInputs = [
-          pkgs.openldap
-          pkgs.cyrus_sasl
-        ];
-
         shellHook = ''
           export UV_PYTHON="${python}/bin/python3"
           export UV_PYTHON_DOWNLOADS=never
@@ -92,11 +86,11 @@
       in
       {
         devShells = {
-          default = pkgs.mkShell { inherit packages buildInputs shellHook; };
+          default = pkgs.mkShell { inherit packages shellHook; };
 
           # Adds the Playwright browsers. Their version must match @playwright/test in tests/e2e.
           e2e = pkgs.mkShell {
-            inherit packages buildInputs;
+            inherit packages;
             shellHook = shellHook + ''
               export PLAYWRIGHT_BROWSERS_PATH="${pkgs.playwright-driver.browsers}"
               export PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1

@@ -21,7 +21,6 @@ class AnalyticsService(BaseService):
             version=APP_VERSION,
             database_type=self._databate_type(),
             # Optional Configs
-            using_ldap=self.settings.LDAP_ENABLED,
             using_email=self.settings.SMTP_ENABLE,
             # Stats
             api_tokens=0,

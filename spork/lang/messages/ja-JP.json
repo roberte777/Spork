@@ -80,8 +80,7 @@
     "user": {
         "user-updated": "ユーザーを更新しました",
         "password-updated": "パスワードを更新しました",
-        "invalid-current-password": "現在のパスワードと一致しません",
-        "ldap-update-password-unavailable": "パスワードを更新できません。ユーザーはLDAPによって制御されています"
+        "invalid-current-password": "現在のパスワードと一致しません"
     },
     "group": {
         "report-deleted": "レポートを削除しました。"

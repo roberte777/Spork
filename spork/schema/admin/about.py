@@ -71,8 +71,6 @@ class AdminAboutInfo(AppInfo):
 
 class CheckAppConfig(SporkModel):
     email_ready: bool
-    ldap_ready: bool
-    ldap_disabled: bool
     oidc_ready: bool
     oidc_disabled: bool
     reverse_proxy_auth_ready: bool

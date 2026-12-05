@@ -80,8 +80,7 @@
     "user": {
         "user-updated": "تم تحديث المستخدم",
         "password-updated": "تحديث كلمة المرور",
-        "invalid-current-password": "كلمة المرور الحالية غير صالحة",
-        "ldap-update-password-unavailable": "غير قادر على تحديث كلمة المرور، المستخدم يتم التحكم به بواسطة LDAP"
+        "invalid-current-password": "كلمة المرور الحالية غير صالحة"
     },
     "group": {
         "report-deleted": "تم حذف التقرير."

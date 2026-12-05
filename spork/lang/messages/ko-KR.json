@@ -80,8 +80,7 @@
     "user": {
         "user-updated": "사용자 수정됨",
         "password-updated": "비밀번호가 변경되었습니다",
-        "invalid-current-password": "현재 비밀번호가 잘못되었습니다",
-        "ldap-update-password-unavailable": "사용자가 LDAP으로 제어되기 때문에 비밀번호를 변경할 수 없습니다"
+        "invalid-current-password": "현재 비밀번호가 잘못되었습니다"
     },
     "group": {
         "report-deleted": "Report가 삭제됐습니다"

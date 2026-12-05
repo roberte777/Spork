@@ -10,7 +10,6 @@ from spork.db.db_setup import session_context
 from spork.db.models.users.password_reset import PasswordResetModel
 from spork.db.models.users.users import User
 from spork.repos.all_repositories import get_repositories
-from spork.schema.user.user import PrivateUser
 from spork.services.email import EmailService
 from spork.services.user_services.password_reset_service import PasswordResetService
 from tests.utils import api_routes
@@ -64,27 +63,6 @@ def test_password_reset(api_client: TestClient, unique_user: TestUser, casing: s
     # Test successful password reset
     response = api_client.post(api_routes.users_reset_password, json=payload)
     assert response.status_code == 400
-
-
-@pytest.mark.parametrize("casing", ["lower", "upper", "mixed"])
-def test_password_reset_ldap(ldap_user: PrivateUser, casing: str):
-    cased_email = ""
-    if casing == "lower":
-        cased_email = ldap_user.email.lower()
-    elif casing == "upper":
-        cased_email = ldap_user.email.upper()
-    else:
-        for i, letter in enumerate(ldap_user.email):
-            if i % 2 == 0:
-                cased_email += letter.upper()
-            else:
-                cased_email += letter.lower()
-        assert cased_email
-
-    with session_context() as session:
-        service = PasswordResetService(session)
-        token = service.generate_reset_token(cased_email)
-        assert token is None
 
 
 def _reset_payload(token: str, email: str, password: str) -> dict:

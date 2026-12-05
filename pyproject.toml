@@ -22,7 +22,6 @@ dependencies = [
     "pyhumps==3.8.0",
     "python-dateutil==4.0.0",
     "python-dotenv==1.2.4",
-    "python-ldap==3.4.8",
     "python-multipart==0.0.34",
     "python-slugify==9.2.0",
     "recipe-scrapers==15.14.0",
@@ -190,7 +189,6 @@ select = [
 "__init__.py" = ["E402", "E501"]
 "spork/alembic/versions/*" = ["E501", "I001"]
 "dev/scripts/all_recipes_stress_test.py" = ["E501"]
-"ldap_provider.py" = ["UP032"]
 "tests/conftest.py" = ["E402"]
 "tests/utils/routes/__init__.py" = ["F401"]
 

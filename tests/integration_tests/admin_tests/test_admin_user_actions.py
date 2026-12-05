@@ -78,7 +78,7 @@ def test_update_user(api_client: TestClient, admin_user: TestUser):
     # Change data
     update_data["fullName"] = random_string()
     update_data["email"] = random_email()
-    update_data["authMethod"] = AuthMethod.LDAP.value
+    update_data["authMethod"] = AuthMethod.OIDC.value
 
     response = api_client.put(
         api_routes.admin_users_item_id(update_data["id"]), headers=admin_user.token, json=update_data

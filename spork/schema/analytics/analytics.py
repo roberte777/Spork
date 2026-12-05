@@ -9,7 +9,6 @@ class SporkAnalytics(SporkModel):
     database_type: str
 
     using_email: bool
-    using_ldap: bool
 
     api_tokens: int
     users: int

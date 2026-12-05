@@ -80,8 +80,7 @@
     "user": {
         "user-updated": "Uporabnik posodobljen",
         "password-updated": "Geslo posodobljeno",
-        "invalid-current-password": "Neveljavno trenutno geslo",
-        "ldap-update-password-unavailable": "Gesla ni mogoče posodobiti, uporabnik je nadzorovan preko LDAP"
+        "invalid-current-password": "Neveljavno trenutno geslo"
     },
     "group": {
         "report-deleted": "Poročilo izbrisano."

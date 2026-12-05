@@ -142,7 +142,7 @@ pnpm install   # once
 E2E_BASE_URL=http://localhost:3000 PLAYWRIGHT_HTML_OPEN=never nix develop ..#e2e --command pnpm playwright test recipe-card.spec.ts --project chromium
 ```
 
-`login.spec.ts` and `oidc-native.spec.ts` need the LDAP and OIDC mock servers, so they only pass against the full stack. CI runs that with `just e2e`, which builds the production Docker image and serves the app on port 9000 -- it takes several minutes, and it fails if a dev backend already holds port 9000. Run it only when asked or when the change touches auth.
+`login.spec.ts` and `oidc-native.spec.ts` need the OIDC mock server, so they only pass against the full stack. CI runs that with `just e2e`, which builds the production Docker image and serves the app on port 9000 -- it takes several minutes, and it fails if a dev backend already holds port 9000. Run it only when asked or when the change touches auth.
 
 ## 8. Clean up
 

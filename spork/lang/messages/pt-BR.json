@@ -80,8 +80,7 @@
     "user": {
         "user-updated": "Usuário atualizado",
         "password-updated": "Senha atualizada",
-        "invalid-current-password": "Senha atual inválida",
-        "ldap-update-password-unavailable": "Impossível atualizar a senha, o usuário é controlado por LDAP"
+        "invalid-current-password": "Senha atual inválida"
     },
     "group": {
         "report-deleted": "Relatório excluído."

@@ -10,7 +10,6 @@ export interface SporkAnalytics {
   version: string;
   databaseType: string;
   usingEmail: boolean;
-  usingLdap: boolean;
   apiTokens: number;
   users: number;
   groups: number;

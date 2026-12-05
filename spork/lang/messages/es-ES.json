@@ -80,8 +80,7 @@
     "user": {
         "user-updated": "Usuario actualizado",
         "password-updated": "Contraseña actualizada",
-        "invalid-current-password": "Contraseña actual incorrecta",
-        "ldap-update-password-unavailable": "No se puede actualizar la contraseña, el usuario está controlado por LDAP"
+        "invalid-current-password": "Contraseña actual incorrecta"
     },
     "group": {
         "report-deleted": "El informe fue eliminado."

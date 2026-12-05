@@ -325,50 +325,6 @@ class EnvVar:
     value: Any
 
 
-class LDAPValidationCase:
-    settings: list[EnvVar]
-    is_valid: bool
-
-    def __init__(
-        self,
-        enabled: bool,
-        server_url: str | None,
-        base_dn: str | None,
-        is_valid: bool,
-    ):
-        self.settings = [
-            EnvVar("LDAP_AUTH_ENABLED", enabled),
-            EnvVar("LDAP_SERVER_URL", server_url),
-            EnvVar("LDAP_BASE_DN", base_dn),
-        ]
-        self.is_valid = is_valid
-
-
-ldap_validation_cases = [
-    ("not enabled", LDAPValidationCase(False, None, None, False)),
-    ("missing url", LDAPValidationCase(True, None, "dn", False)),
-    ("missing base dn", LDAPValidationCase(True, "url", None, False)),
-    ("all good", LDAPValidationCase(True, "url", "dn", True)),
-]
-
-ldap_cases = [x[1] for x in ldap_validation_cases]
-ldap_cases_ids = [x[0] for x in ldap_validation_cases]
-
-
-@pytest.mark.parametrize("data", ldap_cases, ids=ldap_cases_ids)
-def test_ldap_settings_validation(data: LDAPValidationCase, monkeypatch: pytest.MonkeyPatch):
-    for setting in data.settings:
-        if setting.value is not None:
-            monkeypatch.setenv(setting.name, str(setting.value))
-        else:
-            monkeypatch.delenv(setting.name, raising=False)
-
-    get_app_settings.cache_clear()
-    app_settings = get_app_settings()
-
-    assert app_settings.LDAP_ENABLED is data.is_valid
-
-
 class OIDCValidationCase:
     settings: list[EnvVar]
     is_valid: bool
@@ -487,7 +443,6 @@ def test_oidc_native_settings(
 
 def test_sensitive_settings_mask(monkeypatch: pytest.MonkeyPatch):
     sensitive_settings = [
-        "LDAP_QUERY_PASSWORD",
         "SMTP_USER",
         "SMTP_PASSWORD",
         "OIDC_CLIENT_SECRET",

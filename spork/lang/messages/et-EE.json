@@ -80,8 +80,7 @@
     "user": {
         "user-updated": "Kasutaja uuendatud",
         "password-updated": "Salasõna uuendatud",
-        "invalid-current-password": "Mittesobiv praegune salasõna",
-        "ldap-update-password-unavailable": "Ei saanud uuendada salasõna, kasutajat kontrollib LDAP"
+        "invalid-current-password": "Mittesobiv praegune salasõna"
     },
     "group": {
         "report-deleted": "Raport kustutatud."

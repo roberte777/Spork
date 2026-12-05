@@ -80,8 +80,7 @@
     "user": {
         "user-updated": "Felhasználó frissítve",
         "password-updated": "Jelszó frissítve",
-        "invalid-current-password": "Érvénytelen jelenlegi jelszó",
-        "ldap-update-password-unavailable": "A jelszó frissítése sikertelen, a felhasználó LDAP-al lépett be"
+        "invalid-current-password": "Érvénytelen jelenlegi jelszó"
     },
     "group": {
         "report-deleted": "A jelentés törlésre került."

@@ -80,8 +80,7 @@
     "user": {
         "user-updated": "Gebruiker bijgewerkt",
         "password-updated": "Wachtwoord bijgewerkt",
-        "invalid-current-password": "Ongeldig huidig wachtwoord",
-        "ldap-update-password-unavailable": "Kan het wachtwoord niet bijwerken, de gebruiker wordt beheerd door LDAP"
+        "invalid-current-password": "Ongeldig huidig wachtwoord"
     },
     "group": {
         "report-deleted": "Rapport verwijderd."

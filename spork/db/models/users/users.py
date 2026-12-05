@@ -43,7 +43,6 @@ class LongLiveToken(SqlAlchemyBase, BaseMixins):
 
 class AuthMethod(enum.Enum):
     SPORK = "Spork"
-    LDAP = "LDAP"
     OIDC = "OIDC"
     REVERSE_PROXY = "ReverseProxy"
 

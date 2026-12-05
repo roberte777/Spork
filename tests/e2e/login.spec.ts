@@ -14,37 +14,6 @@ test('password login', async ({ page }) => {
     await expect(page.getByRole('navigation')).toContainText(name);
 });
 
-test('ldap login', async ({ page }) => {
-    const username = "bender"
-    const password = "bender"
-    const name = "Bender Bending Rodríguez"
-
-    await page.goto('/login');
-    await page.getByLabel('Email or Username', { exact: true }).fill(username);
-    await page.getByLabel('Password', { exact: true }).fill(password);
-    await page.getByRole('button', { name: 'Login', exact: true }).click();
-    await expect(page).toHaveURL(/\/g\/home/);
-    await expect(page.getByRole('navigation')).toContainText(name);
-    await page.getByText('Settings', { exact: true }).click();
-    await expect(page.getByText('Admin Settings')).not.toBeVisible();
-});
-
-test('ldap admin login', async ({ page }) => {
-    const username = "professor"
-    const password = "professor"
-    const name = "Hubert J. Farnsworth"
-
-    await page.goto('/login');
-    await page.getByLabel('Email or Username', { exact: true }).fill(username);
-    await page.getByLabel('Password', { exact: true }).fill(password);
-    await page.getByRole('button', { name: 'Login', exact: true }).click();
-    // skip admin setup page
-    await page.getByRole('link', { name: "I'm already set up, just bring me to the homepage" }).click();
-    await expect(page.getByRole('navigation')).toContainText(name);
-    await page.getByText('Settings', { exact: true }).click();
-    await expect(page.getByText('Admin Settings')).toBeVisible();
-});
-
 test('oidc initial login', async ({ page }) => {
     const username = "testUser"
     const name = "Test User"

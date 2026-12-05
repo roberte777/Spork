@@ -80,8 +80,7 @@
     "user": {
         "user-updated": "Käyttäjä päivitetty",
         "password-updated": "Salasana päivitetty",
-        "invalid-current-password": "Nykyinen salasana ei kelpaa",
-        "ldap-update-password-unavailable": "Salasanaa ei voitu päivittää, sillä käyttäjä on LDAP-hakemiston alainen"
+        "invalid-current-password": "Nykyinen salasana ei kelpaa"
     },
     "group": {
         "report-deleted": "Raportti poistettu."

@@ -80,8 +80,7 @@
     "user": {
         "user-updated": "Профиль пользователя обновлен",
         "password-updated": "Пароль обновлен",
-        "invalid-current-password": "Неправильный текущий пароль",
-        "ldap-update-password-unavailable": "Не удается обновить пароль, профиль пользователя управляется LDAP"
+        "invalid-current-password": "Неправильный текущий пароль"
     },
     "group": {
         "report-deleted": "Отчет удален"

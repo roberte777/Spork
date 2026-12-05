@@ -80,8 +80,7 @@
     "user": {
         "user-updated": "Vartotojas atnaujintas",
         "password-updated": "Slaptažodis atnaujintas",
-        "invalid-current-password": "Blogas dabartinis slaptažodis",
-        "ldap-update-password-unavailable": "Nepavyko atnaujinti slaptažodžio, naudotojas valdomas per LDAP"
+        "invalid-current-password": "Blogas dabartinis slaptažodis"
     },
     "group": {
         "report-deleted": "Ataskaita ištrinta."

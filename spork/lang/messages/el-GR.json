@@ -80,8 +80,7 @@
     "user": {
         "user-updated": "Ο χρήστης ενημερώθηκε",
         "password-updated": "Ο κωδικός πρόσβασης ενημερώθηκε",
-        "invalid-current-password": "Μη έγκυρος κωδικός πρόσβασης",
-        "ldap-update-password-unavailable": "Αδυναμία ενημέρωσης του κωδικού πρόσβασης, ο χρήστης ελέγχεται από LDAP"
+        "invalid-current-password": "Μη έγκυρος κωδικός πρόσβασης"
     },
     "group": {
         "report-deleted": "Η αναφορά διαγράφηκε."

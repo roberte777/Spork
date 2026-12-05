@@ -212,7 +212,7 @@ def test_has_admin_group_new_user(monkeypatch: MonkeyPatch, session: Session):
 
 @pytest.mark.parametrize("valid_group", [True, False])
 @pytest.mark.parametrize("valid_household", [True, False])
-def test_ldap_user_creation_invalid_group_or_household(
+def test_oidc_user_creation_invalid_group_or_household(
     monkeypatch: MonkeyPatch, session: Session, valid_group: bool, valid_household: bool
 ):
     monkeypatch.setenv("OIDC_USER_GROUP", "spork_user")

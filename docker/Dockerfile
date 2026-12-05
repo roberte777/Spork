@@ -105,8 +105,7 @@ RUN apt-get update \
     libpq-dev \
     libwebp-dev \
     ffmpeg \
-    # LDAP Dependencies
-    libsasl2-dev libldap2-dev libssl-dev \
+    libssl-dev \
     gnupg gnupg2 gnupg1 \
     && rm -rf /var/lib/apt/lists/*
 RUN python3 -m venv --upgrade-deps $VENV_PATH
@@ -142,8 +141,6 @@ RUN apt-get update \
     ffmpeg \
     gosu \
     iproute2 \
-    libldap-common \
-    libldap2 \
     unzip \
     && rm -rf /var/lib/apt/lists/*
 

@@ -106,27 +106,9 @@ Use this only when spork is run without a webserver or reverse proxy.
 | TLS_CERTIFICATE_PATH |  None   | File path to Certificate |
 | TLS_PRIVATE_KEY_PATH |  None   | File path to private key |
 
-### LDAP
-
-| Variables                                             | Default | Description                                                                                                                         |
-| ----------------------------------------------------- | :-----: | ----------------------------------------------------------------------------------------------------------------------------------- |
-| LDAP_AUTH_ENABLED                                     |  False  | Authenticate via an external LDAP server in addidion to built-in Spork auth                                                        |
-| LDAP_SERVER_URL<super>[&dagger;][secrets]</super>     |  None   | LDAP server URL (e.g. ldap://ldap.example.com)                                                                                      |
-| LDAP_TLS_INSECURE                                     |  False  | Do not verify server certificate when using secure LDAP                                                                             |
-| LDAP_TLS_CACERTFILE                                   |  None   | File path to Certificate Authority used to verify server certificate (e.g. `/path/to/ca.crt`)                                       |
-| LDAP_ENABLE_STARTTLS                                  |  False  | Optional. Use STARTTLS to connect to the server                                                                                     |
-| LDAP_BASE_DN                                          |  None   | Starting point when searching for users authentication (e.g. `CN=Users,DC=xx,DC=yy,DC=de`)                                          |
-| LDAP_QUERY_BIND                                       |  None   | Optional bind user for LDAP search queries (e.g. `cn=admin,cn=users,dc=example,dc=com`). If `None` then anonymous bind will be used |
-| LDAP_QUERY_PASSWORD<super>[&dagger;][secrets]</super> |  None   | Optional password for the bind user used in LDAP_QUERY_BIND                                                                         |
-| LDAP_USER_FILTER                                      |  None   | Optional LDAP filter to narrow down eligible users (e.g. `(memberOf=cn=spork_user,dc=example,dc=com)`)                             |
-| LDAP_ADMIN_FILTER                                     |  None   | Optional LDAP filter, which tells Spork the LDAP user is an admin (e.g. `(memberOf=cn=admins,dc=example,dc=com)`)                  |
-| LDAP_ID_ATTRIBUTE                                     |   uid   | The LDAP attribute that maps to the user's id                                                                                       |
-| LDAP_NAME_ATTRIBUTE                                   |  name   | The LDAP attribute that maps to the user's name                                                                                     |
-| LDAP_MAIL_ATTRIBUTE                                   |  mail   | The LDAP attribute that maps to the user's email                                                                                    |
-
 ### Reverse Proxy Auth
 
-Spork can trust a username forwarded by a reverse proxy that has already authenticated the user (e.g. Authelia, Authentik, oauth2-proxy, Tailscale Serve). When enabled, visiting the login page will automatically sign in as the user named in the configured header, with no extra Spork login step. Password, LDAP, and OIDC login remain available and are not affected by this setting.
+Spork can trust a username forwarded by a reverse proxy that has already authenticated the user (e.g. Authelia, Authentik, oauth2-proxy, Tailscale Serve). When enabled, visiting the login page will automatically sign in as the user named in the configured header, with no extra Spork login step. Password and OIDC login remain available and are not affected by this setting.
 
 !!! danger "Only enable this behind a trusted reverse proxy"
     Spork trusts the header's value completely. If Spork is reachable by any path that bypasses your proxy (directly hitting the container/port, a misconfigured Ingress, etc.), an attacker can set this header themselves and impersonate any user, including admins. Make sure your proxy always overwrites/strips this header for all incoming requests before adding its own, that Spork is not otherwise reachable, and set `REVERSE_PROXY_AUTH_SECRET` so Spork can tell your proxy's requests apart from a direct connection (checking the connecting IP isn't reliable enough for this, since it changes depending on how `HOST_IP` is configured).
@@ -451,7 +433,6 @@ at least these sensitive environment variables when working within shared enviro
 
 - `POSTGRES_PASSWORD`
 - `SMTP_PASSWORD`
-- `LDAP_QUERY_PASSWORD`
 
 [docker-secrets]: https://docs.docker.com/compose/use-secrets/
 [secrets]: #docker-secrets

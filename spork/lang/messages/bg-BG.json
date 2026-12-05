@@ -80,8 +80,7 @@
     "user": {
         "user-updated": "Потребителят е обновен",
         "password-updated": "Паролата е актуализирана",
-        "invalid-current-password": "Невалидна текуща парола",
-        "ldap-update-password-unavailable": "Паролата на потребителя не може да бъде обновена, потребителят е контролиран от LDAP"
+        "invalid-current-password": "Невалидна текуща парола"
     },
     "group": {
         "report-deleted": "Докладът е изтрит."

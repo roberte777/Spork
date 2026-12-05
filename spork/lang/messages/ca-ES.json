@@ -80,8 +80,7 @@
     "user": {
         "user-updated": "S'ha actualitzat l'usuari",
         "password-updated": "S'ha actualitzat la contrasenya",
-        "invalid-current-password": "La contrasenya actual no és vàlida",
-        "ldap-update-password-unavailable": "No s'ha pogut actualitzar la contrasenya, perquè l'usuari es gestiona per LDAP"
+        "invalid-current-password": "La contrasenya actual no és vàlida"
     },
     "group": {
         "report-deleted": "S'ha suprimit l'informe."

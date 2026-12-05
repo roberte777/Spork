@@ -18,7 +18,7 @@ Spork supports 3rd party authentication via [OpenID Connect (OIDC)](https://open
 
 Signing in with OAuth will automatically find your account in Spork and link to it. If a user does not exist in Spork, then one will be created (if enabled), but will be unable to log in with any other authentication method. An admin can configure another authentication method for such a user.
 
-If a user previously accessed Spork via credentials and you want to no longer allow users to log in with `LDAP` or `Spork` credentials, then you can set the user's *Authentication Method* to `OIDC`. Conversely, if a user's auth method is not `OIDC`, then they can still log in with whatever their auth method is as well as OIDC.
+If a user previously accessed Spork via credentials and you want to no longer allow users to log in with `Spork` credentials, then you can set the user's *Authentication Method* to `OIDC`. Conversely, if a user's auth method is not `OIDC`, then they can still log in with whatever their auth method is as well as OIDC.
 
 ### Email Verification
 
