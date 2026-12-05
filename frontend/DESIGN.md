@@ -55,7 +55,7 @@ Check here before writing new markup or CSS. Each component documents its props.
 
 Motion is part of the design: lists and grids rise in one after another, cards lift on hover and squish on press, and a few moments celebrate (favoriting, ticking an item, finishing a list).
 
-- Movement animates `transform`, `opacity`, and SVG `stroke-dashoffset`, never layout properties. State feedback may also transition `color`, `background-color`, `border-color`, and `box-shadow` (as `sp-lift` does on hover).
+- Movement animates `transform`, `opacity`, and SVG `stroke-dashoffset`, never layout properties. State feedback may also transition color properties (`color`, `background-color`, `border-color`, SVG `fill` and `stroke`, `text-decoration-color`) and `box-shadow` (as `sp-lift` does on hover).
 - Use the utilities in `motion.css` (`sp-stagger`, `sp-stagger-item` with `--i`, `sp-rise-in`, `sp-pop-in`, `sp-press`, `sp-lift`) and the `v-reveal` directive. They already handle `prefers-reduced-motion`; custom animation handles it itself.
 - An entrance animation on an element that also takes a hover or press transform (`sp-lift`, `sp-press`) uses `animation-fill-mode: backwards`. `both` or `forwards` pins `transform` and kills the hover and press.
 - Page entrances come from `plugins/page-motion.client.ts`, which allows pages with several root elements. Nuxt's `pageTransition` does not.
