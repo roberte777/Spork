@@ -1,5 +1,5 @@
 <template>
-  <v-container>
+  <v-container class="mp-page">
     <RecipeDialogAddToShoppingList
       v-if="shoppingLists"
       v-model="shoppingListDialog"
@@ -8,177 +8,188 @@
       @list-created="addShoppingList"
     />
     <GroupMealPlanCalendarDialog v-model="calendarDialog" />
-    <!-- range navigation and page actions share one toolbar, kept apart from the plan below -->
-    <div class="d-flex flex-wrap align-center ga-2">
-      <div class="range-nav d-flex align-center ga-2">
-        <v-btn :icon="$globals.icons.chevronLeft" flat rounded="md" density="comfortable" @click="() => changeWeek(-1)" />
-        <v-menu
+
+    <header class="mp-head">
+      <div class="mp-head__title">
+        <span class="sp-eyebrow">{{ eyebrow }}</span>
+        <h1 class="mp-head__range">
+          {{ rangeTitle }}
+        </h1>
+        <BaseSquiggle
+          :key="rangeTitle"
+          :width="112"
+          class="mp-head__squiggle"
+        />
+      </div>
+      <div class="mp-head__actions">
+        <v-btn
+          v-if="!edit"
+          color="primary"
+          :prepend-icon="$globals.icons.calendarEdit"
+          :to="{ name: TABS.edit, query: route.query }"
+        >
+          {{ $t("meal-plan.edit-plan") }}
+        </v-btn>
+        <v-btn
+          v-else
+          color="primary"
+          :prepend-icon="$globals.icons.check"
+          :to="{ name: TABS.view, query: route.query }"
+        >
+          {{ $t("meal-plan.done-editing") }}
+        </v-btn>
+        <BaseButtonGroup
+          :buttons="[
+            {
+              icon: $globals.icons.dotsVertical,
+              text: $t('meal-plan.planner-options'),
+              event: 'three-dot',
+              children: [
+                {
+                  icon: $globals.icons.cartCheck,
+                  text: $t('meal-plan.add-all-to-list'),
+                  event: 'add-to-list',
+                  disabled: !hasRecipes,
+                },
+                {
+                  icon: $globals.icons.calendar,
+                  text: $t('meal-plan.calendar-feed'),
+                  event: 'calendar-feed',
+                },
+                {
+                  icon: $globals.icons.cog,
+                  text: $t('meal-plan.planner-rules'),
+                  event: 'settings',
+                },
+              ],
+            },
+          ]"
+          @add-to-list="addAllToList"
+          @settings="router.push('/household/mealplan/settings')"
+          @calendar-feed="calendarDialog = true"
+        />
+      </div>
+    </header>
+
+    <!-- moving through the dates, picking dates, and weeks or days -->
+    <div class="mp-toolbar">
+      <div class="mp-nav">
+        <v-btn
+          :icon="$globals.icons.chevronLeft"
+          variant="outlined"
+          size="small"
+          class="mp-nav__arrow"
+          :aria-label="$t('meal-plan.show-earlier')"
+          @click="() => changeWeek(-1)"
+        />
+        <v-btn
+          variant="outlined"
+          class="mp-nav__today"
+          :aria-label="$t('meal-plan.jump-to-today-label')"
+          @click="jumpToToday"
+        >
+          {{ $t("meal-plan.jump-to-today") }}
+        </v-btn>
+        <v-btn
+          :icon="$globals.icons.chevronRight"
+          variant="outlined"
+          size="small"
+          class="mp-nav__arrow"
+          :aria-label="$t('meal-plan.show-later')"
+          @click="() => changeWeek(1)"
+        />
+        <component
+          :is="isDesktop ? VMenu : VBottomSheet"
           v-model="state.picker"
           :close-on-content-click="false"
-          transition="scale-transition"
-          offset-y
+          location="bottom start"
           min-width="auto"
         >
-          <template #activator="{ props }">
+          <template #activator="{ props: pickerProps }">
             <v-btn
-              class="range-button"
-              color="primary"
-              v-bind="props"
+              v-bind="pickerProps"
+              variant="text"
+              class="mp-nav__pick"
+              :prepend-icon="$globals.icons.calendar"
+              :aria-label="$t('meal-plan.pick-dates')"
             >
-              <v-icon start>
-                {{ $globals.icons.calendar }}
-              </v-icon>
-              {{ $d(visibleRange.start, "short") }} - {{ $d(visibleRange.end, "short") }}
+              <span class="mp-nav__pick-text">{{ $t("meal-plan.pick-dates") }}</span>
             </v-btn>
           </template>
-
-          <v-card>
-            <MealPlanDatePicker
-              v-model="state.range"
-              hide-header
-              :multiple="'range'"
-              :first-day-of-week="firstDayOfWeek"
-              :local="$i18n.locale"
-            />
-
-            <template v-if="isDaysMode">
-              <v-card-text>
-                <v-number-input
-                  v-model="numberOfDaysPast"
-                  :min="0"
-                  inset
-                  :label="$t('meal-plan.numberOfDaysPast-label')"
-                  :hint="$t('meal-plan.numberOfDaysPast-hint')"
-                  persistent-hint
-                />
-              </v-card-text>
-
-              <v-card-text>
-                <v-number-input
-                  v-model="numberOfDays"
-                  :min="1"
-                  inset
-                  :label="$t('meal-plan.numberOfDays-label')"
-                  :hint="$t('meal-plan.numberOfDays-hint')"
-                  persistent-hint
-                />
-              </v-card-text>
-            </template>
-            <template v-else>
-              <v-card-text>
-                <v-number-input
-                  v-model="numberOfWeeksPast"
-                  :min="0"
-                  inset
-                  :label="$t('meal-plan.numberOfWeeksPast-label')"
-                  :hint="$t('meal-plan.numberOfWeeksPast-hint')"
-                  persistent-hint
-                />
-              </v-card-text>
-
-              <v-card-text>
-                <v-number-input
-                  v-model="numberOfWeeks"
-                  :min="1"
-                  inset
-                  :label="$t('meal-plan.numberOfWeeks-label')"
-                  :hint="$t('meal-plan.numberOfWeeks-hint')"
-                  persistent-hint
-                />
-              </v-card-text>
-            </template>
-          </v-card>
-        </v-menu>
-        <v-btn :icon="$globals.icons.chevronRight" flat rounded="md" density="comfortable" @click="() => changeWeek(1)" />
+          <MealPlanRangePicker
+            v-model:range="state.range"
+            v-model:days-past="numberOfDaysPast"
+            v-model:days="numberOfDays"
+            v-model:weeks-past="numberOfWeeksPast"
+            v-model:weeks="numberOfWeeks"
+            :days-mode="isDaysMode"
+            :first-day-of-week="firstDayOfWeek"
+          />
+        </component>
       </div>
       <v-btn-toggle
         v-model="mealPlanPreferences.mode"
         mandatory
-        divided
-        variant="outlined"
-        color="primary"
         density="comfortable"
+        class="mp-mode"
       >
         <v-btn value="weeks">
-          <v-badge
-            :model-value="hiddenWeekMealCount > 0"
-            :content="hiddenWeekMealCount"
-            color="primary"
-            inline
-          >
-            <span :class="{ 'me-1': hiddenWeekMealCount > 0 }">{{ $t("meal-plan.weeks") }}</span>
-          </v-badge>
-          <v-tooltip v-if="hiddenWeekMealCount > 0" activator="parent" location="bottom">
-            {{ $t("meal-plan.week-meals-hidden", hiddenWeekMealCount) }}
-          </v-tooltip>
+          {{ $t("meal-plan.weeks") }}
+          <span
+            v-if="hiddenWeekMealCount > 0"
+            class="mp-mode__badge"
+          >{{ hiddenWeekMealCount }}</span>
         </v-btn>
         <v-btn value="days">
           {{ $t("meal-plan.days") }}
         </v-btn>
       </v-btn-toggle>
-      <BaseButtonGroup
-        class="d-flex ms-auto"
-        :buttons="[
-          edit ? {
-            icon: $globals.icons.calendar,
-            text: $t('general.view'),
-            event: 'view',
-          } : {
-            icon: $globals.icons.edit,
-            text: $t('general.edit'),
-            event: 'edit',
-          },
-          {
-            icon: $globals.icons.dotsVertical,
-            text: '',
-            event: 'three-dot',
-            children: [
-              {
-                icon: $globals.icons.cartCheck,
-                text: $t('meal-plan.add-all-to-list'),
-                event: 'add-to-list',
-                disabled: !hasRecipes,
-              },
-              {
-                icon: $globals.icons.calendar,
-                text: $t('meal-plan.calendar-feed'),
-                event: 'calendar-feed',
-              },
-              {
-                icon: $globals.icons.cog,
-                text: $t('general.settings'),
-                event: 'settings',
-              },
-            ],
-          },
-        ]"
-        @add-to-list="addAllToList"
-        @edit="router.push({ name: TABS.edit, query: route.query })"
-        @view="router.push({ name: TABS.view, query: route.query })"
-        @settings="router.push('/household/mealplan/settings')"
-        @calendar-feed="calendarDialog = true"
-      />
     </div>
-    <v-divider class="my-4" />
-    <div>
+
+    <p
+      v-if="hiddenWeekMealCount > 0"
+      class="mp-hidden-note"
+    >
+      <v-icon
+        :icon="$globals.icons.informationOutline"
+        size="18"
+      />
+      {{ $t("meal-plan.week-meals-hidden", hiddenWeekMealCount) }}
+    </p>
+
+    <MealPlanDayStrip
+      v-if="!isWideGrid"
+      :days="stripDays"
+      :container="planRef"
+    />
+
+    <div
+      ref="planRef"
+      class="mp-page__plan"
+    >
       <NuxtPage
         :mealplans="plans"
         :actions="actions"
       />
     </div>
-
-    <v-row />
   </v-container>
 </template>
 
 <script setup lang="ts">
-import { addDays, addWeeks, differenceInCalendarDays, format, isSameDay, isValid, parseISO } from "date-fns";
+import { useElementSize } from "@vueuse/core";
+import { addDays, addWeeks, differenceInCalendarDays, endOfDay, format, isSameDay, isValid, isWithinInterval, parseISO, startOfDay } from "date-fns";
+import { VBottomSheet, VMenu } from "vuetify/components";
 import GroupMealPlanCalendarDialog from "~/components/Domain/Household/GroupMealPlanCalendarDialog.vue";
+import MealPlanDayStrip from "~/components/Domain/Mealplan/MealPlanDayStrip.vue";
+import MealPlanRangePicker from "~/components/Domain/Mealplan/MealPlanRangePicker.vue";
 import RecipeDialogAddToShoppingList from "~/components/Domain/Recipe/RecipeDialogAddToShoppingList.vue";
 import { useAddToShoppingListDialog } from "~/composables/shopping-list-page/use-add-to-shopping-list-dialog";
+import { useIsDesktopShell } from "~/composables/use-app-navigation";
 import type { MealsByDate } from "~/composables/use-group-mealplan";
 import { getScaledRecipes, getWeekRange, useMealplans } from "~/composables/use-group-mealplan";
 import { useHouseholdSelf } from "~/composables/use-households";
+import { getDayElementId, useMealPlanDateFormat } from "~/composables/use-mealplan-dates";
+import { MEALPLAN_MULTI_COLUMN_MIN_WIDTH } from "~/lib/theme/breakpoints";
 import { useUserMealPlanPreferences } from "~/composables/use-users/preferences";
 
 definePageMeta({
@@ -193,6 +204,15 @@ const TABS = {
 const route = useRoute();
 const router = useRouter();
 const i18n = useI18n();
+const isDesktop = useIsDesktopShell();
+// MealPlanLayout shows one column of days while the plan is narrower than MEALPLAN_MULTI_COLUMN_MIN_WIDTH (a
+// container query on its width, which matches this element's), and that's where the day strip helps to get around
+const planRef = ref<HTMLElement | null>(null);
+const { width: viewportWidth } = useDisplay();
+// before the plan is measured, the screen width is the closest guess
+const { width: planWidth } = useElementSize(planRef, { width: viewportWidth.value, height: 0 });
+const isWideGrid = computed(() => planWidth.value >= MEALPLAN_MULTI_COLUMN_MIN_WIDTH);
+const dateFormat = useMealPlanDateFormat();
 const { household, actions: householdActions } = useHouseholdSelf();
 const { shoppingLists, open: shoppingListDialog, addAllToList, addShoppingList } = useAddToShoppingListDialog();
 const calendarDialog = ref(false);
@@ -397,10 +417,88 @@ const mealsByWeek = computed(() => {
   return [...weeks.values()].sort((a, b) => a.week.date.getTime() - b.week.date.getTime());
 });
 
-/** Each week followed by its days, the order the planner pages lay them out in. Days mode leaves out the weeks. */
+/**
+ * Each week's days followed by the week itself, the order the planner pages lay them out in (the layout moves
+ * the week to the top of its days on phones). Days mode leaves out the weeks.
+ */
 const plans = computed(() => isDaysMode.value
   ? mealsByDate.value
-  : mealsByWeek.value.flatMap(({ week, days }) => [week, ...days]));
+  : mealsByWeek.value.flatMap(({ week, days }) => [...days, week]));
+
+const stripDays = computed(() => mealsByDate.value.map(({ date, meals }) => ({ date, count: meals.length })));
+
+const showsToday = computed(() => isWithinInterval(new Date(), {
+  start: startOfDay(visibleRange.value.start),
+  end: endOfDay(visibleRange.value.end),
+}));
+
+/** A handwritten word for what's on screen: this week, next week, last week, coming up, or the month */
+const eyebrow = computed(() => {
+  const { start, end } = visibleRange.value;
+  const thisWeek = getWeekRange(new Date(), firstDayOfWeek.value).start;
+  if (!isDaysMode.value && differenceInCalendarDays(end, start) === 6) {
+    if (isSameDay(start, thisWeek)) return i18n.t("meal-plan.eyebrow-this-week");
+    if (isSameDay(start, addDays(thisWeek, 7))) return i18n.t("meal-plan.eyebrow-next-week");
+    if (isSameDay(start, addDays(thisWeek, -7))) return i18n.t("meal-plan.eyebrow-last-week");
+  }
+  if (showsToday.value) return i18n.t("meal-plan.eyebrow-coming-up");
+  return dateFormat.month(start).toLocaleLowerCase(i18n.locale.value);
+});
+
+const rangeTitle = computed(() => dateFormat.range(visibleRange.value.start, visibleRange.value.end));
+
+/** Back to the default dates; if today is already on screen, scroll to it instead */
+function jumpToToday() {
+  if (showsToday.value) {
+    const el = document.getElementById(getDayElementId(new Date()));
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    return;
+  }
+  state.value.range = [defaultStartDate(), defaultEndDate()];
+}
+
+/*
+ * On phones the days are one long column, so when today is on screen the planner opens with today's card
+ * just under the day strip instead of at the top of the week. It jumps straight there (no smooth scroll on
+ * load), once the meals have loaded and after the router has done its own scroll-to-top for the navigation,
+ * and only if the user hasn't started scrolling. The day strip picks up the new position by itself.
+ */
+const nuxtApp = useNuxtApp();
+const routerSettled = ref(false);
+const landedOnToday = ref(false);
+let settleTimer: ReturnType<typeof setTimeout> | undefined;
+
+const unhookLoadingEnd = nuxtApp.hooks.hookOnce("page:loading:end", () => {
+  // the router scrolls to the top in the frame after this hook
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    routerSettled.value = true;
+  }));
+});
+
+onMounted(() => {
+  // a reload or a query-only change doesn't send the hook for this page
+  settleTimer = setTimeout(() => {
+    routerSettled.value = true;
+  }, 500);
+});
+
+onBeforeUnmount(() => {
+  clearTimeout(settleTimer);
+  unhookLoadingEnd();
+});
+
+watch([routerSettled, mealplans, isWideGrid], async () => {
+  if (landedOnToday.value || !routerSettled.value || !mealplans.value || isWideGrid.value || !showsToday.value) {
+    return;
+  }
+  await nextTick();
+  const el = document.getElementById(getDayElementId(new Date()));
+  if (!el) return;
+  landedOnToday.value = true;
+  if (window.scrollY > 40) return;
+  el.scrollIntoView({ behavior: "instant", block: "start" });
+}, { flush: "post" });
 
 const hiddenWeekMealCount = computed(() => isDaysMode.value
   ? (mealplans.value ?? []).filter(meal => meal.endDate).length
@@ -418,20 +516,182 @@ const weekRecipesWithScales = computed(() => {
 </script>
 
 <style scoped>
-/* the arrows stay beside the range on narrow screens, and a long range wraps inside its button instead */
-.range-nav {
+.mp-page {
+  max-width: var(--sp-content-max);
+  padding-bottom: 40px;
+}
+
+.mp-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 16px;
+  margin-top: 8px;
+}
+
+.mp-head__title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   min-width: 0;
 }
 
-.range-button {
-  flex-shrink: 1;
-  min-width: 0;
-  height: auto;
-  min-height: var(--v-btn-height);
-  padding-block: 0.25em;
+.mp-head__range {
+  margin: 2px 0 0;
+  font-family: var(--sp-font-display);
+  font-variation-settings: var(--sp-display-variation);
+  font-weight: 600;
+  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.4rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  animation: sp-rise-in var(--sp-dur-enter) var(--sp-ease-out) both;
 }
 
-.range-button :deep(.v-btn__content) {
-  white-space: normal;
+.mp-head__squiggle {
+  margin-top: 2px;
+  color: var(--sp-primary);
+}
+
+.mp-head__actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.mp-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin: 18px 0 12px;
+}
+
+.mp-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mp-nav__arrow.v-btn {
+  width: 40px;
+  height: 40px;
+}
+
+.mp-nav__today.v-btn {
+  --v-btn-height: 40px;
+  padding: 0 16px;
+}
+
+.mp-nav__arrow,
+.mp-nav__today {
+  border-color: var(--sp-line-strong);
+  background: var(--sp-surface);
+}
+
+.mp-nav__pick.v-btn {
+  --v-btn-height: 40px;
+  color: var(--sp-ink-muted);
+}
+
+.mp-mode__badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  margin-inline-start: 6px;
+  padding: 0 6px;
+  border-radius: var(--sp-radius-pill);
+  background: var(--sp-primary);
+  color: rgb(var(--v-theme-on-primary));
+  font-size: 0.8125rem;
+  font-weight: 800;
+}
+
+.mp-hidden-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -6px 0 18px;
+  padding: 8px 14px;
+  border-radius: var(--sp-radius-md);
+  background: var(--sp-info-soft);
+  color: color-mix(in srgb, var(--sp-info) var(--sp-ink-mix), var(--sp-ink));
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+/* room above the first card for today's sticker, which sits on the card's top edge */
+.mp-page__plan {
+  margin-top: 4px;
+  padding-top: 10px;
+}
+
+/* On phones the picker opens as a bottom sheet */
+:global(.v-bottom-sheet .mp-range) {
+  border-radius: var(--sp-radius-xl) var(--sp-radius-xl) 0 0;
+}
+
+@media (max-width: 599.98px) {
+  .mp-head {
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .mp-head__title {
+    flex: 1 1 auto;
+  }
+
+  .mp-head__range {
+    font-size: 1.6rem;
+  }
+
+  .mp-head__actions {
+    flex: none;
+    margin: 26px -8px 0 0;
+    gap: 0;
+  }
+
+  .mp-head__actions .v-btn:not(.v-btn--icon) {
+    --v-btn-height: 36px;
+    padding: 0 14px;
+    font-size: 0.875rem;
+  }
+
+  .mp-toolbar {
+    margin: 14px 0 12px;
+  }
+
+  .mp-page__plan {
+    padding-top: 16px;
+  }
+
+  .mp-nav {
+    gap: 4px;
+  }
+
+  .mp-nav__today.v-btn {
+    padding: 0 12px;
+  }
+
+  .mp-nav__pick-text {
+    display: none;
+  }
+
+  .mp-nav__pick.v-btn {
+    min-width: 44px;
+    padding: 0 10px;
+  }
+
+  .mp-nav__pick :deep(.v-btn__prepend) {
+    margin-inline: 0;
+  }
+
+  .mp-mode :deep(.v-btn) {
+    padding: 0 12px;
+  }
 }
 </style>

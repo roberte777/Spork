@@ -9,112 +9,40 @@
     />
     <MealPlanLayout :mealplans="mealplans">
       <template #default="{ plan, index, day }">
-        <MealPlanDay :day="day.date" :end-date="day.endDate" :recipes="day.recipes" :actions="actions" inline-actions>
+        <MealPlanDay
+          :day="day.date"
+          :end-date="day.endDate"
+          :recipes="day.recipes"
+          :actions="actions"
+          :empty="!mealplansByDate[planKey(plan)]?.length"
+          inline-actions
+        >
           <VueDraggable
             v-model="mealplansByDate[planKey(plan)]!"
             tag="div"
             handle=".handle"
             :delay="250"
             :delay-on-touch-only="true"
+            :animation="180"
+            ghost-class="mp-drag-ghost"
             group="meals"
             :data-index="index"
             :data-box="plan.date"
-            :class="{ 'week-meals': plan.endDate }"
-            :style="{ minHeight: plan.endDate ? '48px' : '150px' }"
+            class="mp-drop"
+            :class="{ 'mp-drop--empty': !mealplansByDate[planKey(plan)]?.length }"
             @end="onMoveCallback"
           >
-            <SpinTransition>
-              <v-card
-                v-for="mealplan in mealplansByDate[planKey(plan)]"
-                :key="mealplan.id"
-                class="my-2 ml-4 mr-1"
-                :class="{ handle: $vuetify.display.smAndUp }"
-              >
-                <RecipeCardLineItem
-                  v-if="mealplan.recipe"
-                  class="py-2"
-                  :recipe="mealplan.recipe"
-                  disable-link
-                  @click="editMeal(mealplan)"
-                />
-                <v-list-item
-                  v-else
-                  class="py-2"
-                  @click="editMeal(mealplan)"
-                >
-                  <template #prepend>
-                    <v-avatar>
-                      <v-icon>
-                        {{ $globals.icons.primary }}
-                      </v-icon>
-                    </v-avatar>
-                  </template>
-                  <v-list-item-title>
-                    {{ mealplan.title }}
-                  </v-list-item-title>
-                  <v-list-item-subtitle v-if="mealplan.text">
-                    {{ mealplan.text }}
-                  </v-list-item-subtitle>
-                </v-list-item>
-                <v-divider class="mx-2" />
-                <div class="py-2 px-2 d-flex" style="align-items: center">
-                  <v-btn size="small" icon variant="text" :class="{ handle: !$vuetify.display.smAndUp }">
-                    <v-icon>
-                      {{ $globals.icons.arrowUpDown }}
-                    </v-icon>
-                  </v-btn>
-                  <v-menu offset-y>
-                    <template #activator="{ props: menuProps }">
-                      <v-chip
-                        v-bind="menuProps"
-                        label
-                        variant="elevated"
-                        size="small"
-                        color="accent"
-                        @click.prevent
-                      >
-                        <v-icon start>
-                          {{ $globals.icons.tags }}
-                        </v-icon>
-                        {{ getEntryTypeText(mealplan.entryType!) }}
-                      </v-chip>
-                    </template>
-                    <v-list>
-                      <v-list-item
-                        v-for="mealType in planTypeOptions"
-                        :key="mealType.value"
-                        @click="actions.setType(mealplan, mealType.value)"
-                      >
-                        <v-list-item-title> {{ mealType.text }} </v-list-item-title>
-                      </v-list-item>
-                    </v-list>
-                  </v-menu>
-                  <v-chip
-                    v-if="mealplan.recipe && (mealplan.recipeScale ?? 1) !== 1"
-                    class="ml-2"
-                    label
-                    size="small"
-                    color="secondary"
-                  >
-                    {{ $n(mealplan.recipeScale ?? 1, { maximumFractionDigits: 2 }) }}x
-                  </v-chip>
-                  <v-btn
-                    v-if="mealplan.recipe && mealplan.entryType"
-                    class="ml-auto"
-                    size="small"
-                    variant="text"
-                    icon
-                    :title="$t('meal-plan.randomize-recipe')"
-                    @click="randomizeMeal(mealplan)"
-                  >
-                    <v-icon>{{ $globals.icons.diceMultiple }}</v-icon>
-                  </v-btn>
-                  <v-btn :class="{ 'ml-auto': !mealplan.recipe || !mealplan.entryType }" size="small" variant="text" icon @click="actions.deleteOne(mealplan.id)">
-                    <v-icon>{{ $globals.icons.delete }}</v-icon>
-                  </v-btn>
-                </div>
-              </v-card>
-            </SpinTransition>
+            <MealPlanEntry
+              v-for="mealplan in mealplansByDate[planKey(plan)]"
+              :key="mealplan.id"
+              :class="{ handle: $vuetify.display.smAndUp }"
+              :meal="mealplan"
+              :actions="actions"
+              editing
+              @edit="editMeal(mealplan)"
+              @remove="actions.deleteOne(mealplan.id)"
+              @randomize="randomizeMeal(mealplan)"
+            />
           </VueDraggable>
         </MealPlanDay>
       </template>
@@ -127,10 +55,9 @@ import { format } from "date-fns";
 import type { SortableEvent } from "sortablejs";
 import { VueDraggable } from "vue-draggable-plus";
 import GroupMealPlanEntryDialog from "~/components/Domain/Household/GroupMealPlanEntryDialog.vue";
-import RecipeCardLineItem from "~/components/Domain/Recipe/RecipeCardLineItem.vue";
+import MealPlanEntry from "~/components/Domain/Mealplan/MealPlanEntry.vue";
 import { useUserApi } from "~/composables/api";
 import type { MealsByDate, useMealplans } from "~/composables/use-group-mealplan";
-import { getEntryTypeText, usePlanTypeOptions } from "~/composables/use-group-mealplan";
 import type { PlanEntryOut } from "~/lib/api/types/meal-plan";
 
 const props = defineProps<{
@@ -139,7 +66,6 @@ const props = defineProps<{
 }>();
 
 const api = useUserApi();
-const planTypeOptions = usePlanTypeOptions();
 
 // a week and the day it starts on share a date, so weeks get their own keys
 function planKey(plan: MealsByDate) {
@@ -227,3 +153,27 @@ async function randomizeMeal(mealplan: PlanEntryOut) {
   }
 }
 </script>
+
+<style scoped>
+/* the drop area fills the card down to its footer, so a meal can be dropped anywhere on a day */
+.mp-drop {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 12px;
+  padding-top: 6px;
+}
+
+/* on an empty day it lies over the "nothing planned yet" note */
+.mp-drop--empty {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+:deep(.mp-drag-ghost) {
+  opacity: 0.45;
+  background: var(--sp-primary-soft);
+}
+</style>

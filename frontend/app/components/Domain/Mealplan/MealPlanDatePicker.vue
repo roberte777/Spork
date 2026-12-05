@@ -12,17 +12,27 @@
     @update:year="updateYear"
   >
     <template #controls="{ yearText, monthYearText, prevMonth, nextMonth, disabled }">
-      <div class="d-flex justify-space-between w-100">
-        <v-btn :disabled="disabled.includes('prev-month')" :icon="$globals.icons.chevronLeft" flat density="comfortable" @click="prevMonth" />
-        <div class="text-center">
-          <div class="text-body-large">
-            {{ monthYearText.split(' ')[0] }}
-          </div>
-          <div class="text-body-small">
-            {{ yearText }}
-          </div>
+      <div class="mp-date-controls">
+        <v-btn
+          :disabled="disabled.includes('prev-month')"
+          :icon="$globals.icons.chevronLeft"
+          :aria-label="$t('general.previous')"
+          variant="text"
+          density="comfortable"
+          @click="prevMonth"
+        />
+        <div class="mp-date-controls__label">
+          <span class="mp-date-controls__month">{{ monthYearText.split(' ')[0] }}</span>
+          <span class="mp-date-controls__year">{{ yearText }}</span>
         </div>
-        <v-btn :disabled="disabled.includes('next-month')" :icon="$globals.icons.chevronRight" flat density="comfortable" @click="nextMonth" />
+        <v-btn
+          :disabled="disabled.includes('next-month')"
+          :icon="$globals.icons.chevronRight"
+          :aria-label="$t('general.next')"
+          variant="text"
+          density="comfortable"
+          @click="nextMonth"
+        />
       </div>
     </template>
   </v-date-picker>
@@ -76,3 +86,32 @@ function hasMealPlanned(date: string): DatePickerEventColorValue {
   return isSelected ? "grey-lighten-3" : "grey";
 }
 </script>
+
+<style scoped>
+.mp-date-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 4px 4px 0;
+}
+
+.mp-date-controls__label {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.mp-date-controls__month {
+  font-family: var(--sp-font-display);
+  font-variation-settings: var(--sp-title-variation);
+  font-weight: 600;
+  font-size: 1.15rem;
+}
+
+.mp-date-controls__year {
+  color: var(--sp-ink-muted);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+</style>

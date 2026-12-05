@@ -1,6 +1,6 @@
 <template>
-  <v-card variant="elevated" class="pa-2" border="primary s-lg opacity-100">
-    <div class="d-flex flex-column ga-3">
+  <div class="sl-editor">
+    <div class="sl-editor__fields">
       <InputLabelType
         v-model="listItem.food"
         v-model:item-id="listItem.foodId!"
@@ -18,31 +18,31 @@
         @save="$emit('save')"
       />
     </div>
-    <v-card-actions class="justify-end pa-0">
-      <BaseButtonGroup
-        :buttons="[
-          {
-            icon: $globals.icons.delete,
-            text: $t('general.delete'),
-            event: 'delete',
-          },
-          {
-            icon: $globals.icons.close,
-            text: $t('general.cancel'),
-            event: 'cancel',
-          },
-          {
-            icon: $globals.icons.save,
-            text: $t('general.save'),
-            event: 'save',
-          },
-        ]"
-        @save="$emit('save')"
-        @cancel="$emit('cancel')"
-        @delete="$emit('delete')"
-      />
-    </v-card-actions>
-  </v-card>
+    <div class="sl-editor__actions">
+      <v-btn
+        variant="text"
+        color="error"
+        :prepend-icon="$globals.icons.delete"
+        @click="$emit('delete')"
+      >
+        {{ $t("general.delete") }}
+      </v-btn>
+      <v-spacer />
+      <v-btn
+        variant="text"
+        @click="$emit('cancel')"
+      >
+        {{ $t("general.cancel") }}
+      </v-btn>
+      <v-btn
+        color="primary"
+        :prepend-icon="$globals.icons.save"
+        @click="$emit('save')"
+      >
+        {{ $t("general.save") }}
+      </v-btn>
+    </div>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -96,3 +96,28 @@ watch(
 
 const autoFocus = computed(() => (!listItem.value.food && listItem.value.note ? "note" : "food"));
 </script>
+
+<style scoped>
+.sl-editor {
+  padding: 14px;
+  border-radius: var(--sp-radius-lg);
+  background: var(--sp-surface);
+  border: 2px solid color-mix(in srgb, var(--sp-primary) 40%, transparent);
+  box-shadow: var(--sp-shadow-md);
+  animation: sp-pop-in var(--sp-dur-slow) var(--sp-ease-out);
+}
+
+.sl-editor__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sl-editor__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 14px;
+}
+</style>

@@ -6,13 +6,13 @@ import { MEALPLAN_SCALE_SAVE_DELAY_MS } from "~/composables/use-mealplan-scale";
 import type { PlanEntryOut } from "~/lib/api/types/meal-plan";
 import { makePlanEntry, makeRecipeSummary } from "~/tests/factories";
 
-// the real button needs vuetify; all this control adds on top of it is the debounced save
-const RecipeScaleEditButton = defineComponent({
-  name: "RecipeScaleEditButton",
+// the stepper is plain UI; all this control adds on top of it is the debounced save
+const MealPlanServingsStepper = defineComponent({
+  name: "MealPlanServingsStepper",
   props: {
     modelValue: { type: Number, required: true },
     recipeServings: { type: Number, required: true },
-    editScale: Boolean,
+    name: { type: String, default: "" },
   },
   emits: ["update:modelValue"],
   template: "<div />",
@@ -34,10 +34,10 @@ function mountControl() {
   const actions = { updateOne: vi.fn() };
   const wrapper = mount(MealPlanScaleControl, {
     props: { meal, actions: actions as any },
-    global: { stubs: { RecipeScaleEditButton } },
+    global: { stubs: { MealPlanServingsStepper } },
   });
 
-  return { wrapper, actions, button: wrapper.findComponent(RecipeScaleEditButton) };
+  return { wrapper, actions, stepper: wrapper.findComponent(MealPlanServingsStepper) };
 }
 
 describe("MealPlanScaleControl", () => {
@@ -50,17 +50,17 @@ describe("MealPlanScaleControl", () => {
   });
 
   test("shows the entry's scale against the recipe's servings", () => {
-    const { button } = mountControl();
+    const { stepper } = mountControl();
 
-    expect(button.props()).toMatchObject({ modelValue: 1.5, recipeServings: 4, editScale: true });
+    expect(stepper.props()).toMatchObject({ modelValue: 1.5, recipeServings: 4, name: "Pancakes" });
   });
 
   test("updates the entry once the scale has settled", async () => {
-    const { button, actions } = mountControl();
+    const { stepper, actions } = mountControl();
 
-    await button.vm.$emit("update:modelValue", 1.75);
-    await button.vm.$emit("update:modelValue", 2);
-    expect(button.props("modelValue")).toBe(2);
+    await stepper.vm.$emit("update:modelValue", 1.75);
+    await stepper.vm.$emit("update:modelValue", 2);
+    expect(stepper.props("modelValue")).toBe(2);
     expect(actions.updateOne).not.toHaveBeenCalled();
 
     vi.advanceTimersByTime(MEALPLAN_SCALE_SAVE_DELAY_MS);
@@ -68,19 +68,19 @@ describe("MealPlanScaleControl", () => {
   });
 
   test("picks up a scale that was changed elsewhere", async () => {
-    const { wrapper, button, actions } = mountControl();
+    const { wrapper, stepper, actions } = mountControl();
 
     await wrapper.setProps({ meal: { ...meal, recipeScale: 3 } });
-    expect(button.props("modelValue")).toBe(3);
+    expect(stepper.props("modelValue")).toBe(3);
 
     vi.runAllTimers();
     expect(actions.updateOne).not.toHaveBeenCalled();
   });
 
   test("doesn't drop a pending change when it's unmounted", async () => {
-    const { wrapper, button, actions } = mountControl();
+    const { wrapper, stepper, actions } = mountControl();
 
-    await button.vm.$emit("update:modelValue", 2);
+    await stepper.vm.$emit("update:modelValue", 2);
     wrapper.unmount();
 
     expect(actions.updateOne).toHaveBeenCalledExactlyOnceWith({ ...meal, recipeScale: 2 });

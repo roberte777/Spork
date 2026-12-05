@@ -7,45 +7,68 @@
     :submit-disabled="submitDisabled"
     color="primary"
     width="1000"
+    bottom-sheet
     can-submit
     disable-submit-on-enter
     @submit="submit"
   >
-    <v-card-text>
-      <v-row>
-        <v-col
-          cols="12"
-          md="5"
-        >
+    <v-card-text class="mp-entry-dialog">
+      <div class="mp-entry-dialog__settings">
+        <section class="mp-entry-dialog__section mp-entry-dialog__section--what">
+          <h3 class="mp-entry-dialog__heading">
+            {{ $t("meal-plan.dialog-what") }}
+          </h3>
           <v-btn-toggle
             v-model="entryMode"
             mandatory
-            divided
-            variant="outlined"
-            color="primary"
-            class="w-100 mb-4"
+            class="w-100"
           >
             <v-btn
               value="recipe"
               class="flex-grow-1"
+              :prepend-icon="$globals.icons.silverwareForkKnife"
             >
-              <v-icon start>
-                {{ $globals.icons.silverwareForkKnife }}
-              </v-icon>
               {{ $t("general.recipe") }}
             </v-btn>
             <v-btn
               value="note"
               class="flex-grow-1"
+              :prepend-icon="$globals.icons.textBox"
             >
-              <v-icon start>
-                {{ $globals.icons.textBox }}
-              </v-icon>
               {{ $t("meal-plan.note") }}
             </v-btn>
           </v-btn-toggle>
+        </section>
 
-          <MealPlanDatePicker v-model="pickerModel" :multiple="pickerMultiple" :entry-type="entryType" />
+        <section class="mp-entry-dialog__section">
+          <h3 class="mp-entry-dialog__heading">
+            {{ $t("meal-plan.dialog-meal") }}
+          </h3>
+          <MealPlanTypePicker v-model="entryType" />
+        </section>
+
+        <section
+          v-if="isRecipe && recipe"
+          class="mp-entry-dialog__section"
+        >
+          <h3 class="mp-entry-dialog__heading">
+            {{ $t("recipe.servings") }}
+          </h3>
+          <MealPlanServingsStepper
+            v-model="recipeScale"
+            :recipe-servings="recipeServings"
+            :name="recipe.name"
+            large
+          />
+        </section>
+
+        <section class="mp-entry-dialog__section">
+          <h3 class="mp-entry-dialog__heading">
+            {{ $t("meal-plan.dialog-when") }}
+          </h3>
+          <div class="mp-entry-dialog__calendar">
+            <MealPlanDatePicker v-model="pickerModel" :multiple="pickerMultiple" :entry-type="entryType" />
+          </div>
 
           <!-- the dates are part of the label, so they stay with the switch instead of floating above the next field -->
           <v-switch
@@ -63,100 +86,78 @@
               </div>
             </template>
           </v-switch>
+        </section>
+      </div>
 
-          <v-select
-            v-model="entryType"
-            class="mt-4"
-            :items="planTypeOptions"
-            :label="$t('recipe.entry-type')"
-            item-title="text"
-            item-value="value"
-            :return-object="false"
-            hide-details
-          />
-
-          <RecipeScaleEditButton
-            v-if="isRecipe && recipe"
-            v-model="recipeScale"
-            class="mt-4"
-            :recipe-servings="recipeServings"
-            edit-scale
-          />
-        </v-col>
-
-        <!-- both modes fill the same pane, so the dialog doesn't resize when switching between them -->
-        <v-col
-          cols="12"
-          md="7"
-          class="entry-detail"
+      <!-- both modes fill the same pane, so the dialog doesn't resize when switching between them -->
+      <div class="entry-detail">
+        <RecipeSelector
+          v-if="isRecipe"
+          ref="selector"
+          v-model="recipe"
+          height="auto"
+          :query-filter="ruleQueryFilter"
         >
-          <RecipeSelector
-            v-if="isRecipe"
-            ref="selector"
-            v-model="recipe"
-            height="auto"
-            :query-filter="ruleQueryFilter"
-          >
-            <template #filters>
-              <v-switch
-                v-model="ignoreRules"
-                class="ignore-rules-switch flex-grow-0 ms-auto"
-                color="primary"
-                density="compact"
-                hide-details
-                :disabled="!applicableRuleFilter"
-                :label="$t('meal-plan.ignore-rules')"
-              />
-            </template>
+          <template #filters>
+            <v-switch
+              v-model="ignoreRules"
+              class="ignore-rules-switch flex-grow-0 ms-auto"
+              color="primary"
+              density="compact"
+              hide-details
+              :disabled="!applicableRuleFilter"
+              :label="$t('meal-plan.ignore-rules')"
+            />
+          </template>
 
-            <template #no-results>
-              <v-alert
-                v-if="ruleQueryFilter"
-                type="info"
+          <template #no-results>
+            <v-alert
+              v-if="ruleQueryFilter"
+              type="info"
+              variant="tonal"
+            >
+              <div>{{ $t("meal-plan.no-recipes-match-your-rules") }}</div>
+              <v-btn
+                class="mt-2"
+                size="small"
+                color="secondary"
                 variant="tonal"
+                @click="ignoreRules = true"
               >
-                <div>{{ $t("meal-plan.no-recipes-match-your-rules") }}</div>
-                <v-btn
-                  class="mt-2"
-                  size="small"
-                  color="secondary"
-                  variant="tonal"
-                  @click="ignoreRules = true"
-                >
-                  {{ $t("meal-plan.ignore-rules") }}
-                </v-btn>
-              </v-alert>
-              <v-alert
-                v-else
-                type="info"
-                variant="tonal"
-                :text="$t('search.no-results')"
-              />
-            </template>
-          </RecipeSelector>
+                {{ $t("meal-plan.ignore-rules") }}
+              </v-btn>
+            </v-alert>
+            <v-alert
+              v-else
+              type="info"
+              variant="tonal"
+              :text="$t('search.no-results')"
+            />
+          </template>
+        </RecipeSelector>
 
-          <div v-else>
-            <v-text-field
-              v-model="title"
-              :label="$t('meal-plan.meal-title')"
-              :rules="[validators.required]"
-            />
-            <v-textarea
-              v-model="text"
-              :label="$t('meal-plan.meal-note')"
-              rows="6"
-            />
-          </div>
-        </v-col>
-      </v-row>
+        <div v-else class="mp-entry-dialog__note">
+          <v-text-field
+            v-model="title"
+            :label="$t('meal-plan.meal-title')"
+            :rules="[validators.required]"
+          />
+          <v-textarea
+            v-model="text"
+            :label="$t('meal-plan.meal-note')"
+            rows="6"
+          />
+        </div>
+      </div>
     </v-card-text>
   </BaseDialog>
 </template>
 
 <script setup lang="ts">
-import RecipeScaleEditButton from "~/components/Domain/Recipe/RecipeScaleEditButton.vue";
+import MealPlanServingsStepper from "~/components/Domain/Mealplan/MealPlanServingsStepper.vue";
+import MealPlanTypePicker from "~/components/Domain/Mealplan/MealPlanTypePicker.vue";
 import RecipeSelector from "~/components/Domain/Recipe/RecipeSelector.vue";
-import { useMealPlanEntryDates, usePlanTypeOptions } from "~/composables/use-group-mealplan";
+import { useMealPlanEntryDates } from "~/composables/use-group-mealplan";
 import { buildRuleQueryFilter, useMealplanRules } from "~/composables/use-mealplan-rules";
 import { useUserMealPlanPreferences } from "~/composables/use-users/preferences";
 import { validators } from "~/composables/use-validators";
@@ -168,11 +169,14 @@ interface Props {
   date?: Date | null;
   /** Set when creating an entry for a week rather than a specific day */
   endDate?: Date | null;
+  /** Whether a new entry starts as a recipe or a note */
+  initialMode?: "recipe" | "note";
 }
 const props = withDefaults(defineProps<Props>(), {
   entry: null,
   date: null,
   endDate: null,
+  initialMode: "recipe",
 });
 
 const emit = defineEmits<{
@@ -183,7 +187,6 @@ const emit = defineEmits<{
 const dialog = defineModel<boolean>({ required: true });
 
 const { rules } = useMealplanRules();
-const planTypeOptions = usePlanTypeOptions();
 
 const selector = ref<InstanceType<typeof RecipeSelector> | null>(null);
 
@@ -225,7 +228,7 @@ function parseEntryDate(date: string) {
 }
 
 function initialize() {
-  entryMode.value = props.entry && !props.entry.recipeId ? "note" : "recipe";
+  entryMode.value = props.entry ? (props.entry.recipeId ? "recipe" : "note") : props.initialMode;
   selectedDate.value = props.entry ? parseEntryDate(props.entry.date) : props.date ?? new Date();
   isWeekEntry.value = props.entry ? !!props.entry.endDate : !!props.endDate;
   entryType.value = props.entry?.entryType ?? "dinner";
@@ -268,25 +271,90 @@ watch(dialog, (isOpen) => {
 </script>
 
 <style scoped>
+.mp-entry-dialog {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 8px 28px;
+  padding-top: 4px;
+}
+
+.mp-entry-dialog__settings {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.mp-entry-dialog__heading {
+  margin: 0 0 8px;
+  font-family: var(--sp-font-display);
+  font-variation-settings: var(--sp-title-variation);
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.mp-entry-dialog__calendar {
+  border-radius: var(--sp-radius-lg);
+  background: var(--sp-foam);
+  padding: 4px;
+}
+
+.mp-entry-dialog__calendar :deep(.v-picker) {
+  background: transparent;
+}
+
+.mp-entry-dialog__calendar :deep(.v-date-picker) {
+  width: 100%;
+}
+
 .entry-detail {
   position: relative;
+  min-width: 0;
   min-height: clamp(320px, 45vh, 520px);
 }
 
 /*
   Take the pane out of flow so a long result list scrolls inside it instead of growing the
   dialog, while it still stretches to the height of the settings column beside it.
-  The inset matches the v-col gutter padding.
 */
 .entry-detail > * {
   position: absolute;
-  inset: 12px;
+  inset: 0;
   overflow-y: auto;
+}
+
+.mp-entry-dialog__note {
+  padding-top: 4px;
 }
 
 /* v-switch reserves a taller control than the filter buttons next to it */
 .ignore-rules-switch {
   --v-input-control-height: 28px;
   align-self: flex-start;
+}
+
+/* One column on phones and narrow tablets: recipe or note, the recipe list, then the rest */
+@media (max-width: 959.98px) {
+  .mp-entry-dialog {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .mp-entry-dialog__settings {
+    display: contents;
+  }
+
+  .mp-entry-dialog__section {
+    order: 3;
+  }
+
+  .mp-entry-dialog__section--what {
+    order: 1;
+  }
+
+  .entry-detail {
+    order: 2;
+    min-height: min(48vh, 400px);
+  }
 }
 </style>

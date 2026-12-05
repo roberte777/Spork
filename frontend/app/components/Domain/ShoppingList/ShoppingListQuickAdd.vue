@@ -1,18 +1,22 @@
 <template>
-  <div class="d-flex flex-column ga-3">
+  <div
+    class="sl-quick"
+    :class="{ 'sl-quick--open': showDetails }"
+  >
     <v-combobox
       ref="inputRef"
       v-model="selected"
       v-model:search="search"
+      class="sl-quick__field"
       :items="search ? filteredFoods : []"
       :item-title="foodName"
       return-object
       :custom-filter="() => true"
       :menu-props="{ location: menuDirection }"
       :label="$t('shopping-list.add-item')"
-      :prepend-inner-icon="$globals.icons.foods"
+      :prepend-inner-icon="$globals.icons.createAlt"
       menu-icon=""
-      variant="solo-filled"
+      variant="solo"
       rounded
       clearable
       hide-details
@@ -22,39 +26,50 @@
       @keyup.enter="submit()"
     >
       <template #append-inner>
-        <v-tooltip
-          v-model="tooltipOpen"
-          :text="tooltipText"
-          location="top"
+        <v-btn
+          v-if="search?.trim()"
+          class="sl-quick__add"
+          color="primary"
+          variant="flat"
+          size="small"
+          :icon="$globals.icons.check"
+          :aria-label="$t('shopping-list.add-item-label', { item: search.trim() })"
+          @click.stop="submit()"
+        />
+        <v-btn
+          class="sl-quick__toggle"
+          variant="text"
+          size="small"
+          :aria-label="showDetails ? $t('shopping-list.fewer-options') : $t('shopping-list.more-options')"
+          :aria-expanded="showDetails"
+          @click.stop="toggleDetails"
         >
-          <template #activator="{ props: tooltipProps }">
-            <v-btn
-              v-bind="tooltipProps"
-              :icon="$globals.icons.chevronDown"
-              :class="{ 'quick-add-toggle--open': showDetails }"
-              :aria-label="$t('shopping-list.more-options')"
-              :aria-expanded="showDetails"
-              variant="text"
-              size="small"
-              @click.stop="toggleDetails"
-            />
-          </template>
-        </v-tooltip>
+          <span class="sl-quick__toggle-text">{{ $t("shopping-list.details") }}</span>
+          <v-icon
+            :icon="$globals.icons.chevronDown"
+            class="sl-quick__chevron"
+            size="20"
+          />
+        </v-btn>
       </template>
     </v-combobox>
 
-    <template v-if="showDetails">
+    <div
+      v-if="showDetails"
+      class="sl-quick__details"
+    >
       <ShoppingListItemDetails
         v-model="listItem"
         :labels="labels"
         :units="units"
         @save="submit()"
       />
-      <div class="d-flex flex-wrap align-center ga-3">
+      <div class="sl-quick__actions">
         <BaseButton
           v-if="search?.trim() && !pickedFood && !resolveFood(search, foods)"
           size="small"
           color="secondary"
+          variant="tonal"
           :icon="$globals.icons.foods"
           :text="$t('shopping-list.save-as-new-food', { text: search.trim() })"
           @click="createFoodAndSubmit"
@@ -65,7 +80,7 @@
           @click="submit()"
         />
       </div>
-    </template>
+    </div>
   </div>
 </template>
 
@@ -98,8 +113,6 @@ const props = defineProps({
 
 const emit = defineEmits<{ (e: "save"): void }>();
 
-const i18n = useI18n();
-
 const { createAssignFood } = useShoppingListItemEditor(listItem);
 
 const { smAndDown } = useDisplay();
@@ -107,20 +120,9 @@ const menuDirection = computed(() => smAndDown.value ? "top" : "bottom");
 
 const inputRef = ref<{ focus: () => void } | null>(null);
 const selected = ref<IngredientFoodOut | string | null>(null);
-const tooltipOpen = ref(false);
-const tooltipText = ref("");
-
-// The wording is fixed when the tooltip opens, and the tooltip hides on toggle, so the text never
-// changes while it's visible or fading out; the next hover shows the new wording
-watch(tooltipOpen, (open) => {
-  if (open) {
-    tooltipText.value = showDetails.value ? i18n.t("shopping-list.fewer-options") : i18n.t("shopping-list.more-options");
-  }
-});
 
 function toggleDetails() {
   showDetails.value = !showDetails.value;
-  tooltipOpen.value = false;
 }
 const { search, filtered: filteredFoods } = useSearch(computed(() => props.foods));
 
@@ -175,7 +177,80 @@ async function createFoodAndSubmit() {
 </script>
 
 <style scoped>
-.quick-add-toggle--open {
+.sl-quick {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sl-quick__field :deep(.v-field) {
+  --v-field-padding-start: 10px;
+  min-height: 56px;
+  font-size: 1.0625rem;
+}
+
+.sl-quick__field :deep(.v-field__prepend-inner > .v-icon) {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--sp-primary-soft);
+  color: var(--sp-primary-ink);
+  opacity: 1;
+}
+
+.sl-quick__field :deep(.v-field__append-inner) {
+  gap: 2px;
+  align-items: center;
+  padding-top: 0;
+}
+
+.sl-quick__add.v-btn {
+  width: 36px;
+  height: 36px;
+  animation: sp-pop-in var(--sp-dur) var(--sp-ease-out);
+}
+
+.sl-quick__toggle.v-btn {
+  min-width: 40px;
+  padding: 0 8px;
+  color: var(--sp-ink-muted);
+}
+
+.sl-quick__toggle-text {
+  margin-inline-end: 2px;
+}
+
+.sl-quick__chevron {
+  transition: transform var(--sp-dur) var(--sp-ease-pop);
+}
+
+.sl-quick--open .sl-quick__chevron {
   transform: rotate(180deg);
+}
+
+.sl-quick__details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--sp-radius-lg);
+  background: var(--sp-surface);
+  border: 1px solid var(--sp-line);
+  animation: sp-rise-in var(--sp-dur-slow) var(--sp-ease-out);
+}
+
+.sl-quick__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 959.98px) {
+  .sl-quick__toggle-text {
+    display: none;
+  }
 }
 </style>

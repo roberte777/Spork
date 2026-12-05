@@ -1,13 +1,13 @@
 <template>
-  <RecipeScaleEditButton
+  <MealPlanServingsStepper
     v-model="scale"
     :recipe-servings="recipeServings"
-    edit-scale
+    :name="meal.recipe?.name ?? ''"
   />
 </template>
 
 <script setup lang="ts">
-import RecipeScaleEditButton from "~/components/Domain/Recipe/RecipeScaleEditButton.vue";
+import MealPlanServingsStepper from "./MealPlanServingsStepper.vue";
 import type { useMealplans } from "~/composables/use-group-mealplan";
 import { useMealPlanScale } from "~/composables/use-mealplan-scale";
 import type { PlanEntryOut } from "~/lib/api/types/meal-plan";

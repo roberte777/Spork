@@ -36,6 +36,23 @@ export function getEntryTypeText(value: PlanEntryType) {
   const i18n = useI18n();
   return i18n.t("meal-plan." + value);
 }
+
+/** The sticker colour each meal type always gets, so a type reads the same everywhere in the planner */
+export type MealTypeTint = "blush" | "caramel" | "matcha" | "lavender" | "foam";
+
+const MEAL_TYPE_TINTS: Record<PlanEntryType, MealTypeTint> = {
+  breakfast: "caramel",
+  lunch: "matcha",
+  dinner: "blush",
+  side: "foam",
+  snack: "lavender",
+  drink: "foam",
+  dessert: "lavender",
+};
+
+export function getMealTypeTint(type?: PlanEntryType | null): MealTypeTint {
+  return (type && MEAL_TYPE_TINTS[type]) || "foam";
+}
 export interface DateRange {
   start: Date;
   end: Date;
