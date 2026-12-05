@@ -37,7 +37,7 @@ jobs:
         run: nix develop --command uv sync --only-group docs --no-install-project
 
       - name: Build docs
-        run: nix develop --command uv run --no-project zensical build
+        run: nix develop --command uv run --no-sync zensical build
         working-directory: docs
 
       - name: Upload artifact
