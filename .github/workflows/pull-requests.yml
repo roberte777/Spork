@@ -19,7 +19,7 @@ jobs:
     if: github.event_name == 'pull_request'
     uses: ./.github/workflows/pull-request-lint.yml
     permissions:
-      pull-requests: write
+      pull-requests: read
 
   backend-tests:
     name: "Backend Server Tests"
@@ -67,3 +67,29 @@ jobs:
     uses: ./.github/workflows/docker.yml
     with:
       tag: pr-${{ github.event.pull_request.number }}
+
+  # The one check the main branch rule requires. It passes only when every job
+  # it needs passed or was skipped. Add each new PR job to its needs list.
+  required:
+    name: "CI Required"
+    if: always()
+    needs:
+      - pull-request-lint
+      - backend-tests
+      - frontend-tests
+      - container-scanning
+      - code-ql
+      - build-package
+      - end-to-end
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check job results
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Job results: $RESULTS"
+          for result in $RESULTS; do
+            if [ "$result" != success ] && [ "$result" != skipped ]; then
+              exit 1
+            fi
+          done

@@ -1,79 +1,47 @@
-<!--
-  This template provides some ideas of things to include in your PR description.
+## Summary
+- 
 
-  To start, try providing a short summary of your changes in the Title above. We follow Conventional Commits syntax, please ensure your title is prefixed with one of:
-  - `feat: `
-  - `fix: `
-  - `docs: `
-  - `chore: `
-  - `dev:`
-
-  If a section of the PR template does not apply to this PR, and is not marked as "required", then delete that section.
-
-  PLEASE READ:
-  -------------------------
-  Spork uses a regular, automatic release schedule. This means that all PRs should be in a
-  stable state, ready for release. This includes:
-
-  - Ensuring new tests have been added to cover new features, or to prevent regressions.
-  - Work is fully complete and usable
-
- -->
-
-## What this PR does / why we need it:
-
-_(REQUIRED)_
+## Test plan
+- [ ] 
 
 <!--
-  What goal is this change working towards?
-  Provide a bullet pointed summary of how each file was changed.
-  Briefly explain any decisions you made with respect to the changes.
-
-  If there is a UI component to the change, please include before/after images.
+Generally, patch versions are sufficient. Use a minor version only when:
+1. A change needs manual action from people who run Spork (for example, a new
+required setting or a data migration they should back up for).
+2. A large user-facing feature is complete.
+3. The PR makes a large architectural change.
 -->
 
-## Which issue(s) this PR fixes:
+## Version
+By default a merge to `main` cuts a patch release. Pick the version update this
+PR should trigger; labels override the default:
+- [ ] **Minor** — add the `minor version` label (`vX.Y.Z` → `vX.(Y+1).0`).
+- [ ] **Patch** — the default; add the `patch version` label or leave unlabeled
+  (`vX.Y.Z` → `vX.Y.(Z+1)`).
+- [ ] **No release** — add the `no release` label to skip cutting a release.
 
-_(REQUIRED)_
+If both `minor version` and `patch version` are applied, `minor version` wins.
+Unlabeled PRs that only touch docs (`*.md`, `docs/`) or CI (`.github/`) skip the
+release automatically.
 
-<!--
-If this PR fixes one of more issues, list them here.
-One per line, like so:
-Fixes #123
-Fixes #39
-
-Be sure to include the word "fixes" otherwise the associated issue will not be closed.
--->
-
-## Special notes for your reviewer:
-
-_(fill-in or delete this section)_
+## Notes
+- 
 
 <!--
-   Is there any particular feedback you would / wouldn't like?
-   Which parts of the code should reviewers focus on?
--->
+Use the following for callouts:
 
-## Testing
+>[!NOTE]
+> Blue message!
 
-_(fill-in or delete this section)_
+>[!WARNING]
+> Yellow message!
 
-<!--
-  Describe how you tested this change.
--->
+>[!IMPORTANT]
+> Purple message!
 
-## AI / LLM Assistance
+>[!CAUTION]
+> Red message!
 
-_(REQUIRED)_
-
-<!--
-  Describe to which degree an LLM was used in creating this pull request. Failure to accurately disclose LLM usage may result in
-  review delays or closure of your PR.
--->
-
-<!--
-If an LLM writes this pull request title, body, or any commit message on the
-branch, use ASD-STE100 Simplified Technical English. Use active voice,
-approved-vocabulary words, sentences of 20 words or fewer, and no gerunds.
-See CONTRIBUTING.md > Writing Style.
+>[!TIP]
+> Green message!
 -->

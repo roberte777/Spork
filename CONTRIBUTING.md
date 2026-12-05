@@ -1,38 +1,30 @@
 # Contributing to Spork
 
-## We Develop with GitHub
-We use GitHub to host code, to track issues and feature requests, as well as accept pull requests.
+## Branches, commits, and pull requests
 
-## We Use [GitHub Flow](https://docs.github.com/en/get-started/using-github/github-flow), So All Code Changes Happen Through Pull Requests
-Pull requests are the best way to propose changes to the codebase (we use [GitHub Flow](https://docs.github.com/en/get-started/using-github/github-flow)). We actively welcome your pull requests:
+All changes reach `main` through a pull request. GitHub squash-merges each one.
 
-1. Fork the repo and create your branch from `main`.
-2. Check the PRs page or the Projects page to get an idea of what's already being worked on.
-3. If you're interested on working on major changes please open an issue and coordinate with other developers. No sense in doubling up on work if someones already on it.
-4. Once you've got an idea of what changes you want to make, create a draft PR as soon as you can to let us know what you're working on and how we can help!
-5. If you've changed APIs, update the documentation.
-6. Run tests, including `just py-check`.
-7. Issue that pull request! First make a draft PR, make sure that the automated GitHub tests all pass, then mark as ready for review. We follow Conventional Commits syntax; please title your PR as described in the PR template.
-8. Be sure to add release notes to the pull request.
+- **Branch names** follow `SPORK-<issue>/<short-slug>`, for example `SPORK-12/meal-plan-dates`. Contributors working from a fork can use any branch name.
+- **Commits and PR titles** use [Conventional Commits](https://www.conventionalcommits.org/) with the `feat:`, `fix:`, or `chore:` prefix and no scope. Add `!` before the colon for a breaking change. The PR title becomes the squash-merge commit subject, so keep it under about 70 characters.
+- **Fill in the pull request template.** Every section, every time. The **Version** section decides whether the merge cuts a minor or patch release; pick one, or add the `no release` label.
+- **Run the checks first.** Run `just py-check` and `just ui-check` before you mark a PR ready for review. If you changed APIs, update the documentation.
+- **Open as a draft** if the work isn't finished.
+
+### Releases
+
+Every merged PR cuts a GitHub release and publishes its Docker image. There is no changelog to edit; the release notes come from the merged PRs.
+
+- An unlabeled PR is a patch release. The `minor version` label makes it a minor release, and `no release` skips it.
+- An unlabeled PR that only changes `*.md`, `docs/`, or `.github/` is skipped.
+- Commits pushed straight to `main` never release. Each push to `main` publishes the `nightly` image.
 
 ## Writing Style
-This guidance applies to all contributor prose. It includes pull request titles, pull request bodies, and commit messages.
+This guidance applies to pull request titles, pull request bodies, commit messages, and code comments.
 
-**Human authors**: Write naturally. Use short-to-medium sentences, active voice, and direct language. Assume that the reader knows the codebase.
-
-**LLM authors**: Use [ASD-STE100 Simplified Technical English](https://www.asd-ste100.org/) for all text. Use this practical subset:
-
-- Use words from the STE approved-vocabulary dictionary. Technical names that are not in the dictionary can be used as-is (for example `main`, `just py-check`, `BaseUserController`, or `HttpRepo`).
-- Use one word for one meaning. Do not vary synonyms for style.
-- Use active voice only. Do not use passive constructions.
-- Use present or simple past tense. Do not use `-ing` gerunds or participles as nouns.
-- Limit procedures to 20 words per sentence. Limit descriptions to 25 words per sentence.
-- Put one instruction in each sentence.
-- Do not use idioms, metaphors, or hedging.
+- Write naturally. Use short-to-medium sentences, active voice, and direct language. Assume that the reader knows the codebase.
+- PR bodies are terse bullets, not paragraphs. Describe the change and how to check it.
 - Never write transient comments or comments that document point-in-time intent (e.g. notes about what changed, why an edit was made, or what was there before).
 - Write comments that document what the code does only when the code is not self-documenting.
-
-The goal is text that each reviewer can understand in one read.
 
 ### UI Text
 New or changed strings in `frontend/app/lang/messages/en-US.json` are what users read, so they follow their own rules. The guidance above applies to contributor prose, not to UI text.

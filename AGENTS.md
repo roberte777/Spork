@@ -167,17 +167,22 @@ just docker-prod                    # Build and run production Docker compose
 
 4. **Testing before PRs:** Run `just py-check` and `just ui-check` before submitting PRs
 
-## Pull Request Best Practices
+## Version Control & Releases
+
+Read `CONTRIBUTING.md` first. Its "Branches, commits, and pull requests" and "Writing Style" sections set the rules for branches, PR titles, PR bodies, and commit messages.
+
+- One branch and one PR per change; GitHub squash-merges it, so the PR title becomes the commit subject on `main`.
+- Titles and commits use `feat:`, `fix:`, or `chore:` with no scope (`!` before the colon for a breaking change). The PR lint rejects other types and any scope.
+- Releases are automated: `release.yml` cuts a tag on every merged PR. Unlabeled is a patch, the `minor version` label is a minor, and `no release` skips it. An unlabeled PR that only touches `*.md`, `docs/`, or `.github/` is skipped. There is no changelog to update.
+- Fill in every section of `.github/pull_request_template.md`. Its **Version** section picks the release label; apply that label to the PR (`gh pr edit <n> --add-label "minor version"`).
+- The main branch rule requires the `CI Required` check from `pull-requests.yml`. A new job in that workflow must be added to that check's `needs` list.
+- Add the `build-image` label to publish a `pr-<n>` image for testing.
 
 ### Before Submitting a PR
 
-Read `CONTRIBUTING.md` first. Its "Writing Style" section sets the rules for PR titles, PR bodies, and commit messages written by an LLM.
-
-
 1. **Draft PRs are optional:** Create a draft PR early if you want feedback while working, or open directly as ready when complete
 2. **Verify code generation:** If you modified Pydantic schemas, ensure `just generate` was run
-3. **Follow Conventional Commits:** Title your PR according to the conventional commits format (see PR template)
-4. **Add release notes:** Include user-facing changes in the PR description
+3. **Run the checks:** `just py-check` and `just ui-check`
 
 ### What to Review
 
