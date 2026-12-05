@@ -113,11 +113,12 @@ The API reference is at `http://localhost:9000/docs` (`API_DOCS` is on in dev). 
 
 - `browser_snapshot` is the main way to look at the page. It returns the accessibility tree with element refs that `browser_click`, `browser_type`, `browser_hover`, etc. take. Prefer it over screenshots for deciding what to do next -- it's cheaper and exact.
 - `browser_take_screenshot` for visual checks (layout, spacing, theming) and for images to attach to a PR. Files land in `.playwright-mcp/` (gitignored). Give them descriptive names, e.g. `<issue>-mobile-before.png`.
-- `browser_resize` to check layouts. Use `1400x1000` for desktop and `400x900` for mobile -- the same widths `tests/e2e/recipe-card.spec.ts` uses. Vuetify breakpoints change the nav drawer and card grids, so check both when touching layout.
+- `browser_resize` to check layouts. Use `1400x1000` for desktop and `400x900` for mobile -- the same widths `tests/e2e/recipe-card.spec.ts` uses. The app shell switches from the sidebar to the bottom tab bar below 960px, so check both when touching layout. `frontend/DESIGN.md` has the rules to check against.
+- Full-page screenshots leave `v-reveal` content blank until it has scrolled into view. Scroll through the page first.
 - `browser_console_messages` after every interaction that misbehaves. The `Manifest: Line: 1, column: 1, Syntax error` error is normal in dev and can be ignored.
 - `browser_network_requests` to see failed API calls and their status codes. Use `browser_network_request` for one request's body.
 - `browser_wait_for` with text after actions that trigger a fetch, instead of re-snapshotting in a loop.
-- Dark mode: `browser_emulate_media` with `colorScheme: "dark"`, or toggle it in the user menu.
+- Dark mode: `browser_emulate_media` with `colorScheme: "dark"`, or use the toggle in the top bar (in the More sheet on phones).
 
 Spork uses Vuetify, so many inputs are composites: the snapshot shows the label on a wrapper and the real `<input>` inside. If a click on a select or autocomplete doesn't open it, click the ref for the inner combobox or the field's label text instead.
 

@@ -49,6 +49,9 @@ Spork is a self-hosted recipe manager, meal planner, and shopping list applicati
 - **Layout Components** (`components/Layout/`): Layout-only, prefix with `App` if props or `The` if singleton
 - **Page Components** (`components/` with page prefix): Last resort for breaking up complex pages
 
+**Design System:**
+- Read `frontend/DESIGN.md` before adding or changing anything a user can see: pages, components, styles, motion, or UI text. It lists the shared components and tokens to build with.
+
 **API Client Pattern:**
 - API clients in `frontend/app/lib/api/` extend `BaseAPI`, `BaseCRUDAPI`, or `BaseCRUDAPIReadOnly`
 - Types imported from auto-generated `frontend/app/lib/api/types/` (DO NOT EDIT MANUALLY)
@@ -214,6 +217,9 @@ Read `CONTRIBUTING.md` first. Its "Branches, commits, and pull requests" and "Wr
 - Are composables used for shared frontend logic instead of duplication?
 - Does every feature and piece of information work without hover? Tooltips and hover-only controls can supplement the UI but must never be the only way to reach something (see "Tooltips and Hover" in `CONTRIBUTING.md`).
 
+**Design:**
+- Does UI work follow `frontend/DESIGN.md`: shared components and `--sp-*` tokens, phone and dark mode, reduced motion, print?
+
 **Text:**
 - Were new UI strings added to the `en-US` files instead of hardcoded?
 
@@ -240,6 +246,7 @@ Read `CONTRIBUTING.md` first. Its "Branches, commits, and pull requests" and "Wr
 
 ## Key Files to Reference
 
+- `frontend/DESIGN.md` - Design direction, tokens, shared components, motion, and layout rules
 - `flake.nix` - Development tools and environment defaults
 - `Justfile` - All development tasks (`just` lists them)
 - `spork/routes/_base/base_controllers.py` - Controller base classes and patterns

@@ -31,9 +31,13 @@ New or changed strings in `frontend/app/lang/messages/en-US.json` are what users
 
 - Write what a person would naturally say on that screen. Read the string out loud in context.
 - Text written with an LLM is fine, but it should not sound like it. Avoid filler, marketing tone, and over-explaining.
+- State what a thing does. Leave out hype words such as "seamless", "effortless", "powerful", or "magical".
 - Match the existing app. Reuse an existing string when one fits, and use the same terms the rest of the app uses for the same thing.
 - Match the capitalization of similar elements. Short labels such as buttons, titles, menu items, and field labels use Title Case. Messages and descriptions written as sentences use sentence case.
 - Add new strings to `en-US.json`.
+
+### Visual Design
+Changes to anything users see follow the [design guide](frontend/DESIGN.md).
 
 ### Tooltips and Hover
 Tooltips and controls that only appear on hover don't work on touch screens, or need an awkward tap to reveal. Never make them the only way to use a feature or see a piece of information.
