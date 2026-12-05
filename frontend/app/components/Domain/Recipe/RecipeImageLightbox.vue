@@ -7,7 +7,6 @@
   >
     <div
       class="lightbox-content"
-      :style="{ backgroundColor: scrimColor }"
       @click="onBackgroundClick"
     >
       <div ref="frameRef" class="lightbox-frame">
@@ -50,7 +49,6 @@
       <div
         v-if="showNav"
         class="lightbox-caption"
-        :style="{ backgroundColor: captionBg, color: captionColor }"
       >
         {{ captionText }}
       </div>
@@ -68,7 +66,6 @@
 </template>
 
 <script setup lang="ts">
-import { useTheme } from "vuetify";
 import { canGoNext, canGoPrev } from "~/composables/recipe-page/use-recipe-lightbox-items";
 import type { LightboxItem } from "~/composables/recipe-page/use-recipe-lightbox-items";
 
@@ -80,25 +77,8 @@ const props = defineProps<Props>();
 const model = defineModel<boolean>({ required: true });
 const index = defineModel<number>("index", { default: 0 });
 
-const theme = useTheme();
-const isDark = computed(() => theme.global.current.value.dark);
-
-const scrimColor = computed(() =>
-  isDark.value ? "rgba(0, 0, 0, 0.75)" : "rgba(255, 255, 255, 0.75)",
-);
-
-const imageShadow = computed(() =>
-  isDark.value
-    ? "0 0 24px rgba(255, 255, 255, 0.45), 0 0 140px rgba(255, 255, 255, 0.45)"
-    : "0 6px 16px rgba(0, 0, 0, 0.55), 0 18px 80px rgba(0, 0, 0, 0.7)",
-);
-
-const captionBg = computed(() =>
-  isDark.value ? "rgba(255, 255, 255, 0.85)" : "rgba(0, 0, 0, 0.65)",
-);
-const captionColor = computed(() =>
-  isDark.value ? "rgba(0, 0, 0, 0.87)" : "rgba(255, 255, 255, 0.95)",
-);
+// A deep, warm shadow under the photo, in both themes
+const imageShadow = "0 8px 22px rgba(var(--sp-shadow-rgb), 0.45), 0 26px 80px rgba(var(--sp-shadow-rgb), 0.6)";
 
 // ===============================================================
 // Gallery navigation
@@ -372,7 +352,7 @@ const imgStyle = computed(() => ({
   ...(renderedSize.value
     ? { width: `${renderedSize.value.width}px`, height: `${renderedSize.value.height}px` }
     : {}),
-  boxShadow: imageShadow.value,
+  boxShadow: imageShadow,
   transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoomed.value ? ZOOM_SCALE : 1})`,
   transition: dragging.value ? "none" : "transform 0.2s ease, box-shadow 0.2s ease",
   cursor: zoomed.value ? undefined : "zoom-in",
@@ -380,7 +360,10 @@ const imgStyle = computed(() => ({
 </script>
 
 <style scoped>
+/* A warm scrim (espresso by day, deeper at night), with the photo floating on it */
 .lightbox-content {
+  background-color: rgba(var(--sp-scrim-rgb), 0.82);
+  backdrop-filter: blur(6px);
   position: relative;
   display: flex;
   align-items: center;
@@ -395,9 +378,16 @@ const imgStyle = computed(() => ({
   overflow: hidden;
 }
 
+.lightbox-close,
+.lightbox-nav {
+  background: var(--sp-surface);
+  color: var(--sp-ink);
+  box-shadow: var(--sp-shadow-md);
+}
+
 .lightbox-close {
   position: absolute;
-  top: 12px;
+  top: calc(12px + env(safe-area-inset-top, 0px));
   right: 12px;
 }
 
@@ -405,8 +395,8 @@ const imgStyle = computed(() => ({
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  opacity: 0.6;
-  transition: opacity 0.2s ease;
+  opacity: 0.85;
+  transition: opacity var(--sp-dur) var(--sp-ease-out);
 }
 
 .lightbox-nav:hover,
@@ -428,12 +418,13 @@ const imgStyle = computed(() => ({
   left: 50%;
   transform: translateX(-50%);
   padding: 6px 16px;
-  border-radius: 999px;
+  border-radius: var(--sp-radius-pill);
+  background: var(--sp-surface);
+  color: var(--sp-ink);
+  box-shadow: var(--sp-shadow-md);
   font-size: 0.875rem;
+  font-weight: 700;
   white-space: nowrap;
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease;
 }
 
 .lightbox-frame {
@@ -445,6 +436,7 @@ const imgStyle = computed(() => ({
 }
 
 .lightbox-img {
+  border-radius: var(--sp-radius-lg);
   max-width: 100%;
   max-height: 100%;
   display: block;

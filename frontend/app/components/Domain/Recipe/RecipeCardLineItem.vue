@@ -7,23 +7,22 @@
     <template #prepend>
       <v-avatar
         class="recipe-thumbnail"
-        rounded="lg"
-        width="56"
-        height="40"
+        width="48"
+        height="48"
       >
         <RecipeCardImage
           tiny
           :recipe-id="recipe.id"
           :slug="recipe.slug"
           :image-version="recipe.image"
-          height="40"
+          height="48"
           min-height="0"
-          :icon-size="24"
+          :icon-size="40"
         />
       </v-avatar>
     </template>
 
-    <v-list-item-title class="text-truncate">
+    <v-list-item-title class="text-truncate recipe-line-title">
       {{ recipe.name }}
     </v-list-item-title>
     <v-list-item-subtitle v-if="$slots.subtitle">
@@ -68,8 +67,20 @@ const recipeRoute = computed(() => {
 
 <style scoped>
 /* the image sizes itself from its own aspect ratio, so stretch it to cover the thumbnail */
-.recipe-thumbnail :deep(.v-img) {
+.recipe-thumbnail {
+  border-radius: 12px;
+}
+
+.recipe-thumbnail :deep(.v-img),
+.recipe-thumbnail :deep(.sp-recipe-image) {
   width: 100%;
   height: 100%;
+}
+
+.recipe-line-title {
+  font-family: var(--sp-font-display);
+  font-variation-settings: var(--sp-title-variation);
+  font-weight: 600;
+  font-size: 1rem;
 }
 </style>

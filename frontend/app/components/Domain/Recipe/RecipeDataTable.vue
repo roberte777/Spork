@@ -15,7 +15,7 @@
     <template #[`item.name`]="{ item }">
       <a
         :href="`/g/${groupSlug}/r/${item.slug}`"
-        style="color: inherit; text-decoration: inherit; "
+        class="sp-dt__name"
         @click="$emit('click')"
       >{{ item.name }}</a>
     </template>
@@ -44,17 +44,13 @@
       />
     </template>
     <template #[`item.userId`]="{ item }">
-      <div class="d-flex align-center">
+      <div class="sp-dt__owner">
         <UserAvatar
           :user-id="item.userId"
           :tooltip="false"
-          size="40"
+          size="32"
         />
-        <div class="pl-2">
-          <span class="text-left">
-            {{ getMember(item.userId) }}
-          </span>
-        </div>
+        <span>{{ getMember(item.userId) }}</span>
       </div>
     </template>
     <template #[`item.dateAdded`]="{ item }">
@@ -186,3 +182,33 @@ function getMember(id: string) {
   return i18n.t("general.none");
 }
 </script>
+
+<style scoped>
+.sp-dt__name {
+  font-family: var(--sp-font-display);
+  font-variation-settings: var(--sp-title-variation);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--sp-ink);
+  text-decoration: none;
+}
+
+.sp-dt__name:hover,
+.sp-dt__name:focus-visible {
+  color: var(--sp-primary);
+  text-decoration: underline wavy;
+  text-underline-offset: 0.2em;
+}
+
+.sp-dt__owner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+/* Stickers in table cells: a touch smaller, and no tilt-pop pushing rows around */
+:deep(.sp-chips) {
+  padding-block: 4px;
+}
+</style>

@@ -1,18 +1,20 @@
 <template>
-  <v-img
-    :key="imageKey"
-    :max-width="maxWidth"
-    min-height="50"
-    cover
-    width="100%"
-    :height="hideImage ? undefined : imageHeight"
-    :src="recipeImageUrl"
-    class="d-print-none"
-    :style="hideImage ? undefined : 'cursor: zoom-in'"
+  <button
+    type="button"
+    class="rp-photo sp-zoom-media d-print-none"
+    :aria-label="$t('recipe-page.view-photo')"
     v-bind="$attrs"
-    @error="hideImage = true"
     @click="openLightbox"
-  />
+  >
+    <img
+      :key="imageKey"
+      :src="recipeImageUrl"
+      :alt="$t('recipe-page.photo-of', { name: recipe.name })"
+      class="rp-photo__img"
+      decoding="async"
+      @error="onError"
+    >
+  </button>
   <RecipeImageLightbox
     v-if="lightboxOpen"
     v-model="lightboxOpen"
@@ -22,34 +24,23 @@
 </template>
 
 <script setup lang="ts">
-import { useStaticRoutes, useUserApi } from "~/composables/api";
-import type { HouseholdSummary } from "~/lib/api/types/household";
-import { usePageState, usePageUser } from "~/composables/recipe-page/shared-state";
+import { useStaticRoutes } from "~/composables/api";
+import { usePageState } from "~/composables/recipe-page/shared-state";
 import { useRecipeLightboxItems } from "~/composables/recipe-page/use-recipe-lightbox-items";
 import type { RecipeOut } from "~/lib/api/types/recipe";
 
+defineOptions({ inheritAttrs: false });
+
 interface Props {
   recipe: RecipeOut;
-  maxWidth?: string;
 }
-const props = withDefaults(defineProps<Props>(), {
-  maxWidth: undefined,
-});
+const props = defineProps<Props>();
+const emit = defineEmits<{ error: [] }>();
 
 const display = useDisplay();
 const { recipeImage, recipeSmallImage } = useStaticRoutes();
 const { imageKey } = usePageState(props.recipe.slug);
-const { user } = usePageUser();
 
-const recipeHousehold = ref<HouseholdSummary>();
-if (user) {
-  const userApi = useUserApi();
-  userApi.households.getOne(props.recipe.householdId).then(({ data }) => {
-    recipeHousehold.value = data || undefined;
-  });
-}
-
-const hideImage = ref(false);
 const lightboxOpen = ref(false);
 const lightboxIndex = ref(0);
 
@@ -61,31 +52,45 @@ const lightboxItems = computed(() => buildItems(props.recipe.id, {
 }));
 
 function openLightbox() {
-  if (hideImage.value) {
-    return;
-  }
   lightboxIndex.value = 0;
   lightboxOpen.value = true;
 }
 
-const imageHeight = computed(() => {
-  return display.xs.value ? "200" : "400";
-});
+function onError() {
+  emit("error");
+}
 
 const recipeFullImageUrl = computed(() => {
   return recipeImage(props.recipe.id, props.recipe.image, imageKey.value);
 });
 
 const recipeImageUrl = computed(() => {
-  return display.smAndDown.value
+  return display.xs.value
     ? recipeSmallImage(props.recipe.id, props.recipe.image, imageKey.value)
     : recipeFullImageUrl.value;
 });
-
-watch(
-  () => recipeImageUrl.value,
-  () => {
-    hideImage.value = false;
-  },
-);
 </script>
+
+<style scoped>
+.rp-photo {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--sp-foam);
+  cursor: zoom-in;
+  transition: transform var(--sp-dur-fast) var(--sp-ease-pop);
+}
+
+.rp-photo:active {
+  transform: scale(calc((1 + var(--sp-press-scale)) / 2));
+}
+
+.rp-photo__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+</style>

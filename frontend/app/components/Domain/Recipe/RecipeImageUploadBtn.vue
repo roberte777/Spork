@@ -1,5 +1,5 @@
 <template>
-  <div class="text-center">
+  <div>
     <BaseDialog
       v-model="dialogDeleteImage"
       bottom-sheet
@@ -15,15 +15,14 @@
     </BaseDialog>
     <v-menu
       v-model="menu"
-      offset-y
-      top
-      nudge-top="6"
+      location="bottom start"
+      offset="8"
       :close-on-content-click="false"
     >
       <template #activator="{ props: activatorProps }">
         <v-btn
-          color="accent"
-          dark
+          color="primary"
+          variant="tonal"
           v-bind="activatorProps"
         >
           <v-icon start>
@@ -32,12 +31,16 @@
           {{ $t("general.image") }}
         </v-btn>
       </template>
-      <v-card width="400">
-        <v-card-title class="headline flex-wrap mb-0">
-          <div>
-            {{ $t("recipe.recipe-image") }}
-          </div>
-          <div class="d-flex gap-2">
+      <v-card
+        width="400"
+        max-width="calc(100vw - 24px)"
+        class="rp-imgbtn"
+      >
+        <v-card-title class="rp-imgbtn__title">
+          {{ $t("recipe.recipe-image") }}
+        </v-card-title>
+        <v-card-text class="rp-imgbtn__body">
+          <div class="rp-imgbtn__row">
             <AppButtonUpload
               url="none"
               file-name="image"
@@ -46,8 +49,7 @@
               @uploaded="uploadImage"
             />
             <v-btn
-              class="ml-2"
-              color="primary"
+              variant="tonal"
               :loading="reading"
               @click="pasteFromClipboard"
             >
@@ -56,35 +58,31 @@
               </v-icon>
               {{ $t("general.paste") }}
             </v-btn>
-            <BaseButton
-              class="ml-2"
-              delete
-              @click="dialogDeleteImage = true"
-            />
           </div>
-        </v-card-title>
-        <v-card-text class="mt-n5">
-          <div>
+          <div class="rp-imgbtn__url">
             <v-text-field
               v-model="url"
               :label="$t('general.url')"
-              class="pt-5"
               clearable
+              hide-details="auto"
               :messages="messages"
+            />
+            <v-btn
+              color="primary"
+              variant="flat"
+              :loading="loading"
+              :disabled="!slug"
+              @click="getImageFromURL"
             >
-              <template #append>
-                <v-btn
-                  class="ml-2"
-                  color="primary"
-                  :loading="loading"
-                  :disabled="!slug"
-                  @click="getImageFromURL"
-                >
-                  {{ $t("general.get") }}
-                </v-btn>
-              </template>
-            </v-text-field>
+              {{ $t("general.get") }}
+            </v-btn>
           </div>
+          <hr class="sp-rule-dashed my-4">
+          <BaseButton
+            delete
+            small
+            @click="dialogDeleteImage = true"
+          />
         </v-card-text>
       </v-card>
     </v-menu>
@@ -165,8 +163,34 @@ async function getImageFromURL() {
 }
 
 const messages = computed(() =>
-  props.slug ? [""] : [i18n.t("recipe.save-recipe-before-use")],
+  props.slug ? [] : [i18n.t("recipe.save-recipe-before-use")],
 );
 </script>
 
-<style lang="scss" scoped></style>
+<style scoped>
+.rp-imgbtn__title {
+  padding-bottom: 4px;
+}
+
+.rp-imgbtn__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rp-imgbtn__url {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.rp-imgbtn__url .v-text-field {
+  flex: 1;
+  min-width: 0;
+}
+
+.rp-imgbtn__url .v-btn {
+  height: 56px;
+}
+</style>

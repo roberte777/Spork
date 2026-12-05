@@ -1,38 +1,54 @@
 <template>
-  <div class="d-flex justify-start align-top flex-wrap">
-    <RecipeImageUploadBtn
-      class="my-2"
-      :slug="recipe.slug"
-      @upload="uploadImage"
-      @clipboard="previewPastedImage"
-      @refresh="refreshImage"
-      @delete="deleteImage"
-    />
-    <RecipeSettingsMenu
-      v-model="recipe.settings"
-      class="my-2 mx-1"
-      :is-owner="recipe.userId == user.id"
-      @upload="uploadImage"
-    />
-    <v-spacer />
-    <v-select
-      v-model="recipe.userId"
-      class="my-2"
-      max-width="300"
-      :items="allUsers"
-      :item-props="itemsProps"
-      :label="$t('general.owner')"
-      :disabled="!canEditOwner"
-      variant="outlined"
-      density="compact"
-    >
-      <template #prepend>
-        <UserAvatar
-          :user-id="recipe.userId"
-          :tooltip="false"
+  <div class="rp-photo-edit">
+    <div class="rp-photo-edit__thumb">
+      <img
+        v-if="recipe.image && !thumbFailed"
+        :key="thumbUrl"
+        :src="thumbUrl"
+        :alt="$t('recipe-page.photo-of', { name: recipe.name })"
+        @error="thumbFailed = true"
+      >
+      <BaseDoodle
+        v-else
+        name="plate"
+        :size="64"
+        tint="blush"
+      />
+    </div>
+    <div class="rp-photo-edit__controls">
+      <div class="rp-photo-edit__buttons">
+        <RecipeImageUploadBtn
+          :slug="recipe.slug"
+          @upload="uploadImage"
+          @clipboard="previewPastedImage"
+          @refresh="refreshImage"
+          @delete="deleteImage"
         />
-      </template>
-    </v-select>
+        <RecipeSettingsMenu
+          v-model="recipe.settings"
+          :is-owner="recipe.userId == user.id"
+          @upload="uploadImage"
+        />
+      </div>
+      <v-select
+        v-model="recipe.userId"
+        class="rp-photo-edit__owner"
+        :items="allUsers"
+        :item-props="itemsProps"
+        :label="$t('general.owner')"
+        :disabled="!canEditOwner"
+        hide-details
+      >
+        <template #prepend-inner>
+          <UserAvatar
+            :user-id="recipe.userId"
+            :tooltip="false"
+            size="28"
+            class="mr-1"
+          />
+        </template>
+      </v-select>
+    </div>
     <BaseDialog
       v-model="pasteDialog"
       :title="$t('recipe.paste-image-title')"
@@ -59,6 +75,7 @@ import { computed } from "vue";
 import { usePageState, usePageUser } from "~/composables/recipe-page/shared-state";
 import type { RecipeOut } from "~/lib/api/types/recipe";
 import { useUserApi } from "~/composables/api";
+import { useStaticRoutes } from "~/composables/api/static-routes";
 import RecipeImageUploadBtn from "~/components/Domain/Recipe/RecipeImageUploadBtn.vue";
 import RecipeSettingsMenu from "~/components/Domain/Recipe/RecipeSettingsMenu.vue";
 import { useUserStore } from "~/composables/store/use-user-store";
@@ -71,6 +88,13 @@ const recipe = defineModel<RecipeOut>({ required: true });
 const { user } = usePageUser();
 const api = useUserApi();
 const { imageKey } = usePageState(recipe.value.slug);
+const { recipeImage } = useStaticRoutes();
+
+const thumbFailed = ref(false);
+const thumbUrl = computed(() => recipeImage(recipe.value.id, recipe.value.image, imageKey.value));
+watch(thumbUrl, () => {
+  thumbFailed.value = false;
+});
 
 const canEditOwner = computed(() => {
   return user.id === recipe.value.userId || user.admin;
@@ -162,3 +186,65 @@ async function deleteImage() {
   imageKey.value++;
 }
 </script>
+
+<style scoped>
+.rp-photo-edit {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.rp-photo-edit__thumb {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 128px;
+  height: 128px;
+  overflow: hidden;
+  border-radius: var(--sp-radius-lg);
+  background: var(--sp-foam);
+  box-shadow: var(--sp-shadow-sm);
+  transform: rotate(-2deg);
+}
+
+.rp-photo-edit__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rp-photo-edit__controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+  min-width: 0;
+}
+
+.rp-photo-edit__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rp-photo-edit__owner {
+  max-width: 360px;
+}
+
+@media (max-width: 599.98px) {
+  .rp-photo-edit {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .rp-photo-edit__thumb {
+    width: 100%;
+    height: 180px;
+    transform: none;
+  }
+
+  .rp-photo-edit__owner {
+    max-width: none;
+  }
+}
+</style>

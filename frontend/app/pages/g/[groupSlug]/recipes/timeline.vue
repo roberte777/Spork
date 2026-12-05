@@ -1,32 +1,22 @@
 <template>
-  <div>
+  <div class="sp-timeline-page">
     <BasePageTitle
-      v-if="groupName"
-      class="mt-n4 pt-8"
+      align="start"
+      class="mt-0"
+      :eyebrow="$t('recipe.kitchen-journal')"
+      :title="$t('recipe.timeline')"
     >
-      <template #header>
-        <v-img
-          width="100%"
-          max-height="200"
-          max-width="150"
-          src="/svgs/manage-members.svg"
-        />
-      </template>
-      <template #title>
-        {{ $t("recipe.group-global-timeline", { groupName }) }}
+      <template v-if="groupName">
+        {{ $t("recipe.timeline-description", { groupName }) }}
       </template>
     </BasePageTitle>
-    <v-sheet
-      :class="$vuetify.display.smAndDown ? 'pa-0' : 'px-3 py-0'"
-      style="background-color: transparent;"
-    >
-      <RecipeTimeline
-        v-if="queryFilter"
-        v-model="ready"
-        show-recipe-cards
-        :query-filter="queryFilter"
-      />
-    </v-sheet>
+    <RecipeTimeline
+      v-if="queryFilter"
+      v-model="ready"
+      class="mt-4"
+      show-recipe-cards
+      :query-filter="queryFilter"
+    />
   </div>
 </template>
 
@@ -60,3 +50,17 @@ async function fetchHousehold() {
 
 useAsyncData("house-hold", fetchHousehold);
 </script>
+
+<style scoped>
+.sp-timeline-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px var(--sp-gutter) 56px;
+}
+
+@media (min-width: 960px) {
+  .sp-timeline-page {
+    padding: 16px 32px 64px;
+  }
+}
+</style>

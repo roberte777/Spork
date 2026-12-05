@@ -6,14 +6,12 @@
     <!-- v-input defaults to flex-grow, which stretches the field when the results are short -->
     <v-text-field
       v-model="search"
-      class="flex-grow-0"
-      variant="outlined"
-      density="compact"
-      color="primary"
+      class="flex-grow-0 recipe-selector__search"
+      density="comfortable"
       autofocus
       hide-details
       clearable
-      :placeholder="$t('search.search-placeholder')"
+      :label="$t('search.search-recipes')"
       :prepend-inner-icon="$globals.icons.search"
     />
 
@@ -29,11 +27,11 @@
       v-if="modelValue"
       class="d-flex align-center ga-2 mt-3"
     >
-      <span class="text-caption text-medium-emphasis">{{ $t("general.selected") }}</span>
+      <span class="recipe-selector__label">{{ $t("general.selected") }}</span>
       <v-chip
-        label
-        color="primary"
+        class="sp-sticker recipe-selector__picked"
         closable
+        close-label="general.remove"
         :prepend-icon="$globals.icons.silverwareForkKnife"
         @click:close="select(null)"
       >
@@ -47,7 +45,7 @@
     >
       <v-list
         v-if="recipes.length"
-        class="py-0"
+        class="py-1 recipe-selector__list"
       >
         <RecipeCardLineItem
           v-for="recipe in recipes"
@@ -64,21 +62,21 @@
         class="py-2"
       >
         <slot name="no-results">
-          <v-alert
-            type="info"
-            variant="tonal"
-            :text="$t('search.no-results')"
+          <BaseEmptyState
+            compact
+            doodle="search"
+            tint="lavender"
+            :message="$t('search.no-results')"
           />
         </slot>
       </div>
 
       <div ref="sentinel" />
 
-      <v-progress-circular
+      <AppLoader
         v-if="loading"
-        indeterminate
-        color="primary"
-        class="d-block mx-auto my-3"
+        small
+        :waiting-text="$t('general.loading-recipes')"
       />
     </div>
   </div>
@@ -207,6 +205,31 @@ onMounted(async () => {
 </script>
 
 <style scoped>
+.recipe-selector__label {
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: var(--sp-ink-muted);
+}
+
+.recipe-selector__picked.v-chip {
+  max-width: 100%;
+}
+
+.recipe-selector__list.v-list {
+  border-radius: var(--sp-radius-md);
+  background: var(--sp-surface);
+  border: 1px solid var(--sp-line);
+}
+
+.recipe-selector__list :deep(.v-list-item) {
+  margin: 2px 6px;
+  border-radius: var(--sp-radius-sm);
+}
+
+.recipe-selector__list :deep(.v-list-item--active) {
+  background: var(--sp-primary-soft);
+}
+
 /* lets the results shrink when this is stretched by a flex parent */
 .recipe-selector {
   min-height: 0;

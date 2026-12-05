@@ -1,26 +1,26 @@
 <template>
-  <div
+  <!-- A stat tile; sits inside RecipeTimeCard's list, which owns the tile styles -->
+  <li
     v-if="yieldDisplay"
-    class="d-flex align-center"
+    class="recipe-stat"
+    style="--i: 3"
   >
-    <v-row
-      no-gutters
-      class="d-flex flex-wrap align-center"
-      style="font-size: larger;"
-    >
-      <v-icon
-        size="large"
-        start
-        color="primary"
-      >
-        {{ $globals.icons.bread }}
-      </v-icon>
-      <p class="my-0 opacity-80">
-        <span class="font-weight-bold">{{ $t("recipe.yield") }}</span><br>
-        <SafeInlineHtml :html="yieldDisplay" />
-      </p>
-    </v-row>
-  </div>
+    <div class="recipe-stat__inner">
+      <span class="recipe-stat__tile sp-icon-tile sp-icon-tile--lavender">
+        <v-icon
+          :icon="$globals.icons.bread"
+          size="20"
+        />
+      </span>
+      <span class="recipe-stat__text">
+        <span class="recipe-stat__label">{{ $t("recipe.yield") }}</span>
+        <SafeInlineHtml
+          class="recipe-stat__value"
+          :html="yieldDisplay"
+        />
+      </span>
+    </div>
+  </li>
 </template>
 
 <script setup lang="ts">

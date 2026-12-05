@@ -1,15 +1,14 @@
 <template>
-  <div class="d-flex align-center ga-2 pt-2 pb-3">
-    <RecipeUnitSystemButton
-      v-if="!isEditMode"
-      :recipe="recipe"
-    />
+  <div
+    v-if="!isEditMode"
+    class="rp-scale"
+  >
     <RecipeScaleEditButton
-      v-if="!isEditMode"
       v-model.number="scale"
       :recipe-servings="recipeServings"
       :edit-scale="hasFoodOrUnit && !isEditMode"
     />
+    <RecipeUnitSystemButton :recipe="recipe" />
   </div>
 </template>
 
@@ -40,3 +39,13 @@ const hasFoodOrUnit = computed(() => {
   return false;
 });
 </script>
+
+<style scoped>
+.rp-scale {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 4px;
+}
+</style>

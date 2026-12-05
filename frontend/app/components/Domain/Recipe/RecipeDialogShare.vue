@@ -33,100 +33,108 @@
         </div>
       </v-card-text>
       <template v-else>
-        <v-card-text>
-          <v-menu
-            v-model="datePickerMenu"
-            :close-on-content-click="false"
-            transition="scale-transition"
-            offset-y
-            max-width="290px"
-            min-width="auto"
-          >
-            <template #activator="{ props: activatorProps }">
-              <v-text-field
-                :model-value="$d(expirationDate)"
-                :label="$t('recipe-share.expiration-date')"
-                :hint="$t('recipe-share.default-30-days')"
-                persistent-hint
-                :prepend-icon="$globals.icons.calendar"
-                v-bind="activatorProps"
-                readonly
+        <v-card-text class="rp-share">
+          <p class="rp-share__intro">
+            {{ $t("recipe-page.share-intro") }}
+          </p>
+          <div class="rp-share__new">
+            <v-menu
+              v-model="datePickerMenu"
+              :close-on-content-click="false"
+              transition="scale-transition"
+              max-width="290px"
+              min-width="auto"
+            >
+              <template #activator="{ props: activatorProps }">
+                <v-text-field
+                  :model-value="$d(expirationDate)"
+                  :label="$t('recipe-share.expiration-date')"
+                  :hint="$t('recipe-share.default-30-days')"
+                  persistent-hint
+                  :prepend-inner-icon="$globals.icons.calendar"
+                  v-bind="activatorProps"
+                  readonly
+                  class="rp-share__date"
+                />
+              </template>
+              <v-date-picker
+                v-model="expirationDate"
+                hide-header
+                :first-day-of-week="firstDayOfWeek"
+                :local="$i18n.locale"
+                @update:model-value="datePickerMenu = false"
               />
-            </template>
-            <v-date-picker
-              v-model="expirationDate"
-              hide-header
-              :first-day-of-week="firstDayOfWeek"
-              :local="$i18n.locale"
-              @update:model-value="datePickerMenu = false"
-            />
-          </v-menu>
-        </v-card-text>
-        <v-card-actions class="justify-end">
-          <BaseButton
-            size="small"
-            @click="createNewToken"
-          >
-            {{ $t("general.new") }}
-          </BaseButton>
-        </v-card-actions>
-
-        <v-list-item
-          v-for="token in tokens"
-          :key="token.id"
-          class="px-2"
-          style="padding-top: 8px; padding-bottom: 8px;"
-          @click="shareRecipe(token.id)"
-        >
-          <div class="d-flex align-center" style="width: 100%;">
-            <v-avatar color="grey">
-              <v-icon>
-                {{ $globals.icons.link }}
-              </v-icon>
-            </v-avatar>
-
-            <div
-              class="pl-3 flex-grow-1"
-              style="min-width: 0;"
-            >
-              <v-list-item-title class="text-wrap">
-                {{ $t("recipe-share.expires-at") + ' ' + $d(new Date(token.expiresAt!)) }}
-              </v-list-item-title>
-            </div>
-
+            </v-menu>
             <v-btn
-              icon
-              variant="text"
-              class="ml-2"
-              @click.stop="deleteToken(token.id)"
+              color="primary"
+              variant="flat"
+              class="rp-share__create"
+              :prepend-icon="$globals.icons.link"
+              @click="createNewToken"
             >
-              <v-icon color="error-lighten-1">
-                {{ $globals.icons.delete }}
-              </v-icon>
-            </v-btn>
-            <v-btn
-              icon
-              variant="text"
-              class="ml-2"
-              @click.stop="copyTokenLink(token.id)"
-            >
-              <v-icon color="info-lighten-1">
-                {{ $globals.icons.contentCopy }}
-              </v-icon>
-            </v-btn>
-            <v-btn
-              icon
-              variant="text"
-              class="ml-2"
-              :aria-label="$t('recipe-share.show-qr-code')"
-              @click.stop="qrCodeToken = token.id"
-            >
-              <v-icon color="info-lighten-1">
-                {{ $globals.icons.qrCode }}
-              </v-icon>
+              {{ $t("recipe-page.create-link") }}
             </v-btn>
           </div>
-        </v-list-item>
+
+          <h3
+            v-if="tokens.length"
+            class="rp-share__heading"
+          >
+            {{ $t("recipe-page.active-links") }}
+          </h3>
+          <ul
+            v-if="tokens.length"
+            class="rp-share__list"
+          >
+            <li
+              v-for="token in tokens"
+              :key="token.id"
+              class="rp-share__token"
+            >
+              <button
+                type="button"
+                class="rp-share__main"
+                @click="shareRecipe(token.id)"
+              >
+                <span class="sp-icon-tile sp-icon-tile--lavender rp-share__tile">
+                  <v-icon
+                    :icon="$globals.icons.shareVariant"
+                    size="18"
+                  />
+                </span>
+                <span class="rp-share__text">
+                  <span class="rp-share__label">{{ $t("general.share") }}</span>
+                  <span class="rp-share__expires">{{ $t("recipe-share.expires-at") + ' ' + $d(new Date(token.expiresAt!)) }}</span>
+                </span>
+              </button>
+              <v-btn
+                icon
+                variant="text"
+                :aria-label="$t('general.copy')"
+                @click.stop="copyTokenLink(token.id)"
+              >
+                <v-icon :icon="$globals.icons.contentCopy" />
+              </v-btn>
+              <v-btn
+                icon
+                variant="text"
+                :aria-label="$t('recipe-share.show-qr-code')"
+                @click.stop="qrCodeToken = token.id"
+              >
+                <v-icon :icon="$globals.icons.qrCode" />
+              </v-btn>
+              <v-btn
+                icon
+                variant="text"
+                class="rp-share__delete"
+                :aria-label="$t('general.delete')"
+                @click.stop="deleteToken(token.id)"
+              >
+                <v-icon :icon="$globals.icons.delete" />
+              </v-btn>
+            </li>
+          </ul>
+        </v-card-text>
       </template>
     </BaseDialog>
   </div>
@@ -271,6 +279,96 @@ async function downloadQrCode() {
 </script>
 
 <style scoped>
+.rp-share__intro {
+  margin-bottom: 16px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--sp-ink-muted);
+}
+
+.rp-share__new {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.rp-share__date {
+  flex: 1 1 200px;
+}
+
+.rp-share__create.v-btn {
+  height: 56px;
+  padding-inline: 20px;
+}
+
+.rp-share__heading {
+  margin: 22px 0 6px;
+  font-size: 1.05rem;
+}
+
+.rp-share__list {
+  margin: 0;
+  padding: 4px 6px;
+  list-style: none;
+  border-radius: var(--sp-radius-md);
+  background: var(--sp-foam);
+}
+
+.rp-share__token {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  border-bottom: 1px dashed var(--sp-line-strong);
+}
+
+.rp-share__token:last-child {
+  border-bottom: 0;
+}
+
+.rp-share__main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+  min-height: 56px;
+  padding: 6px;
+  border: 0;
+  background: none;
+  color: var(--sp-ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.rp-share__tile.sp-icon-tile {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+}
+
+.rp-share__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rp-share__label {
+  font-weight: 800;
+}
+
+.rp-share__expires {
+  font-size: 0.875rem;
+  color: var(--sp-ink-muted);
+}
+
+@media (hover: hover) {
+  .rp-share__delete.v-btn:hover {
+    color: var(--sp-error);
+  }
+}
+
 .qr-code {
   display: block;
   width: 100%;

@@ -1,87 +1,48 @@
-<template v-if="_showCards">
-  <div class="time-card-container text-center mx-auto">
-    <!-- Total Time -->
-    <div
-      v-if="validateTotalTime"
-      class="time-card-flex"
+<template>
+  <!-- Print: one plain line of text, nothing to tint or shadow -->
+  <p
+    v-if="small"
+    class="recipe-times-plain"
+  >
+    <template
+      v-for="(stat, i) in stats"
+      :key="stat.key"
     >
-      <v-row
-        no-gutters
-        class="d-flex flex-no-wrap align-center"
-        :class="{
-          'justify-center': !$vuetify.display.smAndDown,
-          'time-card-item-stacked': $vuetify.display.smAndDown,
-        }"
-        :style="fontSize"
-      >
-        <v-icon
-          :x-large="!small"
-          start
-          color="primary"
-        >
-          {{ $globals.icons.clockOutline }}
-        </v-icon>
-        <p class="my-0 text-no-wrap">
-          <span class="font-weight-bold opacity-80">{{ validateTotalTime.name }}</span><br>{{ validateTotalTime.value }}
-        </p>
-      </v-row>
-    </div>
-    <v-divider
-      v-if="validateTotalTime && (validatePrepTime || validatePerformTime)"
-      class="my-2"
-    />
-    <!-- Prep Time & Perform Time -->
-    <div
-      v-if="validatePrepTime || validatePerformTime"
-      class="time-card-flex"
+      <span
+        v-if="i > 0"
+        aria-hidden="true"
+      > · </span>
+      <span class="recipe-times-plain__item"><strong>{{ stat.name }}</strong> {{ stat.value }}</span>
+    </template>
+  </p>
+  <ul
+    v-else-if="stats.length || $slots.default"
+    class="recipe-stats"
+  >
+    <li
+      v-for="(stat, i) in stats"
+      :key="stat.key"
+      class="recipe-stat"
+      :style="{ '--i': i }"
     >
-      <v-row
-        no-gutters
-        class="d-flex flex-nowrap justify-center align-center"
-        :class="{ 'flex-column': $vuetify.display.smAndDown }"
-        style="width: 100%;"
-        :style="fontSize"
-      >
-        <div
-          v-if="validatePrepTime"
-          class="d-flex flex-no-wrap my-1 align-center"
-          :class="{ 'time-card-item-stacked': $vuetify.display.smAndDown }"
+      <div class="recipe-stat__inner">
+        <span
+          class="recipe-stat__tile sp-icon-tile"
+          :class="stat.tint"
         >
           <v-icon
-            :size="small ? 'small' : 'large'"
-            start
-            color="primary"
-          >
-            {{ $globals.icons.knife }}
-          </v-icon>
-          <p class="my-0 text-no-wrap">
-            <span class="font-weight-bold opacity-80">{{ validatePrepTime.name }}</span><br>{{ validatePrepTime.value }}
-          </p>
-        </div>
-        <v-divider
-          v-if="validatePrepTime && validatePerformTime && !$vuetify.display.smAndDown"
-          vertical
-          class="mx-4"
-        />
-        <div
-          v-if="validatePerformTime"
-          class="d-flex flex-no-wrap my-1 align-center"
-          :class="{ 'time-card-item-stacked': $vuetify.display.smAndDown }"
-        >
-          <v-icon
-            :size="small ? 'small' : 'large'"
-            start
-            color="primary"
-          >
-            {{ $globals.icons.potSteam }}
-          </v-icon>
-          <p class="my-0 text-no-wrap">
-            <span class="font-weight-bold opacity-80">{{ validatePerformTime.name }}</span><br>{{ validatePerformTime.value }}
-          </p>
-        </div>
-      </v-row>
-    </div>
-  </div>
+            :icon="stat.icon"
+            size="20"
+          />
+        </span>
+        <span class="recipe-stat__text">
+          <span class="recipe-stat__label">{{ stat.name }}</span>
+          <span class="recipe-stat__value">{{ stat.value }}</span>
+        </span>
+      </div>
+    </li>
+    <slot />
+  </ul>
 </template>
 
 <script setup lang="ts">
@@ -95,6 +56,7 @@ interface Props {
   totalTimeSeconds?: number | null;
   performTimeSeconds?: number | null;
   color?: string;
+  /** Compact text-only version (used by the print view) */
   small?: boolean;
 }
 const props = withDefaults(defineProps<Props>(), {
@@ -109,48 +71,112 @@ const props = withDefaults(defineProps<Props>(), {
 });
 
 const i18n = useI18n();
+const { $globals } = useNuxtApp();
 const { recipeTimeDisplay } = useRecipeTime();
 
 const totalTime = computed(() => recipeTimeDisplay(props.totalTimeSeconds, props.totalTime));
 const prepTime = computed(() => recipeTimeDisplay(props.prepTimeSeconds, props.prepTime));
 const performTime = computed(() => recipeTimeDisplay(props.performTimeSeconds, props.performTime));
 
-const _showCards = computed(() => {
-  return [prepTime.value, totalTime.value, performTime.value].some(x => !!x);
-});
-
-const validateTotalTime = computed(() => {
-  return totalTime.value ? { name: i18n.t("recipe.total-time"), value: totalTime.value } : null;
-});
-
-const validatePrepTime = computed(() => {
-  return prepTime.value ? { name: i18n.t("recipe.prep-time"), value: prepTime.value } : null;
-});
-
-const validatePerformTime = computed(() => {
-  return performTime.value ? { name: i18n.t("recipe.perform-time"), value: performTime.value } : null;
-});
-
-const fontSize = computed(() => {
-  return props.small ? { fontSize: "smaller" } : { fontSize: "larger" };
+/** Prep, cook, then total: the order things happen in */
+const stats = computed(() => {
+  const out: { key: string; name: string; value: string; icon: string; tint: string }[] = [];
+  if (prepTime.value) {
+    out.push({ key: "prep", name: i18n.t("recipe.prep-time"), value: prepTime.value, icon: $globals.icons.knife, tint: "sp-icon-tile--matcha" });
+  }
+  if (performTime.value) {
+    out.push({ key: "cook", name: i18n.t("recipe.perform-time"), value: performTime.value, icon: $globals.icons.potSteam, tint: "sp-icon-tile--caramel" });
+  }
+  if (totalTime.value) {
+    out.push({ key: "total", name: i18n.t("recipe.total-time"), value: totalTime.value, icon: $globals.icons.clockOutline, tint: "" });
+  }
+  return out;
 });
 </script>
 
-<style scoped>
-.text-center {
-  font-size: smaller;
+<!-- Not scoped: RecipeYield renders a tile into the default slot with the same classes -->
+<style>
+.recipe-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-.time-card-container {
-  width: fit-content;
+
+/* Each tile sizes its own layout: icon above the text when narrow, beside it when there's room */
+.recipe-stat {
+  container: recipe-stat / inline-size;
+  min-width: 0;
+  padding: 12px;
+  border-radius: var(--sp-radius-md);
+  background: var(--sp-surface);
+  border: 1px solid var(--sp-line);
+  box-shadow: var(--sp-shadow-xs);
+  animation: sp-rise-in var(--sp-dur-enter) var(--sp-ease-out) both;
+  animation-delay: calc(var(--i, 0) * 60ms + 120ms);
 }
-.time-card-flex {
-  width: 100%;
+
+.recipe-stat__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
 }
-.time-card-item-stacked {
-  width: 100%;
-  text-align: start;
+
+.recipe-stat__tile.sp-icon-tile {
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
 }
-.custom-transparent {
-  opacity: 0.7;
+
+.recipe-stat__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.recipe-stat__label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--sp-ink-muted);
+}
+
+.recipe-stat__value {
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--sp-ink);
+  overflow-wrap: anywhere;
+}
+
+@container recipe-stat (min-width: 136px) {
+  .recipe-stat__inner {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+}
+
+.recipe-times-plain {
+  margin: 0;
+  font-size: 14px;
+}
+
+.recipe-times-plain__item {
+  white-space: nowrap;
+}
+
+@media print {
+  .recipe-stat {
+    border-color: #ccc;
+    background: none;
+  }
+
+  .recipe-stat__tile {
+    display: none !important;
+  }
 }
 </style>

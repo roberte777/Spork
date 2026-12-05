@@ -31,7 +31,7 @@
       <RecipeDialogSearch ref="domSearchDialog" />
 
       <button
-        v-if="menu && isDesktop"
+        v-if="menu && isDesktop && !pageHasSearch"
         type="button"
         class="sp-search-pill"
         @click="activateSearch"
@@ -190,7 +190,21 @@ const { isDark, toggle: toggleTheme } = useThemeToggle();
 const routerLink = computed(() => (groupSlug.value ? `/g/${groupSlug.value}` : "/"));
 const domSearchDialog = ref<InstanceType<typeof RecipeDialogSearch> | null>(null);
 
+// The recipe explorer has its own big search field, so the bar's search pill steps aside there,
+// and the search button and "/" go to that field instead of opening the search dialog
+const route = useRoute();
+const pageHasSearch = computed(() => route.name === "g-groupSlug");
+
 function activateSearch() {
+  const pageField = pageHasSearch.value
+    ? document.querySelector<HTMLInputElement>("[data-page-search] input")
+    : null;
+  if (pageField) {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    pageField.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+    pageField.focus({ preventScroll: true });
+    return;
+  }
   domSearchDialog.value?.open();
 }
 

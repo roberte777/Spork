@@ -1,95 +1,100 @@
 <template>
-  <div class="search-container pb-8">
-    <form
-      class="search-box pa-2"
-      @submit.prevent="search"
+  <form
+    class="sp-explorer-search"
+    role="search"
+    @submit.prevent="search"
+  >
+    <div
+      class="sp-explorer-search__field"
+      data-page-search
     >
-      <div class="d-flex justify-center mb-2">
-        <v-text-field
-          ref="input"
-          v-model="state.search"
-          variant="outlined"
-          hide-details
-          clearable
-          color="primary"
-          :placeholder="$t('search.search-placeholder')"
-          :prepend-inner-icon="$globals.icons.search"
-          @keyup.enter="hideKeyboard"
-        />
-      </div>
-      <div class="search-row">
-        <QueryFilterChips
-          v-model:fields="filterFields"
-          :field-defs="fieldDefs"
-        />
+      <v-text-field
+        ref="input"
+        v-model="state.search"
+        variant="solo"
+        rounded
+        hide-details
+        clearable
+        single-line
+        :placeholder="$t('search.search-recipes')"
+        :aria-label="$t('search.search-recipes')"
+        :prepend-inner-icon="$globals.icons.search"
+        @keyup.enter="hideKeyboard"
+      />
+    </div>
+    <div class="sp-explorer-search__row">
+      <QueryFilterChips
+        v-model:fields="filterFields"
+        :field-defs="fieldDefs"
+      />
+      <div class="sp-explorer-search__end">
         <!-- Sort Options -->
-        <v-menu
-          offset-y
-          nudge-bottom="3"
-        >
+        <v-menu location="bottom end">
           <template #activator="{ props }">
             <v-btn
-              class="ml-auto"
-              size="small"
-              color="accent"
+              class="sp-quiet-pill"
+              variant="outlined"
               v-bind="props"
+              :aria-label="`${$t('general.sort')}: ${sortText}`"
             >
-              <v-icon :start="!$vuetify.display.xs">
+              <v-icon start>
                 {{ state.orderDirection === "asc" ? $globals.icons.sortDescending : $globals.icons.sortAscending }}
               </v-icon>
-              {{ $vuetify.display.xs ? null : sortText }}
+              {{ sortText }}
             </v-btn>
           </template>
-          <v-card>
-            <v-list>
-              <v-list-item
-                slim
-                density="comfortable"
-                :prepend-icon="state.orderDirection === 'asc' ? $globals.icons.sortAscending : $globals.icons.sortDescending"
-                :title="state.orderDirection === 'asc' ? $t('general.sort-descending') : $t('general.sort-ascending')"
-                @click="toggleOrderDirection"
-              />
-              <v-divider />
-              <v-list-item
-                v-for="v in sortable"
-                :key="v.name"
-                :active="state.orderBy === v.value"
-                slim
-                density="comfortable"
-                @click.stop="v.value === 'random' ? setRandomOrderByWrapper() : setOrderBy(v.value)"
-              >
-                <template #prepend>
-                  <v-icon>{{ v.icon }}</v-icon>
-                </template>
+          <v-list>
+            <v-list-item
+              :prepend-icon="state.orderDirection === 'asc' ? $globals.icons.sortAscending : $globals.icons.sortDescending"
+              :title="state.orderDirection === 'asc' ? $t('general.sort-descending') : $t('general.sort-ascending')"
+              @click="toggleOrderDirection"
+            />
+            <v-divider class="my-1" />
+            <v-list-item
+              v-for="v in sortable"
+              :key="v.name"
+              :active="state.orderBy === v.value"
+              color="primary"
+              @click.stop="v.value === 'random' ? setRandomOrderByWrapper() : setOrderBy(v.value)"
+            >
+              <template #prepend>
+                <v-icon>{{ v.icon }}</v-icon>
+              </template>
 
-                <template #title>
-                  <span>{{ v.name }}</span>
-                  <v-icon
-                    v-if="v.value === 'random' && showRandomLoading"
-                    size="small"
-                    class="ml-3"
-                  >
-                    {{ $globals.icons.refreshCircle }}
-                  </v-icon>
-                </template>
-              </v-list-item>
-            </v-list>
-          </v-card>
+              <template #title>
+                <span>{{ v.name }}</span>
+                <v-icon
+                  v-if="v.value === 'random' && showRandomLoading"
+                  size="small"
+                  class="ml-3"
+                >
+                  {{ $globals.icons.refreshCircle }}
+                </v-icon>
+              </template>
+              <template
+                v-if="state.orderBy === v.value"
+                #append
+              >
+                <v-icon
+                  size="small"
+                  :icon="$globals.icons.check"
+                />
+              </template>
+            </v-list-item>
+          </v-list>
         </v-menu>
 
         <v-btn
-          size="small"
-          color="accent"
+          class="sp-quiet-pill sp-quiet-pill--text"
+          variant="text"
+          :prepend-icon="$globals.icons.refresh"
           @click="reset"
         >
-          <v-icon start>
-            {{ $globals.icons.refresh }}
-          </v-icon>
           {{ $t("general.reset") }}
         </v-btn>
       </div>
-    </form>
-  </div>
+    </div>
+  </form>
 </template>
 
 <script setup lang="ts">
@@ -126,6 +131,7 @@ const {
 defineExpose({
   passedQueryWithSeed,
   filterItems,
+  reset,
 });
 
 onMounted(async () => {
@@ -200,19 +206,105 @@ async function setRandomOrderByWrapper() {
 </script>
 
 <style scoped>
-.search-row {
+.sp-explorer-search {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* The page's one search: a big pill */
+.sp-explorer-search__field :deep(.v-field) {
+  min-height: 60px;
+  padding-inline: 10px 8px;
+  border-radius: var(--sp-radius-pill);
+  background: var(--sp-surface);
+  border: 1px solid var(--sp-line);
+  box-shadow: var(--sp-shadow-md);
+  font-size: 1.0625rem;
+  transition: box-shadow var(--sp-dur) var(--sp-ease-out);
+}
+
+.sp-explorer-search__field :deep(.v-field--focused) {
+  box-shadow:
+    0 0 0 2px var(--sp-primary),
+    var(--sp-shadow-md);
+}
+
+.sp-explorer-search__field :deep(.v-field__input) {
+  min-height: 58px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.sp-explorer-search__field :deep(.v-field__prepend-inner > .v-icon) {
+  opacity: 1;
+  color: var(--sp-primary);
+  margin-inline: 6px 4px;
+}
+
+.sp-explorer-search__field :deep(input::placeholder) {
+  color: var(--sp-ink-muted);
+  opacity: 1;
+}
+
+.sp-explorer-search__row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.65rem;
-  margin-top: 1rem;
+  align-items: center;
+  gap: 10px;
 }
 
-.search-container {
+.sp-explorer-search__end {
   display: flex;
-  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
 }
 
-.search-box {
-  width: 950px;
+/* Quiet controls: ink on the page, never the rose of the main action */
+.sp-quiet-pill.v-btn {
+  height: 42px;
+  padding-inline: 16px;
+  color: var(--sp-ink);
+  background: var(--sp-surface);
+  border: 1px solid var(--sp-line-strong);
+  box-shadow: var(--sp-shadow-xs);
+}
+
+.sp-quiet-pill.v-btn :deep(.v-icon) {
+  color: var(--sp-ink-muted);
+}
+
+.sp-quiet-pill--text.v-btn {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--sp-ink-muted);
+  padding-inline: 12px;
+}
+
+@media (hover: hover) {
+  .sp-quiet-pill.v-btn:hover {
+    border-color: color-mix(in srgb, var(--sp-ink) 30%, transparent);
+  }
+
+  .sp-quiet-pill--text.v-btn:hover {
+    color: var(--sp-ink);
+  }
+}
+
+@media (max-width: 599.98px) {
+  .sp-explorer-search__field :deep(.v-field) {
+    min-height: 54px;
+  }
+
+  .sp-explorer-search__field :deep(.v-field__input) {
+    min-height: 52px;
+  }
+
+  .sp-quiet-pill.v-btn {
+    height: 44px;
+    padding-inline: 14px;
+  }
 }
 </style>

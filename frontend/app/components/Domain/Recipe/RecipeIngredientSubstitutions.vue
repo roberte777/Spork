@@ -19,16 +19,34 @@
       </v-btn>
     </template>
     <v-card class="ingredient-substitutions">
-      <v-card-text class="py-2 px-3 text-body-2">
-        <div
-          v-for="section, sectionIndex in sections"
-          :key="section.key"
-          :class="[section.dimmed ? 'food-substitutions' : '', sectionIndex ? 'mt-5' : '']"
-        >
-          <div class="text-caption font-weight-medium substitution-header">
-            {{ section.title }}
-          </div>
-          <div
+      <header class="subs__head">
+        <span class="sp-icon-tile sp-icon-tile--matcha subs__tile">
+          <v-icon
+            :icon="$globals.icons.swapHorizontal"
+            size="18"
+          />
+        </span>
+        <div class="subs__titles">
+          <span class="subs__eyebrow sp-hand">{{ $t("recipe-page.substitutes") }}</span>
+          <p
+            v-if="foodName"
+            class="subs__title"
+          >
+            {{ $t("recipe-page.substitutes-for", { food: foodName }) }}
+          </p>
+        </div>
+      </header>
+      <div
+        v-for="section in sections"
+        :key="section.key"
+        class="subs__section"
+        :class="{ 'food-substitutions': section.dimmed }"
+      >
+        <h3 class="substitution-header">
+          {{ section.title }}
+        </h3>
+        <ul class="subs__list">
+          <li
             v-for="substitution, i in section.items"
             :key="i"
             class="substitution"
@@ -40,9 +58,9 @@
             <!-- with no food the note is the substitution itself, so it reads like one, the way
                  an ingredient with a note and no food renders bold rather than dimmed -->
             <SafeMarkdown v-else-if="substitution.note" class="substitution-primary" :source="substitution.note" />
-          </div>
-        </div>
-      </v-card-text>
+          </li>
+        </ul>
+      </div>
     </v-card>
   </v-menu>
 </template>
@@ -61,6 +79,7 @@ const props = withDefaults(defineProps<Props>(), {
 });
 
 const i18n = useI18n();
+const foodName = computed(() => props.ingredient.food?.name || "");
 const { recipeSubstitutions, foodSubstitutions, hasSubstitutions } = useIngredientSubstitutions(() => props.ingredient);
 
 // a substitute stands in for the food at this line's quantity and unit, so it takes the same
@@ -93,41 +112,108 @@ const sections = computed<SubstitutionSection[]>(() => [
 ].filter(section => section.items.length));
 </script>
 
-<style lang="scss" scoped>
+<style scoped>
 .ingredient-substitutions {
-  .substitution-header {
-    border-bottom: thin solid rgba(var(--v-theme-on-surface), 0.12);
-    padding-bottom: 0.2rem;
-    margin-bottom: 0.4rem;
-  }
+  min-width: 240px;
+  padding: 14px 16px 16px;
+  font-size: 0.9375rem;
+}
 
-  .substitution {
-    line-height: 1.35;
+.subs__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
 
-    & + .substitution {
-      margin-top: 0.5rem;
-    }
-  }
+.subs__tile.sp-icon-tile {
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+}
 
-  .substitution-primary {
-    font-weight: bold;
-  }
+.subs__titles {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
 
-  // matches the dimming the ingredient note already uses
-  .substitution-note {
-    opacity: 0.7;
-  }
+.subs__eyebrow {
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--sp-secondary-ink);
+}
 
-  .substitution-primary,
-  .substitution-note {
-    :deep(p) {
-      display: inline;
-      margin: 0;
-    }
-  }
+.subs__title {
+  margin: 0;
+  font-family: var(--sp-font-display);
+  font-variation-settings: var(--sp-title-variation);
+  font-weight: 600;
+  font-size: 1.05rem;
+  line-height: 1.25;
+}
 
-  .food-substitutions {
-    opacity: 0.7;
-  }
+.subs__section + .subs__section {
+  margin-top: 12px;
+}
+
+.substitution-header {
+  margin: 0 0 4px;
+  padding-bottom: 4px;
+  border-bottom: 2px dashed var(--sp-line);
+  font-family: var(--sp-font-body);
+  font-weight: 800;
+  font-size: 0.8125rem;
+  letter-spacing: 0.01em;
+  color: var(--sp-ink-muted);
+}
+
+.subs__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.substitution {
+  position: relative;
+  padding: 6px 0 6px 16px;
+  line-height: 1.4;
+}
+
+/* a small matcha dot in front of each option */
+.substitution::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.95em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sp-secondary);
+}
+
+.substitution-primary {
+  font-weight: 700;
+}
+
+.substitution-note {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--sp-ink-muted);
+}
+
+.substitution-primary :deep(p),
+.substitution-note :deep(p) {
+  display: inline;
+  margin: 0;
+}
+
+/* what the food suggests everywhere sits behind what this recipe says */
+.food-substitutions .substitution::before {
+  background: var(--sp-line-strong);
+}
+
+.food-substitutions .substitution-primary {
+  font-weight: 600;
 }
 </style>

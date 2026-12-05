@@ -1,145 +1,154 @@
 <template>
-  <div :style="`height: ${height}px;`">
-    <v-expand-transition>
-      <v-card
-        :ripple="false"
-        :class="[
-          isFlat ? 'mx-auto flat' : 'mx-auto',
-          { 'disable-highlight': disableHighlight },
-        ]"
-        :style="{ cursor }"
-        hover
-        height="100%"
-        :to="$attrs.selected ? undefined : recipeRoute"
-        @click="$emit('selected')"
+  <v-card
+    tag="article"
+    class="sp-rrow"
+    :class="{
+      'sp-rrow--vertical': vertical,
+      'sp-rrow--flat': isFlat,
+      'sp-rrow--linked': !!linkTarget && !disableHighlight,
+      'sp-rrow--selectable': isSelectable,
+    }"
+    :style="{ minHeight: vertical ? undefined : `${height}px`, cursor }"
+    @click="onCardClick"
+  >
+    <div class="sp-rrow__media">
+      <slot
+        v-if="!vertical"
+        name="avatar"
       >
-        <v-img
-          v-if="vertical"
-          class="rounded-sm"
-          cover
-        >
-          <RecipeCardImage
-            tiny
-            :icon-size="100"
-            :slug="slug"
-            :recipe-id="recipeId"
-            :image-version="image"
-            :height="height"
-          />
-        </v-img>
-        <v-list-item
-          lines="two"
-          class="py-0"
-          :class="vertical ? 'px-2' : 'px-0'"
-          item-props
+        <RecipeCardImage
+          tiny
+          :icon-size="96"
+          :slug="slug"
+          :recipe-id="recipeId"
+          :image-version="image"
           height="100%"
-          density="compact"
+          min-height="0"
+        />
+      </slot>
+      <RecipeCardImage
+        v-else
+        small
+        :icon-size="120"
+        :slug="slug"
+        :recipe-id="recipeId"
+        :image-version="image"
+        height="100%"
+        min-height="0"
+      />
+      <RecipeFavoriteBadge
+        v-if="isOwnGroup && showRecipeContent"
+        :recipe-id="recipeId"
+        frosted
+        show-always
+        class="sp-rrow__fav"
+      />
+    </div>
+
+    <div class="sp-rrow__body">
+      <h3 class="sp-rrow__title">
+        <NuxtLink
+          v-if="linkTarget"
+          :to="linkTarget"
+          class="sp-rrow__link"
         >
-          <template #prepend>
-            <slot
-              v-if="!vertical"
-              name="avatar"
-            >
-              <RecipeCardImage
-                tiny
-                :icon-size="100"
+          {{ name }}
+        </NuxtLink>
+        <span
+          v-else
+          class="sp-rrow__link"
+        >{{ name }}</span>
+      </h3>
+
+      <div
+        v-if="timeText || hasRating"
+        class="sp-rrow__meta"
+      >
+        <span
+          v-if="timeText"
+          class="sp-rrow__time"
+        >
+          <v-icon
+            :icon="$globals.icons.clockOutline"
+            size="15"
+          />
+          {{ timeText }}
+        </span>
+        <RecipeCardRating
+          v-if="showRecipeContent && hasRating"
+          :model-value="rating"
+          :recipe-id="recipeId"
+        />
+      </div>
+
+      <p
+        v-if="descriptionText"
+        class="sp-rrow__desc"
+      >
+        {{ descriptionText }}
+      </p>
+
+      <slot name="actions">
+        <v-card-actions class="sp-rrow__foot">
+          <RecipeChips
+            class="sp-rrow__tags"
+            :truncate="false"
+            :items="tags"
+            :title="false"
+            :limit="vertical ? 3 : 2"
+            small
+            nowrap
+            url-prefix="tags"
+            @item-selected="(item, urlPrefix) => $emit('itemSelected', item, urlPrefix)"
+          />
+          <div class="sp-rrow__buttons">
+            <!-- If we're not logged-in, no items display, so we hide this menu -->
+            <slot name="context-menu">
+              <RecipeContextMenu
+                v-if="isOwnGroup && showRecipeContent"
+                class="sp-rrow__btn"
                 :slug="slug"
+                :menu-icon="$globals.icons.dotsHorizontal"
+                :name="name"
                 :recipe-id="recipeId"
-                :image-version="image"
-                width="125"
-                :height="height"
+                :recipe-scale="scale"
+                :use-items="{
+                  delete: false,
+                  edit: false,
+                  download: true,
+                  downloadPdf: true,
+                  mealplanner: true,
+                  shoppingList: true,
+                  print: false,
+                  printPreferences: false,
+                  share: true,
+                }"
+                :leading-items="contextMenuLeadingItems"
+                :append-items="contextMenuAppendItems"
+                @deleted="$emit('delete', slug)"
+                @mealplan-remove="$emit('mealplanRemove')"
+                @mealplan-edit="$emit('mealplanEdit')"
               />
             </slot>
-          </template>
-          <div class="pl-4 d-flex flex-column justify-space-between align-stretch pr-2">
-            <v-list-item-title class="mt-3 mb-1 text-top text-truncate w-100">
-              {{ name }}
-            </v-list-item-title>
-            <v-list-item-subtitle class="ma-0 text-top">
-              <SafeMarkdown v-if="description" :source="description" />
-              <p v-else>
-                <br>
-                <br>
-                <br>
-              </p>
-            </v-list-item-subtitle>
-            <div
-              class="d-flex flex-nowrap justify-start ma-0 pt-2 pb-0"
-              style="overflow-x: hidden; overflow-y: hidden; white-space: nowrap; min-height: 38px;"
-            >
-              <RecipeChips
-                :truncate="true"
-                :items="tags"
-                :title="false"
-                :limit="2"
-                small
-                url-prefix="tags"
-                @item-selected="(item, urlPrefix) => $emit('itemSelected', item, urlPrefix)"
-              />
-            </div>
           </div>
-          <slot name="actions">
-            <v-card-actions class="w-100 my-0 px-1 py-0">
-              <RecipeFavoriteBadge
-                v-if="isOwnGroup && showRecipeContent"
-                :recipe-id="recipeId"
-                show-always
-                class="ma-0 pa-0"
-              />
-              <div v-else class="my-0 px-1 py-0" /> <!-- Empty div to keep the layout consistent -->
-              <RecipeCardRating
-                v-if="showRecipeContent"
-                :class="[{ 'pb-2': !isOwnGroup }, 'ml-n2']"
-                :model-value="rating"
-                :recipe-id="recipeId"
-              />
-
-              <!-- If we're not logged-in, no items display, so we hide this menu -->
-              <!-- We also add padding to the v-rating above to compensate -->
-              <slot name="context-menu">
-                <RecipeContextMenu
-                  v-if="isOwnGroup && showRecipeContent"
-                  :slug="slug"
-                  :menu-icon="$globals.icons.dotsHorizontal"
-                  :name="name"
-                  :recipe-id="recipeId"
-                  :recipe-scale="scale"
-                  class="ml-auto"
-                  :use-items="{
-                    delete: false,
-                    edit: false,
-                    download: true,
-                    downloadPdf: true,
-                    mealplanner: true,
-                    shoppingList: true,
-                    print: false,
-                    printPreferences: false,
-                    share: true,
-                  }"
-                  :leading-items="contextMenuLeadingItems"
-                  :append-items="contextMenuAppendItems"
-                  @deleted="$emit('delete', slug)"
-                  @mealplan-remove="$emit('mealplanRemove')"
-                  @mealplan-edit="$emit('mealplanEdit')"
-                />
-              </slot>
-            </v-card-actions>
-          </slot>
-        </v-list-item>
-        <slot />
-      </v-card>
-    </v-expand-transition>
-  </div>
+        </v-card-actions>
+      </slot>
+    </div>
+    <slot />
+  </v-card>
 </template>
 
 <script setup lang="ts">
 import { useLoggedInState } from "~/composables/use-logged-in-state";
+import { useUserSelfRatings } from "~/composables/use-users";
 import RecipeCardImage from "./RecipeCardImage.vue";
 import RecipeCardRating from "./RecipeCardRating.vue";
 import RecipeChips, { type UrlPrefixParam } from "./RecipeChips.vue";
 import RecipeContextMenu from "./RecipeContextMenu/RecipeContextMenu.vue";
 import RecipeFavoriteBadge from "./RecipeFavoriteBadge.vue";
 import type { ContextMenuItem } from "./RecipeContextMenu/RecipeContextMenu.vue";
+import { compactDuration } from "~/lib/recipe/compact-duration";
+import { plainDescription } from "~/lib/recipe/plain-description";
 import type { TagOut } from "~/lib/api/types/recipe";
 
 interface Props {
@@ -152,11 +161,14 @@ interface Props {
   recipeId: string;
   vertical?: boolean;
   isFlat?: boolean;
+  /** Minimum height of the card in px (it grows when the title needs two lines) */
   height?: number;
   disableHighlight?: boolean;
   contextMenuAppendItems?: ContextMenuItem[];
   contextMenuLeadingItems?: ContextMenuItem[];
   scale?: number;
+  totalTimeSeconds?: number | null;
+  totalTime?: string | null;
 }
 const props = withDefaults(defineProps<Props>(), {
   rating: 0,
@@ -164,12 +176,14 @@ const props = withDefaults(defineProps<Props>(), {
   tags: () => [],
   vertical: false,
   isFlat: false,
-  height: 150,
+  height: 132,
   disableHighlight: false,
   scale: 1,
+  totalTimeSeconds: null,
+  totalTime: null,
 });
 
-defineEmits<{
+const emit = defineEmits<{
   mealplanRemove: [];
   mealplanEdit: [];
   selected: [];
@@ -177,8 +191,11 @@ defineEmits<{
   itemSelected: [item: TagOut, urlPrefix: UrlPrefixParam];
 }>();
 
+const attrs = useAttrs();
 const auth = useSporkAuth();
+const i18n = useI18n();
 const { isOwnGroup } = useLoggedInState();
+const { userRatings } = useUserSelfRatings();
 
 const route = useRoute();
 const groupSlug = computed(() => route.params.groupSlug || auth.user.value?.groupSlug || "");
@@ -192,47 +209,217 @@ const recipeRoute = computed<string>(() => {
   // open the recipe at the same scale it's shown with here (e.g. the scale of a meal plan entry)
   return props.scale === 1 ? recipePath : `${recipePath}?scale=${props.scale}`;
 });
-const cursor = computed(() => showRecipeContent.value ? "pointer" : "auto");
+
+// A parent that passes `selected` picks the recipe instead of opening it
+const isSelectable = computed(() => !!attrs.selected);
+const linkTarget = computed(() => (isSelectable.value ? "" : recipeRoute.value));
+const cursor = computed(() => (showRecipeContent.value || isSelectable.value ? "pointer" : "auto"));
+
+function onCardClick() {
+  emit("selected");
+}
+
+const timeText = computed(() => compactDuration(props.totalTimeSeconds, i18n.locale.value) || props.totalTime?.trim() || "");
+const hasRating = computed(() => !!props.rating || !!userRatings.value.find(r => r.recipeId === props.recipeId)?.rating);
+
+// One quiet line of description: the markdown markers would only get in the way here
+const descriptionText = computed(() => plainDescription(props.description));
 </script>
 
 <style scoped>
-:deep(.v-list-item__prepend) {
-  height: 100%;
+.sp-rrow.v-card {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  padding: 8px;
+  overflow: visible;
+  border-radius: var(--sp-radius-lg);
+  background: var(--sp-surface);
+  border: 1px solid var(--sp-line);
+  box-shadow: var(--sp-shadow-sm);
+  transition:
+    transform var(--sp-dur) var(--sp-ease-out),
+    box-shadow var(--sp-dur) var(--sp-ease-out);
 }
-.v-mobile-img {
-  padding-top: 0;
-  padding-bottom: 0;
-  padding-left: 0;
+
+.sp-rrow--flat.v-card {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  padding: 0;
 }
-.v-card--reveal {
-  align-items: center;
-  bottom: 0;
-  justify-content: center;
-  opacity: 0.8;
+
+@media (hover: hover) {
+  .sp-rrow--linked:not(.sp-rrow--flat):hover {
+    transform: translateY(var(--sp-lift)) rotate(calc(var(--sp-tilt) * 0.6));
+    box-shadow: var(--sp-shadow-md);
+  }
+
+  .sp-rrow--linked:hover .sp-rrow__media :deep(.v-img__img) {
+    transform: scale(1.05);
+  }
+}
+
+.sp-rrow--linked:active:not(:has(.v-btn:active, .v-chip:active)) {
+  transform: scale(calc((1 + var(--sp-press-scale)) / 2));
+  transition-timing-function: var(--sp-ease-pop);
+  transition-duration: var(--sp-dur-fast);
+}
+
+.sp-rrow:has(.sp-rrow__link:focus-visible) {
+  outline: 2.5px solid var(--sp-primary);
+  outline-offset: 3px;
+}
+
+.sp-rrow__media {
+  position: relative;
+  flex: none;
+  width: 112px;
+  align-self: stretch;
+  min-height: 108px;
+  border-radius: var(--sp-radius-md);
+  overflow: hidden;
+  background: var(--sp-foam);
+}
+
+@media (min-width: 600px) {
+  .sp-rrow__media {
+    width: 128px;
+  }
+}
+
+.sp-rrow__media :deep(.sp-recipe-image) {
   position: absolute;
-  width: 100%;
+  inset: 0;
+  height: 100% !important;
 }
-.v-card--text-show {
-  opacity: 1 !important;
+
+/* The heart's root is its tooltip, so reach the button through the photo */
+.sp-rrow__media :deep(.sp-rrow__fav) {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
 }
-.headerClass {
-  white-space: nowrap;
-  word-break: normal;
+
+.sp-rrow__media :deep(.v-img__img) {
+  transition: transform var(--sp-dur-slow) var(--sp-ease-out);
+}
+
+.sp-rrow__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 4px 0 0;
+  gap: 3px;
+}
+
+.sp-rrow__title {
+  margin: 0;
+  padding-right: 4px;
+  font-family: var(--sp-font-display);
+  font-variation-settings: var(--sp-title-variation);
+  font-weight: 600;
+  font-size: 1.075rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--sp-ink);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.sp-rrow__link {
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+}
+
+/* The whole card follows the title link; stickers and buttons sit above it */
+a.sp-rrow__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.sp-rrow__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  color: var(--sp-ink-muted);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.sp-rrow__time {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.sp-rrow__desc {
+  margin: 0;
+  color: var(--sp-ink-muted);
+  font-size: 0.875rem;
+  line-height: 1.4;
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.text-top {
-  align-self: start !important;
+.sp-rrow__foot.v-card-actions {
+  margin-top: auto;
+  min-height: 44px;
+  padding: 0;
+  gap: 2px;
+  align-items: center;
 }
 
-.flat,
-.theme--dark .flat {
-  box-shadow: none !important;
-  background-color: transparent !important;
+.sp-rrow__tags {
+  flex: 1 1 auto;
+  min-width: 0;
+  position: relative;
+  z-index: 2;
 }
 
-.disable-highlight :deep(.v-card__overlay) {
-  opacity: 0 !important;
+.sp-rrow__buttons {
+  display: flex;
+  align-items: center;
+  flex: none;
+  margin-left: auto;
+  margin-right: -4px;
+  position: relative;
+  z-index: 2;
+}
+
+.sp-rrow__buttons :deep(.v-btn--icon) {
+  width: 44px;
+  height: 44px;
+}
+
+/* Photo on top: used in narrow spots such as the timeline on phones */
+.sp-rrow--vertical.v-card {
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sp-rrow--vertical .sp-rrow__media {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 0;
+}
+
+.sp-rrow--vertical .sp-rrow__body {
+  padding: 0 4px;
 }
 </style>

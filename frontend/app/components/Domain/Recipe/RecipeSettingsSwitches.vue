@@ -1,28 +1,20 @@
 <template>
-  <div>
+  <div class="rp-switches">
     <div
       v-for="(_, key) in model"
       :key="key"
-      class="d-flex align-center"
+      class="rp-switches__item"
     >
       <v-switch
         v-model="model[key]"
         color="primary"
-        xs
         density="compact"
+        inset
         :disabled="key == 'locked' && !isOwner"
-        class="my-1"
         :label="labels[key]"
-        hide-details
+        :messages="key === 'public' ? $t('recipe.public-recipe-visibility-note') : undefined"
+        :hide-details="key === 'public' ? 'auto' : true"
       />
-      <v-tooltip v-if="key === 'public'" location="bottom">
-        <template #activator="{ props: tooltipProps }">
-          <v-icon v-bind="tooltipProps" size="small" class="ms-1">
-            {{ $globals.icons.informationOutline }}
-          </v-icon>
-        </template>
-        <span>{{ $t('recipe.public-recipe-visibility-note') }}</span>
-      </v-tooltip>
     </div>
   </div>
 </template>
@@ -46,4 +38,13 @@ const labels: Record<keyof RecipeSettings, string> = {
 };
 </script>
 
-<style lang="scss" scoped></style>
+<style scoped>
+.rp-switches__item + .rp-switches__item {
+  margin-top: 2px;
+}
+
+.rp-switches__item :deep(.v-messages) {
+  max-width: 36ch;
+  padding-inline-start: 4px;
+}
+</style>

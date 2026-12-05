@@ -69,10 +69,12 @@ async function mountDialog(attrs: Record<string, unknown> = {}) {
         },
       },
       stubs: {
-        RecipeCardMobile: {
-          props: ["name"],
-          template: "<button class=\"recipe-card\" type=\"button\">{{ name }}</button>",
+        NuxtLink: {
+          props: ["to"],
+          template: "<a class=\"recipe-card\"><slot /></a>",
         },
+        RecipeCardImage: true,
+        BaseEmptyState: true,
         VBtn: {
           template: "<button type=\"button\"><slot /></button>",
         },

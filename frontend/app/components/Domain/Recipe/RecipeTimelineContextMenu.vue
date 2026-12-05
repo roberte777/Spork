@@ -82,8 +82,11 @@
           :class="{ 'rounded-circle': props.fab }"
           :x-small="props.fab"
           :elevation="props.elevation ?? undefined"
-          :color="props.color"
+          :color="props.color === 'transparent' ? undefined : props.color"
+          :variant="props.color === 'transparent' ? 'text' : undefined"
           :icon="!props.fab"
+          :aria-label="$t('recipe.options-for-timeline-event')"
+          class="sp-timeline-menu-btn"
           v-bind="btnProps"
           @click.prevent
         >

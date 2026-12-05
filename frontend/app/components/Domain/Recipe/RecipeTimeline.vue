@@ -1,102 +1,106 @@
 <template>
-  <div style="height: 100%;">
-    <v-row class="mb-0 mt-3 mx-7">
-      <v-spacer />
-      <v-col class="text-right">
-        <!-- Filters -->
-        <v-menu
-          offset-y
-          bottom
-          start
-          nudge-bottom="3"
-          :close-on-content-click="false"
-        >
-          <template #activator="{ props: activatorProps }">
-            <v-badge
-              :content="filterBadgeCount"
-              :model-value="filterBadgeCount > 0"
-              bordered
+  <div class="sp-journal-wrap">
+    <div class="sp-journal-bar">
+      <!-- Filters -->
+      <v-menu
+        location="bottom end"
+        :close-on-content-click="false"
+      >
+        <template #activator="{ props: activatorProps }">
+          <v-btn
+            variant="outlined"
+            class="sp-journal-bar__filter"
+            v-bind="activatorProps"
+            :prepend-icon="$globals.icons.filter"
+          >
+            {{ $t("general.filter") }}
+            <span
+              v-if="filterBadgeCount > 0"
+              class="sp-journal-bar__badge"
+              :aria-label="$t('recipe.timeline-hidden-types', { count: filterBadgeCount }, filterBadgeCount)"
+            >{{ filterBadgeCount }}</span>
+          </v-btn>
+        </template>
+        <v-card>
+          <v-list>
+            <v-list-item
+              :prepend-icon="preferences.orderDirection === 'asc' ? $globals.icons.sortCalendarDescending : $globals.icons.sortCalendarAscending"
+              :title="preferences.orderDirection === 'asc' ? $t('general.sort-descending') : $t('general.sort-ascending')"
+              @click="reverseSort"
+            />
+            <v-divider class="my-1" />
+            <v-list-item
+              v-for="option, idx in eventTypeFilterState"
+              :key="idx"
+              :active="option.checked"
+              :color="option.checked ? 'primary' : undefined"
+              @click="toggleEventTypeOption(option.value)"
             >
-              <v-btn
-                variant="text"
-                v-bind="activatorProps"
-                :prepend-icon="$globals.icons.filter"
-              >
-                {{ $t("general.filter") }}
-              </v-btn>
-            </v-badge>
-          </template>
-          <v-card>
-            <v-list>
-              <v-list-item
-                :prepend-icon="preferences.orderDirection === 'asc' ? $globals.icons.sortCalendarDescending : $globals.icons.sortCalendarAscending"
-                :title="preferences.orderDirection === 'asc' ? $t('general.sort-descending') : $t('general.sort-ascending')"
-                @click="reverseSort"
-              />
-              <v-divider />
-              <v-list-item
-                v-for="option, idx in eventTypeFilterState"
-                :key="idx"
-                :active="option.checked"
-                :color="option.checked ? 'primary' : undefined"
-                @click="toggleEventTypeOption(option.value)"
-              >
-                <template #prepend>
-                  <v-icon>
-                    {{ option.icon }}
-                  </v-icon>
-                </template>
-                <v-list-item-title>
-                  {{ option.label }}
-                </v-list-item-title>
-              </v-list-item>
-            </v-list>
-          </v-card>
-        </v-menu>
-      </v-col>
-    </v-row>
+              <template #prepend>
+                <v-icon>
+                  {{ option.icon }}
+                </v-icon>
+              </template>
+              <v-list-item-title>
+                {{ option.label }}
+              </v-list-item-title>
+              <template #append>
+                <v-icon
+                  v-if="option.checked"
+                  size="small"
+                  :icon="$globals.icons.check"
+                />
+              </template>
+            </v-list-item>
+          </v-list>
+        </v-card>
+      </v-menu>
+    </div>
     <div
       v-if="timelineEvents.length"
       id="timeline-container"
-      height="fit-content"
-      width="100%"
-      class="px-1"
+      class="sp-journal"
       :style="maxHeight ? `max-height: ${maxHeight}; overflow-y: auto;` : ''"
     >
-      <v-timeline
-        :density="$vuetify.display.smAndDown ? ($vuetify.display.xs ? 'compact' : 'comfortable') : undefined"
-        justify="center"
-        class="timeline"
+      <section
+        v-for="(day, dayIndex) in days"
+        :key="day.key"
+        class="sp-journal__day"
+        :style="{ '--i': Math.min(dayIndex, 8) }"
       >
-        <RecipeTimelineItem
-          v-for="(event, index) in timelineEvents"
-          :key="event.id"
-          :event="event"
-          :recipe="recipes.get(event.recipeId)"
-          :show-recipe-cards="showRecipeCards"
-          :width="$vuetify.display.smAndDown ? '100%' : undefined"
-          @update="updateTimelineEvent(index, $event)"
-          @delete="deleteTimelineEvent(index)"
-        />
-      </v-timeline>
+        <h3 class="sp-journal__date">
+          <span
+            class="sp-journal__date-dot"
+            aria-hidden="true"
+          />
+          {{ day.label }}
+        </h3>
+        <ol class="sp-journal__events">
+          <RecipeTimelineItem
+            v-for="entry in day.entries"
+            :key="entry.event.id"
+            :event="entry.event"
+            :recipe="recipes.get(entry.event.recipeId)"
+            :show-recipe-cards="showRecipeCards"
+            @update="updateTimelineEvent(entry.index, $event)"
+            @delete="deleteTimelineEvent(entry.index)"
+          />
+        </ol>
+      </section>
     </div>
-    <v-card
+    <BaseEmptyState
       v-else-if="!loading"
-      class="mt-2"
-    >
-      <v-card-title class="justify-center pa-9">
-        {{ $t("recipe.timeline-no-events-found-try-adjusting-filters") }}
-      </v-card-title>
-    </v-card>
-    <div
+      doodle="book"
+      tint="caramel"
+      :title="$t('recipe.timeline-empty')"
+      :message="$t('recipe.timeline-empty-message')"
+    />
+    <AppLoader
       v-if="loading"
-      class="mb-3 text-center"
-    >
-      <AppLoader
-        :loading="loading"
-        :waiting-text="$t('general.loading-events')"
-      />
-    </div>
+      :small="timelineEvents.length > 0"
+      :loading="loading"
+      :waiting-text="$t('general.loading-events')"
+    />
   </div>
 </template>
 
@@ -146,6 +150,38 @@ const eventTypeFilterState = computed(() => {
   });
 });
 const screenBuffer = 4;
+
+// The journal groups entries by day, with a handwritten date above each day
+const dayKeyFormat = new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit", day: "2-digit" });
+const days = computed(() => {
+  const groups: { key: string; label: string; entries: { event: RecipeTimelineEventOut; index: number }[] }[] = [];
+  timelineEvents.value.forEach((event, index) => {
+    const date = event.timestamp ? new Date(event.timestamp) : null;
+    const key = date ? dayKeyFormat.format(date) : "undated";
+    let group = groups.at(-1);
+    if (!group || group.key !== key) {
+      group = { key, label: date ? dayLabel(date) : "", entries: [] };
+      groups.push(group);
+    }
+    group.entries.push({ event, index });
+  });
+  return groups;
+});
+
+function dayLabel(date: Date) {
+  const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+  const diffDays = Math.round((startOfDay(date) - startOfDay(new Date())) / 86_400_000);
+  if (diffDays === 0 || diffDays === -1) {
+    return new Intl.RelativeTimeFormat(i18n.locale.value, { numeric: "auto" }).format(diffDays, "day");
+  }
+  const sameYear = date.getFullYear() === new Date().getFullYear();
+  return new Intl.DateTimeFormat(i18n.locale.value, {
+    weekday: "long",
+    month: "short",
+    day: "numeric",
+    year: sameYear ? undefined : "numeric",
+  }).format(date);
+}
 
 whenever(
   () => props.modelValue,
@@ -334,3 +370,118 @@ onMounted(
   },
 );
 </script>
+
+<style scoped>
+.sp-journal-wrap {
+  height: 100%;
+}
+
+.sp-journal-bar {
+  display: flex;
+  justify-content: flex-end;
+  max-width: 760px;
+  margin-bottom: 8px;
+}
+
+.sp-journal-bar__filter.v-btn {
+  height: 42px;
+  color: var(--sp-ink);
+  background: var(--sp-surface);
+  border: 1px solid var(--sp-line-strong);
+  box-shadow: var(--sp-shadow-xs);
+}
+
+.sp-journal-bar__filter.v-btn :deep(.v-btn__prepend .v-icon) {
+  color: var(--sp-ink-muted);
+}
+
+.sp-journal-bar__badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  margin-left: 8px;
+  padding: 0 6px;
+  border-radius: var(--sp-radius-pill);
+  background: var(--sp-primary-soft);
+  color: var(--sp-primary-ink);
+  font-size: 0.8125rem;
+  font-weight: 800;
+}
+
+/* The journal: a dashed line down the left with the days and entries hanging off it */
+.sp-journal {
+  position: relative;
+  max-width: 760px;
+  padding: 4px 4px 8px 2px;
+}
+
+.sp-journal::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  bottom: 24px;
+  left: 13px;
+  border-left: 2px dashed var(--sp-line-strong);
+}
+
+.sp-journal__day {
+  position: relative;
+  animation: sp-rise-in var(--sp-dur-enter) var(--sp-ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+.sp-journal__day + .sp-journal__day {
+  margin-top: 22px;
+}
+
+.sp-journal__date {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 10px;
+  font-family: var(--sp-font-hand);
+  font-weight: 600;
+  font-size: 1.6rem;
+  line-height: 1.1;
+  color: var(--sp-primary);
+  transform: rotate(-1.5deg);
+  transform-origin: left center;
+}
+
+.sp-journal__date-dot {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--sp-primary);
+  border: 6px solid var(--sp-primary-soft);
+  box-shadow: 0 0 0 4px var(--sp-bg);
+}
+
+/* Inside a dialog (a recipe's own timeline): room at the edges and the dialog's own surface */
+.v-dialog .sp-journal-wrap {
+  padding: 0 20px 12px;
+}
+
+.v-dialog .sp-journal,
+.v-dialog .sp-journal-bar {
+  max-width: none;
+}
+
+.v-dialog .sp-journal__date-dot {
+  box-shadow: 0 0 0 4px var(--sp-surface);
+}
+
+.v-dialog .sp-journal :deep(.sp-jevent__dot) {
+  box-shadow: 0 0 0 4px var(--sp-surface);
+}
+
+.sp-journal__events {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+}
+</style>

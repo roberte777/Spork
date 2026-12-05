@@ -7,14 +7,9 @@
     @parse="parseIngredients"
   />
   <v-card-text v-if="currentIng" class="pb-0 mb-0 d-flex flex-column ga-2">
-    <div
-      class="text-center px-8 py-4 mb-6 rounded-pill"
-      :class="$vuetify.theme.current.dark ? 'bg-background-lighten-1' : 'bg-background-darken-1'"
-    >
-      <p class="text-h5 font-italic">
-        {{ currentIng.input }}
-      </p>
-    </div>
+    <blockquote class="rp-parse-input">
+      {{ currentIng.input }}
+    </blockquote>
     <div class="d-flex align-center pa-0 ma-0">
       <v-icon
         :color="(currentIng.confidence?.average || 0) < confidenceThreshold ? 'error' : 'success'"
@@ -130,3 +125,18 @@ function asPercentage(num: number | undefined): string {
   return Math.round(num * 100).toFixed(2) + "%";
 }
 </script>
+
+<style scoped>
+.rp-parse-input {
+  margin: 8px 0 12px;
+  padding: 14px 20px;
+  border-radius: var(--sp-radius-md);
+  border-left: 4px solid var(--sp-primary);
+  background: var(--sp-foam);
+  font-family: var(--sp-font-display);
+  font-variation-settings: var(--sp-title-variation);
+  font-size: 1.25rem;
+  line-height: 1.4;
+  text-align: start;
+}
+</style>

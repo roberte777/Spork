@@ -17,6 +17,8 @@ async function actionsOffset(page: Page, recipeName: string) {
 for (const { name, width } of [{ name: 'desktop', width: 1400 }, { name: 'mobile', width: 400 }]) {
     test(`recipe card actions align with and without tags (${name})`, async ({ page }) => {
         await page.setViewportSize({ width, height: 1000 });
+        // cards rise in one after another; measured mid-animation they sit fractions of a pixel apart
+        await page.emulateMedia({ reducedMotion: 'reduce' });
 
         // logging in through the API sets the session cookie for the page as well
         const login = await page.request.post('/api/auth/token', { form: { username, password } });

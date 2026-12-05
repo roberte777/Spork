@@ -1,8 +1,13 @@
 <template>
-  <div class="text-center">
-    <BaseButton @click="dialog = true">
+  <div>
+    <v-btn
+      color="secondary"
+      variant="tonal"
+      :prepend-icon="$globals.icons.createAlt"
+      @click="dialog = true"
+    >
       {{ $t("new-recipe.bulk-add") }}
-    </BaseButton>
+    </v-btn>
     <BaseDialog
       v-model="dialog"
       width="800"
@@ -14,46 +19,34 @@
       can-submit
       @submit="save"
     >
-      <v-card-text>
+      <v-card-text class="rp-bulk">
         <v-textarea
           v-model="inputText"
-          variant="outlined"
-          rows="12"
+          rows="10"
           hide-details
           autofocus
+          :label="$t('new-recipe.bulk-add')"
           :placeholder="$t('new-recipe.paste-in-your-recipe-data-each-line-will-be-treated-as-an-item-in-a-list')"
         />
 
-        <v-divider />
-        <v-list lines="two">
-          <template
-            v-for="(util) in utilities"
+        <ul class="rp-bulk__tools">
+          <li
+            v-for="util in utilities"
             :key="util.id"
+            class="rp-bulk__tool"
           >
-            <v-list-item
-              class="px-0"
+            <span class="rp-bulk__desc">{{ util.description }}</span>
+            <v-btn
+              variant="tonal"
+              color="secondary"
+              size="small"
+              :prepend-icon="$globals.icons.play"
+              @click="util.action"
             >
-              <template #prepend>
-                <v-avatar>
-                  <v-btn
-                    icon
-                    variant="tonal"
-                    base-color="secondary"
-                    :title="$t('general.run')"
-                    @click="util.action"
-                  >
-                    <v-icon>
-                      {{ $globals.icons.play }}
-                    </v-icon>
-                  </v-btn>
-                </v-avatar>
-              </template>
-              <v-list-item-title class="text-pre-wrap">
-                {{ util.description }}
-              </v-list-item-title>
-            </v-list-item>
-          </template>
-        </v-list>
+              {{ $t("general.run") }}
+            </v-btn>
+          </li>
+        </ul>
       </v-card-text>
     </BaseDialog>
   </div>
@@ -150,3 +143,33 @@ defineExpose({
   close,
 });
 </script>
+
+<style scoped>
+.rp-bulk__tools {
+  margin: 16px 0 0;
+  padding: 4px 14px;
+  list-style: none;
+  border-radius: var(--sp-radius-md);
+  background: var(--sp-foam);
+}
+
+.rp-bulk__tool {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--sp-line-strong);
+}
+
+.rp-bulk__tool:last-child {
+  border-bottom: 0;
+}
+
+.rp-bulk__desc {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+</style>

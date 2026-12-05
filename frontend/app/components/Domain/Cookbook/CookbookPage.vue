@@ -22,45 +22,90 @@
       </v-card-text>
     </BaseDialog>
 
-    <v-container
+    <div
       v-if="book"
-      class="my-0"
+      class="sp-cookbook"
     >
-      <v-sheet
-        color="transparent"
-        class="d-flex flex-column w-100 pa-0 ma-0"
-        elevation="0"
-      >
-        <div class="d-flex align-center w-100 mb-2">
-          <v-toolbar-title class="headline mb-0">
-            <v-icon size="large" class="mr-3">
-              {{ $globals.icons.pages }}
-            </v-icon>
-            {{ book.name }}
-          </v-toolbar-title>
-          <BaseButtonGroup
-            v-if="headerButtons.length"
-            class="d-flex flex-shrink-0"
-            :buttons="headerButtons"
-            @edit="handleEditCookbook"
-            @download-pdf="downloadPdf"
+      <header class="sp-cookbook__head">
+        <div class="sp-cookbook__titles">
+          <BasePageTitle
+            align="start"
+            class="mt-0"
+            :eyebrow="$t('cookbook.from-the-shelf')"
+            :title="book.name"
           />
+          <div
+            v-if="book.description || book.public"
+            class="sp-cookbook__about"
+          >
+            <SafeMarkdown
+              v-if="book.description"
+              :source="book.description"
+              class="sp-cookbook__desc"
+            />
+            <span
+              v-if="book.public"
+              class="sp-sticker sp-sticker--foam sp-cookbook__public"
+            >
+              <v-icon
+                :icon="$globals.icons.shareVariant"
+                size="14"
+              />
+              {{ $t("cookbook.public") }}
+            </span>
+          </div>
         </div>
-        <SafeMarkdown v-if="book.description" :source="book.description" class="subtitle-1 text-grey-lighten-1 mb-2" />
-      </v-sheet>
+        <div
+          v-if="headerButtons.length"
+          class="sp-cookbook__actions"
+        >
+          <v-btn
+            v-for="btn in headerButtons"
+            :key="btn.event"
+            variant="outlined"
+            class="sp-cookbook__action"
+            :prepend-icon="btn.icon"
+            :loading="btn.loading"
+            @click="btn.event === 'edit' ? handleEditCookbook() : downloadPdf()"
+          >
+            {{ btn.text }}
+          </v-btn>
+        </div>
+      </header>
 
-      <v-container class="pa-0">
-        <RecipeCardSection
-          class="mb-5 mx-1"
-          :recipes="recipes"
-          :query="{ cookbook: slug }"
-          @sort-recipes="assignSorted"
-          @replace-recipes="replaceRecipes"
-          @append-recipes="appendRecipes"
-          @delete="removeRecipe"
-        />
-      </v-container>
-    </v-container>
+      <hr class="sp-rule-dashed sp-cookbook__rule">
+
+      <RecipeCardSection
+        :recipes="recipes"
+        :query="{ cookbook: slug }"
+        @sort-recipes="assignSorted"
+        @replace-recipes="replaceRecipes"
+        @append-recipes="appendRecipes"
+        @delete="removeRecipe"
+      >
+        <template #empty>
+          <BaseEmptyState
+            doodle="book"
+            :title="$t('cookbook.cookbook-is-empty')"
+            :message="$t('cookbook.cookbook-is-empty-message')"
+          >
+            <template
+              v-if="canEdit"
+              #actions
+            >
+              <v-btn
+                variant="outlined"
+                class="sp-cookbook__action"
+                :prepend-icon="$globals.icons.edit"
+                @click="handleEditCookbook"
+              >
+                {{ $t("general.edit") }}
+              </v-btn>
+            </template>
+          </BaseEmptyState>
+        </template>
+      </RecipeCardSection>
+    </div>
   </div>
 </template>
 
@@ -167,3 +212,72 @@ useSeoMeta({
   title: book?.value?.name || "Cookbook",
 });
 </script>
+
+<style scoped>
+.sp-cookbook {
+  max-width: var(--sp-content-max);
+  margin: 0 auto;
+  padding: 16px var(--sp-gutter) 48px;
+}
+
+@media (min-width: 960px) {
+  .sp-cookbook {
+    padding: 16px 32px 64px;
+  }
+}
+
+.sp-cookbook__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+}
+
+.sp-cookbook__titles {
+  min-width: 0;
+  flex: 1 1 320px;
+}
+
+.sp-cookbook__about {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 12px;
+}
+
+.sp-cookbook__desc {
+  color: var(--sp-ink-muted);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  max-width: 60ch;
+}
+
+.sp-cookbook__desc :deep(p) {
+  margin: 0;
+}
+
+.sp-cookbook__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.sp-cookbook__action.v-btn {
+  height: 42px;
+  color: var(--sp-ink);
+  background: var(--sp-surface);
+  border: 1px solid var(--sp-line-strong);
+  box-shadow: var(--sp-shadow-xs);
+}
+
+.sp-cookbook__action.v-btn :deep(.v-btn__prepend .v-icon) {
+  color: var(--sp-ink-muted);
+}
+
+.sp-cookbook__rule {
+  margin: 22px 0 18px;
+}
+</style>

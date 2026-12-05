@@ -1,52 +1,41 @@
 <template>
-  <v-form ref="domUrlForm" @submit.prevent="createRecipe">
-    <div>
-      <v-card-title class="headline">
-        {{ $t('recipe.import-with-ai') }}
-      </v-card-title>
-      <v-card-text v-if="!aiEnabled">
-        <v-alert type="info" variant="tonal">
-          {{ $t('recipe.import-with-ai-provider-required') }}
-        </v-alert>
-      </v-card-text>
-      <v-card-text v-else>
-        <p>{{ $t('recipe.import-with-ai-description') }}</p>
-        <p v-if="videosEnabled">
-          {{ $t('recipe.import-with-ai-video-description') }}
-        </p>
-        <br>
-        <p>
-          {{ $t('recipe.import-with-ai-without-ai-question') }}
-          <router-link :to="urlImporterTarget" class="text-primary">{{ $t('recipe.import-with-ai-use-url-import') }}</router-link>.
-        </p>
-        <p>
-          {{ $t('recipe.scrape-recipe-have-raw-html-or-json-data') }}
-          <router-link :to="htmlOrJsonImporterTarget" class="text-primary">{{ $t('recipe.scrape-recipe-you-can-import-from-raw-data-directly') }}</router-link>.
-        </p>
+  <v-form
+    ref="domUrlForm"
+    @submit.prevent="createRecipe"
+  >
+    <RecipeCreateForm
+      :title="$t('recipe.import-with-ai')"
+      :lead="aiEnabled ? $t('recipe.create-ai-lead') : undefined"
+    >
+      <template
+        v-if="aiEnabled && videosEnabled"
+        #notes
+      >
+        <p>{{ $t('recipe.import-with-ai-video-description') }}</p>
+      </template>
 
+      <v-alert
+        v-if="!aiEnabled"
+        type="info"
+        variant="tonal"
+      >
+        {{ $t('recipe.import-with-ai-provider-required') }}
+      </v-alert>
+
+      <template v-else>
         <v-text-field
           v-model="recipeUrl"
           :label="$t('new-recipe.recipe-url')"
           :prepend-inner-icon="$globals.icons.link"
           validate-on="blur"
-          variant="solo-filled"
           clearable
-          rounded
+          inputmode="url"
           :rules="[validators.urlOptional]"
           :hint="$t('recipe.import-with-ai-url-hint')"
           persistent-hint
-          class="mt-8 mb-4"
           :disabled="state.loading"
         />
 
-        <v-switch
-          v-model="state.isEditJSON"
-          :label="$t('recipe.json-editor')"
-          color="primary"
-          class="mt-2"
-          :disabled="state.loading"
-          @change="handleIsEditJson"
-        />
         <RecipeJsonEditor
           v-if="state.isEditJSON"
           v-model="newRecipeData"
@@ -60,116 +49,122 @@
           :label="$t('recipe.import-with-ai-content')"
           :prepend-inner-icon="$globals.icons.textBox"
           validate-on="blur"
-          variant="solo-filled"
           clearable
-          rounded
+          rows="4"
+          auto-grow
+          max-rows="12"
           :hint="$t('recipe.import-with-ai-content-hint')"
           persistent-hint
           :disabled="state.loading"
         />
 
-        <div class="mt-6">
-          <RecipeImportImages
-            v-model="uploadedImages"
-            v-model:documents="documentFiles"
-            :images-enabled="imagesEnabled"
-            :disabled="state.loading"
-          />
-        </div>
+        <RecipeImportImages
+          v-model="uploadedImages"
+          v-model:documents="documentFiles"
+          :images-enabled="imagesEnabled"
+          :disabled="state.loading"
+        />
         <v-alert
           v-if="!imagesEnabled"
           type="info"
           variant="tonal"
-          class="mt-6"
         >
           {{ $t('recipe.import-with-ai-image-provider-required') }}
         </v-alert>
+      </template>
 
-        <v-checkbox
+      <template
+        v-if="aiEnabled"
+        #options
+      >
+        <RecipeCreateOption
+          v-model="state.isEditJSON"
+          :label="$t('recipe.json-editor')"
+          :hint="$t('recipe.create-hint-json-editor')"
+          :disabled="state.loading"
+          @update:model-value="handleIsEditJson"
+        />
+        <RecipeCreateOption
           v-model="translateRecipe"
-          color="primary"
-          hide-details
           :label="$t('recipe.should-translate-description')"
+          :hint="$t('recipe.create-hint-translate')"
           :disabled="state.loading"
         />
-        <div class="d-flex align-center">
-          <v-checkbox
-            v-model="createNewOrganizers"
-            color="primary"
-            hide-details
-            :label="$t('recipe.create-new-organizers')"
-            :disabled="state.loading"
-          />
-          <v-tooltip location="bottom" max-width="300">
-            <template #activator="{ props: tooltipProps }">
-              <v-icon v-bind="tooltipProps" size="small" class="ms-2">
-                {{ $globals.icons.help }}
-              </v-icon>
-            </template>
-            <span>{{ $t('recipe.create-new-organizers-hint') }}</span>
-          </v-tooltip>
-        </div>
-        <v-checkbox
+        <RecipeCreateOption
+          v-model="createNewOrganizers"
+          :label="$t('recipe.create-new-organizers')"
+          :hint="$t('recipe.create-hint-new-organizers')"
+          :disabled="state.loading"
+        />
+        <RecipeCreateOption
           v-model="stayInEditMode"
-          color="primary"
-          hide-details
           :label="$t('recipe.stay-in-edit-mode')"
+          :hint="$t('recipe.create-hint-stay-in-edit-mode')"
           :disabled="state.loading"
         />
-        <v-checkbox
+        <RecipeCreateOption
           v-model="parseRecipe"
-          color="primary"
-          hide-details
           :label="$t('recipe.parse-recipe-ingredients-after-import')"
+          :hint="$t('recipe.create-hint-parse-ingredients')"
           :disabled="state.loading"
         />
-      </v-card-text>
-      <v-card-actions v-if="aiEnabled" class="justify-center">
-        <div style="width: 100%" class="text-center">
-          <div style="width: 250px; margin: 0 auto">
-            <BaseButton
-              :disabled="!hasSource"
-              rounded
-              block
-              type="submit"
-              :loading="state.loading"
-            />
-          </div>
-          <v-card-text class="py-2">
-            <!-- render &nbsp; to maintain layout -->
-            {{ createStatus }}&nbsp;
-          </v-card-text>
-        </div>
-      </v-card-actions>
+      </template>
 
-      <v-expand-transition>
-        <v-alert
-          v-if="state.error"
-          color="error"
-          class="mt-6 white--text"
+      <template
+        v-if="aiEnabled"
+        #actions
+      >
+        <BaseButton
+          :disabled="!hasSource"
+          type="submit"
+          :loading="state.loading"
         >
-          <v-card-title class="ma-0 pa-0">
-            <v-icon
-              start
-              color="white"
-              size="x-large"
-            >
-              {{ $globals.icons.robot }}
-            </v-icon>
-            {{ $t("new-recipe.error-title") }}
-          </v-card-title>
-          <v-divider class="my-3 mx-2" />
+          {{ $t('recipe.import-recipe') }}
+        </BaseButton>
+        <span
+          v-if="createStatus"
+          class="text-medium-emphasis"
+          aria-live="polite"
+        >{{ createStatus }}</span>
+      </template>
 
-          <div class="force-url-white">
-            <p>{{ state.errorMessage || $t("recipe.import-with-ai-error-details") }}</p>
-          </div>
-        </v-alert>
-      </v-expand-transition>
-    </div>
+      <template #links>
+        <router-link :to="urlImporterTarget">
+          {{ $t('recipe.create-link-url') }}
+          <v-icon
+            :icon="$globals.icons.chevronRight"
+            size="18"
+          />
+        </router-link>
+        <router-link :to="htmlOrJsonImporterTarget">
+          {{ $t('recipe.create-link-html') }}
+          <v-icon
+            :icon="$globals.icons.chevronRight"
+            size="18"
+          />
+        </router-link>
+      </template>
+
+      <template #after>
+        <v-expand-transition>
+          <v-alert
+            v-if="state.error"
+            type="error"
+            variant="tonal"
+            :icon="$globals.icons.robot"
+            :title="$t('new-recipe.error-title')"
+          >
+            {{ state.errorMessage || $t("recipe.import-with-ai-error-details") }}
+          </v-alert>
+        </v-expand-transition>
+      </template>
+    </RecipeCreateForm>
   </v-form>
 </template>
 
 <script setup lang="ts">
+import RecipeCreateForm from "~/components/Domain/Recipe/RecipeCreateForm.vue";
+import RecipeCreateOption from "~/components/Domain/Recipe/RecipeCreateOption.vue";
 import { useUserApi } from "~/composables/api";
 import { useGroupSelf } from "~/composables/use-groups";
 import { useTagStore } from "~/composables/store/use-tag-store";
@@ -298,9 +293,3 @@ async function createRecipe() {
   navigateToRecipe(data, groupSlug.value, `/g/${groupSlug.value}/r/create/ai`);
 }
 </script>
-
-<style scoped>
-.force-url-white a {
-  color: white !important;
-}
-</style>

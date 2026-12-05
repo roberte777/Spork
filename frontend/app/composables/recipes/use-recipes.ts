@@ -55,6 +55,8 @@ export const useLazyRecipes = function (publicGroupSlug: string | null = null) {
     orderByNullPosition: OrderByNullPosition | null = null,
     query: RecipeSearchQuery | null = null,
     queryFilter: string | null = null,
+    /** Called with the total number of matching recipes, for "12 recipes" style counts */
+    onTotal: ((total: number) => void) | null = null,
   ) {
     const { data, error } = await api.recipes.getAll(
       page,
@@ -65,6 +67,10 @@ export const useLazyRecipes = function (publicGroupSlug: string | null = null) {
     if (error?.response?.status === 404) {
       const redirect = typeof route.query.redirect === "string" ? route.query.redirect : undefined;
       router.push(isSafeRedirectTarget(redirect) ? { path: "/login", query: { redirect } } : "/login");
+    }
+
+    if (data && onTotal && typeof data.total === "number") {
+      onTotal(data.total);
     }
 
     return data ? data.items : [];

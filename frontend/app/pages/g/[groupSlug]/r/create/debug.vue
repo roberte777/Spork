@@ -4,70 +4,74 @@
       ref="domUrlForm"
       @submit.prevent="debugUrl(recipeUrl)"
     >
-      <div>
-        <v-card-title class="headline">
-          {{ $t('recipe.recipe-debugger') }}
-        </v-card-title>
-        <v-card-text>
-          {{ $t('recipe.recipe-debugger-description') }}
-          <v-text-field
-            v-model="recipeUrl"
-            :label="$t('new-recipe.recipe-url')"
-            validate-on="blur"
-            :prepend-inner-icon="$globals.icons.link"
-            autofocus
-            variant="solo-filled"
-            clearable
-            rounded
-            class="rounded-lg mt-2"
-            :rules="[validators.url]"
-            :hint="$t('new-recipe.url-form-hint')"
-            persistent-hint
-          />
-        </v-card-text>
-        <v-card-text v-if="group?.aiProviderSettings?.aiEnabled">
-          {{ $t('recipe.recipe-debugger-use-ai-description') }}
-          <v-checkbox
+      <RecipeCreateForm
+        :title="$t('recipe.debug-scraper')"
+        :lead="$t('recipe.create-debug-lead')"
+      >
+        <v-text-field
+          v-model="recipeUrl"
+          :label="$t('new-recipe.recipe-url')"
+          validate-on="blur"
+          :prepend-inner-icon="$globals.icons.link"
+          autofocus
+          clearable
+          inputmode="url"
+          :rules="[validators.url]"
+          :hint="$t('new-recipe.url-form-hint')"
+          persistent-hint
+        />
+
+        <template
+          v-if="group?.aiProviderSettings?.aiEnabled"
+          #options
+        >
+          <RecipeCreateOption
             v-model="state.useOpenAI"
             :label="$t('recipe.use-ai')"
+            :hint="$t('recipe.create-hint-use-ai')"
           />
-        </v-card-text>
-        <v-card-actions class="justify-center">
-          <div style="width: 250px">
-            <BaseButton
-              :disabled="recipeUrl === null"
-              rounded
-              block
-              type="submit"
-              color="secondary"
-              :loading="state.loading"
-            >
-              <template #icon>
-                {{ $globals.icons.robot }}
-              </template>
-              {{ $t('recipe.debug') }}
-            </BaseButton>
-          </div>
-        </v-card-actions>
-      </div>
+        </template>
+
+        <template #actions>
+          <BaseButton
+            :disabled="recipeUrl === null"
+            type="submit"
+            color="secondary"
+            :loading="state.loading"
+          >
+            <template #icon>
+              {{ $globals.icons.robot }}
+            </template>
+            {{ $t('recipe.debug') }}
+          </BaseButton>
+        </template>
+
+        <template
+          v-if="debugData"
+          #after
+        >
+          <section class="d-flex flex-column ga-2">
+            <RecipeCreateOption
+              v-model="debugTreeView"
+              :label="$t('recipe.tree-view')"
+            />
+            <RecipeJsonEditor
+              v-model="debugData"
+              height="700px"
+              :mode="debugTreeView ? 'tree' : 'text'"
+              :main-menu-bar="false"
+              :read-only="true"
+            />
+          </section>
+        </template>
+      </RecipeCreateForm>
     </v-form>
-    <section v-if="debugData">
-      <v-checkbox
-        v-model="debugTreeView"
-        :label="$t('recipe.tree-view')"
-      />
-      <RecipeJsonEditor
-        v-model="debugData"
-        height="700px"
-        :mode="debugTreeView ? 'tree' : 'text'"
-        :main-menu-bar="false"
-        :read-only="true"
-      />
-    </section>
   </div>
 </template>
 
 <script setup lang="ts">
+import RecipeCreateForm from "~/components/Domain/Recipe/RecipeCreateForm.vue";
+import RecipeCreateOption from "~/components/Domain/Recipe/RecipeCreateOption.vue";
 import { useUserApi } from "~/composables/api";
 import { useGroupSelf } from "~/composables/use-groups";
 import { validators } from "~/composables/use-validators";

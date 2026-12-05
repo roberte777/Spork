@@ -1,11 +1,10 @@
 <template>
   <div>
-    <div class="mb-4">
-      <h2 class="mb-4 text-h5 font-weight-medium opacity-80">
-        {{ $t("recipe.ingredients") }}
-      </h2>
+    <div
+      v-if="recipe.recipeIngredient.length > 0 && !hasFoodOrUnit"
+      class="mb-4"
+    >
       <v-alert
-        v-if="recipe.recipeIngredient.length > 0 && !hasFoodOrUnit"
         border="start"
         color="info"
         :icon="$globals.icons.information"
@@ -56,13 +55,13 @@
         @insert-below="insertNewIngredient(index + 1)"
       />
     </VueDraggable>
-    <v-skeleton-loader
+    <BaseEmptyState
       v-else
-      boilerplate
-      elevation="2"
-      type="list-item"
+      compact
+      doodle="list"
+      :message="$t('recipe-page.no-ingredients-yet')"
     />
-    <div class="d-flex flex-wrap justify-center justify-sm-end mt-3">
+    <div class="d-flex flex-wrap justify-end mt-3">
       <RecipeDialogBulkAdd
         ref="domBulkAddDialog"
         class="mx-1 mb-1"
@@ -72,8 +71,9 @@
       <div class="d-inline-flex">
         <!-- Main button: Add Food -->
         <v-btn
-          color="success"
-          class="split-main ml-2"
+          color="secondary"
+          variant="tonal"
+          class="split-main"
           @click="addIngredient"
         >
           <v-icon start>
@@ -85,8 +85,10 @@
         <v-menu>
           <template #activator="{ props }">
             <v-btn
-              color="success"
+              color="secondary"
+              variant="tonal"
               class="split-dropdown"
+              :aria-label="$t('general.menu')"
               v-bind="props"
             >
               <v-icon>{{ $globals.icons.chevronDown }}</v-icon>
@@ -254,8 +256,9 @@ function insertNewIngredient(dest: number) {
 .split-dropdown {
   border-top-left-radius: 0 !important;
   border-bottom-left-radius: 0 !important;
-  min-width: 30px;
+  min-width: 44px;
   padding-left: 0;
-  padding-right: 0;
+  padding-right: 4px;
+  margin-left: 2px;
 }
 </style>

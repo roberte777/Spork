@@ -1,42 +1,36 @@
 <template>
-  <v-form>
-    <div>
-      <v-card-title class="headline">
-        {{ $t('recipe.import-from-zip') }}
-      </v-card-title>
-      <v-card-text>
-        {{ $t('recipe.import-from-zip-description') }}
-        <v-file-input
-          v-model="newRecipeZip"
-          accept=".zip"
-          label=".zip"
-          variant="solo-filled"
-          clearable
-          class="rounded-lg mt-2"
-          rounded
-          truncate-length="100"
-          :hint="$t('recipe.zip-files-must-have-been-exported-from-spork')"
-          persistent-hint
-          prepend-icon=""
-          :prepend-inner-icon="$globals.icons.zip"
-        />
-      </v-card-text>
-      <v-card-actions class="justify-center">
-        <div style="width: 250px">
-          <BaseButton
-            :disabled="newRecipeZip === null"
-            rounded
-            block
-            :loading="state.loading"
-            @click="createByZip"
-          />
-        </div>
-      </v-card-actions>
-    </div>
+  <v-form @submit.prevent="createByZip">
+    <RecipeCreateForm
+      :title="$t('recipe.import-from-zip')"
+      :lead="$t('recipe.import-from-zip-description')"
+    >
+      <v-file-input
+        v-model="newRecipeZip"
+        accept=".zip"
+        :label="$t('recipe.create-zip-file')"
+        clearable
+        truncate-length="100"
+        :hint="$t('recipe.zip-files-must-have-been-exported-from-spork')"
+        persistent-hint
+        prepend-icon=""
+        :prepend-inner-icon="$globals.icons.zip"
+      />
+
+      <template #actions>
+        <BaseButton
+          :disabled="newRecipeZip === null"
+          type="submit"
+          :loading="state.loading"
+        >
+          {{ $t('recipe.import-recipe') }}
+        </BaseButton>
+      </template>
+    </RecipeCreateForm>
   </v-form>
 </template>
 
 <script setup lang="ts">
+import RecipeCreateForm from "~/components/Domain/Recipe/RecipeCreateForm.vue";
 import { useUserApi } from "~/composables/api";
 import { useGlobalI18n } from "~/composables/use-global-i18n";
 import { alert } from "~/composables/use-toast";

@@ -3,7 +3,7 @@
     <v-sheet
       v-for="recipe, index in recipes"
       :key="recipe.id || recipe.slug"
-      :elevation="2"
+      class="recipe-list-sheet"
       :class="attrs.class.sheet"
       :style="attrs.style.sheet"
     >
@@ -137,3 +137,13 @@ const listItemDescriptions = computed<string[]>(() => {
   return listItemDescriptions;
 });
 </script>
+
+<style scoped>
+.recipe-list-sheet {
+  border-radius: var(--sp-radius-md);
+  background: var(--sp-surface);
+  border: 1px solid var(--sp-line);
+  box-shadow: var(--sp-shadow-xs);
+  overflow: hidden;
+}
+</style>

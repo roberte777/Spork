@@ -1,72 +1,67 @@
 <template>
-  <div>
+  <div class="rp-info-edit">
     <v-text-field
       v-model="recipe.name"
-      class="my-3"
+      class="rp-info-edit__name"
       :label="$t('recipe.recipe-name')"
       :rules="[validators.required]"
-      density="compact"
-      variant="underlined"
+      hide-details="auto"
     />
-    <v-container class="ma-0 pa-0">
-      <v-row>
-        <v-col cols="3">
-          <v-number-input
-            :model-value="recipe.recipeServings"
-            :min="0"
-            :precision="null"
-            density="compact"
-            :label="$t('recipe.servings')"
-            variant="underlined"
-            control-variant="hidden"
-            @update:model-value="recipe.recipeServings = $event"
-          />
-        </v-col>
-        <v-col cols="3">
-          <v-number-input
-            :model-value="recipe.recipeYieldQuantity"
-            :min="0"
-            :precision="null"
-            density="compact"
-            :label="$t('recipe.yield')"
-            variant="underlined"
-            control-variant="hidden"
-            @update:model-value="recipe.recipeYieldQuantity = $event"
-          />
-        </v-col>
-        <v-col cols="6">
-          <v-text-field
-            v-model="recipe.recipeYield"
-            density="compact"
-            :label="$t('recipe.yield-text')"
-            variant="underlined"
-          />
-        </v-col>
-      </v-row>
-    </v-container>
 
-    <RecipeTimeInput
-      v-model:seconds="recipe.totalTimeSeconds"
-      v-model:text="recipe.totalTime"
-      :label="$t('recipe.total-time')"
-    />
-    <RecipeTimeInput
-      v-model:seconds="recipe.prepTimeSeconds"
-      v-model:text="recipe.prepTime"
-      :label="$t('recipe.prep-time')"
-    />
-    <RecipeTimeInput
-      v-model:seconds="recipe.performTimeSeconds"
-      v-model:text="recipe.performTime"
-      :label="$t('recipe.perform-time')"
-    />
+    <div class="rp-info-edit__yield">
+      <v-number-input
+        :model-value="recipe.recipeServings"
+        :min="0"
+        :precision="null"
+        :label="$t('recipe.servings')"
+        control-variant="hidden"
+        hide-details
+        @update:model-value="recipe.recipeServings = $event"
+      />
+      <v-number-input
+        :model-value="recipe.recipeYieldQuantity"
+        :min="0"
+        :precision="null"
+        :label="$t('recipe.yield')"
+        control-variant="hidden"
+        hide-details
+        @update:model-value="recipe.recipeYieldQuantity = $event"
+      />
+      <v-text-field
+        v-model="recipe.recipeYield"
+        class="rp-info-edit__yield-text"
+        :label="$t('recipe.yield-text')"
+        hide-details
+      />
+    </div>
+
+    <div class="rp-info-edit__times">
+      <RecipeTimeInput
+        v-model:seconds="recipe.totalTimeSeconds"
+        v-model:text="recipe.totalTime"
+        :label="$t('recipe.total-time')"
+        variant="filled"
+      />
+      <RecipeTimeInput
+        v-model:seconds="recipe.prepTimeSeconds"
+        v-model:text="recipe.prepTime"
+        :label="$t('recipe.prep-time')"
+        variant="filled"
+      />
+      <RecipeTimeInput
+        v-model:seconds="recipe.performTimeSeconds"
+        v-model:text="recipe.performTime"
+        :label="$t('recipe.perform-time')"
+        variant="filled"
+      />
+    </div>
+
     <v-textarea
       v-model="recipe.description"
       auto-grow
-      min-height="100"
+      rows="3"
       :label="$t('recipe.description')"
-      density="compact"
-      variant="underlined"
+      hide-details
     />
   </div>
 </template>
@@ -78,3 +73,42 @@ import type { RecipeOut } from "~/lib/api/types/recipe";
 
 const recipe = defineModel<RecipeOut>({ required: true });
 </script>
+
+<style scoped>
+.rp-info-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rp-info-edit__name :deep(input) {
+  font-family: var(--sp-font-display);
+  font-variation-settings: var(--sp-title-variation);
+  font-weight: 600;
+  font-size: 1.35rem;
+}
+
+.rp-info-edit__yield {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 2fr);
+  gap: 12px;
+}
+
+@media (max-width: 599.98px) {
+  .rp-info-edit__yield {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rp-info-edit__yield-text {
+    grid-column: 1 / -1;
+  }
+}
+
+.rp-info-edit__times {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px 4px;
+  border-radius: var(--sp-radius-md);
+  border: 1px dashed var(--sp-line-strong);
+}
+</style>

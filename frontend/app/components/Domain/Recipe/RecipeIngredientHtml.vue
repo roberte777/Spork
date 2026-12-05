@@ -4,7 +4,7 @@
     <SafeMarkdown
       v-if="ingredient?.note"
       class="d-inline"
-      :source="` ${ingredient.note}`"
+      :source="` ${stripCheckboxGlyphs(ingredient.note)}`"
     />
   </div>
 </template>
@@ -13,6 +13,7 @@
 import { computed } from "vue";
 import type { RecipeIngredient } from "~/lib/api/types/recipe";
 import { useIngredientTextParser } from "~/composables/recipes";
+import { stripCheckboxGlyphs } from "~/lib/recipe/ingredient-text";
 
 interface Props {
   ingredient?: RecipeIngredient;
@@ -25,7 +26,7 @@ const { useParsedIngredientText } = useIngredientTextParser();
 const baseText = computed(() => {
   if (!ingredient) return "";
   const parsed = useParsedIngredientText(ingredient, scale);
-  return [parsed.quantity, parsed.unit, parsed.name].filter(Boolean).join(" ").trim();
+  return stripCheckboxGlyphs([parsed.quantity, parsed.unit, parsed.name].filter(Boolean).join(" ").trim());
 });
 </script>
 

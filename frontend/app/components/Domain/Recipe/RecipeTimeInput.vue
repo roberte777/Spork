@@ -1,22 +1,21 @@
 <template>
-  <div>
+  <div class="rp-time-input">
     <div
       v-if="label"
-      class="text-caption opacity-80"
+      class="rp-time-input__label"
     >
       {{ label }}
     </div>
-    <div
-      class="d-flex flex-wrap align-center"
-      style="gap: 0 1rem"
-    >
+    <div class="rp-time-input__fields">
       <v-number-input
         v-model="hours"
         :min="0"
         :max="MAX_HOURS"
         :precision="0"
         :suffix="durationUnitLabel('hour')"
-        variant="underlined"
+        :variant="variant"
+        :control-variant="$vuetify.display.xs ? 'stacked' : 'default'"
+        :aria-label="label ? `${label}: ${durationUnitLabel('hour')}` : undefined"
         density="compact"
         inset
         class="time-input"
@@ -26,7 +25,9 @@
         :min="0"
         :precision="0"
         :suffix="durationUnitLabel('minute')"
-        variant="underlined"
+        :variant="variant"
+        :control-variant="$vuetify.display.xs ? 'stacked' : 'default'"
+        :aria-label="label ? `${label}: ${durationUnitLabel('minute')}` : undefined"
         density="compact"
         inset
         class="time-input"
@@ -36,7 +37,9 @@
         v-if="!hideText"
         v-model="text"
         density="compact"
-        variant="underlined"
+        :variant="variant"
+        :aria-label="label"
+        :placeholder="$t('recipe-page.time-note-placeholder')"
         class="time-text"
       />
     </div>
@@ -46,7 +49,16 @@
 <script setup lang="ts">
 import { useRecipeTime } from "~/composables/recipes";
 
-defineProps<{ label?: string; hideText?: boolean }>();
+withDefaults(defineProps<{
+  label?: string;
+  hideText?: boolean;
+  /** Field style; the recipe editor uses the app's filled fields */
+  variant?: "underlined" | "filled" | "outlined";
+}>(), {
+  label: "",
+  hideText: false,
+  variant: "underlined",
+});
 
 const { durationUnitLabel } = useRecipeTime();
 
@@ -85,6 +97,20 @@ watch([hours, minutes], () => {
 </script>
 
 <style scoped>
+.rp-time-input__label {
+  margin-bottom: 4px;
+  font-weight: 800;
+  font-size: 0.875rem;
+  color: var(--sp-ink-muted);
+}
+
+.rp-time-input__fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0 12px;
+}
+
 .time-input {
   flex: 1 1 9em;
   max-width: 12em;

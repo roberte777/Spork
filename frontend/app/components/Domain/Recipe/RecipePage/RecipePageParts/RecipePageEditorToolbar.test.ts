@@ -9,6 +9,10 @@ const mocks = vi.hoisted(() => ({ updateImage: vi.fn() }));
 vi.mock("~/composables/api", () => ({
   useUserApi: () => ({ recipes: { updateImage: mocks.updateImage } }),
 }));
+// the toolbar shows a thumbnail of the current image
+vi.mock("~/composables/api/static-routes", () => ({
+  useStaticRoutes: () => ({ recipeImage: () => "/recipe-image.webp" }),
+}));
 vi.mock("~/composables/recipe-page/shared-state", () => ({
   usePageUser: () => ({ user: { id: "user-1", admin: true } }),
   usePageState: () => ({ imageKey: ref(0) }),

@@ -6,6 +6,7 @@
     :min-height="minHeight"
     max-height="fill-height"
     :src="getImage(recipeId)"
+    class="sp-recipe-image"
     @click="$emit('click')"
     @load="fallBackImage = false"
     @error="fallBackImage = true"
@@ -14,22 +15,23 @@
   </v-img>
   <div
     v-else
-    class="icon-slot"
+    class="sp-recipe-image sp-recipe-image--empty icon-slot"
+    :style="placeholderStyle"
     @click="$emit('click')"
   >
-    <v-icon
-      color="primary"
-      class="icon-position"
-      :size="iconSize"
-    >
-      {{ $globals.icons.primary }}
-    </v-icon>
+    <BaseDoodle
+      :name="art.doodle"
+      :size="doodleSize"
+      tint="none"
+      class="sp-recipe-image__doodle"
+    />
     <slot />
   </div>
 </template>
 
 <script setup lang="ts">
 import { useStaticRoutes } from "~/composables/api";
+import { placeholderArt, tintSoftColor } from "~/lib/recipe/sticker-tint";
 
 interface Props {
   tiny?: boolean | null;
@@ -67,6 +69,23 @@ const fallBackImage = ref(false);
 // Rendering the image anyway would only produce a 404 before falling back.
 const showImage = computed(() => !!props.imageVersion && !fallBackImage.value);
 
+// A recipe without a photo gets a soft tinted panel with a doodle, chosen from its id so it stays put
+const art = computed(() => placeholderArt(props.recipeId || props.slug));
+
+const doodleSize = computed(() => {
+  const size = Number(props.iconSize) || 100;
+  return Math.round(Math.min(96, Math.max(22, size * 0.62)));
+});
+
+const placeholderStyle = computed(() => {
+  const toCss = (value: number | string) => (typeof value === "number" || /^\d+$/.test(value) ? `${value}px` : value);
+  return {
+    "--sp-placeholder-bg": tintSoftColor(art.value.tint),
+    "height": toCss(props.height),
+    "minHeight": toCss(props.minHeight),
+  };
+});
+
 const imageSize = computed(() => {
   if (props.tiny) return "tiny";
   if (props.small) return "small";
@@ -94,21 +113,27 @@ function getImage(recipeId: string) {
 </script>
 
 <style scoped>
-.icon-slot {
+.sp-recipe-image--empty {
   position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 78% 18%, color-mix(in srgb, var(--sp-surface) 55%, transparent) 0 18%, transparent 19%),
+    radial-gradient(circle at 12% 88%, color-mix(in srgb, var(--sp-surface) 40%, transparent) 0 14%, transparent 15%),
+    var(--sp-placeholder-bg);
+  color: color-mix(in srgb, var(--sp-ink) 72%, transparent);
 }
 
-.icon-slot > div {
+.sp-recipe-image__doodle {
+  transform: rotate(-6deg);
+}
+
+/* Overlays passed in the slot still sit on top of the panel */
+.icon-slot > :slotted(div) {
   top: 0;
   position: absolute;
   z-index: 1;
-}
-
-.icon-position {
-  opacity: 0.8;
-  display: flex !important;
-  position: relative;
-  margin-left: auto !important;
-  margin-right: auto !important;
 }
 </style>

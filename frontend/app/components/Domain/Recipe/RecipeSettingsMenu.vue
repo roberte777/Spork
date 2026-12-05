@@ -1,15 +1,14 @@
 <template>
-  <div class="text-center">
+  <div>
     <v-menu
-      offset-y
-      top
-      nudge-top="6"
+      location="bottom start"
+      offset="8"
       :close-on-content-click="false"
     >
       <template #activator="{ props }">
         <v-btn
-          color="accent"
-          dark
+          color="secondary"
+          variant="tonal"
           v-bind="props"
         >
           <v-icon start>
@@ -18,14 +17,13 @@
           {{ $t("general.settings") }}
         </v-btn>
       </template>
-      <v-card>
-        <v-card-title class="py-2">
-          <div>
-            {{ $t("recipe.recipe-settings") }}
-          </div>
+      <v-card
+        max-width="min(420px, calc(100vw - 24px))"
+      >
+        <v-card-title class="pb-1">
+          {{ $t("recipe.recipe-settings") }}
         </v-card-title>
-        <v-divider class="mx-2" />
-        <v-card-text class="mt-n5 pt-6 pb-2">
+        <v-card-text class="pt-2 pb-3">
           <RecipeSettingsSwitches
             v-model="value"
             :is-owner="isOwner"
