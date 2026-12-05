@@ -140,33 +140,35 @@ const { isOverDropZone } = useDropZone(el, (files, event) => onDrop(files, event
 
 <style lang="css">
 .over {
-  background-color: #f0f0f0;
+  position: relative;
 }
+
 .overlay {
   position: absolute;
-  filter: blur(2px);
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.309);
+  inset: 0;
+  z-index: 9;
+  border-radius: var(--sp-radius-lg);
+  border: 2.5px dashed var(--sp-primary);
+  background: color-mix(in srgb, var(--sp-primary-soft) 88%, transparent);
+  animation: sp-fade-in var(--sp-dur) var(--sp-ease-out) both;
 }
 
 .text-container {
   z-index: 10;
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   display: flex;
   justify-content: center;
   align-items: center;
+  pointer-events: none;
 }
 
 .drop-text {
-  color: white;
-  font-size: 1.5rem;
-  font-weight: bold;
+  font-family: var(--sp-font-hand);
+  font-weight: 700;
+  font-size: 2rem;
+  color: var(--sp-primary-ink);
+  transform: rotate(-2deg);
+  animation: sp-pop-in var(--sp-dur-slow) var(--sp-ease-out) both;
 }
 </style>

@@ -105,7 +105,7 @@
           <v-spacer />
           <div class="d-flex flex-wrap justify-end ga-2">
             <BaseButton
-              color="info"
+              color="secondary"
               @click="autoSetReferences"
             >
               <template #icon>

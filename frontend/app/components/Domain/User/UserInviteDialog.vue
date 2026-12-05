@@ -45,7 +45,7 @@
           >
             <AppButtonCopy
               :icon="false"
-              color="info"
+              color="secondary"
               :copy-text="generatedSignupLink"
             />
           </v-col>

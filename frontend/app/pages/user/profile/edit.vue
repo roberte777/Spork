@@ -27,7 +27,7 @@
         <template #activator="{ toggle, modelValue: toggleState }">
           <v-btn
             v-if="!toggleState && $appInfo.allowPasswordLogin"
-            color="info"
+            color="secondary"
             class="mt-2 mb-n3"
             @click="toggle"
           >
@@ -38,7 +38,7 @@
           </v-btn>
           <v-btn
             v-else-if="$appInfo.allowPasswordLogin"
-            color="info"
+            color="secondary"
             class="mt-2 mb-n3"
             @click="toggle"
           >

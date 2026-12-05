@@ -54,7 +54,7 @@
         <BaseButton
           v-if="search?.trim() && !pickedFood && !resolveFood(search, foods)"
           size="small"
-          color="info"
+          color="secondary"
           :icon="$globals.icons.foods"
           :text="$t('shopping-list.save-as-new-food', { text: search.trim() })"
           @click="createFoodAndSubmit"

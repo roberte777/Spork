@@ -1,17 +1,17 @@
 [data-md-color-scheme="spork"] {
-  --md-primary-fg-color: #e58325;
-  --md-primary-fg-color--light: #e58325;
-  --md-accent-fg-color: #e58325;
+  --md-primary-fg-color: #bf4563;
+  --md-primary-fg-color--light: #bf4563;
+  --md-accent-fg-color: #bf4563;
   --md-custom-h2-color: #333;
-  --md-accent-fg-color--light: #e58325;
+  --md-accent-fg-color--light: #bf4563;
   --md-default-accent-bg-color: #f7fafc;
 }
 
 [data-md-color-scheme="slate"] {
-  --md-primary-fg-color: #e58325;
-  --md-primary-fg-color--dark: #e58325;
-  --md-accent-fg-color: #e58325;
-  --md-accent-fg-color--dark: #e58325;
+  --md-primary-fg-color: #bf4563;
+  --md-primary-fg-color--dark: #bf4563;
+  --md-accent-fg-color: #bf4563;
+  --md-accent-fg-color--dark: #bf4563;
   --md-custom-h2-color: rgb(167, 167, 167);
   --md-default-bg-color: #1a1b1b;
   --md-default-accent-bg-color: #1f1e1e;
@@ -20,7 +20,7 @@
 /*
  * Zensical's "modern" theme ships a flat header that uses the page background
  * color. Restore the classic Material colored app-bar (and matching nav tabs)
- * driven by the brand orange, and brand the link color to match.
+ * driven by the brand rose, and brand the link color to match.
  */
 .md-header,
 .md-tabs {
@@ -31,15 +31,15 @@
 /*
  * Brand the accent colors. The modern theme leaves links, the nav active-item
  * pill, and the announce banner on its default indigo accent (the latter two
- * via --md-accent-fg-color--transparent), which clashes with the orange. The
+ * via --md-accent-fg-color--transparent), which clashes with the rose. The
  * [scheme][primary] selector matches the theme's own (0,2,0) accent rules so
  * the override wins in both light (spork) and dark (slate) modes.
  */
 [data-md-color-scheme="spork"][data-md-color-primary="indigo"],
 [data-md-color-scheme="slate"][data-md-color-primary="indigo"] {
   --md-typeset-a-color: var(--md-primary-fg-color);
-  --md-accent-fg-color: #e58325;
-  --md-accent-fg-color--transparent: #e583251a;
+  --md-accent-fg-color: #bf4563;
+  --md-accent-fg-color--transparent: #bf45631a;
 }
 
 /*
@@ -112,7 +112,7 @@ a[target="_blank"]:not([class*="md-"]):after {
 }
 
 .md-typeset table:not([class]) th {
-  background-color: #e58325;
+  background-color: #bf4563;
 }
 
 th {

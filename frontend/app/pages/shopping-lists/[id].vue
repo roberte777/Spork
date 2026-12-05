@@ -70,7 +70,7 @@
       </v-card>
     </BaseDialog>
 
-    <BasePageTitle divider class="shopping-list-title">
+    <BasePageTitle divider :squiggle="false" class="shopping-list-title">
       <template #header>
         <v-container class="px-0">
           <v-row no-gutters>

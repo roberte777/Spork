@@ -53,7 +53,7 @@
           </BaseButton>
           <AppButtonCopy
             :copy-text="bugReportText"
-            color="info"
+            color="secondary"
             :icon="false"
           />
         </div>
@@ -62,7 +62,7 @@
 
     <div class="d-flex justify-end">
       <BaseButton
-        color="info"
+        color="secondary"
         @click="
           bugReportDialog = true;
         "
@@ -133,7 +133,7 @@
             :rules="[validators.email]"
           />
           <BaseButton
-            color="info"
+            color="secondary"
             variant="elevated"
             :disabled="!appConfig.emailReady || !validEmail"
             :loading="state.loading"

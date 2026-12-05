@@ -1,49 +1,63 @@
 <template>
-  <v-app
-    v-if="ready"
-    dark
-  >
-    <v-card-title>
-      <slot>
-        <h1 class="mx-auto">
-          {{ $t("page.404-page-not-found") }}
-        </h1>
-      </slot>
-    </v-card-title>
-    <div class="d-flex justify-space-around">
-      <div class="d-flex align-center">
-        <p class="primary--text">
-          4
-        </p>
-        <v-icon
-          color="primary"
-          class="mx-auto mb-0"
-          size="200"
-        >
-          {{ $globals.icons.primary }}
-        </v-icon>
-        <p class="primary--text">
-          4
-        </p>
+  <v-app v-if="ready">
+    <main class="sp-error">
+      <BaseDoodle
+        name="sparkle"
+        :size="36"
+        tint="none"
+        animation="twinkle"
+        class="sp-error__sparkle"
+      />
+      <span class="sp-eyebrow">{{ $t("page.not-found-eyebrow") }}</span>
+      <div
+        v-if="notFound"
+        class="sp-error__code"
+        aria-hidden="true"
+      >
+        <span>4</span>
+        <BaseDoodle
+          name="plate"
+          :size="148"
+          animation="bob"
+          class="sp-error__plate"
+        />
+        <span>4</span>
       </div>
-    </div>
-    <v-card-actions>
-      <v-spacer />
-      <slot name="actions">
-        <v-btn
-          v-for="(button, index) in buttons"
-          :key="index"
-          color="primary"
-          @click="clearError({ redirect: button.to })"
-        >
-          <v-icon start>
-            {{ button.icon }}
-          </v-icon>
-          {{ button.text }}
-        </v-btn>
-      </slot>
-      <v-spacer />
-    </v-card-actions>
+      <BaseDoodle
+        v-else
+        name="cup"
+        :size="148"
+        animation="bob"
+        class="sp-error__plate"
+      />
+      <h1 class="sp-error__title">
+        <slot>
+          {{ notFound ? $t("page.page-not-found") : $t("page.an-error-occurred") }}
+        </slot>
+      </h1>
+      <BaseSquiggle
+        :width="96"
+        class="sp-error__squiggle"
+      />
+      <p class="sp-error__note">
+        {{ notFound ? $t("page.not-found-note") : $t("page.error-note") }}
+      </p>
+      <div class="sp-error__actions">
+        <slot name="actions">
+          <v-btn
+            v-for="(button, index) in buttons"
+            :key="index"
+            color="primary"
+            variant="flat"
+            size="large"
+            :prepend-icon="button.icon"
+            @click="clearError({ redirect: button.to })"
+          >
+            {{ button.text }}
+          </v-btn>
+        </slot>
+      </div>
+    </main>
   </v-app>
 </template>
 
@@ -64,6 +78,7 @@ const ready = ref(false);
 
 const route = useRoute();
 const router = useRouter();
+const notFound = computed(() => props.error?.statusCode === 404);
 
 async function insertGroupSlugIntoRoute() {
   const groupSlug = ref(auth.user.value?.groupSlug);
@@ -131,13 +146,76 @@ const buttons = [
 </script>
 
 <style scoped>
-h1 {
-  font-size: 20px;
+.sp-error {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+  text-align: center;
+  animation: sp-rise-in var(--sp-dur-enter) var(--sp-ease-out) both;
 }
 
-p {
-  padding-bottom: 0 !important;
-  margin-bottom: 0 !important;
-  font-size: 200px;
+.sp-error__sparkle {
+  position: absolute;
+  top: 18%;
+  right: 22%;
+  color: var(--sp-primary);
+}
+
+.sp-error__code {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--sp-font-display);
+  font-variation-settings: var(--sp-display-variation);
+  font-weight: 650;
+  font-size: clamp(6rem, 22vw, 10rem);
+  line-height: 1;
+  color: var(--sp-primary);
+}
+
+.sp-error__plate {
+  color: var(--sp-ink);
+  margin: 8px 0;
+}
+
+.sp-error__code .sp-error__plate {
+  width: clamp(96px, 26vw, 148px);
+  height: auto;
+}
+
+.sp-error__title {
+  margin-top: 12px;
+  font-family: var(--sp-font-display);
+  font-variation-settings: var(--sp-display-variation);
+  font-weight: 600;
+  font-size: 1.9rem;
+  line-height: 1.15;
+}
+
+.sp-error__squiggle {
+  margin-top: 4px;
+  color: var(--sp-primary);
+}
+
+.sp-error__note {
+  max-width: 30ch;
+  margin-top: 12px;
+  font-family: var(--sp-font-hand);
+  font-weight: 600;
+  font-size: 1.6rem;
+  line-height: 1.15;
+  color: var(--sp-ink-muted);
+  transform: rotate(-1.5deg);
+}
+
+.sp-error__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 26px;
 }
 </style>

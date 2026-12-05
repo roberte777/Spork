@@ -44,7 +44,7 @@
     <BaseButton
       v-if="listItem.labelId && listItem.food && listItem.labelId !== listItem.food.labelId"
       small
-      color="info"
+      color="secondary"
       :icon="$globals.icons.tagArrowRight"
       :text="$t('shopping-list.save-label')"
       class="mt-2 align-items-flex-start"

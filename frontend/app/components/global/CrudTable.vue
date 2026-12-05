@@ -10,14 +10,11 @@
       >
         <template #activator="{ props: activatorProps }">
           <v-btn
-            color="accent"
-            variant="elevated"
+            variant="tonal"
+            :icon="$globals.icons.cog"
+            :aria-label="$t('general.settings')"
             v-bind="activatorProps"
-          >
-            <v-icon>
-              {{ $globals.icons.cog }}
-            </v-icon>
-          </v-btn>
+          />
         </template>
         <v-card>
           <v-card-text>
@@ -38,18 +35,22 @@
         v-if="bulkActions.length > 0"
         :disabled="selected.length < 1"
         mode="event"
-        color="info"
-        variant="elevated"
+        color="primary"
+        variant="flat"
         :items="bulkActions"
         v-on="bulkActionListener"
       />
       <slot name="button-row" />
     </v-card-actions>
-    <div class="mx-2 clip-width">
+    <div class="mx-2 mb-3 clip-width">
       <v-text-field
         v-model="search"
-        variant="underlined"
-        :label="$t('search.search')"
+        :prepend-inner-icon="$globals.icons.search"
+        :placeholder="$t('search.search')"
+        :aria-label="$t('search.search')"
+        density="comfortable"
+        hide-details
+        rounded
       />
     </div>
     <v-data-table
@@ -61,7 +62,6 @@
       :items="data || []"
       :items-per-page="15"
       :search="search"
-      class="elevation-2"
     >
       <template
         v-for="header in headersWithoutActions"
@@ -96,7 +96,7 @@
     <v-card-actions class="justify-end">
       <slot name="button-bottom" />
       <BaseButton
-        color="info"
+        secondary
         @click="downloadAsJson(data, 'export.json')"
       >
         <template #icon>
@@ -224,8 +224,5 @@ const search = ref("");
 <style>
 .clip-width {
   max-width: 400px;
-}
-.v-btn--disabled {
-  opacity: 0.5 !important;
 }
 </style>

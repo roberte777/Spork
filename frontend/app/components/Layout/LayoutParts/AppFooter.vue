@@ -1,31 +1,38 @@
 <template>
   <v-footer
-    color="primary"
-    padless
     app
+    class="sp-footer d-print-none"
   >
-    <v-row
-      justify="center"
-      align="center"
-      density="comfortable"
-      no-gutters
-    >
-      <v-col
-        class="py-2 text-center white--text"
-        cols="12"
-      >
-        <v-btn
-          color="white"
-          icon
-          href="https://github.com/roberte777/Spork"
-          target="_blank"
-        >
-          <v-icon>
-            {{ $globals.icons.github }}
-          </v-icon>
-        </v-btn>
-        {{ new Date().getFullYear() }} — <strong> Spork </strong>
-      </v-col>
-    </v-row>
+    <AppLogo :size="28" />
+    <span class="sp-footer__text">
+      {{ new Date().getFullYear() }} · <strong>{{ $appInfo.brandingName }}</strong>
+    </span>
+    <v-btn
+      :icon="$globals.icons.github"
+      variant="text"
+      size="small"
+      href="https://github.com/roberte777/Spork"
+      target="_blank"
+      :aria-label="$t('about.github')"
+    />
   </v-footer>
 </template>
+
+<style scoped>
+.sp-footer.v-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: transparent;
+  border-top: 1px dashed var(--sp-line-strong);
+  color: var(--sp-ink-muted);
+  font-size: 0.875rem;
+}
+
+.sp-footer__text strong {
+  font-family: var(--sp-font-display);
+  font-weight: 600;
+  color: var(--sp-ink);
+}
+</style>

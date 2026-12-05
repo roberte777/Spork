@@ -98,7 +98,7 @@
                 <v-spacer />
                 <BaseButton
                   v-if="user.email"
-                  color="info"
+                  color="secondary"
                   class="mr-1"
                   @click="sendResetEmail"
                 >
@@ -109,7 +109,7 @@
                 </BaseButton>
                 <AppButtonCopy
                   :icon="false"
-                  color="info"
+                  color="secondary"
                   :copy-text="resetUrl"
                 />
               </v-card-actions>

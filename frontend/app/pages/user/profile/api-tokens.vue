@@ -63,7 +63,7 @@
           <AppButtonCopy
             v-if="createdToken"
             :icon="false"
-            color="info"
+            color="secondary"
             :copy-text="createdToken"
           />
           <BaseButton

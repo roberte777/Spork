@@ -4,9 +4,7 @@
     flat
   >
     <BaseButton
-      color="null"
-      rounded
-      secondary
+      minor
       @click="$router.go(-1)"
     >
       <template #icon>

@@ -21,11 +21,11 @@
 
     <v-spacer />
     <div v-if="!open" class="custom-btn-group ma-1">
-      <RecipeFavoriteBadge v-if="loggedIn" color="info" button-style :recipe-id="recipe.id" show-always />
+      <RecipeFavoriteBadge v-if="loggedIn" color="secondary" button-style :recipe-id="recipe.id" show-always />
       <RecipeTimelineBadge
         v-if="loggedIn"
         class="ml-1"
-        color="info"
+        color="secondary"
         button-style
         :slug="recipe.slug"
         :recipe-name="recipe.name"
@@ -38,7 +38,7 @@
               variant="flat"
               rounded="circle"
               size="small"
-              color="info"
+              color="secondary"
               class="ml-1"
               v-bind="tooltipProps"
               @click="$emit('edit', true)"
@@ -59,7 +59,7 @@
         :slug="recipe.slug"
         :menu-icon="$globals.icons.dotsVertical"
         fab
-        color="info"
+        color="secondary"
         :card-menu="false"
         :recipe="recipe"
         :recipe-id="recipe.id"

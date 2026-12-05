@@ -39,7 +39,7 @@
               rounded
               block
               type="submit"
-              color="info"
+              color="secondary"
               :loading="state.loading"
             >
               <template #icon>

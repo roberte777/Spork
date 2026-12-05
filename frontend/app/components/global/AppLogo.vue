@@ -1,55 +1,111 @@
 <template>
-  <div class="icon-container">
-    <v-divider class="icon-divider" />
-    <v-avatar
-      :class="['pa-2', 'icon-avatar']"
-      color="primary"
-      :size="size"
+  <span
+    class="sp-logo"
+    :class="{ 'sp-logo--wiggle': wiggle }"
+    :style="{ width: `${size}px`, height: `${size}px` }"
+  >
+    <img
+      v-if="$appInfo?.brandingLogoUrl"
+      :src="$appInfo.brandingLogoUrl"
+      :width="size"
+      :height="size"
+      alt=""
+      class="sp-logo__custom"
     >
-      <slot>
-        <v-img
-          v-if="$appInfo.brandingLogoUrl"
-          :src="$appInfo.brandingLogoUrl"
-          :width="size"
-          :height="size"
+    <svg
+      v-else
+      viewBox="0 0 64 64"
+      :width="size"
+      :height="size"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <circle
+        cx="32"
+        cy="32"
+        r="31"
+        class="sp-logo__disc"
+      />
+      <circle
+        v-if="size >= 40"
+        cx="32"
+        cy="32"
+        r="26.5"
+        class="sp-logo__ring"
+      />
+      <g transform="rotate(36 32 32)">
+        <path
+          class="sp-logo__spork"
+          d="M32 8.5C38.3 8.5 42.4 13.6 42.4 20C42.4 25.6 39 29.9 35 31.1V52.4C35 54.1 33.7 55.4 32 55.4C30.3 55.4 29 54.1 29 52.4V31.1C25 29.9 21.6 25.6 21.6 20C21.6 13.6 25.7 8.5 32 8.5Z"
         />
-        <svg
-          v-else
-          class="icon-white"
-          viewBox="0 0 24 24"
-          :style="{ width: size + 'px', height: size + 'px' }"
-        >
-          <path
-            d="M8.1,13.34L3.91,9.16C2.35,7.59 2.35,5.06 3.91,3.5L10.93,10.5L8.1,13.34M13.41,13L20.29,19.88L18.88,21.29L12,14.41L5.12,21.29L3.71,19.88L13.36,10.22L13.16,10C12.38,9.23 12.38,7.97 13.16,7.19L17.5,2.82L18.43,3.74L15.19,7L16.15,7.94L19.39,4.69L20.31,5.61L17.06,8.85L18,9.81L21.26,6.56L22.18,7.5L17.81,11.84C17.03,12.62 15.77,12.62 15,11.84L14.78,11.64L13.41,13Z"
-          />
-        </svg>
-      </slot>
-    </v-avatar>
-  </div>
+        <path
+          class="sp-logo__tines"
+          d="M28.4 6.5V16.2M35.6 6.5V16.2"
+        />
+      </g>
+    </svg>
+  </span>
 </template>
 
 <script setup lang="ts">
-withDefaults(defineProps<{ size?: number }>(), { size: 75 });
+/** The Spork mark: a cream spork on a rose disc. Replaced by the admin's branding logo when set. */
+withDefaults(defineProps<{
+  size?: number;
+  /** Wiggles when hovered */
+  wiggle?: boolean;
+}>(), {
+  size: 75,
+  wiggle: false,
+});
 </script>
 
 <style scoped>
-.icon-white {
-  fill: white;
+.sp-logo {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
 }
-.icon-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+
+.sp-logo svg,
+.sp-logo__custom {
+  display: block;
   width: 100%;
-  position: relative;
-  margin-top: 2.5rem;
+  height: 100%;
+  object-fit: contain;
 }
-.icon-divider {
-  width: 100%;
-  margin-bottom: -2.5rem;
+
+.sp-logo__disc {
+  fill: var(--sp-primary);
 }
-.icon-avatar {
-  border-color: rgba(0, 0, 0, 0.12);
-  border: 2px;
+
+.sp-logo__ring {
+  fill: none;
+  stroke: rgb(var(--v-theme-on-primary));
+  stroke-opacity: 0.45;
+  stroke-width: 1.4;
+  stroke-dasharray: 2.6 3.4;
+  stroke-linecap: round;
+}
+
+.sp-logo__spork {
+  fill: rgb(var(--v-theme-on-primary));
+}
+
+.sp-logo__tines {
+  fill: none;
+  stroke: var(--sp-primary);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.sp-logo--wiggle {
+  transition: transform var(--sp-dur) var(--sp-ease-pop);
+}
+
+@media (hover: hover) {
+  .sp-logo--wiggle:hover,
+  :hover > .sp-logo--wiggle {
+    animation: sp-wiggle 600ms var(--sp-ease-out);
+  }
 }
 </style>

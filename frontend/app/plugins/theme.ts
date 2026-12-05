@@ -1,19 +1,7 @@
-export interface ThemeConfig {
-  lightPrimary: string;
-  lightAccent: string;
-  lightSecondary: string;
-  lightSuccess: string;
-  lightInfo: string;
-  lightWarning: string;
-  lightError: string;
-  darkPrimary: string;
-  darkAccent: string;
-  darkSecondary: string;
-  darkSuccess: string;
-  darkInfo: string;
-  darkWarning: string;
-  darkError: string;
-}
+import { buildThemeColors, buildThemeVariables } from "~/lib/theme/palette";
+import type { ThemeConfig } from "~/lib/theme/palette";
+
+export type { ThemeConfig };
 
 let __cachedTheme: ThemeConfig | undefined;
 
@@ -47,29 +35,13 @@ export default defineNuxtPlugin(async (nuxtApp) => {
       themes: {
         light: {
           dark: false,
-          colors: {
-            primary: theme?.lightPrimary ?? "#E58325",
-            accent: theme?.lightAccent ?? "#007A99",
-            secondary: theme?.lightSecondary ?? "#973542",
-            success: theme?.lightSuccess ?? "#43A047",
-            info: theme?.lightInfo ?? "#1976d2",
-            warning: theme?.lightWarning ?? "#FF6D00",
-            error: theme?.lightError ?? "#EF5350",
-          },
+          colors: buildThemeColors("light", theme),
+          variables: buildThemeVariables("light"),
         },
         dark: {
           dark: true,
-          colors: {
-            primary: theme?.darkPrimary ?? "#E58325",
-            accent: theme?.darkAccent ?? "#007A99",
-            secondary: theme?.darkSecondary ?? "#973542",
-            success: theme?.darkSuccess ?? "#43A047",
-            info: theme?.darkInfo ?? "#1976d2",
-            warning: theme?.darkWarning ?? "#FF6D00",
-            error: theme?.darkError ?? "#EF5350",
-            background: "#1E1E1E",
-            surface: "#1E1E1E",
-          },
+          colors: buildThemeColors("dark", theme),
+          variables: buildThemeVariables("dark"),
         },
       },
     };

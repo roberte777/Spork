@@ -11,11 +11,10 @@
     <template #activator="{ props: hoverProps }">
       <slot name="activator" v-bind="{ props: hoverProps }">
         <v-btn
-          tile
-          :large="large"
           icon
           :color="activator.color"
-          variant="plain"
+          :aria-label="activator.text"
+          variant="text"
           v-bind="hoverProps"
           :loading="activator.loading || children.some(({ loading }) => loading)"
         >

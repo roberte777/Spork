@@ -1,0 +1,352 @@
+/*
+ * Motion: keyframes, the page transition and small motion utilities.
+ *
+ * Everything animates transform and opacity only (plus stroke-dashoffset for drawn lines).
+ * Durations and easings come from tokens.css. Under prefers-reduced-motion the keyframes are
+ * redefined at the bottom of this file as plain fades or no-ops, and the distance tokens are zeroed
+ * in tokens.css, so components that use these utilities get reduced motion for free.
+ */
+
+@keyframes sp-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--sp-rise));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sp-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sp-pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Snackbars and toasts drop in from above with a small overshoot */
+@keyframes sp-drop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-18px) scale(0.96);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(3px) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sp-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(-2deg);
+  }
+}
+
+@keyframes sp-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+  45% {
+    opacity: 0.55;
+    transform: scale(0.78) rotate(18deg);
+  }
+}
+
+@keyframes sp-wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(-12deg);
+  }
+  45% {
+    transform: rotate(9deg);
+  }
+  70% {
+    transform: rotate(-4deg);
+  }
+}
+
+@keyframes sp-bounce {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  35% {
+    transform: translateY(-5px) scale(1.08);
+  }
+  65% {
+    transform: translateY(1px) scale(0.97);
+  }
+}
+
+@keyframes sp-steam {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-7px);
+  }
+}
+
+/* For SVG paths with pathLength="1" and stroke-dasharray: 1 */
+@keyframes sp-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes sp-shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* An awning or a sheet unrolling downward from its top edge */
+@keyframes sp-unroll {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.2);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Toasts (TheSnackbar, transition="sp-toast") drop in and fade out */
+.sp-toast-enter-active {
+  animation: sp-drop-in var(--sp-dur-slow) var(--sp-ease-out) both;
+}
+
+.sp-toast-leave-active {
+  transition: opacity var(--sp-dur) var(--sp-ease-out);
+}
+
+.sp-toast-leave-to {
+  opacity: 0;
+}
+
+/* ---- Entrances ---- */
+.sp-rise-in {
+  animation: sp-rise-in var(--sp-dur-enter) var(--sp-ease-out) backwards;
+}
+
+.sp-pop-in {
+  animation: sp-pop-in var(--sp-dur-slow) var(--sp-ease-out) backwards;
+}
+
+/*
+ * Staggered entrance: children rise in one after another. Set --i on each child for its position
+ * (style="--i: 3"); the delay is capped so long lists finish quickly.
+ */
+.sp-stagger > *,
+.sp-stagger-item {
+  animation: sp-rise-in var(--sp-dur-enter) var(--sp-ease-out) backwards;
+  animation-delay: calc(min(var(--i, 0), 10) * 45ms);
+}
+
+/* ---- Interaction ---- */
+
+/* Press: a quick squish that springs back. Buttons and link cards get this globally. */
+.sp-press {
+  transition: transform var(--sp-dur-fast) var(--sp-ease-pop);
+}
+
+.sp-press:active {
+  transform: scale(var(--sp-press-scale));
+}
+
+/* Lift: rises and tilts a hair on hover (desktop only) */
+.sp-lift {
+  transition:
+    transform var(--sp-dur) var(--sp-ease-out),
+    box-shadow var(--sp-dur) var(--sp-ease-out);
+}
+
+@media (hover: hover) {
+  .sp-lift:hover {
+    transform: translateY(var(--sp-lift)) rotate(var(--sp-tilt));
+    box-shadow: var(--sp-shadow-lg);
+  }
+
+  .sp-wiggle-hover:hover .v-icon,
+  .sp-wiggle-hover:hover > svg {
+    animation: sp-wiggle 520ms var(--sp-ease-out);
+  }
+}
+
+/* Zoom an image inside a hovered card or link */
+.sp-zoom-media img,
+.sp-zoom-media .v-img__img {
+  transition: transform var(--sp-dur-slow) var(--sp-ease-out);
+}
+
+@media (hover: hover) {
+  .sp-zoom-media:hover img,
+  .sp-zoom-media:hover .v-img__img {
+    transform: scale(1.045);
+  }
+}
+
+.sp-bob {
+  animation: sp-bob 4.2s var(--sp-ease-in-out) infinite;
+}
+
+.sp-twinkle {
+  animation: sp-twinkle 2.8s var(--sp-ease-in-out) infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+.sp-bounce {
+  animation: sp-bounce 520ms var(--sp-ease-pop);
+}
+
+/* Scroll reveal (v-reveal directive): hidden until it enters the viewport */
+[data-reveal="pending"] {
+  opacity: 0;
+}
+
+[data-reveal="shown"] {
+  animation: sp-rise-in var(--sp-dur-enter) var(--sp-ease-out) backwards;
+  animation-delay: calc(min(var(--i, 0), 10) * 45ms);
+}
+
+/* ---- Reduced motion: keep simple fades, drop movement ---- */
+@media (prefers-reduced-motion: reduce) {
+  @keyframes sp-rise-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes sp-pop-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes sp-drop-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes sp-bob {
+    to {
+      transform: none;
+    }
+  }
+
+  @keyframes sp-twinkle {
+    to {
+      transform: none;
+    }
+  }
+
+  @keyframes sp-wiggle {
+    to {
+      transform: none;
+    }
+  }
+
+  @keyframes sp-bounce {
+    to {
+      transform: none;
+    }
+  }
+
+  @keyframes sp-steam {
+    from,
+    to {
+      opacity: 0.6;
+    }
+  }
+
+  @keyframes sp-draw {
+    from,
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes sp-shimmer {
+    from,
+    to {
+      transform: translateX(-100%);
+    }
+  }
+
+  @keyframes sp-unroll {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  /* Vuetify's own transitions (dialogs, menus, expanding panels) keep their fade, lose the movement */
+  [class*="-transition-enter-active"],
+  [class*="-transition-leave-active"],
+  [class*="-transition-move"] {
+    transform: none !important;
+  }
+}

@@ -182,7 +182,8 @@
     "value": "Value",
     "cant-create-permission": "Can't create. Please contact your administrator to get permission.",
     "request-failed-with-status": "The request failed with status {status}. Your changes may not have been saved.",
-    "request-failed-no-response": "The server could not be reached. Your changes may not have been saved."
+    "request-failed-no-response": "The server could not be reached. Your changes may not have been saved.",
+    "back-to-top": "Back to Top"
   },
   "group": {
     "create-group": "Create Group",
@@ -488,7 +489,11 @@
     "404-page-not-found": "404 Page not found",
     "page": "Page",
     "404-not-found": "404 Not Found",
-    "an-error-occurred": "An error occurred"
+    "an-error-occurred": "An error occurred",
+    "not-found-note": "We looked in every cupboard and couldn't find this page.",
+    "error-note": "Something boiled over. Try again in a moment.",
+    "not-found-eyebrow": "Hmm, that's odd",
+    "page-not-found": "Page Not Found"
   },
   "recipe": {
     "download-pdf": "Download PDF",
@@ -776,7 +781,8 @@
     "no-results": "No results found",
     "type-to-search": "Type to search...",
     "add-filter": "Add Filter",
-    "custom-filter": "Custom Filter"
+    "custom-filter": "Custom Filter",
+    "search-recipes": "Search Recipes"
   },
   "settings": {
     "admin-settings": "Admin Settings",
@@ -913,7 +919,14 @@
     "maintenance": "Maintenance",
     "parser": "Parser",
     "developer": "Developer",
-    "cookbook": "Cookbook"
+    "cookbook": "Cookbook",
+    "planner": "Planner",
+    "shopping": "Shopping",
+    "more": "More",
+    "toggle-sidebar": "Toggle Sidebar",
+    "main-navigation": "Main Navigation",
+    "account-menu": "Account Menu",
+    "create-eyebrow": "What's cooking?"
   },
   "tag": {
     "tags": "Tags",
@@ -1005,7 +1018,15 @@
     "reset-link-invalid": "This reset link expired or is not valid. Request a new link.",
     "changes-reflected-immediately": "Changes to this user will be reflected immediately.",
     "default-activity": "Default Activity",
-    "default-activity-hint": "Select which page you'd like to navigate to upon logging in from this device"
+    "default-activity-hint": "Select which page you'd like to navigate to upon logging in from this device",
+    "view-profile": "View Profile",
+    "hello-there": "Hello there",
+    "welcome-back": "Welcome back",
+    "sign-in-subtitle": "Your recipes, meal plans and shopping lists are right where you left them.",
+    "new-here": "New here?",
+    "forgot-password-eyebrow": "It happens to everyone",
+    "reset-password-eyebrow": "Almost there",
+    "token-required": "Token Required"
   },
   "language-dialog": {
     "translated": "translated",
@@ -1174,7 +1195,8 @@
     "group-details-description": "Before you create an account you'll need to create a group. Your group will only contain you, but you'll be able to invite others later. Members in your group can share meal plans, shopping lists, recipes, and more!",
     "use-seed-data": "Use Seed Data",
     "use-seed-data-description": "Spork ships with a collection of Foods, Units, and Labels that can be used to populate your group with helpful data for organizing your recipes. These are translated into the language you currently have selected. You can always add to or modify this data later.",
-    "account-details": "Account Details"
+    "account-details": "Account Details",
+    "welcome-eyebrow": "Pull up a chair"
   },
   "validation": {
     "group-name-is-taken": "Group name is taken",

@@ -1,0 +1,170 @@
+/*
+ * Design tokens.
+ *
+ * Colours come from the Vuetify theme (app/lib/theme/palette.ts, applied by plugins/theme.ts), so
+ * the server's THEME_* overrides flow through everything here. Tokens are declared on :root and on
+ * each theme boundary, because a custom property that references --v-theme-* is resolved where it
+ * is declared: re-declaring it on .v-theme--dark lets a dark subtree (or a dark overlay) get dark
+ * values. <html data-theme> is set by plugins/dark-mode.client.ts and the inline script in
+ * nuxt.config.ts.
+ *
+ * Naming: --sp-<group>-<name>. Use these in components instead of hex values.
+ */
+
+/*
+ * Cascade layer order. This is the first stylesheet the app loads (nuxt.config.ts lists it before
+ * the Vuetify module adds its own), and whichever file names a layer first fixes its position.
+ * This repeats Vuetify's order and adds sp-components, where our component restyling lives
+ * (vuetify.scss, decor.css): above Vuetify's component and override layers, below its utility
+ * classes, so class="pa-0" or class="bg-primary" still wins over our defaults.
+ */
+@layer vuetify-core {
+  @layer reset, base;
+}
+@layer vuetify-components;
+@layer vuetify-overrides;
+@layer sp-components;
+@layer vuetify-utilities {
+  @layer theme-base, typography, helpers, theme-background, theme-foreground;
+}
+@layer vuetify-final {
+  @layer transitions, trumps;
+}
+
+/* ---- Mode-specific raw values ---- */
+:root,
+.v-theme--light {
+  /* How much of the brand colour goes into text that sits on its own soft tint (rest is espresso) */
+  --sp-ink-mix: 76%;
+  --sp-shadow-rgb: 90, 50, 40;
+  --sp-shadow-xs: 0 1px 2px rgba(var(--sp-shadow-rgb), 0.07);
+  --sp-shadow-sm: 0 1px 2px rgba(var(--sp-shadow-rgb), 0.06), 0 4px 14px -6px rgba(var(--sp-shadow-rgb), 0.16);
+  --sp-shadow-md: 0 1px 2px rgba(var(--sp-shadow-rgb), 0.06), 0 10px 28px -10px rgba(var(--sp-shadow-rgb), 0.2);
+  --sp-shadow-lg: 0 2px 4px rgba(var(--sp-shadow-rgb), 0.06), 0 22px 44px -14px rgba(var(--sp-shadow-rgb), 0.28);
+  --sp-blob-strength: 85%;
+  --sp-grain-opacity: 0.34;
+  --sp-scrim-rgb: 46, 28, 24;
+  --sp-scrim-opacity: 0.34;
+  --sp-glass: rgba(var(--v-theme-background), 0.9);
+  /* Light fill for things that must stay light in both modes (awning stripes, switch thumbs) */
+  --sp-cream: rgb(var(--v-theme-surface));
+}
+
+:root[data-theme="dark"],
+.v-theme--dark {
+  --sp-ink-mix: 100%;
+  --sp-shadow-rgb: 6, 2, 3;
+  --sp-shadow-xs: 0 1px 2px rgba(var(--sp-shadow-rgb), 0.3);
+  --sp-shadow-sm: 0 1px 2px rgba(var(--sp-shadow-rgb), 0.3), 0 4px 14px -6px rgba(var(--sp-shadow-rgb), 0.45);
+  --sp-shadow-md: 0 1px 2px rgba(var(--sp-shadow-rgb), 0.3), 0 10px 28px -10px rgba(var(--sp-shadow-rgb), 0.55);
+  --sp-shadow-lg: 0 2px 4px rgba(var(--sp-shadow-rgb), 0.3), 0 22px 44px -14px rgba(var(--sp-shadow-rgb), 0.7);
+  --sp-blob-strength: 55%;
+  --sp-grain-opacity: 0.28;
+  --sp-scrim-rgb: 8, 4, 5;
+  --sp-scrim-opacity: 0.55;
+  --sp-glass: rgba(var(--v-theme-background), 0.88);
+  /* Cream at night: a lit awning, a visible switch thumb */
+  --sp-cream: #e9dccf;
+}
+
+/* ---- Derived colour tokens ---- */
+:root,
+.v-theme--light,
+.v-theme--dark {
+  --sp-bg: rgb(var(--v-theme-background));
+  --sp-surface: rgb(var(--v-theme-surface));
+  /* foam: inset areas, input fills, hover fills */
+  --sp-foam: rgb(var(--v-theme-surface-light));
+  --sp-ink: rgb(var(--v-theme-on-surface));
+  --sp-ink-muted: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+  --sp-ink-faint: rgba(var(--v-theme-on-surface), var(--v-disabled-opacity));
+  --sp-line: rgba(var(--v-border-color), var(--v-border-opacity));
+  --sp-line-strong: rgba(var(--v-border-color), calc(var(--v-border-opacity) * 2));
+
+  --sp-primary: rgb(var(--v-theme-primary));
+  --sp-primary-soft: rgb(var(--v-theme-primary-soft));
+  --sp-secondary: rgb(var(--v-theme-secondary));
+  --sp-secondary-soft: rgb(var(--v-theme-secondary-soft));
+  --sp-accent: rgb(var(--v-theme-accent));
+  --sp-accent-soft: rgb(var(--v-theme-accent-soft));
+  --sp-caramel: rgb(var(--v-theme-caramel));
+  --sp-caramel-soft: rgb(var(--v-theme-caramel-soft));
+  --sp-info: rgb(var(--v-theme-info));
+  --sp-info-soft: rgb(var(--v-theme-info-soft));
+  --sp-success: rgb(var(--v-theme-success));
+  --sp-success-soft: rgb(var(--v-theme-success-soft));
+  --sp-warning: rgb(var(--v-theme-warning));
+  --sp-warning-soft: rgb(var(--v-theme-warning-soft));
+  --sp-error: rgb(var(--v-theme-error));
+  --sp-error-soft: rgb(var(--v-theme-error-soft));
+
+  /* Text in a brand colour that sits on that colour's soft tint (AA in both modes) */
+  --sp-primary-ink: color-mix(in srgb, var(--sp-primary) var(--sp-ink-mix), var(--sp-ink));
+  --sp-secondary-ink: color-mix(in srgb, var(--sp-secondary) var(--sp-ink-mix), var(--sp-ink));
+
+  --sp-focus-ring: 0 0 0 2px var(--sp-bg), 0 0 0 4.5px var(--sp-primary);
+}
+
+/* ---- Mode-independent tokens ---- */
+:root {
+  /* Type */
+  --sp-font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --sp-font-body: "Nunito", ui-rounded, "Segoe UI", system-ui, -apple-system, sans-serif;
+  --sp-font-hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+  /* Fraunces axes: SOFT rounds the serifs, WONK swaps in the leaning n/m/h */
+  --sp-display-variation: "SOFT" 100, "WONK" 1;
+  --sp-title-variation: "SOFT" 80, "WONK" 0;
+  --v-font-body: var(--sp-font-body);
+  --v-font-heading: var(--sp-font-display);
+
+  /* Shape */
+  --sp-radius-xs: 6px;
+  --sp-radius-sm: 10px;
+  --sp-radius-md: 16px;
+  --sp-radius-lg: 22px;
+  --sp-radius-xl: 28px;
+  --sp-radius-pill: 999px;
+
+  /* Motion */
+  --sp-ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --sp-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --sp-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --sp-dur-fast: 160ms;
+  --sp-dur: 240ms;
+  --sp-dur-slow: 400ms;
+  --sp-dur-enter: 520ms;
+  /* Distances used by motion utilities; zeroed when reduced motion is requested */
+  --sp-press-scale: 0.96;
+  --sp-lift: -3px;
+  --sp-tilt: -0.35deg;
+  --sp-rise: 10px;
+
+  /* Layout */
+  --sp-topbar-height: 64px;
+  --sp-sidebar-width: 276px;
+  --sp-tabbar-height: 64px;
+  /* Space the mobile tab bar takes at the bottom of the screen (set by the app shell) */
+  --sp-bottom-inset: 0px;
+  --sp-content-max: 1240px;
+  --sp-gutter: 24px;
+
+  /* Elevation tuning for Vuetify's own shadows (elevation utilities, menus, FABs) */
+  --v-shadow-key-opacity: 0.08;
+  --v-shadow-ambient-opacity: 0.1;
+}
+
+@media (max-width: 959.98px) {
+  :root {
+    --sp-topbar-height: 56px;
+    --sp-gutter: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --sp-press-scale: 1;
+    --sp-lift: 0px;
+    --sp-tilt: 0deg;
+    --sp-rise: 0px;
+  }
+}

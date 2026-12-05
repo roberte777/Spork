@@ -92,7 +92,7 @@
             :text-btn="false"
             url="/api/admin/backups/upload"
             accept=".zip"
-            color="info"
+            color="secondary"
             @uploaded="refreshBackups()"
           />
         </v-toolbar>

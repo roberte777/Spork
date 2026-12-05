@@ -78,7 +78,7 @@
       />
       <BaseButton
         :disabled="isLastAnnouncement(currentAnnouncement.key)"
-        color="info"
+        color="secondary"
         :icon="$globals.icons.arrowRightBold"
         icon-right
         :text="$t('general.next')"
