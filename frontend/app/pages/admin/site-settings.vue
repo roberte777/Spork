@@ -1,22 +1,23 @@
 <template>
-  <v-container
-    fluid
-    class="narrow-container"
-  >
-    <!-- Image -->
-    <BasePageTitle divider>
-      <template #header>
-        <v-img
-          width="100%"
-          max-height="200"
-          max-width="150"
-          src="/svgs/admin-site-settings.svg"
-        />
+  <v-container class="sp-site">
+    <SettingsPageHeader
+      :eyebrow="$t('admin.eyebrow')"
+      :title="$t('settings.site-settings')"
+      image="/svgs/admin-site-settings.svg"
+      tint="lavender"
+    >
+      {{ $t('admin.site-settings-description') }}
+      <template #actions>
+        <v-btn
+          variant="outlined"
+          class="sp-site__bug"
+          :prepend-icon="$globals.icons.github"
+          @click="bugReportDialog = true"
+        >
+          {{ $t('settings.bug-report') }}
+        </v-btn>
       </template>
-      <template #title>
-        {{ $t("settings.site-settings") }}
-      </template>
-    </BasePageTitle>
+    </SettingsPageHeader>
 
     <!-- Bug Report -->
     <BaseDialog
@@ -32,148 +33,157 @@
         </div>
         <v-textarea
           v-model="bugReportText"
-          variant="outlined"
-          rows="18"
+          class="sp-site__mono"
+          rows="14"
           readonly
         />
         <div
-          class="d-flex justify-end"
-          style="gap: 5px"
+          class="d-flex justify-end flex-wrap"
+          style="gap: 8px"
         >
-          <BaseButton
-            color="gray"
-            secondary
+          <v-btn
+            variant="outlined"
             target="_blank"
             href="https://github.com/roberte777/Spork/issues/new/choose"
+            :prepend-icon="$globals.icons.github"
           >
-            <template #icon>
-              {{ $globals.icons.github }}
-            </template>
             {{ $t('settings.tracker') }}
-          </BaseButton>
+          </v-btn>
           <AppButtonCopy
             :copy-text="bugReportText"
-            color="secondary"
+            color="primary"
             :icon="false"
           />
         </div>
       </v-card-text>
     </BaseDialog>
 
-    <div class="d-flex justify-end">
-      <BaseButton
-        color="secondary"
-        @click="
-          bugReportDialog = true;
-        "
-      >
-        <template #icon>
-          {{ $globals.icons.github }}
-        </template>
-        {{ $t('settings.bug-report') }}
-      </BaseButton>
-    </div>
-
-    <!-- Configuration -->
-    <section>
-      <BaseCardSectionTitle
-        class="pb-0"
-        :icon="$globals.icons.cog"
-        :title="$t('settings.configuration')"
-      />
-      <v-card class="mb-4">
-        <template
+    <!-- Configuration checks -->
+    <SettingsSection
+      :icon="$globals.icons.cog"
+      tint="lavender"
+      :title="$t('settings.configuration')"
+      :description="$t('admin.configuration-description')"
+    >
+      <ul class="sp-checks">
+        <li
           v-for="(check, idx) in simpleChecks"
-          :key="`list-item-${idx}`"
+          :key="check.id"
+          class="sp-check sp-stagger-item"
+          :class="`sp-check--${checkState(check)}`"
+          :style="{ '--i': idx }"
         >
-          <v-list-item :title="check.text">
-            <template #prepend>
-              <v-icon :color="check.color" class="opacity-100">
-                {{ check.icon }}
-              </v-icon>
-            </template>
-            <v-list-item-subtitle class="wrap-word">
+          <span class="sp-check__icon">
+            <v-icon
+              :icon="check.icon"
+              size="20"
+            />
+          </span>
+          <div class="sp-check__text">
+            <p class="sp-check__title">
+              {{ check.text }}
+            </p>
+            <p class="sp-check__desc">
               {{ check.status ? check.successText : check.errorText }}
-            </v-list-item-subtitle>
-          </v-list-item>
-          <v-divider />
-        </template>
-      </v-card>
-    </section>
+            </p>
+          </div>
+          <span class="sp-check__state">{{ stateLabel(checkState(check)) }}</span>
+        </li>
+      </ul>
+    </SettingsSection>
 
     <!-- Email -->
-    <section>
-      <BaseCardSectionTitle
-        class="pt-2"
-        :icon="$globals.icons.email"
-        :title="$t('user.email')"
-      />
-      <v-alert
-        border="start"
-        :border-color="appConfig.emailReady ? 'success' : 'error'"
-        variant="text"
-        elevation="2"
+    <SettingsSection
+      :icon="$globals.icons.email"
+      tint="caramel"
+      :title="$t('user.email')"
+      :description="$t('admin.email-description')"
+    >
+      <div
+        class="sp-check sp-check--solo"
+        :class="`sp-check--${appConfig.emailReady ? 'good' : 'attention'}`"
       >
-        <template #prepend>
-          <v-icon :color="appConfig.emailReady ? 'success' : 'warning'">
-            {{ appConfig.emailReady ? $globals.icons.checkboxMarkedCircle : $globals.icons.alertCircle }}
-          </v-icon>
-        </template>
-        <div class="font-weight-medium">
-          {{ $t('settings.email-configuration-status') }}
+        <span class="sp-check__icon">
+          <v-icon
+            :icon="appConfig.emailReady ? $globals.icons.checkboxMarkedCircle : $globals.icons.alertCircle"
+            size="20"
+          />
+        </span>
+        <div class="sp-check__text">
+          <p class="sp-check__title">
+            {{ $t('settings.email-configuration-status') }}
+          </p>
+          <p class="sp-check__desc">
+            {{ appConfig.emailReady ? $t('settings.ready') : $t('settings.not-ready') }}
+          </p>
         </div>
-        <div>
-          {{ appConfig.emailReady ? $t('settings.ready') : $t('settings.not-ready') }}
-        </div>
-        <div>
+        <span class="sp-check__state">{{ stateLabel(appConfig.emailReady ? 'good' : 'attention') }}</span>
+      </div>
+
+      <div class="sp-mailtest">
+        <p class="sp-mailtest__title">
+          {{ $t('admin.send-test-email') }}
+        </p>
+        <p class="sp-mailtest__hint">
+          {{ $t('admin.send-test-email-hint') }}
+        </p>
+        <div class="sp-mailtest__row">
           <v-text-field
             v-model="state.address"
-            class="mr-4"
+            class="sp-mailtest__field"
             :label="$t('user.email')"
             :rules="[validators.email]"
+            :prepend-inner-icon="$globals.icons.email"
+            type="email"
+            :disabled="!appConfig.emailReady"
           />
-          <BaseButton
-            color="secondary"
-            variant="elevated"
+          <v-btn
+            color="primary"
+            variant="flat"
+            size="large"
+            class="sp-mailtest__btn"
             :disabled="!appConfig.emailReady || !validEmail"
             :loading="state.loading"
-            class="opacity-100"
+            :prepend-icon="$globals.icons.email"
             @click="testEmail"
           >
-            <template #icon>
-              {{ $globals.icons.email }}
-            </template>
-            {{ $t("general.test") }}
-          </BaseButton>
-          <template v-if="state.tested">
-            <v-divider class="my-x mt-6" />
-            <v-card-text class="px-0">
-              <h4> {{ $t("settings.email-test-results") }}</h4>
-              <span class="pl-4">
-                {{ state.success ? $t('settings.succeeded') : $t('settings.failed') }}
-              </span>
-            </v-card-text>
-          </template>
+            {{ $t("admin.send-test") }}
+          </v-btn>
         </div>
-      </v-alert>
-    </section>
+        <p
+          v-if="state.tested"
+          class="sp-mailtest__result"
+          :class="state.success ? 'sp-mailtest__result--ok' : 'sp-mailtest__result--bad'"
+          role="status"
+        >
+          <v-icon
+            size="18"
+            :icon="state.success ? $globals.icons.checkboxMarkedCircle : $globals.icons.alertCircle"
+          />
+          {{ $t("settings.email-test-results") }}:
+          {{ state.success ? $t('settings.succeeded') : $t('settings.failed') }}
+          <span
+            v-if="!state.success && state.error"
+            class="sp-mailtest__error"
+          >{{ state.error }}</span>
+        </p>
+      </div>
+    </SettingsSection>
 
     <!-- Site Statistics -->
-    <section>
-      <BaseCardSectionTitle
-        class="pt-2"
-        :icon="$globals.icons.chart"
-        :title="$t('settings.site-statistics')"
-      />
-      <div
-        class="d-flex flex-wrap justify-center align-center"
-        style="gap: 0.8rem"
-      >
+    <SettingsSection
+      :icon="$globals.icons.chart"
+      tint="matcha"
+      :title="$t('settings.site-statistics')"
+    >
+      <div class="sp-site__stats">
         <StatsCards
-          v-for="(value, key) in adminStats"
+          v-for="(value, key, i) in adminStats"
           :key="`${key}-${value}`"
-          :min-width="$vuetify.display.xs ? '100%' : '158'"
+          class="sp-stagger-item"
+          :style="{ '--i': i }"
           :icon="getAdminStatsIcon(key)"
+          :tint="getAdminStatsTint(key)"
           :to="getAdminStatsTo(key)"
         >
           <template #title>
@@ -184,75 +194,57 @@
           </template>
         </StatsCards>
       </div>
-    </section>
+    </SettingsSection>
 
     <!-- General App Info -->
-    <section class="mt-4">
-      <BaseCardSectionTitle
-        class="pb-0"
-        :icon="$globals.icons.cog"
-        :title="$t('settings.general-about')"
-      />
-      <v-card class="mb-4">
-        <template v-if="appInfo && appInfo.length">
-          <template
-            v-for="(property, idx) in appInfo"
-            :key="property.name"
-          >
-            <v-list-item
-              :title="property.name"
-              :prepend-icon="property.icon || $globals.icons.user"
-            >
-              <template v-if="property.slot === 'recipe-scraper'">
-                <v-list-item-subtitle>
-                  <a
-                    class="text-primary"
-                    target="_blank"
-                    :href="`https://github.com/hhursev/recipe-scrapers/releases/tag/${property.value}`"
-                  >
-                    {{ property.value }}
-                  </a>
-                </v-list-item-subtitle>
-              </template>
-              <template v-else-if="property.slot === 'build'">
-                <v-list-item-subtitle>
-                  <a
-                    class="text-primary"
-                    target="_blank"
-                    :href="`https://github.com/roberte777/Spork/commit/${property.value}`"
-                  >
-                    {{ property.value }}
-                  </a>
-                </v-list-item-subtitle>
-              </template>
-              <template v-else-if="property.slot === 'version' && property.value !== 'develop' && property.value !== 'nightly'">
-                <v-list-item-subtitle>
-                  <a
-                    class="text-primary"
-                    target="_blank"
-                    :href="`https://github.com/roberte777/Spork/releases/tag/${property.value}`"
-                  >
-                    {{ property.value }}
-                  </a>
-                </v-list-item-subtitle>
-              </template>
-              <template v-else>
-                <v-list-item-subtitle>
-                  {{ property.value }}
-                </v-list-item-subtitle>
-              </template>
-            </v-list-item>
-            <v-divider
-              v-if="appInfo && idx !== appInfo.length - 1"
-              :key="`divider-${property.name}`"
+    <SettingsSection
+      :icon="$globals.icons.information"
+      tint="foam"
+      :title="$t('settings.general-about')"
+    >
+      <dl
+        v-if="appInfo && appInfo.length"
+        class="sp-about"
+      >
+        <div
+          v-for="property in appInfo"
+          :key="property.name"
+          class="sp-about__row"
+        >
+          <dt>
+            <v-icon
+              size="18"
+              :icon="property.icon || $globals.icons.information"
             />
-          </template>
-        </template>
-        <template v-else>
-          <AppLoader />
-        </template>
-      </v-card>
-    </section>
+            {{ property.name }}
+          </dt>
+          <dd :class="{ 'sp-site__mono': property.mono }">
+            <a
+              v-if="property.slot === 'recipe-scraper'"
+              target="_blank"
+              rel="noopener"
+              :href="`https://github.com/hhursev/recipe-scrapers/releases/tag/${property.value}`"
+            >{{ property.value }}</a>
+            <a
+              v-else-if="property.slot === 'build'"
+              target="_blank"
+              rel="noopener"
+              :href="`https://github.com/roberte777/Spork/commit/${property.value}`"
+            >{{ property.value }}</a>
+            <a
+              v-else-if="property.slot === 'version' && property.value !== 'develop' && property.value !== 'nightly'"
+              target="_blank"
+              rel="noopener"
+              :href="`https://github.com/roberte777/Spork/releases/tag/${property.value}`"
+            >{{ property.value }}</a>
+            <template v-else>
+              {{ property.value }}
+            </template>
+          </dd>
+        </div>
+      </dl>
+      <AppLoader v-else />
+    </SettingsSection>
   </v-container>
 </template>
 
@@ -263,6 +255,8 @@ import { useAsyncKey } from "~/composables/use-utils";
 import StatsCards from "~/components/global/StatsCards.vue";
 import type { AppStatistics, CheckAppConfig } from "~/lib/api/types/admin";
 import AppLoader from "~/components/global/AppLoader.vue";
+import SettingsPageHeader from "~/components/Domain/Settings/SettingsPageHeader.vue";
+import SettingsSection from "~/components/Domain/Settings/SettingsSection.vue";
 
 interface SimpleCheck {
   id: string;
@@ -352,6 +346,40 @@ const adminStatsIcon: { [key: string]: string } = {
 
 function getAdminStatsIcon(key: string) {
   return adminStatsIcon[key] ?? $globals.icons.primary;
+}
+
+const adminStatsTint: { [key: string]: "blush" | "matcha" | "caramel" | "lavender" | "foam" } = {
+  totalRecipes: "blush",
+  totalUsers: "lavender",
+  totalHouseholds: "matcha",
+  totalGroups: "caramel",
+  uncategorizedRecipes: "foam",
+  untaggedRecipes: "foam",
+};
+
+function getAdminStatsTint(key: string) {
+  return adminStatsTint[key] ?? "blush";
+}
+
+// Each check reads as good, worth a look, needs attention or switched off: an icon and words, not colour alone
+type CheckState = "good" | "warning" | "attention" | "off";
+
+function checkState(check: SimpleCheck): CheckState {
+  switch (check.color) {
+    case goodColor: return "good";
+    case warningColor: return "warning";
+    case badColor: return "attention";
+    default: return "off";
+  }
+}
+
+function stateLabel(stateName: CheckState) {
+  return {
+    good: i18n.t("admin.status-good"),
+    warning: i18n.t("admin.status-warning"),
+    attention: i18n.t("admin.status-attention"),
+    off: i18n.t("admin.status-off"),
+  }[stateName];
 }
 
 const adminStatsTo = computed<{ [key: string]: string }>(() => {
@@ -530,12 +558,14 @@ function getAppInfo() {
         {
           slot: "version",
           name: i18n.t("about.version"),
+          mono: true,
           icon: $globals.icons.information,
           value: data.version,
         },
         {
           slot: "build",
           name: i18n.t("settings.build"),
+          mono: true,
           icon: $globals.icons.information,
           value: data.buildId,
         },
@@ -551,6 +581,7 @@ function getAppInfo() {
         },
         {
           name: i18n.t("about.api-port"),
+          mono: true,
           icon: $globals.icons.api,
           value: data.apiPort,
         },
@@ -561,11 +592,13 @@ function getAppInfo() {
         },
         {
           name: i18n.t("about.database-type"),
+          mono: true,
           icon: $globals.icons.database,
           value: data.dbType,
         },
         {
           name: i18n.t("about.database-url"),
+          mono: true,
           icon: $globals.icons.database,
           value: data.dbUrl,
         },
@@ -582,6 +615,7 @@ function getAppInfo() {
         {
           slot: "recipe-scraper",
           name: i18n.t("settings.recipe-scraper-version"),
+          mono: true,
           icon: $globals.icons.primary,
           value: data.recipeScraperVersion,
         },
@@ -625,8 +659,235 @@ const bugReportText = computed(() => {
 </script>
 
 <style scoped>
-.wrap-word {
-  white-space: normal;
-  word-wrap: break-word;
+.sp-site {
+  max-width: 920px;
+  padding-bottom: 40px;
+}
+
+.sp-site > :deep(.sp-set + .sp-set),
+.sp-site > .sp-set + .sp-set {
+  margin-top: 20px;
+}
+
+.sp-site__mono,
+.sp-site__mono :deep(textarea) {
+  font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  font-size: 0.875rem;
+}
+
+/* ---- Checks ---- */
+.sp-checks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sp-check {
+  --sp-check: var(--sp-ink-muted);
+  --sp-check-soft: var(--sp-foam);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+}
+
+.sp-check + .sp-check {
+  border-top: 1px solid var(--sp-line);
+}
+
+.sp-check--good {
+  --sp-check: var(--sp-success);
+  --sp-check-soft: var(--sp-success-soft);
+}
+
+.sp-check--warning {
+  --sp-check: var(--sp-warning);
+  --sp-check-soft: var(--sp-warning-soft);
+}
+
+.sp-check--attention {
+  --sp-check: var(--sp-error);
+  --sp-check-soft: var(--sp-error-soft);
+}
+
+.sp-check--solo {
+  padding-top: 4px;
+}
+
+.sp-check__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--sp-check-soft);
+  color: color-mix(in srgb, var(--sp-check) var(--sp-ink-mix), var(--sp-ink));
+}
+
+.sp-check__text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sp-check__title {
+  font-weight: 800;
+}
+
+.sp-check__desc {
+  margin-top: 2px;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--sp-ink-muted);
+  overflow-wrap: anywhere;
+}
+
+.sp-check__state {
+  flex: none;
+  padding: 3px 10px;
+  border-radius: var(--sp-radius-pill);
+  background: var(--sp-check-soft);
+  color: color-mix(in srgb, var(--sp-check) var(--sp-ink-mix), var(--sp-ink));
+  font-size: 0.8125rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* ---- Email test: a paper card inside the section ---- */
+.sp-mailtest {
+  margin-top: 8px;
+  padding: 16px 18px 12px;
+  border-radius: var(--sp-radius-md);
+  background: var(--sp-foam);
+  border: 1px dashed var(--sp-line-strong);
+}
+
+.sp-mailtest__title {
+  font-weight: 800;
+}
+
+.sp-mailtest__hint {
+  margin: 2px 0 12px;
+  font-size: 0.875rem;
+  color: var(--sp-ink-muted);
+}
+
+.sp-mailtest__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 4px 12px;
+}
+
+.sp-mailtest__field {
+  flex: 1 1 240px;
+}
+
+.sp-mailtest__field :deep(.v-field--variant-filled) {
+  background: var(--sp-surface);
+}
+
+.sp-mailtest__btn {
+  flex: none;
+  margin-top: 4px;
+}
+
+.sp-mailtest__result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  font-weight: 800;
+}
+
+.sp-mailtest__result--ok {
+  color: color-mix(in srgb, var(--sp-success) var(--sp-ink-mix), var(--sp-ink));
+}
+
+.sp-mailtest__result--bad {
+  color: color-mix(in srgb, var(--sp-error) var(--sp-ink-mix), var(--sp-ink));
+}
+
+.sp-mailtest__error {
+  flex-basis: 100%;
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--sp-ink-muted);
+}
+
+/* ---- Stats ---- */
+.sp-site__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+/* ---- About ---- */
+.sp-about {
+  margin: 0;
+}
+
+.sp-about__row {
+  display: grid;
+  grid-template-columns: minmax(160px, 0.8fr) 1.2fr;
+  gap: 4px 16px;
+  align-items: baseline;
+  padding: 10px 0;
+}
+
+.sp-about__row + .sp-about__row {
+  border-top: 1px solid var(--sp-line);
+}
+
+.sp-about__row dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: var(--sp-ink-muted);
+}
+
+.sp-about__row dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.sp-about__row dd a {
+  color: var(--sp-primary-ink);
+  font-weight: 700;
+}
+
+@media (max-width: 599.98px) {
+  .sp-check {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .sp-check__text {
+    flex-basis: calc(100% - 52px);
+  }
+
+  .sp-check__state {
+    margin-inline-start: 52px;
+    margin-top: -4px;
+  }
+
+  .sp-mailtest__btn {
+    flex: 1 1 100%;
+  }
+
+  .sp-site__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .sp-site__stats :deep(.sp-stat__go) {
+    display: none;
+  }
+
+  .sp-about__row {
+    grid-template-columns: 1fr;
+  }
 }
 </style>

@@ -1,9 +1,11 @@
 <template>
   <div>
-    <BaseCardSectionTitle :title="$t('group.ai-prompts.ai-prompts')" />
-    <v-card-text class="pt-0 pb-6 px-0">
-      {{ $t("group.ai-prompts.ai-prompts-description") }}
-    </v-card-text>
+    <template v-if="!hideHeader">
+      <BaseCardSectionTitle :title="$t('group.ai-prompts.ai-prompts')" />
+      <v-card-text class="pt-0 pb-6 px-0">
+        {{ $t("group.ai-prompts.ai-prompts-description") }}
+      </v-card-text>
+    </template>
 
     <AppLoader v-if="!prompts" />
     <template v-else>
@@ -160,6 +162,8 @@ interface Draft {
 const props = defineProps<{
   /** Set when an admin is managing another group's prompts */
   groupId?: string;
+  /** Leave out the heading and description, for pages that give the editor their own */
+  hideHeader?: boolean;
 }>();
 
 const i18n = useI18n();

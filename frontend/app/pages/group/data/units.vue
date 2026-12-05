@@ -111,24 +111,21 @@
       @bulk-action="handleBulkAction"
     >
       <template #table-button-row>
-        <BaseButton
-          :icon="$globals.icons.externalLink"
+        <v-btn
+          variant="outlined"
+          :prepend-icon="$globals.icons.swapHorizontal"
           @click="mergeDialog = true"
         >
           {{ $t('data-pages.combine') }}
-        </BaseButton>
+        </v-btn>
       </template>
 
       <template #[`item.useAbbreviation`]="{ item }">
-        <v-icon :color="item.useAbbreviation ? 'success' : undefined">
-          {{ item.useAbbreviation ? $globals.icons.check : $globals.icons.close }}
-        </v-icon>
+        <GroupDataBoolean :value="item.useAbbreviation" />
       </template>
 
       <template #[`item.fraction`]="{ item }">
-        <v-icon :color="item.fraction ? 'success' : undefined">
-          {{ item.fraction ? $globals.icons.check : $globals.icons.close }}
-        </v-icon>
+        <GroupDataBoolean :value="item.fraction" />
       </template>
 
       <template #[`item.createdAt`]="{ item }">
@@ -136,19 +133,24 @@
       </template>
 
       <template #table-button-bottom>
-        <BaseButton :icon="$globals.icons.database" @click="seedDialog = true">
+        <v-btn
+          variant="text"
+          :prepend-icon="$globals.icons.database"
+          @click="seedDialog = true"
+        >
           {{ $t('data-pages.seed') }}
-        </BaseButton>
+        </v-btn>
       </template>
 
       <template #edit-dialog-custom-action>
-        <BaseButton
-          :icon="$globals.icons.tags"
+        <v-btn
+          variant="tonal"
           color="secondary"
+          :prepend-icon="$globals.icons.tags"
           @click="aliasManagerDialog = true"
         >
           {{ $t('data-pages.manage-aliases') }}
-        </BaseButton>
+        </v-btn>
       </template>
     </GroupDataPage>
   </div>

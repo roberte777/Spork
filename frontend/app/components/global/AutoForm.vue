@@ -5,7 +5,7 @@
       :dark="dark"
       flat
       :width="width"
-      class="my-2"
+      class="sp-autoform my-2"
     >
       <v-row no-gutters>
         <template v-for="(inputField, index) in items" :key="index">
@@ -14,52 +14,37 @@
             :cols="12"
             class="px-2"
           >
-            <v-divider
-              class="my-2"
-            />
-            <v-card-title
-              class="pl-0"
+            <div
+              class="sp-autoform__section"
+              :class="{ 'sp-autoform__section--first': index === 0 }"
             >
-              {{ inputField.section }}
-            </v-card-title>
-            <v-card-text
-              v-if="inputField.sectionDetails"
-              class="pl-0 mt-0 pt-0"
-            >
-              {{ inputField.sectionDetails }}
-            </v-card-text>
+              <h3 class="sp-autoform__section-title">
+                {{ inputField.section }}
+              </h3>
+              <p
+                v-if="inputField.sectionDetails"
+                class="sp-autoform__section-text"
+              >
+                {{ inputField.sectionDetails }}
+              </p>
+            </div>
           </v-col>
           <v-col
-            :cols="inputField.cols || 12"
+            :cols="12"
+            :sm="inputField.cols || 12"
             class="px-2"
           >
-            <!-- Check Box -->
-            <v-checkbox
+            <!-- Switch row: the label, a line of explanation, and the switch -->
+            <SettingsSwitchRow
               v-if="inputField.type === fieldTypes.BOOLEAN"
               v-model="model[inputField.varName]"
+              class="sp-autoform__switch"
               :name="inputField.varName"
+              :label="inputField.label"
+              :description="inputField.hint || inputField.tooltip || ''"
               :readonly="fieldState[inputField.varName]?.readonly"
               :disabled="fieldState[inputField.varName]?.disabled"
-              :hint="inputField.hint"
-              :hide-details="!inputField.hint"
-              :persistent-hint="!!inputField.hint"
-              density="comfortable"
-              validate-on="input"
-            >
-              <template #label>
-                <span class="ml-4">
-                  {{ inputField.label }}
-                </span>
-                <v-tooltip v-if="inputField.tooltip" location="bottom">
-                  <template #activator="{ props: tooltipProps }">
-                    <v-icon v-bind="tooltipProps" size="small" class="ms-2">
-                      {{ $globals.icons.informationOutline }}
-                    </v-icon>
-                  </template>
-                  <span>{{ inputField.tooltip }}</span>
-                </v-tooltip>
-              </template>
-            </v-checkbox>
+            />
 
             <!-- Text Field -->
             <v-text-field
@@ -68,8 +53,7 @@
               :readonly="fieldState[inputField.varName]?.readonly"
               :disabled="fieldState[inputField.varName]?.disabled"
               :type="inputField.type === fieldTypes.PASSWORD ? 'password' : 'text'"
-              variant="solo-filled"
-              flat
+              variant="filled"
               density="comfortable"
               :label="inputField.label"
               :name="inputField.varName"
@@ -84,8 +68,7 @@
               v-model="model[inputField.varName]"
               :readonly="fieldState[inputField.varName]?.readonly"
               :disabled="fieldState[inputField.varName]?.disabled"
-              variant="solo-filled"
-              flat
+              variant="filled"
               rows="3"
               auto-grow
               density="comfortable"
@@ -100,7 +83,7 @@
             <v-number-input
               v-else-if="inputField.type === fieldTypes.NUMBER"
               v-model="model[inputField.varName]"
-              variant="underlined"
+              variant="filled"
               :control-variant="inputField.numberInputConfig?.controlVariant"
               density="comfortable"
               :label="inputField.label"
@@ -121,8 +104,7 @@
               v-model="model[inputField.varName]"
               :readonly="fieldState[inputField.varName]?.readonly"
               :disabled="fieldState[inputField.varName]?.disabled"
-              variant="solo-filled"
-              flat
+              variant="filled"
               :label="inputField.label"
               :name="inputField.varName"
               :items="inputField.options"
@@ -139,7 +121,7 @@
             <!-- Color Picker -->
             <div
               v-else-if="inputField.type === fieldTypes.COLOR"
-              class="d-flex"
+              class="d-flex mb-4"
               style="width: 100%"
             >
               <InputColor v-model="model[inputField.varName]" />
@@ -154,6 +136,7 @@
 <script lang="ts" setup>
 import { fieldTypes } from "@/composables/forms";
 import type { AutoFormItems } from "~/types/auto-forms";
+import SettingsSwitchRow from "~/components/Domain/Settings/SettingsSwitchRow.vue";
 
 // Use defineModel for v-model
 const model = defineModel<Record<string, any> | any[]>({
@@ -207,4 +190,46 @@ const fieldState = computed<Record<string, { readonly: boolean; disabled: boolea
 });
 </script>
 
-<style lang="scss" scoped></style>
+<style scoped>
+.sp-autoform {
+  background: transparent;
+  /* The columns carry 8px of padding; pull the form out so fields line up with their surroundings */
+  margin-inline: -8px;
+}
+
+.sp-autoform__section {
+  margin: 18px 0 8px;
+  padding-top: 16px;
+  border-top: 2px dashed var(--sp-line);
+}
+
+.sp-autoform__section--first {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.sp-autoform__section-title {
+  font-family: var(--sp-font-display);
+  font-variation-settings: var(--sp-title-variation);
+  font-weight: 600;
+  font-size: 1.125rem;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.sp-autoform__section-text {
+  margin-top: 4px;
+  font-size: 0.9375rem;
+  color: var(--sp-ink-muted);
+}
+
+/* Switch rows sit in a grid here, so they don't draw the hairline between rows */
+.sp-autoform__switch {
+  padding: 10px 0;
+}
+
+.sp-autoform :deep(.v-input) {
+  margin-bottom: 4px;
+}
+</style>

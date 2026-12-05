@@ -1,160 +1,242 @@
 <template>
-  <v-container fluid>
-    <section>
-      <!-- Delete Dialog -->
-      <BaseDialog
-        v-model="state.deleteDialog"
-        bottom-sheet
-        :title="$t('settings.backup.delete-backup')"
-        color="error"
-        :icon="$globals.icons.alertCircle"
-        can-confirm
-        @confirm="deleteBackup()"
-      >
-        <v-card-text>
-          {{ $t("general.confirm-delete-generic") }}
-        </v-card-text>
-      </BaseDialog>
+  <v-container class="sp-backups">
+    <!-- Delete Dialog -->
+    <BaseDialog
+      v-model="state.deleteDialog"
+      bottom-sheet
+      :title="$t('settings.backup.delete-backup')"
+      color="error"
+      :icon="$globals.icons.alertCircle"
+      can-confirm
+      @confirm="deleteBackup()"
+    >
+      <v-card-text>
+        <p>{{ $t("general.confirm-delete-generic") }}</p>
+        <p class="sp-backups__target">
+          <v-icon
+            size="18"
+            :icon="$globals.icons.zip"
+          />
+          {{ deleteTarget }}
+        </p>
+      </v-card-text>
+    </BaseDialog>
 
-      <!-- Import Dialog -->
-      <BaseDialog
-        v-model="state.importDialog"
-        bottom-sheet
-        color="error"
-        :title="$t('settings.backup.backup-restore')"
-        :icon="$globals.icons.database"
-      >
-        <v-divider />
-        <v-card-text>
+    <!-- Restore Dialog -->
+    <BaseDialog
+      v-model="state.importDialog"
+      bottom-sheet
+      color="error"
+      :title="$t('settings.backup.backup-restore')"
+      :icon="$globals.icons.backupRestore"
+    >
+      <v-card-text>
+        <p class="sp-backups__target mt-0 mb-4">
+          <v-icon
+            size="18"
+            :icon="$globals.icons.zip"
+          />
+          {{ selected }}
+        </p>
+        <v-alert
+          type="error"
+          variant="tonal"
+          class="mb-3"
+        >
           <i18n-t keypath="settings.backup.back-restore-description">
             <template #cannot-be-undone>
               <b> {{ $t('settings.backup.cannot-be-undone') }} </b>
             </template>
           </i18n-t>
+        </v-alert>
 
-          <p class="mt-3">
-            <i18n-t keypath="settings.backup.postgresql-note">
-              <template #backup-restore-process>
-                <a class="text-primary" href="https://roberte777.github.io/Spork/documentation/getting-started/usage/backups-and-restoring/">{{
-                  $t('settings.backup.backup-restore-process-in-the-documentation') }}</a>
-              </template>
-            </i18n-t>
-          </p>
-
-          <v-checkbox
-            v-model="state.confirmImport"
-            class="checkbox-top"
-            color="error"
-            hide-details
-            :label="$t('settings.backup.irreversible-acknowledgment')"
-          />
-        </v-card-text>
-        <template #custom-card-action>
-          <BaseButton
-            delete
-            :disabled="!state.confirmImport || state.runningRestore"
-            @click="restoreBackup(selected)"
-          >
-            <template #icon>
-              {{ $globals.icons.database }}
+        <p>
+          <i18n-t keypath="settings.backup.postgresql-note">
+            <template #backup-restore-process>
+              <a href="https://roberte777.github.io/Spork/documentation/getting-started/usage/backups-and-restoring/">{{
+                $t('settings.backup.backup-restore-process-in-the-documentation') }}</a>
             </template>
-            {{ $t('settings.backup.restore-backup') }}
-          </BaseButton>
-        </template>
-        <p class="caption pb-0 mb-1 text-center">
-          {{ selected }}
+          </i18n-t>
         </p>
+
+        <v-checkbox
+          v-model="state.confirmImport"
+          class="checkbox-top mt-2"
+          color="error"
+          hide-details
+          :label="$t('settings.backup.irreversible-acknowledgment')"
+        />
         <v-progress-linear
           v-if="state.runningRestore"
+          color="error"
           indeterminate
+          class="mt-3"
         />
-      </BaseDialog>
-
-      <section>
-        <BaseCardSectionTitle :title="$t('settings.backup-and-exports')">
-          <v-card-text class="py-0 px-1">
-            <i18n-t keypath="settings.backup.experimental-description" />
-          </v-card-text>
-        </BaseCardSectionTitle>
-        <v-toolbar
-          color="transparent"
-          flat
-          class="justify-between"
+      </v-card-text>
+      <template #custom-card-action>
+        <v-btn
+          color="error"
+          variant="flat"
+          :disabled="!state.confirmImport || state.runningRestore"
+          :loading="state.runningRestore"
+          :prepend-icon="$globals.icons.backupRestore"
+          @click="restoreBackup(selected)"
         >
-          <BaseButton
-            class="mr-2"
-            :loading="state.runningBackup"
-            @click="createBackup"
-          >
-            {{ $t("settings.backup.create-heading") }}
-          </BaseButton>
-          <AppButtonUpload
-            :text-btn="false"
-            url="/api/admin/backups/upload"
-            accept=".zip"
-            color="secondary"
-            @uploaded="refreshBackups()"
-          />
-        </v-toolbar>
+          {{ $t('settings.backup.restore-backup') }}
+        </v-btn>
+      </template>
+    </BaseDialog>
 
-        <v-data-table
-          :headers="state.headers"
-          :items="backups.imports || []"
-          class="elevation-0"
-          :items-per-page="-1"
-          hide-default-footer
-          disable-pagination
-          :search="state.search"
-          @click:row="setSelected"
+    <SettingsPageHeader
+      :eyebrow="$t('settings.backup.eyebrow')"
+      :title="$t('sidebar.backups')"
+      doodle="book"
+      tint="lavender"
+    >
+      {{ $t('settings.backup.experimental-description') }}
+      <template #actions>
+        <v-btn
+          color="primary"
+          variant="flat"
+          :loading="state.runningBackup"
+          :prepend-icon="$globals.icons.createAlt"
+          @click="createBackup"
         >
-          <template #[`item.date`]="{ item }">
-            {{ $d(Date.parse(item.date)) }}
-          </template>
-          <template #[`item.actions`]="{ item }">
-            <v-btn
-              icon
-              class="mx-1"
-              color="error"
-              variant="text"
-              @click.stop="
-                state.deleteDialog = true;
-                deleteTarget = item.name;
-              "
-            >
-              <v-icon> {{ $globals.icons.delete }} </v-icon>
-            </v-btn>
-            <BaseButton
-              small
-              download
-              :download-url="backupsFileNameDownload(item.name)"
-              class="mx-1"
-              @click.stop="() => { }"
+          {{ $t("settings.backup.create-heading") }}
+        </v-btn>
+      </template>
+    </SettingsPageHeader>
+
+    <SettingsSection
+      :icon="$globals.icons.database"
+      tint="lavender"
+      :title="$t('settings.backup.your-backups')"
+      :description="$t('settings.backup.your-backups-description')"
+    >
+      <template
+        v-if="(backups.imports || []).length > 0"
+        #aside
+      >
+        <span class="sp-sticker sp-sticker--foam">
+          {{ $t('data-pages.item-count', { count: (backups.imports || []).length }, (backups.imports || []).length) }}
+        </span>
+      </template>
+      <SettingsTable
+        :headers="state.headers"
+        :items="backups.imports || []"
+        item-value="name"
+        :items-per-page="-1"
+        title-key="name"
+        :card-keys="['date', 'size']"
+        empty-doodle="book"
+        :empty-message="$t('settings.backup.no-backups-yet')"
+      >
+        <template #[`item.name`]="{ item }">
+          <span class="sp-backups__name">
+            <v-icon
+              size="18"
+              :icon="$globals.icons.zip"
             />
-            <BaseButton
-              small
-              @click.stop="setSelected(item); state.importDialog = true"
+            {{ item.name }}
+          </span>
+        </template>
+        <template #[`item.date`]="{ item }">
+          {{ $d(Date.parse(item.date)) }}
+        </template>
+        <template #actions="{ item }">
+          <v-btn
+            variant="text"
+            :icon="$globals.icons.download"
+            :aria-label="$t('settings.backup.download-backup', { name: item.name })"
+            @click="downloadBackup(item.name)"
+          />
+          <v-menu location="bottom end">
+            <template #activator="{ props: menuProps }">
+              <v-btn
+                v-bind="menuProps"
+                variant="text"
+                :icon="$globals.icons.dotsVertical"
+                :aria-label="$t('data-pages.actions-for', { name: item.name })"
+              />
+            </template>
+            <v-list density="comfortable">
+              <v-list-item
+                :prepend-icon="$globals.icons.download"
+                :title="$t('general.download')"
+                @click="downloadBackup(item.name)"
+              />
+              <v-divider class="my-1" />
+              <v-list-item
+                :prepend-icon="$globals.icons.backupRestore"
+                :title="$t('settings.backup.restore-backup')"
+                base-color="error"
+                @click="setSelected(item); state.importDialog = true"
+              />
+              <v-list-item
+                :prepend-icon="$globals.icons.delete"
+                :title="$t('general.delete')"
+                base-color="error"
+                @click="state.deleteDialog = true; deleteTarget = item.name"
+              />
+            </v-list>
+          </v-menu>
+        </template>
+      </SettingsTable>
+    </SettingsSection>
+
+    <SettingsSection
+      :icon="$globals.icons.upload"
+      tint="caramel"
+      :title="$t('settings.backup.upload-a-backup')"
+      :description="$t('settings.backup.upload-a-backup-description')"
+    >
+      <div
+        ref="dropArea"
+        class="sp-drop"
+        :class="{ 'sp-drop--over': isOverDropZone, 'sp-drop--busy': uploading }"
+      >
+        <BaseDoodle
+          name="tote"
+          :size="56"
+          :animation="isOverDropZone ? 'wiggle' : 'bob'"
+          class="sp-drop__doodle"
+        />
+        <p class="sp-drop__text">
+          {{ isOverDropZone ? $t('settings.backup.drop-it-here') : $t('settings.backup.drop-a-zip') }}
+        </p>
+        <AppButtonUpload
+          url="/api/admin/backups/upload"
+          accept=".zip"
+          @uploaded="refreshBackups()"
+        >
+          <template #default="{ isSelecting, onButtonClick }">
+            <v-btn
+              variant="outlined"
+              :loading="isSelecting || uploading"
+              :prepend-icon="$globals.icons.upload"
+              @click="onButtonClick"
             >
-              <template #icon>
-                {{ $globals.icons.backupRestore }}
-              </template>
-              {{ $t("settings.backup.backup-restore") }}
-            </BaseButton>
+              {{ $t('settings.backup.choose-a-file') }}
+            </v-btn>
           </template>
-        </v-data-table>
-        <v-divider />
-        <div class="d-flex justify-end mt-6">
-          <div />
-        </div>
-      </section>
-    </section>
-    <v-container class="mt-4 d-flex justify-center text-center">
-      <nuxt-link class="text-primary" :to="`/group/migrations`"> {{ $t('recipe.looking-for-migrations') }} </nuxt-link>
-    </v-container>
+        </AppButtonUpload>
+      </div>
+    </SettingsSection>
+
+    <p class="sp-backups__migrations">
+      <NuxtLink to="/group/migrations">
+        {{ $t('recipe.looking-for-migrations') }}
+      </NuxtLink>
+    </p>
   </v-container>
 </template>
 
 <script setup lang="ts">
-import { useAdminApi } from "~/composables/api";
+import { useDropZone } from "@vueuse/core";
+import { useAdminApi, useUserApi } from "~/composables/api";
+import SettingsPageHeader from "~/components/Domain/Settings/SettingsPageHeader.vue";
+import SettingsSection from "~/components/Domain/Settings/SettingsSection.vue";
+import SettingsTable from "~/components/Domain/Settings/SettingsTable.vue";
 import type { AllBackups } from "~/lib/api/types/admin";
 import { alert } from "~/composables/use-toast";
 
@@ -234,7 +316,6 @@ const state = reactive({
     { title: i18n.t("general.name"), value: "name" },
     { title: i18n.t("general.created"), value: "date" },
     { title: i18n.t("export.size"), value: "size" },
-    { title: "", value: "actions", align: "right" },
   ],
 });
 
@@ -247,6 +328,34 @@ function setSelected(data: { name: string; date: string }) {
 
 const backupsFileNameDownload = (fileName: string) => `api/admin/backups/${fileName}`;
 
+const userApi = useUserApi();
+function downloadBackup(fileName: string) {
+  userApi.utils.download(backupsFileNameDownload(fileName));
+}
+
+// Drop a .zip on the upload area to upload it, the same way the file picker does
+const dropArea = ref<HTMLElement | null>(null);
+const uploading = ref(false);
+
+async function uploadBackup(files: File[] | null) {
+  const file = files?.find(f => f.name.toLowerCase().endsWith(".zip"));
+  if (!file) {
+    return;
+  }
+  uploading.value = true;
+  const formData = new FormData();
+  formData.append("archive", file);
+  try {
+    await userApi.upload.file("/api/admin/backups/upload", formData);
+    await refreshBackups();
+  }
+  finally {
+    uploading.value = false;
+  }
+}
+
+const { isOverDropZone } = useDropZone(dropArea, { onDrop: uploadBackup });
+
 useSeoMeta({
   title: i18n.t("sidebar.backups"),
 });
@@ -258,8 +367,79 @@ useHead({
 });
 </script>
 
-<style>
-.v-input--selection-controls__input {
-  margin-bottom: auto;
+<style scoped>
+.sp-backups {
+  max-width: 920px;
+  padding-bottom: 40px;
+}
+
+.sp-backups__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  font-size: 0.875rem;
+  word-break: break-all;
+}
+
+.sp-backups__target {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 8px 14px;
+  border-radius: var(--sp-radius-sm);
+  background: var(--sp-error-soft);
+  font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  font-size: 0.875rem;
+  font-weight: 700;
+  word-break: break-all;
+}
+
+.sp-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 26px 16px 22px;
+  border: 2px dashed var(--sp-line-strong);
+  border-radius: var(--sp-radius-lg);
+  background: var(--sp-foam);
+  text-align: center;
+  transition:
+    border-color var(--sp-dur) var(--sp-ease-out),
+    background-color var(--sp-dur) var(--sp-ease-out),
+    transform var(--sp-dur) var(--sp-ease-pop);
+}
+
+.sp-drop--over {
+  border-color: var(--sp-primary);
+  background: var(--sp-primary-soft);
+  transform: scale(1.01);
+}
+
+.sp-drop__doodle {
+  color: var(--sp-ink);
+}
+
+.sp-drop__text {
+  font-weight: 700;
+  color: var(--sp-ink-muted);
+}
+
+.sp-backups__migrations {
+  margin-top: 24px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.sp-backups__migrations a {
+  color: var(--sp-primary-ink);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+
+.sp-backups :deep(.checkbox-top .v-selection-control) {
+  align-items: flex-start;
 }
 </style>

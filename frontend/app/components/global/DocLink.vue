@@ -1,16 +1,15 @@
 <template>
   <v-btn
-    size="x-small"
-    :href="href"
+    size="small"
+    variant="text"
     color="primary"
+    class="sp-doclink"
+    :href="href"
     target="_blank"
+    rel="noopener"
+    :prepend-icon="$globals.icons.book"
+    :append-icon="$globals.icons.externalLink"
   >
-    <v-icon
-      start
-      size="small"
-    >
-      {{ $globals.icons.folderOutline }}
-    </v-icon>
     {{ $t("about.docs") }}
   </v-btn>
 </template>
@@ -28,3 +27,13 @@ const href = computed(() => {
   return `https://roberte777.github.io/Spork${props.link}`;
 });
 </script>
+
+<style scoped>
+.sp-doclink {
+  margin-inline-start: -10px;
+}
+
+.sp-doclink :deep(.v-btn__append) {
+  opacity: 0.7;
+}
+</style>

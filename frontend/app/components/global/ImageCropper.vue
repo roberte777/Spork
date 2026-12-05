@@ -1,47 +1,67 @@
 <template>
-  <v-card class="ma-0 pt-2" :elevation="4">
+  <v-card
+    class="sp-cropper ma-0"
+    flat
+  >
     <v-card-text>
-      <!-- Controls Row (Menu) -->
-      <v-row class="mb-2 mx-1">
+      <!-- Controls -->
+      <div class="sp-cropper__bar">
         <v-btn
+          variant="text"
           color="error"
-          :icon="$globals.icons.delete"
+          :prepend-icon="$globals.icons.delete"
           :disabled="submitted"
           @click="$emit('delete')"
-        />
+        >
+          {{ $t('general.delete') }}
+        </v-btn>
         <v-spacer />
-        <v-btn
-          v-if="changed"
-          class="mr-2"
-          color="success"
-          :icon="$globals.icons.save"
-          :disabled="submitted"
-          @click="save"
-        />
-        <v-menu offset-y :close-on-content-click="false" location="bottom center">
+        <v-menu
+          :close-on-content-click="false"
+          location="bottom center"
+        >
           <template #activator="{ props: slotProps }">
-            <v-btn color="secondary" v-bind="slotProps" :icon="$globals.icons.edit" :disabled="submitted" />
+            <v-btn
+              variant="outlined"
+              v-bind="slotProps"
+              :prepend-icon="$globals.icons.edit"
+              :disabled="submitted"
+            >
+              {{ $t('general.edit') }}
+            </v-btn>
           </template>
-          <v-list class="mt-1">
-            <template v-for="(row, keyRow) in controls" :key="keyRow">
-              <v-list-item-group>
-                <v-list-item
-                  v-for="(control, keyControl) in row"
-                  :key="keyControl"
-                  :disabled="submitted"
-                  @click="control.callback()"
-                >
-                  <v-list-item-icon>
-                    <v-icon :color="control.color" :icon="control.icon" />
-                  </v-list-item-icon>
-                </v-list-item>
-              </v-list-item-group>
+          <v-list
+            class="mt-1"
+            density="comfortable"
+          >
+            <template
+              v-for="(row, keyRow) in controls"
+              :key="keyRow"
+            >
+              <v-list-item
+                v-for="(control, keyControl) in row"
+                :key="keyControl"
+                :disabled="submitted"
+                :prepend-icon="control.icon"
+                :title="control.label"
+                @click="control.callback()"
+              />
             </template>
           </v-list>
         </v-menu>
-      </v-row>
+        <v-btn
+          v-if="changed"
+          color="primary"
+          variant="flat"
+          :prepend-icon="$globals.icons.save"
+          :disabled="submitted"
+          @click="save"
+        >
+          {{ $t('general.save') }}
+        </v-btn>
+      </div>
 
-      <!-- Image Row -->
+      <!-- Image -->
       <Cropper
         ref="cropper"
         class="cropper"
@@ -94,6 +114,7 @@ type Control = {
   color: string;
   icon: string;
   callback: CallableFunction;
+  label: string;
 };
 
 function flip(hortizontal: boolean, vertical?: boolean) {
@@ -119,16 +140,20 @@ async function rotate(angle: number) {
   cropper.value.refresh();
 }
 
+const i18n = useI18n();
+
 const controls = ref<Control[][]>([
   [
     {
       color: "secondary",
       icon: $globals.icons.flipHorizontal,
+      label: i18n.t("general.flip-horizontally"),
       callback: () => flip(true, false),
     },
     {
       color: "secondary",
       icon: $globals.icons.flipVertical,
+      label: i18n.t("general.flip-vertically"),
       callback: () => flip(false, true),
     },
   ],
@@ -136,11 +161,13 @@ const controls = ref<Control[][]>([
     {
       color: "secondary",
       icon: $globals.icons.rotateLeft,
+      label: i18n.t("general.rotate-left"),
       callback: () => rotate(-90),
     },
     {
       color: "secondary",
       icon: $globals.icons.rotateRight,
+      label: i18n.t("general.rotate-right"),
       callback: () => rotate(90),
     },
   ],
@@ -164,3 +191,13 @@ function defaultSize({ imageSize, visibleArea }: any) {
   };
 }
 </script>
+
+<style scoped>
+.sp-cropper__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+</style>

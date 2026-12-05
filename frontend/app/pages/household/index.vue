@@ -1,39 +1,50 @@
 <template>
   <v-container
     v-if="household"
-    class="narrow-container"
+    class="sp-settings-page"
   >
-    <BasePageTitle class="mb-5">
-      <template #header>
-        <v-img
-          width="100%"
-          max-height="100"
-          max-width="100"
-          src="/svgs/manage-group-settings.svg"
-        />
-      </template>
-      <template #title>
-        {{ $t("profile.household-settings") }}
-      </template>
+    <SettingsPageHeader
+      :eyebrow="$t('household.eyebrow')"
+      :title="$t('profile.household-settings')"
+      image="/svgs/manage-group-settings.svg"
+      tint="matcha"
+    >
       {{ $t("profile.household-description") }}
-    </BasePageTitle>
-    <v-form ref="refHouseholdEditForm" @submit.prevent="handleSubmit">
-      <v-card variant="outlined" style="border-color: lightgray;">
-        <v-card-text>
-          <HouseholdPreferencesEditor v-if="household.preferences" v-model="household.preferences" />
-        </v-card-text>
-      </v-card>
-      <div class="d-flex pa-2">
-        <BaseButton type="submit" edit class="ml-auto">
-          {{ $t("general.update") }}
-        </BaseButton>
-      </div>
+    </SettingsPageHeader>
+    <v-form
+      ref="refHouseholdEditForm"
+      @submit.prevent="handleSubmit"
+    >
+      <SettingsSection
+        :icon="$globals.icons.household"
+        tint="matcha"
+        :title="household.name"
+        :description="$t('household.settings-section-description')"
+        sticky-actions
+      >
+        <HouseholdPreferencesEditor
+          v-if="household.preferences"
+          v-model="household.preferences"
+        />
+        <template #actions>
+          <v-btn
+            type="submit"
+            color="primary"
+            variant="flat"
+            :prepend-icon="$globals.icons.save"
+          >
+            {{ $t("household.save-household-settings") }}
+          </v-btn>
+        </template>
+      </SettingsSection>
     </v-form>
   </v-container>
 </template>
 
 <script setup lang="ts">
 import HouseholdPreferencesEditor from "~/components/Domain/Household/HouseholdPreferencesEditor.vue";
+import SettingsPageHeader from "~/components/Domain/Settings/SettingsPageHeader.vue";
+import SettingsSection from "~/components/Domain/Settings/SettingsSection.vue";
 import { useHouseholdSelf } from "~/composables/use-households";
 import { alert } from "~/composables/use-toast";
 import type { VForm } from "~/types/auto-forms";
@@ -61,7 +72,6 @@ const refHouseholdEditForm = ref<VForm | null>(null);
 
 async function handleSubmit() {
   if (!refHouseholdEditForm.value?.validate() || !household.value?.preferences) {
-    console.log(refHouseholdEditForm.value?.validate());
     return;
   }
 
@@ -75,11 +85,9 @@ async function handleSubmit() {
 }
 </script>
 
-<style lang="css">
-.preference-container {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  max-width: 600px;
+<style scoped>
+.sp-settings-page {
+  max-width: 820px;
+  padding-bottom: 40px;
 }
 </style>

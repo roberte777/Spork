@@ -1,72 +1,71 @@
 <template>
-  <div v-if="preferences">
-    <BaseCardSectionTitle :title="$t('household.household-preferences')" />
-    <div class="mb-6">
-      <v-checkbox v-model="local.privateHousehold" hide-details density="compact" :label="$t('household.private-household')" color="primary" />
-      <div class="ml-8">
-        <p class="text-subtitle-2 my-0 py-0">
-          {{ $t("household.private-household-description") }}
+  <div
+    v-if="preferences"
+    class="sp-prefs"
+  >
+    <section class="sp-prefs__group">
+      <h3 class="sp-prefs__title">
+        {{ $t('household.household-preferences') }}
+      </h3>
+      <SettingsSwitchRow
+        v-model="local.privateHousehold"
+        :label="$t('household.private-household')"
+        :description="$t('household.private-household-description')"
+      >
+        <DocLink link="/documentation/getting-started/faq/#how-do-private-groups-households-and-recipes-work" />
+      </SettingsSwitchRow>
+      <SettingsSwitchRow
+        v-model="local.lockRecipeEditsFromOtherHouseholds"
+        :label="$t('household.lock-recipe-edits-from-other-households')"
+        :description="$t('household.lock-recipe-edits-from-other-households-description')"
+      >
+        <p class="sp-prefs__note">
+          <v-icon
+            size="16"
+            :icon="$globals.icons.informationOutline"
+          />
+          {{ $t("household.lock-recipe-edits-from-other-households-admin-note") }}
         </p>
-        <DocLink class="mt-2" link="/documentation/getting-started/faq/#how-do-private-groups-households-and-recipes-work" />
-      </div>
-    </div>
-    <div class="mb-6">
-      <v-checkbox v-model="local.lockRecipeEditsFromOtherHouseholds" hide-details density="compact" :label="$t('household.lock-recipe-edits-from-other-households')" color="primary" />
-      <div class="ml-8">
-        <p class="text-subtitle-2 my-0 py-0 d-flex align-center">
-          {{ $t("household.lock-recipe-edits-from-other-households-description") }}
-          <v-tooltip location="bottom">
-            <template #activator="{ props: tooltipProps }">
-              <v-icon v-bind="tooltipProps" size="small" class="ms-2">
-                {{ $globals.icons.informationOutline }}
-              </v-icon>
-            </template>
-            <span>{{ $t("household.lock-recipe-edits-from-other-households-admin-note") }}</span>
-          </v-tooltip>
-        </p>
-      </div>
-    </div>
-    <div class="mb-6">
-      <v-checkbox
+      </SettingsSwitchRow>
+      <SettingsSwitchRow
         v-model="local.showAnnouncements"
-        hide-details
-        density="compact"
-        color="primary"
         :label="$t('announcements.show-announcements-from-spork')"
+        :description="$t('announcements.show-announcements-setting-description')"
       />
-      <div class="ml-8">
-        <p class="text-subtitle-2 my-0 py-0">
-          {{ $t("announcements.show-announcements-setting-description") }}
-        </p>
+      <div class="sp-prefs__field">
+        <v-select
+          v-model="local.firstDayOfWeek"
+          :prepend-inner-icon="$globals.icons.calendarWeekBegin"
+          :items="allDays"
+          item-title="name"
+          item-value="value"
+          :label="$t('settings.first-day-of-week')"
+          hide-details
+        />
       </div>
-    </div>
-    <v-select
-      v-model="local.firstDayOfWeek"
-      :prepend-icon="$globals.icons.calendarWeekBegin"
-      :items="allDays"
-      item-title="name"
-      item-value="value"
-      :label="$t('settings.first-day-of-week')"
-      variant="underlined"
-      flat
-    />
+    </section>
 
-    <BaseCardSectionTitle class="mt-5" :title="$t('household.household-recipe-preferences')">
-      {{ $t("household.default-recipe-preferences-description") }}
-    </BaseCardSectionTitle>
-    <div class="preference-container">
-      <div v-for="p in recipePreferences" :key="p.key">
-        <v-checkbox v-model="local[p.key]" hide-details density="compact" :label="p.label" color="primary" />
-        <p class="ml-8 text-subtitle-2 my-0 py-0">
-          {{ p.description }}
-        </p>
-      </div>
-    </div>
+    <section class="sp-prefs__group">
+      <h3 class="sp-prefs__title">
+        {{ $t('household.household-recipe-preferences') }}
+      </h3>
+      <p class="sp-prefs__desc">
+        {{ $t("household.default-recipe-preferences-description") }}
+      </p>
+      <SettingsSwitchRow
+        v-for="p in recipePreferences"
+        :key="p.key"
+        v-model="local[p.key]"
+        :label="p.label"
+        :description="p.description"
+      />
+    </section>
   </div>
 </template>
 
 <script setup lang="ts">
 import type { HouseholdPreferencesOut } from "~/lib/api/types/household";
+import SettingsSwitchRow from "~/components/Domain/Settings/SettingsSwitchRow.vue";
 
 const preferences = defineModel<HouseholdPreferencesOut>({ required: true });
 const local = reactive({ ...preferences.value });
@@ -75,8 +74,13 @@ watch(preferences, (newVal) => { if (newVal) Object.assign(local, newVal); });
 
 const i18n = useI18n();
 
+// Only the on/off preferences
+type BooleanPreferenceKey = {
+  [K in keyof HouseholdPreferencesOut]-?: HouseholdPreferencesOut[K] extends boolean | undefined ? K : never
+}[keyof HouseholdPreferencesOut];
+
 type Preference = {
-  key: keyof HouseholdPreferencesOut;
+  key: BooleanPreferenceKey;
   label: string;
   description: string;
 };
@@ -141,11 +145,49 @@ const allDays = [
 ];
 </script>
 
-<style lang="css">
-.preference-container {
+<style scoped>
+.sp-prefs__group + .sp-prefs__group {
+  margin-top: 18px;
+  padding-top: 20px;
+  border-top: 2px dashed var(--sp-line);
+}
+
+.sp-prefs__title {
+  font-family: var(--sp-font-display);
+  font-variation-settings: var(--sp-title-variation);
+  font-weight: 600;
+  font-size: 1.125rem;
+  line-height: 1.3;
+  margin: 0 0 2px;
+}
+
+.sp-prefs__desc {
+  margin: 4px 0 4px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--sp-ink-muted);
+  max-width: 70ch;
+}
+
+.sp-prefs__note {
   display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  max-width: 600px;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--sp-ink-muted);
+}
+
+.sp-prefs__note .v-icon {
+  margin-top: 1px;
+}
+
+.sp-prefs__field {
+  padding: 16px 0 4px;
+  border-top: 1px solid var(--sp-line);
+}
+
+.sp-prefs__field .v-input {
+  max-width: 360px;
 }
 </style>

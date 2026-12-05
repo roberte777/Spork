@@ -1,5 +1,5 @@
 <template>
-  <v-container fluid>
+  <v-container class="sp-admin-page">
     <UserInviteDialog v-model="inviteDialog" />
     <BaseDialog
       v-model="state.deleteDialog"
@@ -17,90 +17,159 @@
           v-if="isUserOwnAccount"
           type="warning"
           :text="$t('general.confirm-delete-own-admin-account')"
-          variant="outlined"
+          variant="tonal"
+          class="mb-4"
         />
         {{ $t("general.confirm-delete-generic") }}
+        <p
+          v-if="deleteTargetName"
+          class="sp-admin-target"
+        >
+          {{ deleteTargetName }}
+        </p>
       </v-card-text>
     </BaseDialog>
 
-    <BaseCardSectionTitle :title="$t('user.user-management')" />
-    <section>
-      <v-toolbar
-        color="transparent"
-        flat
-        class="justify-between"
-      >
-        <BaseButton
-          to="/admin/manage/users/create"
-          class="mr-2"
-        >
-          {{ $t("general.create") }}
-        </BaseButton>
-        <BaseButton
-          v-if="$appInfo.allowPasswordLogin"
-          class="mr-2"
-          color="secondary"
-          :icon="$globals.icons.link"
-          @click="inviteDialog = true"
-        >
-          {{ $t("group.invite") }}
-        </BaseButton>
+    <SettingsPageHeader
+      :eyebrow="$t('admin.eyebrow')"
+      :title="$t('user.user-management')"
+      image="/svgs/manage-members.svg"
+      tint="lavender"
+    >
+      {{ $t('admin.users-description') }}
+    </SettingsPageHeader>
 
-        <BaseOverflowButton
-          mode="event"
-          variant="elevated"
-          :items="ACTIONS_OPTIONS"
-          @unlock-all-users="unlockAllUsers"
+    <SettingsSection
+      class="mt-2"
+      :icon="$globals.icons.user"
+      :title="$t('user.users')"
+    >
+      <template #aside>
+        <span class="sp-sticker sp-sticker--foam">
+          {{ $t('data-pages.item-count', { count: (users || []).length }, (users || []).length) }}
+        </span>
+      </template>
+      <div class="sp-admin-bar">
+        <v-text-field
+          v-model="state.search"
+          class="sp-admin-bar__search"
+          :prepend-inner-icon="$globals.icons.search"
+          :placeholder="$t('search.search')"
+          :aria-label="$t('search.search')"
+          variant="solo-filled"
+          flat
+          density="comfortable"
+          hide-details
+          clearable
+          rounded
         />
-      </v-toolbar>
-      <v-data-table
+        <div class="sp-admin-bar__tools">
+          <v-btn
+            v-if="$appInfo.allowPasswordLogin"
+            variant="outlined"
+            :prepend-icon="$globals.icons.link"
+            @click="inviteDialog = true"
+          >
+            {{ $t("group.invite") }}
+          </v-btn>
+          <v-btn
+            v-for="action in ACTIONS_OPTIONS"
+            :key="action.event"
+            variant="outlined"
+            :prepend-icon="action.icon"
+            @click="unlockAllUsers"
+          >
+            {{ action.text }}
+          </v-btn>
+          <BaseButton
+            to="/admin/manage/users/create"
+            class="sp-admin-bar__primary"
+          >
+            {{ $t("general.create") }}
+          </BaseButton>
+        </div>
+      </div>
+      <SettingsTable
         :headers="headers"
         :items="users || []"
-        item-key="id"
-        class="elevation-0"
-        elevation="0"
+        :search="state.search || ''"
         :items-per-page="-1"
-        hide-default-footer
-        disable-pagination
-        :search="state.search"
-        @click:row="($event, { item }) => handleRowClick(item)"
+        title-key="fullName"
+        subtitle-key="email"
+        :card-keys="['username', 'household']"
+        :card-hidden-keys="['admin']"
+        row-clickable
+        empty-doodle="heart"
+        @click:row="handleRowClick"
       >
+        <template #[`item.id`]="{ item }">
+          <SettingsIdChip :value="item.id" />
+        </template>
+        <template #[`item.fullName`]="{ item }">
+          <span class="sp-admin-user">
+            <UserAvatar
+              :user-id="item.id"
+              :tooltip="false"
+              size="32"
+            />
+            {{ item.fullName }}
+          </span>
+        </template>
         <template #[`item.admin`]="{ item }">
-          <v-icon
-            end
-            :color="item.admin ? 'success' : undefined"
-          >
-            {{ item.admin ? $globals.icons.checkboxMarkedCircle : $globals.icons.windowClose }}
-          </v-icon>
+          <span
+            class="sp-sticker"
+            :class="item.admin ? 'sp-sticker--lavender' : 'sp-sticker--foam'"
+          >{{ item.admin ? $t("user.admin") : $t("user.user") }}</span>
         </template>
-        <template #[`item.actions`]="{ item }">
-          <v-btn
-            icon
-            :disabled="+item.id == 1"
-            color="error"
-            variant="text"
-            @click.stop="
-              state.deleteDialog = true;
-              state.deleteTargetId = item.id;
-            "
-          >
-            <v-icon>
-              {{ $globals.icons.delete }}
-            </v-icon>
-          </v-btn>
+        <template #card-badge="{ item }">
+          <span
+            class="sp-sticker"
+            :class="item.admin ? 'sp-sticker--lavender' : 'sp-sticker--foam'"
+          >{{ item.admin ? $t("user.admin") : $t("user.user") }}</span>
         </template>
-      </v-data-table>
-      <v-divider />
-    </section>
+        <template #actions="{ item }">
+          <v-menu location="bottom end">
+            <template #activator="{ props: menuProps }">
+              <v-btn
+                v-bind="menuProps"
+                variant="text"
+                :icon="$globals.icons.dotsVertical"
+                :aria-label="$t('data-pages.actions-for', { name: item.fullName || item.username })"
+              />
+            </template>
+            <v-list density="comfortable">
+              <v-list-item
+                :prepend-icon="$globals.icons.edit"
+                :title="$t('general.edit')"
+                @click="handleRowClick(item)"
+              />
+              <v-divider class="my-1" />
+              <v-list-item
+                :prepend-icon="$globals.icons.delete"
+                :title="$t('general.delete')"
+                :disabled="+item.id == 1"
+                base-color="error"
+                @click="openDelete(item)"
+              />
+            </v-list>
+          </v-menu>
+        </template>
+      </SettingsTable>
+    </SettingsSection>
   </v-container>
 </template>
 
 <script setup lang="ts">
+import SettingsPageHeader from "~/components/Domain/Settings/SettingsPageHeader.vue";
 import { useAdminApi } from "~/composables/api";
 import { alert } from "~/composables/use-toast";
 import { useUser, useAllUsers } from "~/composables/use-user";
 import type { UserOut } from "~/lib/api/types/user";
 import UserInviteDialog from "~/components/Domain/User/UserInviteDialog.vue";
+import UserAvatar from "~/components/Domain/User/UserAvatar.vue";
+import SettingsSection from "~/components/Domain/Settings/SettingsSection.vue";
+import SettingsTable from "~/components/Domain/Settings/SettingsTable.vue";
+import SettingsIdChip from "~/components/Domain/Settings/SettingsIdChip.vue";
 
 definePageMeta({
   layout: "admin",
@@ -157,23 +226,28 @@ function handleRowClick(item: UserOut) {
   router.push(`/admin/manage/users/${item.id}`);
 }
 
+const deleteTargetName = computed(() => {
+  const target = (users.value || []).find(u => u.id === state.deleteTargetId);
+  return target ? `${target.fullName} (${target.username})` : "";
+});
+
+function openDelete(item: UserOut) {
+  state.deleteTargetId = item.id;
+  state.deleteDialog = true;
+}
+
 // ==========================================================
 // Constants / Non-reactive
 
 const headers = [
-  {
-    title: i18n.t("user.user-id"),
-    align: "start",
-    value: "id",
-  },
-  { title: i18n.t("user.username"), value: "username" },
-  { title: i18n.t("user.full-name"), value: "fullName" },
-  { title: i18n.t("user.email"), value: "email" },
-  { title: i18n.t("group.group"), value: "group" },
-  { title: i18n.t("household.household"), value: "household" },
-  { title: i18n.t("user.auth-method"), value: "authMethod" },
-  { title: i18n.t("user.admin"), value: "admin" },
-  { title: i18n.t("general.delete"), value: "actions", sortable: false, align: "center" },
+  { title: i18n.t("admin.col-id"), key: "id", sortable: false },
+  { title: i18n.t("user.full-name"), key: "fullName" },
+  { title: i18n.t("user.username"), key: "username" },
+  { title: i18n.t("user.email"), key: "email" },
+  { title: i18n.t("group.group"), key: "group" },
+  { title: i18n.t("household.household"), key: "household" },
+  { title: i18n.t("admin.col-sign-in"), key: "authMethod" },
+  { title: i18n.t("admin.col-role"), key: "admin" },
 ];
 
 async function unlockAllUsers(): Promise<void> {
@@ -191,3 +265,57 @@ useSeoMeta({
   title: i18n.t("sidebar.manage-users"),
 });
 </script>
+
+<style scoped>
+.sp-admin-page {
+  max-width: 1180px;
+}
+
+.sp-admin-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  padding-bottom: 14px;
+}
+
+.sp-admin-bar__search {
+  flex: 1 1 260px;
+  max-width: 380px;
+}
+
+.sp-admin-bar__tools {
+  flex: 1 1 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.sp-admin-user {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sp-admin-target {
+  margin-top: 12px;
+  font-weight: 800;
+}
+
+@media (max-width: 599.98px) {
+  .sp-admin-bar__search {
+    max-width: none;
+    flex-basis: 100%;
+  }
+
+  .sp-admin-bar__tools {
+    justify-content: flex-start;
+  }
+
+  .sp-admin-bar__primary {
+    order: -1;
+    flex: 1 0 100%;
+  }
+}
+</style>

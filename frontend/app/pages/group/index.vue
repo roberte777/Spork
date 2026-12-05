@@ -1,66 +1,86 @@
 <template>
   <v-container
     v-if="group"
-    class="narrow-container"
+    class="sp-settings-page"
   >
-    <BasePageTitle class="mb-5">
-      <template #header>
-        <v-img
-          width="100%"
-          max-height="100"
-          max-width="100"
-          src="/svgs/manage-group-settings.svg"
-        />
-      </template>
-      <template #title>
-        {{ $t("profile.group-settings") }}
-      </template>
+    <SettingsPageHeader
+      :eyebrow="$t('group.eyebrow')"
+      :title="$t('profile.group-settings')"
+      image="/svgs/manage-group-settings.svg"
+      tint="caramel"
+    >
       {{ $t("profile.group-description") }}
-    </BasePageTitle>
+    </SettingsPageHeader>
 
-    <div class="mb-10">
-      <v-form ref="refGroupPrefsEditForm" @submit.prevent="handlePrefsSubmit">
-        <v-card variant="outlined" style="border-color: lightgray;">
-          <v-card-text>
-            <GroupPreferencesEditor v-if="group.preferences" v-model="group.preferences" />
-          </v-card-text>
-        </v-card>
-        <div class="d-flex pa-2">
-          <BaseButton type="submit" edit class="ml-auto">
-            {{ $t("general.update") }}
-          </BaseButton>
-        </div>
-      </v-form>
-    </div>
+    <v-form
+      ref="refGroupPrefsEditForm"
+      @submit.prevent="handlePrefsSubmit"
+    >
+      <SettingsSection
+        :icon="$globals.icons.group"
+        tint="caramel"
+        :title="$t('group.group-preferences')"
+        :description="$t('group.group-preferences-description')"
+        sticky-actions
+      >
+        <GroupPreferencesEditor
+          v-if="group.preferences"
+          v-model="group.preferences"
+        />
+        <template #actions>
+          <v-btn
+            type="submit"
+            color="primary"
+            variant="flat"
+            :prepend-icon="$globals.icons.save"
+          >
+            {{ $t("group.save-group-preferences") }}
+          </v-btn>
+        </template>
+      </SettingsSection>
+    </v-form>
 
-    <div>
-      <v-form ref="refGroupAISettingsForm" @submit.prevent="handleAISettingsSubmit">
-        <v-card variant="outlined" style="border-color: lightgray;">
-          <v-card-text>
-            <GroupAIProviderSettingsEditor
-              v-if="group.aiProviderSettings"
-              v-model="group.aiProviderSettings"
-              @create="handleCreateProvider"
-              @update="handleUpdateProvider"
-              @delete="handleDeleteProvider"
-            />
-          </v-card-text>
-        </v-card>
-        <div class="d-flex pa-2">
-          <BaseButton type="submit" edit class="ml-auto">
-            {{ $t("general.update") }}
-          </BaseButton>
-        </div>
-      </v-form>
-    </div>
+    <v-form
+      ref="refGroupAISettingsForm"
+      class="mt-5"
+      @submit.prevent="handleAISettingsSubmit"
+    >
+      <SettingsSection
+        :icon="$globals.icons.robot"
+        tint="lavender"
+        :title="$t('group.ai-provider-settings.ai-provider-settings')"
+        :description="$t('group.ai-provider-settings.ai-provider-settings-description')"
+      >
+        <GroupAIProviderSettingsEditor
+          v-if="group.aiProviderSettings"
+          v-model="group.aiProviderSettings"
+          hide-header
+          @create="handleCreateProvider"
+          @update="handleUpdateProvider"
+          @delete="handleDeleteProvider"
+        />
+        <template #actions>
+          <v-btn
+            type="submit"
+            color="primary"
+            variant="flat"
+            :prepend-icon="$globals.icons.save"
+          >
+            {{ $t("group.save-ai-settings") }}
+          </v-btn>
+        </template>
+      </SettingsSection>
+    </v-form>
 
-    <div class="mt-10">
-      <v-card variant="outlined" style="border-color: lightgray;">
-        <v-card-text>
-          <GroupAIPromptEditor />
-        </v-card-text>
-      </v-card>
-    </div>
+    <SettingsSection
+      class="mt-5"
+      :icon="$globals.icons.textBox"
+      tint="matcha"
+      :title="$t('group.ai-prompts.ai-prompts')"
+      :description="$t('group.ai-prompts.ai-prompts-description')"
+    >
+      <GroupAIPromptEditor hide-header />
+    </SettingsSection>
   </v-container>
 </template>
 
@@ -68,6 +88,8 @@
 import GroupPreferencesEditor from "~/components/Domain/Group/GroupPreferencesEditor.vue";
 import GroupAIProviderSettingsEditor from "~/components/Domain/Group/GroupAIProviderSettingsEditor.vue";
 import GroupAIPromptEditor from "~/components/Domain/Group/GroupAIPromptEditor.vue";
+import SettingsPageHeader from "~/components/Domain/Settings/SettingsPageHeader.vue";
+import SettingsSection from "~/components/Domain/Settings/SettingsSection.vue";
 import { useGroupSelf } from "~/composables/use-groups";
 import { useAIProviders } from "~/composables/use-ai-providers";
 import { alert } from "~/composables/use-toast";
@@ -160,11 +182,9 @@ async function handleDeleteProvider(id: string) {
 }
 </script>
 
-<style lang="css">
-.preference-container {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  max-width: 600px;
+<style scoped>
+.sp-settings-page {
+  max-width: 820px;
+  padding-bottom: 40px;
 }
 </style>

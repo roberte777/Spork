@@ -1,5 +1,5 @@
 <template>
-  <v-container fluid>
+  <v-container class="sp-admin-page">
     <BaseDialog
       v-model="createDialog"
       bottom-sheet
@@ -15,7 +15,6 @@
             :items="groups"
             item-title="name"
             item-value="id"
-            variant="filled"
             :label="$t('household.household-group')"
             :rules="[validators.required]"
           />
@@ -51,66 +50,98 @@
       </v-card-text>
     </BaseDialog>
 
-    <BaseCardSectionTitle :title="$t('household.household-management')" />
-    <section>
-      <v-toolbar
-        flat
-        color="transparent"
-        class="justify-between"
-      >
-        <BaseButton @click="openDialog">
+    <SettingsPageHeader
+      :eyebrow="$t('admin.eyebrow')"
+      :title="$t('household.household-management')"
+      image="/svgs/manage-group-settings.svg"
+      tint="matcha"
+    >
+      {{ $t('admin.households-description') }}
+    </SettingsPageHeader>
+
+    <SettingsSection
+      :icon="$globals.icons.household"
+      tint="matcha"
+      :title="$t('household.households')"
+    >
+      <template #aside>
+        <span class="sp-sticker sp-sticker--foam">
+          {{ $t('data-pages.item-count', { count: (households || []).length }, (households || []).length) }}
+        </span>
+      </template>
+      <div class="sp-admin-bar">
+        <v-text-field
+          v-model="search"
+          class="sp-admin-bar__search"
+          :prepend-inner-icon="$globals.icons.search"
+          :placeholder="$t('search.search')"
+          :aria-label="$t('search.search')"
+          variant="solo-filled"
+          flat
+          density="comfortable"
+          hide-details
+          clearable
+          rounded
+        />
+        <BaseButton
+          class="sp-admin-bar__primary"
+          @click="openDialog"
+        >
           {{ $t("general.create") }}
         </BaseButton>
-      </v-toolbar>
-
-      <v-data-table
-        v-if="headers && households"
+      </div>
+      <SettingsTable
         :headers="headers"
-        :items="households"
-        item-key="id"
-        class="elevation-0"
+        :items="householdRows"
+        :search="search || ''"
         :items-per-page="-1"
-        hide-default-footer
-        disable-pagination
-        :search="search"
-        @click:row="($event, { item }) => handleRowClick(item)"
+        title-key="name"
+        row-clickable
+        empty-doodle="pot"
+        @click:row="handleRowClick"
       >
+        <template #[`item.id`]="{ item }">
+          <SettingsIdChip :value="item.id" />
+        </template>
         <template #[`item.users`]="{ item }">
           {{ item.users?.length }}
         </template>
-        <template #[`item.group`]="{ item }">
-          {{ item.group }}
-        </template>
         <template #[`item.webhookEnable`]="{ item }">
-          {{ item.webhooks!.length > 0 ? $t("general.yes") : $t("general.no") }}
+          <GroupDataBoolean :value="item.webhookEnable" />
         </template>
-        <template #[`item.actions`]="{ item }">
-          <v-tooltip
-            location="bottom"
-            :disabled="!(item && item.users!.length > 0)"
-          >
-            <template #activator="{ props }">
-              <div v-bind="props">
-                <v-btn
-                  :disabled="item && item.users!.length > 0"
-                  class="mr-1"
-                  icon
-                  color="error"
-                  variant="text"
-                  @click.stop="confirmDialog = true; deleteTarget = item.id"
-                >
-                  <v-icon>
-                    {{ $globals.icons.delete }}
-                  </v-icon>
-                </v-btn>
-              </div>
+        <template #actions="{ item }">
+          <v-menu location="bottom end">
+            <template #activator="{ props: menuProps }">
+              <v-btn
+                v-bind="menuProps"
+                variant="text"
+                :icon="$globals.icons.dotsVertical"
+                :aria-label="$t('data-pages.actions-for', { name: item.name })"
+              />
             </template>
-            <span>{{ $t("admin.household-delete-note") }}</span>
-          </v-tooltip>
+            <v-list
+              density="comfortable"
+              max-width="300"
+            >
+              <v-list-item
+                :prepend-icon="$globals.icons.edit"
+                :title="$t('general.edit')"
+                @click="handleRowClick(item)"
+              />
+              <v-divider class="my-1" />
+              <v-list-item
+                :prepend-icon="$globals.icons.delete"
+                :title="$t('general.delete')"
+                :subtitle="item.users!.length > 0 ? $t('admin.household-delete-note') : undefined"
+                :disabled="item.users!.length > 0"
+                base-color="error"
+                @click="confirmDialog = true; deleteTarget = item.id"
+              />
+            </v-list>
+          </v-menu>
         </template>
-      </v-data-table>
-      <v-divider />
-    </section>
+      </SettingsTable>
+    </SettingsSection>
   </v-container>
 </template>
 
@@ -121,6 +152,11 @@ import { useAdminHouseholds } from "~/composables/use-households";
 import { validators } from "~/composables/use-validators";
 import type { HouseholdOut } from "~/lib/api/types/household";
 import type { VForm } from "~/types/auto-forms";
+import SettingsPageHeader from "~/components/Domain/Settings/SettingsPageHeader.vue";
+import SettingsSection from "~/components/Domain/Settings/SettingsSection.vue";
+import SettingsTable from "~/components/Domain/Settings/SettingsTable.vue";
+import SettingsIdChip from "~/components/Domain/Settings/SettingsIdChip.vue";
+import GroupDataBoolean from "~/components/Domain/Group/GroupDataBoolean.vue";
 
 definePageMeta({
   layout: "admin",
@@ -135,6 +171,11 @@ useSeoMeta({
 const { groups } = useGroups();
 const { households, deleteHousehold, createHousehold } = useAdminHouseholds();
 
+// One row per household, with whether it has webhooks worked out so it can be shown and sorted
+const householdRows = computed(() =>
+  (households.value || []).map(h => ({ ...h, webhookEnable: (h.webhooks?.length ?? 0) > 0 })),
+);
+
 const refNewHouseholdForm = ref<VForm | null>(null);
 
 const createDialog = ref(false);
@@ -144,17 +185,11 @@ const search = ref("");
 const updateMode = ref(false);
 
 const headers = [
-  {
-    title: i18n.t("household.household"),
-    align: "start",
-    sortable: false,
-    value: "id",
-  },
-  { title: i18n.t("general.name"), value: "name" },
-  { title: i18n.t("group.group"), value: "group" },
-  { title: i18n.t("user.total-users"), value: "users" },
-  { title: i18n.t("user.webhooks-enabled"), value: "webhookEnable" },
-  { title: i18n.t("general.delete"), value: "actions" },
+  { title: i18n.t("admin.col-id"), key: "id", sortable: false },
+  { title: i18n.t("general.name"), key: "name" },
+  { title: i18n.t("group.group"), key: "group" },
+  { title: i18n.t("admin.col-members"), key: "users", sort: (a: unknown[] | null, b: unknown[] | null) => (a?.length ?? 0) - (b?.length ?? 0) },
+  { title: i18n.t("admin.col-webhooks"), key: "webhookEnable" },
 ];
 
 const createHouseholdForm = reactive({
@@ -192,3 +227,35 @@ async function handleCreateSubmit() {
   await createHousehold(createHouseholdForm.data);
 }
 </script>
+
+<style scoped>
+.sp-admin-page {
+  max-width: 1180px;
+}
+
+.sp-admin-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding-bottom: 14px;
+}
+
+.sp-admin-bar__search {
+  flex: 1 1 260px;
+  max-width: 380px;
+}
+
+@media (max-width: 599.98px) {
+  .sp-admin-bar__search {
+    max-width: none;
+    flex-basis: 100%;
+  }
+
+  .sp-admin-bar__primary {
+    order: -1;
+    flex: 1 0 100%;
+  }
+}
+</style>

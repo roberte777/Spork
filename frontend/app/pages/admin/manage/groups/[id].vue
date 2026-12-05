@@ -1,62 +1,95 @@
 <template>
   <v-container
     v-if="group"
-    class="narrow-container"
+    class="sp-admin-detail"
   >
-    <BasePageTitle>
-      <template #header>
-        <v-img
-          width="100%"
-          max-height="125"
-          max-width="125"
-          src="/svgs/manage-group-settings.svg"
-        />
+    <SettingsPageHeader
+      :eyebrow="$t('admin.eyebrow')"
+      :title="group.name"
+      image="/svgs/manage-group-settings.svg"
+      tint="caramel"
+    >
+      <template #actions>
+        <v-btn
+          variant="text"
+          class="ml-n3"
+          :prepend-icon="$globals.icons.backArrow"
+          to="/admin/manage/groups"
+        >
+          {{ $t("admin.back-to-groups") }}
+        </v-btn>
       </template>
-      <template #title>
-        {{ $t('group.admin-group-management') }}
-      </template>
-    </BasePageTitle>
-    <AppToolbar back />
-    <v-card-text> {{ $t('group.group-id-value', [group.id]) }} </v-card-text>
+    </SettingsPageHeader>
     <v-form
       v-if="!userError"
       ref="refGroupEditForm"
       @submit.prevent="handleSubmit"
     >
-      <v-card variant="outlined" style="border-color: lightgrey;">
-        <v-card-text>
-          <v-text-field
-            v-model="group.name"
-            :label="$t('group.group-name')"
-          />
-          <GroupPreferencesEditor
-            v-if="group.preferences"
-            v-model="group.preferences"
-          />
-          <GroupAIProviderSettingsEditor
-            v-if="group.aiProviderSettings"
-            v-model="group.aiProviderSettings"
-            @create="handleCreateProvider"
-            @update="handleUpdateProvider"
-            @delete="handleDeleteProvider"
-          />
-        </v-card-text>
-      </v-card>
-      <div class="d-flex pa-2">
-        <BaseButton
-          type="submit"
-          edit
-          class="ml-auto"
-        >
-          {{ $t("general.update") }}
-        </BaseButton>
-      </div>
+      <SettingsSection
+        :icon="$globals.icons.group"
+        tint="caramel"
+        :title="$t('group.group-preferences')"
+        :description="$t('group.group-preferences-description')"
+        sticky-actions
+      >
+        <dl class="sp-admin-detail__facts">
+          <dt>{{ $t("general.id") }}</dt>
+          <dd>
+            <SettingsIdChip
+              :value="group.id"
+              full
+            />
+          </dd>
+        </dl>
+        <v-text-field
+          v-model="group.name"
+          :label="$t('group.group-name')"
+        />
+        <GroupPreferencesEditor
+          v-if="group.preferences"
+          v-model="group.preferences"
+        />
+        <template #actions>
+          <v-btn
+            type="submit"
+            color="primary"
+            variant="flat"
+            :prepend-icon="$globals.icons.save"
+          >
+            {{ $t("admin.save-group") }}
+          </v-btn>
+        </template>
+      </SettingsSection>
+      <SettingsSection
+        class="mt-5"
+        :icon="$globals.icons.robot"
+        tint="lavender"
+        :title="$t('group.ai-provider-settings.ai-provider-settings')"
+        :description="$t('admin.ai-saved-with-group')"
+      >
+        <GroupAIProviderSettingsEditor
+          v-if="group.aiProviderSettings"
+          v-model="group.aiProviderSettings"
+          hide-header
+          @create="handleCreateProvider"
+          @update="handleUpdateProvider"
+          @delete="handleDeleteProvider"
+        />
+      </SettingsSection>
     </v-form>
-    <v-card v-if="!userError" variant="outlined" style="border-color: lightgrey;" class="mt-6">
-      <v-card-text>
-        <GroupAIPromptEditor :group-id="group.id" />
-      </v-card-text>
-    </v-card>
+    <SettingsSection
+      v-if="!userError"
+      class="mt-5"
+      :icon="$globals.icons.textBox"
+      tint="matcha"
+      :title="$t('group.ai-prompts.ai-prompts')"
+      :description="$t('group.ai-prompts.ai-prompts-description')"
+    >
+      <GroupAIPromptEditor
+        :group-id="group.id"
+        hide-header
+      />
+    </SettingsSection>
   </v-container>
 </template>
 
@@ -64,6 +97,9 @@
 import GroupPreferencesEditor from "~/components/Domain/Group/GroupPreferencesEditor.vue";
 import GroupAIProviderSettingsEditor from "~/components/Domain/Group/GroupAIProviderSettingsEditor.vue";
 import GroupAIPromptEditor from "~/components/Domain/Group/GroupAIPromptEditor.vue";
+import SettingsPageHeader from "~/components/Domain/Settings/SettingsPageHeader.vue";
+import SettingsSection from "~/components/Domain/Settings/SettingsSection.vue";
+import SettingsIdChip from "~/components/Domain/Settings/SettingsIdChip.vue";
 import { useAdminApi } from "~/composables/api";
 import { alert } from "~/composables/use-toast";
 import type { AIProviderCreate, AIProviderUpdate } from "~/lib/api/types/group";
@@ -155,3 +191,24 @@ async function handleDeleteProvider(id: string) {
   }
 }
 </script>
+
+<style scoped>
+.sp-admin-detail {
+  max-width: 860px;
+  padding-bottom: 40px;
+}
+
+.sp-admin-detail__facts {
+  margin: 0 0 16px;
+}
+
+.sp-admin-detail__facts dt {
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: var(--sp-ink-muted);
+}
+
+.sp-admin-detail__facts dd {
+  margin: 4px 0 0;
+}
+</style>

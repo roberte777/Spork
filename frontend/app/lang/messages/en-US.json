@@ -61,7 +61,16 @@
     "category-events": "Category Events",
     "when-a-new-user-joins-your-group": "When a new user joins your group",
     "recipe-events": "Recipe Events",
-    "label-events": "Label Events"
+    "label-events": "Label Events",
+    "notifiers-eyebrow": "keep everyone posted",
+    "new-notifier": "New notifier",
+    "apprise-guides": "Setup guides",
+    "no-notifiers-yet": "no notifiers yet",
+    "notifier-on": "On",
+    "notifier-off": "Off",
+    "send-test": "Send test",
+    "delete-notifier": "Delete notifier",
+    "notifiers-section-description": "Each notifier sends to one Apprise URL. Open one to choose its events."
   },
   "general": {
     "add": "Add",
@@ -185,7 +194,15 @@
     "request-failed-with-status": "The request failed with status {status}. Your changes may not have been saved.",
     "request-failed-no-response": "The server could not be reached. Your changes may not have been saved.",
     "back-to-top": "Back to Top",
-    "remove": "Remove"
+    "copy-value": "Copy {value}",
+    "help": "Help",
+    "random-color": "Random color",
+    "pick-a-color": "Pick a color",
+    "remove": "Remove",
+    "flip-horizontally": "Flip horizontally",
+    "flip-vertically": "Flip vertically",
+    "rotate-left": "Rotate left",
+    "rotate-right": "Rotate right"
   },
   "group": {
     "create-group": "Create Group",
@@ -268,7 +285,9 @@
       "test-connection-succeeded": "Connection successful",
       "test-connection-failed": "Connection failed",
       "supports-images": "Supports images",
-      "text-only-provider": "Text-only, can't be your image provider"
+      "text-only-provider": "Text-only, can't be your image provider",
+      "default": "Default",
+      "no-providers-yet": "No providers yet. Add one to use AI features like importing recipes from photos."
     },
     "ai-prompts": {
       "ai-prompts": "AI Prompts",
@@ -312,7 +331,11 @@
         "system-compile-source": "Reads webpages, photos, and text into a plain-text record of the recipe.",
         "system-transcribe-audio": "Transcribes audio when your audio provider can't transcribe it directly."
       }
-    }
+    },
+    "eyebrow": "shared with everyone",
+    "group-preferences-description": "These apply to every household in your group.",
+    "save-group-preferences": "Save group preferences",
+    "save-ai-settings": "Save AI settings"
   },
   "household": {
     "household": "Household",
@@ -332,7 +355,20 @@
     "lock-recipe-edits-from-other-households-admin-note": "Site administrators can always edit or delete recipes in any household, regardless of this setting.",
     "household-recipe-preferences": "Household Recipe Preferences",
     "default-recipe-preferences-description": "These are the default settings when a new recipe is created in your household. These can be changed for individual recipes in the recipe settings menu.",
-    "household-preferences": "Household Preferences"
+    "household-preferences": "Household Preferences",
+    "eyebrow": "home base",
+    "settings-section-description": "Shared by everyone in this household.",
+    "save-household-settings": "Save household settings",
+    "members-eyebrow": "who's at the table",
+    "members-page-description": "Choose what each person in your household can do. A change saves as soon as you flip the switch.",
+    "members-section-description": "Admins always have every permission, and nobody can change their own.",
+    "member-count": "No members | {count} member | {count} members",
+    "member": "Member",
+    "you": "You",
+    "admins-have-every-permission": "Admins have every permission",
+    "cant-change-own-permissions": "You can't change your own permissions",
+    "permission-for": "{permission} for {name}",
+    "what-permissions-mean": "What each permission allows"
   },
   "meal-plan": {
     "create-a-new-meal-plan": "Create a New Meal Plan",
@@ -519,7 +555,18 @@
     "recipekeeper": {
       "title": "Recipe Keeper",
       "description-long": "Spork can import recipes from Recipe Keeper. Export your recipes in zip format, then upload the .zip file below."
-    }
+    },
+    "eyebrow": "moving in",
+    "new-migration-description": "Bring recipes over from another app. Pick where they're coming from, then upload the export file.",
+    "start-migration": "Start migration",
+    "previous-migrations-description": "Open a migration to see which recipes came across and which didn't.",
+    "no-reports-yet": "nothing imported yet",
+    "report-eyebrow": "how it went",
+    "back-to-migrations": "Back to migrations",
+    "report-description": "One row per recipe. Rows that failed can be opened to see why.",
+    "entry-ok": "Imported",
+    "entry-failed": "Failed",
+    "report-is-empty": "nothing was recorded for this one"
   },
   "new-recipe": {
     "bulk-add": "Bulk Add",
@@ -953,7 +1000,17 @@
       "postgresql-note": "If you are using PostgreSQL, please review the {backup-restore-process} prior to restoring.",
       "backup-restore-process-in-the-documentation": "backup/restore process in the documentation",
       "irreversible-acknowledgment": "I understand that this action is irreversible, destructive and may cause data loss",
-      "restore-backup": "Restore Backup"
+      "restore-backup": "Restore Backup",
+      "eyebrow": "keep it safe",
+      "your-backups": "Your backups",
+      "your-backups-description": "Download a backup to keep a copy somewhere else. Restoring replaces everything on this server.",
+      "no-backups-yet": "no backups yet",
+      "download-backup": "Download {name}",
+      "upload-a-backup": "Upload a backup",
+      "upload-a-backup-description": "Bring in a backup made on another Spork server, then restore it from the list above.",
+      "drop-a-zip": "Drop a backup .zip here",
+      "drop-it-here": "Let go to upload",
+      "choose-a-file": "Choose a file"
     },
     "backup-and-exports": "Backups",
     "change-password": "Change Password",
@@ -972,20 +1029,35 @@
       "dark-mode": "Dark Mode"
     },
     "token": {
-      "active-tokens": "ACTIVE TOKENS",
+      "active-tokens": "Active Tokens",
       "api-token": "API Token",
       "api-tokens": "API Tokens",
       "copy-this-token-for-use-with-an-external-application-this-token-will-not-be-viewable-again": "Copy this token for use with an external application. This token will not be viewable again.",
       "create-an-api-token": "Create an API Token",
       "token-name": "Token Name",
       "generate": "Generate",
-      "you-have-token-count": "You have no active tokens.|You have one active token.|You have {count} active tokens."
+      "you-have-token-count": "You have no active tokens.|You have one active token.|You have {count} active tokens.",
+      "eyebrow": "for your other apps",
+      "create-description": "Give each app its own token, so you can turn one off without touching the others.",
+      "token-name-hint": "Something to recognise it by, like \"Home Assistant\"",
+      "copy-it-now": "Copy it now",
+      "delete-token": "Delete token",
+      "delete-token-warning": "Apps using this token stop working straight away.",
+      "no-tokens-yet": "no tokens yet"
     },
     "webhooks": {
       "webhook-url": "Webhook URL",
       "webhooks": "Webhooks",
       "webhook-name": "Webhook Name",
-      "description": "The webhooks defined below will be executed when a meal is defined for the day. At the scheduled time the webhooks will be sent with the data from the recipe that is scheduled for the day. Note that webhook execution is not exact. The webhooks are executed on a 5 minutes interval so the webhooks will be executed within 5 +/- minutes of the scheduled."
+      "description": "The webhooks defined below will be executed when a meal is defined for the day. At the scheduled time the webhooks will be sent with the data from the recipe that is scheduled for the day. Note that webhook execution is not exact. The webhooks are executed on a 5 minutes interval so the webhooks will be executed within 5 +/- minutes of the scheduled.",
+      "eyebrow": "on a schedule",
+      "new-webhook": "New webhook",
+      "delete-webhook": "Delete webhook",
+      "no-webhooks-yet": "no webhooks yet",
+      "section-description": "Each webhook runs once a day at its time, for days with a meal planned.",
+      "enabled-description": "When off, this webhook is kept but never sent.",
+      "scheduled-time": "Time of day",
+      "scheduled-time-hint": "Sent within about five minutes of this time, in your local time."
     },
     "bug-report": "Bug Report",
     "bug-report-information": "Use this information to report a bug. Providing details of your instance to developers is the best way to get your issues resolved quickly.",
@@ -1206,7 +1278,8 @@
     "new-here": "New here?",
     "forgot-password-eyebrow": "It happens to everyone",
     "reset-password-eyebrow": "Almost there",
-    "token-required": "Token Required"
+    "token-required": "Token Required",
+    "password-strength-label": "Password strength"
   },
   "language-dialog": {
     "translated": "translated",
@@ -1300,7 +1373,11 @@
       "categorize-recipes": "Categorize Recipes",
       "export-recipes": "Export Recipes",
       "delete-recipes": "Delete Recipes",
-      "source-unit-will-be-deleted": "Source Unit will be deleted"
+      "source-unit-will-be-deleted": "Source Unit will be deleted",
+      "act-on-selected": "Actions for {count} recipe | Actions for {count} recipes",
+      "select-to-act": "Tick recipes in the table to tag, categorise, export or delete them together.",
+      "delete-all-exports": "Delete all exports",
+      "no-exports-yet": "no exports yet"
     },
     "recipe-actions": {
       "recipe-actions-data": "Recipe Actions Data",
@@ -1363,7 +1440,22 @@
       "merge-tool-example": "Merging {tool1} into {tool2}",
       "delete-unused-confirm": "Okay to delete this unused tool? This cannot be undone. | Okay to delete these {count} unused tools? This cannot be undone.",
       "no-unused-tools": "No unused tools to delete"
-    }
+    },
+    "eyebrow": "the pantry shelf",
+    "choose-a-dataset": "Choose what to edit",
+    "select-all-shown": "Select all shown",
+    "select-item": "Select {name}",
+    "item-count": "No items | {count} item | {count} items",
+    "selected-items": "Nothing selected | {count} selected | {count} selected",
+    "more-details": "More details",
+    "fewer-details": "Fewer details",
+    "showing-count": "Showing {shown} of {total}",
+    "show-more": "Show more",
+    "shown-columns": "Shown columns",
+    "nothing-here-yet": "Nothing here yet",
+    "nothing-here-yet-message": "add the first one to get started",
+    "actions-for": "Actions for {name}",
+    "select-all": "All"
   },
   "user-registration": {
     "user-registration": "User Registration",
@@ -1437,7 +1529,11 @@
       "action-clean-images-description": "Removes all the images that don't end with .webp",
       "actions-description": "Maintenance actions are {destructive_in_bold} and should be used with caution. Performing any of these actions is {irreversible_in_bold}.",
       "actions-description-destructive": "destructive",
-      "actions-description-irreversible": "irreversible"
+      "actions-description-irreversible": "irreversible",
+      "eyebrow": "a little tidying",
+      "page-description": "See how much space Spork is using, and clear out files it no longer needs.",
+      "summary-description": "Worked out when this page opens. Refresh after a clean-up to see the difference.",
+      "cannot-be-undone": "Files removed this way can't be brought back."
     },
     "mainentance": {
       "actions-title": "Actions"
@@ -1462,14 +1558,65 @@
       "setup-complete": "Setup Complete!",
       "here-are-a-few-things-to-help-you-get-started": "Here are a few things to help you get started with Spork",
       "restore-from-v1-backup": "Have a backup from a previous instance of Spork v1? You can restore it here.",
-      "manage-profile-or-get-invite-link": "Manage your own profile, or grab an invite link to share with others."
+      "manage-profile-or-get-invite-link": "Manage your own profile, or grab an invite link to share with others.",
+      "progress": "Setup progress",
+      "step-of": "Step {step} of {total}",
+      "lets-begin": "Let's begin",
+      "welcome-heading": "Welcome to Spork",
+      "eyebrow-landing": "come on in",
+      "landing-description": "A few short steps: your account, a couple of site settings, and optional AI helpers. You can change all of it later.",
+      "eyebrow-account": "first, you",
+      "account-description": "This is the admin account. You'll sign in with this email and password from now on.",
+      "eyebrow-settings": "house rules",
+      "settings-description": "Choose who can see your recipes, and whether to start with a pantry of common foods and units.",
+      "eyebrow-ai": "optional helpers",
+      "eyebrow-confirm": "nearly there",
+      "confirm-description": "Check the details below. Go back to change anything before you submit.",
+      "eyebrow-done": "time to cook",
+      "step-done": "Done",
+      "all-done": "You're all set"
     },
     "debug-ai-providers": "Debug AI Providers",
     "debug-ai-providers-description": "Use this page to debug AI providers. You can test your AI connection and see the results here. If you have image services enabled, you can also provide an image.",
     "run-test": "Run Test",
     "test-results": "Test Results",
     "group-delete-note": "Groups with users or households cannot be deleted",
-    "household-delete-note": "Households with users cannot be deleted"
+    "household-delete-note": "Households with users cannot be deleted",
+    "eyebrow": "behind the counter",
+    "users-description": "Everyone who can sign in to Spork, and what they're allowed to do.",
+    "back-to-users": "Back to users",
+    "account": "Account and permissions",
+    "account-description": "Who this person is, which household they're in, and what they can do.",
+    "save-user": "Save changes",
+    "password-reset-description": "Make a one-time link that lets this person choose a new password. Send it by email or copy it to share another way.",
+    "email-it": "Email it",
+    "create-user-description": "Add someone by hand. To let people sign themselves up, send an invite link instead.",
+    "new-user": "New user",
+    "new-user-description": "They can change their name, email and password later from their own profile.",
+    "create-user": "Create user",
+    "households-description": "Every household on this server. Open one to rename it or change its preferences.",
+    "groups-description": "Every group on this server. A group's households share recipes, foods and tags.",
+    "back-to-groups": "Back to groups",
+    "back-to-households": "Back to households",
+    "save-group": "Save group",
+    "ai-saved-with-group": "Choose which provider does what, then save the group above. Providers themselves save straight away.",
+    "site-settings-description": "How this Spork server is set up, and whether anything needs your attention.",
+    "configuration-description": "Checks run each time this page opens.",
+    "email-description": "Spork sends invites and password resets by email.",
+    "send-test-email": "Send a test email",
+    "send-test-email-hint": "Check that email works by sending a short message to an address you can read.",
+    "send-test": "Send test",
+    "status-good": "All good",
+    "status-warning": "Worth a look",
+    "status-attention": "Needs attention",
+    "status-off": "Turned off",
+    "debug-eyebrow": "under the hood",
+    "debug-ai-test-description": "Pick a group and one of its providers, add an image if you like, and send a test request.",
+    "col-id": "ID",
+    "col-role": "Role",
+    "col-sign-in": "Signs in with",
+    "col-members": "Members",
+    "col-webhooks": "Webhooks"
   },
   "profile": {
     "welcome-user": "👋 Welcome, {0}!",
@@ -1514,7 +1661,25 @@
     "manage-members": "Manage Members",
     "manage-webhooks": "Manage Webhooks",
     "manage-notifiers": "Manage Notifiers",
-    "manage-data-migrations": "Manage Data Migrations"
+    "manage-data-migrations": "Manage Data Migrations",
+    "hello-again": "hello again,",
+    "meal-plan-settings-description": "Rules for picking random meals, and the calendar link for your plan.",
+    "about-you": "about you",
+    "personal-information-description": "Your name and email, and the photo people see next to your recipes and comments.",
+    "profile-photo": "Profile photo",
+    "profile-photo-hint": "A square image works best. It's saved as soon as you pick it.",
+    "change-photo": "Change photo",
+    "save-profile": "Save profile",
+    "change-password-description": "You'll be signed out afterwards. Sign back in with the new password.",
+    "show-passwords": "Show passwords",
+    "preferences-description": "How Spork behaves for you. These save as soon as you change them.",
+    "show-announcements-description": "News about Spork updates, shown in the announcements panel.",
+    "show-advanced": "Show advanced features",
+    "show-advanced-hint": "Adds API tokens, webhooks, notifiers and data management to your menus.",
+    "share-the-link": "Share this link",
+    "share-the-link-hint": "Anyone who opens it can make an account in your household. It works once.",
+    "or-send-by-email": "Or send it by email",
+    "choose-group-for-link": "Choose a group and household above to make one."
   },
   "cookbook": {
     "cookbooks": "Cookbooks",
@@ -1658,6 +1823,8 @@
     "all-announcements": "All announcements",
     "mark-all-as-read": "Mark All as Read",
     "show-announcements-from-spork": "Show announcements from Spork",
-    "show-announcements-setting-description": "Whether or not you want to allow users to see announcements from Spork. When enabled users can still opt-out from seeing them in their user settings"
+    "show-announcements-setting-description": "Whether or not you want to allow users to see announcements from Spork. When enabled users can still opt-out from seeing them in their user settings",
+    "new": "New",
+    "next-unread": "Next unread"
   }
 }

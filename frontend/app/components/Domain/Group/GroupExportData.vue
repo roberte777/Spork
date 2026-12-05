@@ -4,9 +4,18 @@
     :headers="headers"
     :items="exports"
     :items-per-page="15"
-    class="elevation-0"
+    :hide-default-footer="exports.length <= 15"
+    class="sp-exports"
+    hover
     @click:row="downloadData"
   >
+    <template #no-data>
+      <BaseEmptyState
+        compact
+        doodle="tote"
+        :message="$t('data-pages.recipes.no-exports-yet')"
+      />
+    </template>
     <template #[`item.expires`]="{ item }">
       {{ getTimeToExpire(item.expires) }}
     </template>
@@ -50,3 +59,10 @@ function downloadData(_: any) {
   console.log("Downloading data...");
 }
 </script>
+
+<style scoped>
+.sp-exports {
+  border: 0;
+  background: transparent;
+}
+</style>

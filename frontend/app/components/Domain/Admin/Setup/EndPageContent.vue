@@ -1,40 +1,43 @@
 <template>
-  <v-container max-width="880" class="end-page-content">
-    <div class="d-flex flex-column ga-6">
-      <div>
-        <v-card-title class="text-h4 justify-center">
-          {{ $t('admin.setup.setup-complete') }}
-        </v-card-title>
-        <v-card-subtitle class="justify-center">
-          {{ $t('admin.setup.here-are-a-few-things-to-help-you-get-started') }}
-        </v-card-subtitle>
-      </div>
-      <div
-        v-for="section, idx in sections"
-        :key="idx"
-        class="d-flex flex-column ga-3"
-      >
-        <v-card-title class="text-h6 pl-0">
-          {{ section.title }}
-        </v-card-title>
-        <div class="sections d-flex flex-column ga-2">
-          <v-card
-            v-for="link, linkIdx in section.links"
-            :key="linkIdx"
-            clas="link-card"
-            :href="link.to"
-            :title="link.text"
-            :subtitle="link.description"
-            :append-icon="$globals.icons.chevronRight"
+  <div class="sp-end">
+    <section
+      v-for="(section, idx) in sections"
+      :key="idx"
+      class="sp-end__section"
+    >
+      <h2 class="sp-end__title">
+        {{ section.title }}
+      </h2>
+      <div class="sp-end__links">
+        <NuxtLink
+          v-for="(link, linkIdx) in section.links"
+          :key="linkIdx"
+          :to="unref(link.to)"
+          class="sp-end__link sp-stagger-item"
+          :style="{ '--i': idx * 2 + linkIdx }"
+        >
+          <span
+            class="sp-icon-tile"
+            :class="`sp-icon-tile--${section.tint}`"
           >
-            <template #prepend>
-              <v-avatar :icon="link.icon || undefined" variant="tonal" :color="section.color" />
-            </template>
-          </v-card>
-        </div>
+            <v-icon
+              :icon="link.icon"
+              size="20"
+            />
+          </span>
+          <span class="sp-end__text">
+            <span class="sp-end__name">{{ link.text }}</span>
+            <span class="sp-end__desc">{{ link.description }}</span>
+          </span>
+          <v-icon
+            class="sp-end__go"
+            size="20"
+            :icon="$globals.icons.chevronRight"
+          />
+        </NuxtLink>
       </div>
-    </div>
-  </v-container>
+    </section>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -46,7 +49,7 @@ const { $globals } = useNuxtApp();
 const sections = ref([
   {
     title: i18n.t("profile.data-migrations"),
-    color: "info",
+    tint: "lavender",
     links: [
       {
         icon: $globals.icons.backupRestore,
@@ -64,7 +67,7 @@ const sections = ref([
   },
   {
     title: i18n.t("recipe.create-recipes"),
-    color: "success",
+    tint: "matcha",
     links: [
       {
         icon: $globals.icons.createAlt,
@@ -82,7 +85,7 @@ const sections = ref([
   },
   {
     title: i18n.t("user.manage-users"),
-    color: "primary",
+    tint: "caramel",
     links: [
       {
         icon: $globals.icons.group,
@@ -101,16 +104,75 @@ const sections = ref([
 ]);
 </script>
 
-<style>
-.v-container {
-  .v-card-title,
-  .v-card-subtitle {
-    padding: 0;
-    white-space: unset;
-  }
+<style scoped>
+.sp-end {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding-bottom: 8px;
+}
 
-  .v-card-item {
-    gap: 0.5rem;
+.sp-end__title {
+  margin: 0 0 10px;
+  font-family: var(--sp-font-display);
+  font-variation-settings: var(--sp-title-variation);
+  font-weight: 600;
+  font-size: 1.15rem;
+}
+
+.sp-end__links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+}
+
+.sp-end__link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 12px 12px 14px;
+  border: 1px solid var(--sp-line);
+  border-radius: var(--sp-radius-md);
+  background: var(--sp-surface);
+  box-shadow: var(--sp-shadow-xs);
+  color: var(--sp-ink);
+  text-decoration: none;
+  transition:
+    transform var(--sp-dur) var(--sp-ease-out),
+    box-shadow var(--sp-dur) var(--sp-ease-out);
+}
+
+@media (hover: hover) {
+  .sp-end__link:hover {
+    transform: translateY(var(--sp-lift));
+    box-shadow: var(--sp-shadow-md);
   }
+}
+
+.sp-end__link:active {
+  transform: scale(calc((1 + var(--sp-press-scale)) / 2));
+}
+
+.sp-end__text {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sp-end__name {
+  font-weight: 800;
+}
+
+.sp-end__desc {
+  margin-top: 2px;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--sp-ink-muted);
+}
+
+.sp-end__go {
+  flex: none;
+  color: var(--sp-ink-faint);
 }
 </style>

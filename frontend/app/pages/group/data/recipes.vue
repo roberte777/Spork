@@ -1,5 +1,5 @@
 <template>
-  <v-container fluid>
+  <div>
     <!-- Export Purge Confirmation Dialog -->
     <BaseDialog
       v-model="purgeExportsDialog"
@@ -115,84 +115,77 @@
         </v-card-text>
       </v-card-text>
     </BaseDialog>
-    <section>
-      <!-- Recipe Data Table -->
-      <BaseCardSectionTitle
-        :icon="$globals.icons.primary"
-        :title="$t('data-pages.recipes.recipe-data')"
-      >
-        {{ $t('data-pages.recipes.recipe-data-description') }}
-      </BaseCardSectionTitle>
-      <v-card-actions class="mt-n5 mb-1">
-        <v-menu
-          offset-y
-          bottom
-          nudge-bottom="6"
-          :close-on-content-click="false"
-        >
-          <template #activator="{ props }">
-            <v-btn
-              color="accent"
-              class="mr-2"
-              variant="elevated"
-              dark
-              v-bind="props"
-            >
-              <v-icon start>
-                {{ $globals.icons.cog }}
-              </v-icon>
-              {{ $t('data-pages.columns') }}
-            </v-btn>
-          </template>
-          <v-card>
-            <v-card-title class="py-2">
-              <div>{{ $t('data-pages.recipes.recipe-columns') }}</div>
-            </v-card-title>
-            <v-divider class="mx-2" />
-            <v-card-text class="mt-n5">
+    <SettingsSection
+      class="sp-recipes-data"
+      :icon="$globals.icons.primary"
+      :title="$t('data-pages.recipes.recipe-data')"
+      :description="$t('data-pages.recipes.recipe-data-description')"
+    >
+      <div class="sp-recipes-data__bar">
+        <v-text-field
+          v-model="search"
+          class="sp-recipes-data__search"
+          :prepend-inner-icon="$globals.icons.search"
+          :placeholder="$t('search.search')"
+          :aria-label="$t('search.search')"
+          variant="solo-filled"
+          flat
+          density="comfortable"
+          hide-details
+          clearable
+          rounded
+        />
+        <div class="sp-recipes-data__tools">
+          <v-menu
+            :close-on-content-click="false"
+            location="bottom end"
+          >
+            <template #activator="{ props }">
+              <v-btn
+                variant="outlined"
+                :prepend-icon="$globals.icons.cog"
+                v-bind="props"
+              >
+                {{ $t('data-pages.columns') }}
+              </v-btn>
+            </template>
+            <v-card class="sp-recipes-data__columns">
+              <p class="sp-recipes-data__columns-title">
+                {{ $t('data-pages.recipes.recipe-columns') }}
+              </p>
               <v-checkbox
                 v-for="(_, key) in headers"
                 :key="key"
                 v-model="headers[key]"
                 density="compact"
-                flat
-                inset
                 :label="headerLabels[key]"
                 hide-details
               />
-            </v-card-text>
-          </v-card>
-        </v-menu>
-        <BaseOverflowButton
-          :disabled="selected.length < 1"
-          mode="event"
-          color="secondary"
-          variant="elevated"
-          :items="actions"
-          @export-selected="openDialog(MODES.export)"
-          @tag-selected="openDialog(MODES.tag)"
-          @categorize-selected="openDialog(MODES.category)"
-          @delete-selected="openDialog(MODES.delete)"
-          @update-settings="openDialog(MODES.updateSettings)"
-          @change-owner="openDialog(MODES.changeOwner)"
-        />
-
-        <p
-          v-if="selected.length > 0"
-          class="text-caption my-auto ml-5"
-        >
-          {{ $t('general.selected-count', selected.length)
-          }}
-        </p>
-      </v-card-actions>
-      <div class="mx-2 clip-width">
-        <v-text-field
-          v-model="search"
-          variant="underlined"
-          :label="$t('search.search')"
-        />
+            </v-card>
+          </v-menu>
+          <BaseOverflowButton
+            :disabled="selected.length < 1"
+            mode="event"
+            color="primary"
+            variant="flat"
+            :btn-text="selected.length > 0 ? $t('data-pages.recipes.act-on-selected', { count: selected.length }, selected.length) : undefined"
+            :items="actions"
+            @export-selected="openDialog(MODES.export)"
+            @tag-selected="openDialog(MODES.tag)"
+            @categorize-selected="openDialog(MODES.category)"
+            @delete-selected="openDialog(MODES.delete)"
+            @update-settings="openDialog(MODES.updateSettings)"
+            @change-owner="openDialog(MODES.changeOwner)"
+          />
+        </div>
       </div>
-      <v-card>
+      <p
+        v-if="selected.length < 1"
+        class="sp-recipes-data__hint"
+      >
+        {{ $t('data-pages.recipes.select-to-act') }}
+      </p>
+      <div class="sp-recipes-data__table">
         <RecipeDataTable
           v-model="selected"
           :loading="loading"
@@ -200,46 +193,45 @@
           :show-headers="headers"
           :search="search"
         />
-        <v-card-actions class="justify-end">
-          <BaseButton
-            color="secondary"
-            @click="
-              selectAll();
-              openDialog(MODES.export);
-            "
-          >
-            <template #icon>
-              {{ $globals.icons.database }}
-            </template>
-            {{ $t('general.export-all') }}
-          </BaseButton>
-        </v-card-actions>
-      </v-card>
-    </section>
+      </div>
+      <div class="sp-recipes-data__foot">
+        <v-btn
+          variant="text"
+          :prepend-icon="$globals.icons.database"
+          @click="
+            selectAll();
+            openDialog(MODES.export);
+          "
+        >
+          {{ $t('general.export-all') }}
+        </v-btn>
+      </div>
+    </SettingsSection>
 
-    <section class="mt-10">
-      <!-- Data Table -->
-      <BaseCardSectionTitle
-        :icon="$globals.icons.database"
-        section
-        :title="$t('data-pages.recipes.data-exports')"
-      >
-        {{ $t('data-pages.recipes.data-exports-description') }}
-      </BaseCardSectionTitle>
-      <v-card-actions class="mt-n5 mb-1">
-        <BaseButton
-          delete
+    <SettingsSection
+      class="mt-5"
+      :icon="$globals.icons.database"
+      tint="lavender"
+      :title="$t('data-pages.recipes.data-exports')"
+      :description="$t('data-pages.recipes.data-exports-description')"
+    >
+      <template #aside>
+        <v-btn
+          variant="outlined"
+          color="error"
+          :prepend-icon="$globals.icons.delete"
           @click="purgeExportsDialog = true"
-        />
-      </v-card-actions>
-      <v-card>
-        <GroupExportData :exports="groupExports" />
-      </v-card>
-    </section>
-  </v-container>
+        >
+          {{ $t('data-pages.recipes.delete-all-exports') }}
+        </v-btn>
+      </template>
+      <GroupExportData :exports="groupExports" />
+    </SettingsSection>
+  </div>
 </template>
 
 <script setup lang="ts">
+import SettingsSection from "~/components/Domain/Settings/SettingsSection.vue";
 import RecipeDataTable from "~/components/Domain/Recipe/RecipeDataTable.vue";
 import RecipeOrganizerSelector from "~/components/Domain/Recipe/RecipeOrganizerSelector.vue";
 import { useUserApi } from "~/composables/api";
@@ -526,11 +518,95 @@ const selectedOwnerHousehold = computed(() => {
 });
 </script>
 
-<style>
-.clip-width {
-  max-width: 400px;
+<style scoped>
+.sp-recipes-data__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
 }
-.v-btn--disabled {
-  opacity: 0.5 !important;
+
+.sp-recipes-data__search {
+  flex: 1 1 260px;
+  max-width: 380px;
+}
+
+.sp-recipes-data__tools {
+  flex: 1 1 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.sp-recipes-data__hint {
+  margin-top: 10px;
+  font-size: 0.875rem;
+  color: var(--sp-ink-muted);
+}
+
+.sp-recipes-data__table {
+  margin-top: 14px;
+}
+
+.sp-recipes-data__table :deep(.v-table) {
+  border: 0;
+  background: transparent;
+}
+
+.sp-recipes-data__columns {
+  padding: 10px 14px 12px;
+  min-width: 220px;
+}
+
+.sp-recipes-data__columns-title {
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: var(--sp-ink-muted);
+  margin-bottom: 4px;
+}
+
+.sp-recipes-data__foot {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 12px;
+  margin-top: 4px;
+  border-top: 2px dashed var(--sp-line);
+}
+
+/* Phones: the table scrolls sideways inside the card, with the tick box and name pinned */
+@media (max-width: 959.98px) {
+  .sp-recipes-data__table {
+    margin-inline: -16px;
+    border-block: 1px solid var(--sp-line);
+  }
+
+  .sp-recipes-data__table :deep(:is(td, th):nth-child(1)) {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: var(--sp-surface);
+  }
+
+  .sp-recipes-data__table :deep(:is(td, th):nth-child(2)) {
+    position: sticky;
+    left: 56px;
+    z-index: 2;
+    min-width: 170px;
+    white-space: normal;
+    background: var(--sp-surface);
+    box-shadow: 1px 0 0 var(--sp-line-strong);
+  }
+}
+
+@media (max-width: 599.98px) {
+  .sp-recipes-data__search {
+    max-width: none;
+    flex-basis: 100%;
+  }
+
+  .sp-recipes-data__tools {
+    justify-content: flex-start;
+  }
 }
 </style>

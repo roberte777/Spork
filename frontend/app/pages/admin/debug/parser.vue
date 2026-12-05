@@ -1,18 +1,23 @@
 <template>
-  <v-container class="pa-0">
-    <v-container>
-      <BaseCardSectionTitle :title="$t('admin.ingredients-natural-language-processor')">
-        {{ $t('admin.ingredients-natural-language-processor-explanation') }}
+  <v-container class="sp-debug">
+    <SettingsPageHeader
+      :eyebrow="$t('admin.debug-eyebrow')"
+      :title="$t('admin.ingredients-natural-language-processor')"
+      doodle="whisk"
+      tint="matcha"
+    >
+      {{ $t('admin.ingredients-natural-language-processor-explanation') }}
+    </SettingsPageHeader>
 
-        <p class="pt-3">
-          {{ $t('admin.ingredients-natural-language-processor-explanation-2') }}
-        </p>
-      </BaseCardSectionTitle>
-
-      <div class="d-flex align-center justify-center justify-md-start flex-wrap">
+    <SettingsSection
+      :icon="$globals.icons.slotMachine"
+      tint="matcha"
+      :title="$t('admin.ingredient-text')"
+      :description="$t('admin.ingredients-natural-language-processor-explanation-2')"
+    >
+      <div class="sp-debug__controls">
         <v-btn-toggle
           v-model="state.parser"
-          density="compact"
           mandatory="force"
           @change="processIngredient"
         >
@@ -26,92 +31,99 @@
             {{ $t('admin.ai-providers') }}
           </v-btn>
         </v-btn-toggle>
-        <v-spacer />
         <v-checkbox
           v-model="showConfidence"
-          class="ml-5"
           :label="$t('admin.show-individual-confidence')"
           hide-details
+          density="comfortable"
         />
       </div>
-
-      <v-card flat>
-        <v-card-text>
-          <v-text-field
-            v-model="state.ingredient"
-            :label="$t('admin.ingredient-text')"
-          />
-        </v-card-text>
-        <v-card-actions>
-          <BaseButton
-            class="ml-auto"
-            @click="processIngredient"
-          >
-            <template #icon>
-              {{ $globals.icons.check }}
-            </template>
-            {{ $t("general.submit") }}
-          </BaseButton>
-        </v-card-actions>
-      </v-card>
-    </v-container>
-    <v-container v-if="state.results">
-      <div
-        v-if="state.parser !== 'brute' && getConfidence('average')"
-        class="d-flex"
+      <v-form
+        class="sp-debug__form"
+        @submit.prevent="processIngredient"
       >
-        <v-chip
-          dark
-          :color="getColor('average')"
-          class="mx-auto mb-2"
+        <v-text-field
+          v-model="state.ingredient"
+          :label="$t('admin.ingredient-text')"
+          hide-details
+        />
+        <v-btn
+          type="submit"
+          color="primary"
+          variant="flat"
+          size="large"
+          :prepend-icon="$globals.icons.check"
         >
-          {{ $t('admin.average-confident', [getConfidence("average")]) }}
-        </v-chip>
-      </div>
+          {{ $t("general.submit") }}
+        </v-btn>
+      </v-form>
+
       <div
-        class="d-flex justify-center flex-wrap"
-        style="gap: 1.5rem"
+        v-if="state.results"
+        class="sp-debug__results"
       >
-        <template v-for="(prop, index) in properties">
-          <div
-            v-if="prop.value"
-            :key="index"
-            class="flex-grow-1"
+        <p
+          v-if="state.parser !== 'brute' && getConfidence('average')"
+          class="sp-debug__average"
+        >
+          <span class="sp-sticker sp-sticker--matcha">
+            {{ $t('admin.average-confident', [getConfidence("average")]) }}
+          </span>
+        </p>
+        <dl class="sp-debug__props">
+          <template
+            v-for="(prop, key, index) in properties"
+            :key="key"
           >
-            <v-card min-width="200px">
-              <v-card-title> {{ prop.value }} </v-card-title>
-              <v-card-text>
-                {{ prop.subtitle }}
-              </v-card-text>
-            </v-card>
-            <v-chip
-              v-if="prop.confidence && showConfidence"
-              dark
-              :color="prop.color!"
-              class="mt-2"
+            <div
+              v-if="prop.value"
+              class="sp-debug__prop sp-stagger-item"
+              :style="{ '--i': index }"
             >
-              {{ $t('admin.average-confident', [prop.confidence]) }}
-            </v-chip>
-          </div>
-        </template>
+              <dt>{{ prop.subtitle }}</dt>
+              <dd>{{ prop.value }}</dd>
+              <span
+                v-if="prop.confidence && showConfidence"
+                class="sp-debug__confidence"
+              >
+                {{ $t('admin.average-confident', [prop.confidence]) }}
+              </span>
+            </div>
+          </template>
+        </dl>
       </div>
-    </v-container>
-    <v-container class="narrow-container">
-      <v-card-title> {{ $t('admin.try-an-example') }} </v-card-title>
-      <v-card
-        v-for="(text, idx) in tryText"
-        :key="idx"
-        class="my-2"
-        hover
-        @click="processTryText(text)"
-      >
-        <v-card-text> {{ text }} </v-card-text>
-      </v-card>
-    </v-container>
+    </SettingsSection>
+
+    <SettingsSection
+      :icon="$globals.icons.formatListCheck"
+      tint="caramel"
+      :title="$t('admin.try-an-example')"
+    >
+      <ul class="sp-debug__examples">
+        <li
+          v-for="(text, idx) in tryText"
+          :key="idx"
+        >
+          <button
+            type="button"
+            class="sp-debug__example"
+            @click="processTryText(text)"
+          >
+            <v-icon
+              size="16"
+              :icon="$globals.icons.play"
+            />
+            {{ text }}
+          </button>
+        </li>
+      </ul>
+    </SettingsSection>
   </v-container>
 </template>
 
 <script setup lang="ts">
+import SettingsPageHeader from "~/components/Domain/Settings/SettingsPageHeader.vue";
+import SettingsSection from "~/components/Domain/Settings/SettingsSection.vue";
 import { alert } from "~/composables/use-toast";
 import { useUserApi } from "~/composables/api";
 import type { IngredientConfidence } from "~/lib/api/types/recipe";
@@ -254,4 +266,111 @@ const properties = reactive({
 const showConfidence = ref(false);
 </script>
 
-<style scoped></style>
+<style scoped>
+.sp-debug {
+  max-width: 920px;
+  padding-bottom: 40px;
+}
+
+.sp-debug__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 14px;
+}
+
+.sp-debug__form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.sp-debug__form .v-input {
+  flex: 1 1 280px;
+}
+
+.sp-debug__results {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 2px dashed var(--sp-line);
+}
+
+.sp-debug__average {
+  margin-bottom: 12px;
+}
+
+.sp-debug__props {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.sp-debug__prop {
+  padding: 12px 14px;
+  border-radius: var(--sp-radius-md);
+  background: var(--sp-foam);
+}
+
+.sp-debug__prop dt {
+  font-size: 0.8125rem;
+  font-weight: 800;
+  color: var(--sp-ink-muted);
+}
+
+.sp-debug__prop dd {
+  margin: 4px 0 0;
+  font-family: var(--sp-font-display);
+  font-variation-settings: var(--sp-title-variation);
+  font-weight: 600;
+  font-size: 1.15rem;
+}
+
+.sp-debug__confidence {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--sp-ink-muted);
+}
+
+.sp-debug__examples {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sp-debug__example {
+  appearance: none;
+  background: var(--sp-foam);
+  border: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: var(--sp-radius-md);
+  text-align: start;
+  transition:
+    background-color var(--sp-dur-fast) var(--sp-ease-out),
+    transform var(--sp-dur-fast) var(--sp-ease-pop);
+}
+
+.sp-debug__example:hover {
+  background: var(--sp-primary-soft);
+}
+
+.sp-debug__example:active {
+  transform: scale(0.99);
+}
+</style>
