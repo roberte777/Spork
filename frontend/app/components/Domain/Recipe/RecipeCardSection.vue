@@ -453,7 +453,9 @@ async function initRecipes() {
 }
 
 const infiniteScroll = useThrottleFn(async () => {
-  if (!hasMore.value || loading.value) {
+  // While a new search loads, the old results (and this sentinel) stay on screen; paging now
+  // would append the new query's next page before its first one arrives
+  if (!ready.value || !hasMore.value || loading.value) {
     return;
   }
 

@@ -40,6 +40,13 @@
         <span v-else>{{ name }}</span>
       </h3>
 
+      <p
+        v-if="plainDescription"
+        class="sp-rcard__desc"
+      >
+        {{ plainDescription }}
+      </p>
+
       <RecipeChips
         v-if="tags.length"
         class="sp-rcard__tags"
@@ -156,6 +163,14 @@ const recipeRoute = computed<string>(() => {
 });
 const cursor = computed(() => showRecipeContent.value ? "pointer" : "auto");
 
+// One quiet line of description: the markdown markers would only get in the way here
+const plainDescription = computed(() => (props.description || "")
+  .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+  .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+  .replace(/[*_`#>~]+/g, "")
+  .replace(/\s+/g, " ")
+  .trim());
+
 const timeText = computed(() => compactDuration(props.totalTimeSeconds, i18n.locale.value) || props.totalTime?.trim() || "");
 
 // Stars only show once someone has rated the recipe; five empty outlines on every card is noise
@@ -256,6 +271,16 @@ const hasRating = computed(() => !!props.rating || !!userRatings.value.find(r =>
   line-clamp: 2;
   overflow: hidden;
   overflow-wrap: anywhere;
+}
+
+.sp-rcard__desc {
+  margin: -2px 6px 0 0;
+  color: var(--sp-ink-muted);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .sp-rcard__link {

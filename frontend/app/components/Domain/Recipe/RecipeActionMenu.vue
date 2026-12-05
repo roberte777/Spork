@@ -237,25 +237,37 @@ function onMoreToggle(isOpen: boolean) {
 // ---- Favorite ----
 const auth = useSporkAuth();
 const { userRatings, refreshUserRatings } = useUserSelfRatings();
-const isFavorite = computed(() => !!userRatings.value.find(r => r.recipeId === props.recipeId)?.isFavorite);
+// Shown straight away when tapped, while the change is saved; taps in the meantime are ignored
+const optimisticFavorite = ref<boolean | null>(null);
+const isFavorite = computed(() => optimisticFavorite.value
+  ?? !!userRatings.value.find(r => r.recipeId === props.recipeId)?.isFavorite);
 const popping = ref(false);
 
 async function toggleFavorite() {
   const user = auth.user.value;
-  if (!user) {
+  if (!user || optimisticFavorite.value !== null) {
     return;
   }
 
   const api = useUserApi();
-  if (isFavorite.value) {
-    await api.users.removeFavorite(user.id, props.recipeId);
-  }
-  else {
+  const next = !isFavorite.value;
+  optimisticFavorite.value = next;
+  if (next) {
     popping.value = true;
     setTimeout(() => (popping.value = false), 700);
-    await api.users.addFavorite(user.id, props.recipeId);
   }
-  await refreshUserRatings();
+  try {
+    if (next) {
+      await api.users.addFavorite(user.id, props.recipeId);
+    }
+    else {
+      await api.users.removeFavorite(user.id, props.recipeId);
+    }
+    await refreshUserRatings();
+  }
+  finally {
+    optimisticFavorite.value = null;
+  }
 }
 
 // ---- Editor ----

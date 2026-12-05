@@ -640,10 +640,13 @@ function isDone(stepIndex: number) {
   return disabledSteps.value.includes(stepIndex) && !isEditForm.value;
 }
 
-/** A tap on the step's card marks it done, unless it lands on a link, a button or selected text */
+/**
+ * A tap on the step's card marks it done, unless it lands on a link, a button, selected text,
+ * or the step's own ingredient list (cook mode), where a tap ticks the ingredient instead
+ */
 function onStepClick(event: MouseEvent, stepIndex: number) {
   const target = event.target as HTMLElement | null;
-  if (target?.closest("a, button, input, textarea, .v-overlay")) {
+  if (target?.closest("a, button, input, textarea, .v-overlay, .rp-ings")) {
     return;
   }
   if (window.getSelection()?.toString()) {

@@ -17,9 +17,10 @@
         />
         <div class="sp-jevent__who">
           <span class="sp-jevent__subject">{{ event.subject }}</span>
-          <span class="sp-jevent__meta">
-            <template v-if="showUserName">{{ userName }} · </template>{{ timeText }}
-          </span>
+          <span
+            v-if="metaText"
+            class="sp-jevent__meta"
+          >{{ metaText }}</span>
         </div>
         <RecipeTimelineContextMenu
           v-if="currentUser && currentUser.id == event.userId && event.eventType != 'system'"
@@ -170,8 +171,16 @@ const timeText = computed(() => {
   if (!props.event.timestamp) {
     return "";
   }
-  return new Intl.DateTimeFormat(i18n.locale.value, { hour: "numeric", minute: "2-digit" }).format(new Date(props.event.timestamp));
+  const date = new Date(props.event.timestamp);
+  // "Made this" entries only pick a day and are saved at 23:59:59 local time; the day heading
+  // above already says when, and "11:59 PM" would be made up
+  if (date.getHours() === 23 && date.getMinutes() === 59 && date.getSeconds() === 59) {
+    return "";
+  }
+  return new Intl.DateTimeFormat(i18n.locale.value, { hour: "numeric", minute: "2-digit" }).format(date);
 });
+
+const metaText = computed(() => [showUserName.value ? userName.value : "", timeText.value].filter(Boolean).join(" · "));
 
 const recipeLink = computed(() => (attrs.selected || !props.recipe ? "" : `/g/${groupSlug.value}/r/${props.recipe.slug}`));
 
