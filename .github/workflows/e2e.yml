@@ -17,14 +17,22 @@ jobs:
           cache-pnpm-store: true
       - name: Install dependencies
         run: nix develop .. --command pnpm install
+      # Playwright's own browsers need the runner's Ubuntu libraries, which
+      # its host check and the browsers do not find inside nix develop. Nix
+      # provides only the node and pnpm binaries; Playwright runs in plain bash.
+      - name: Find Nix node and pnpm
+        run: |
+          node_bin="$(dirname "$(nix develop .. --command bash -c 'command -v node')")"
+          pnpm_bin="$(dirname "$(nix develop .. --command bash -c 'command -v pnpm')")"
+          echo "NIX_TOOLS=$node_bin:$pnpm_bin" >> "$GITHUB_ENV"
+          echo "NIX_TOOLS=$node_bin:$pnpm_bin"
+          nix develop .. --command bash -c 'command -v ldd; env | grep -E "^(LD_|NIX_LD|PLAYWRIGHT)" || true'
       # This install takes about 50 seconds and needs nothing the image build
-      # produces, so the two run at the same time. Playwright's own browsers
-      # run on the runner's Ubuntu libraries, so the dev shell's Nix
-      # LD_LIBRARY_PATH is dropped for every Playwright command.
+      # produces, so the two run at the same time.
       - name: Start Playwright browser install
         run: |
           rm -f /tmp/playwright-install.status
-          nohup bash -c 'nix develop .. --command env -u LD_LIBRARY_PATH pnpm playwright install --with-deps; echo $? > /tmp/playwright-install.status' \
+          nohup bash -c 'PATH="$NIX_TOOLS:$PATH" pnpm playwright install --with-deps; echo $? > /tmp/playwright-install.status' \
             > /tmp/playwright-install.log 2>&1 &
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
@@ -70,7 +78,7 @@ jobs:
       - name: Check test environment
         run: docker ps
       - name: Run Playwright tests
-        run: nix develop .. --command env -u LD_LIBRARY_PATH pnpm playwright test
+        run: PATH="$NIX_TOOLS:$PATH" pnpm playwright test
         env:
           DEBUG: pw:browser
       - name: Archive Playwright report
