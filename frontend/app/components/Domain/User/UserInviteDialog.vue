@@ -64,6 +64,13 @@
           type="email"
         />
       </section>
+      <!-- Lets Enter submit even when the selects make this a multi-field form; @submit.prevent keeps it in-page -->
+      <button
+        type="submit"
+        class="d-sr-only"
+        tabindex="-1"
+        aria-hidden="true"
+      />
     </v-form>
     <template #custom-card-action>
       <BaseButton

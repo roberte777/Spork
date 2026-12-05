@@ -336,7 +336,7 @@ const dropArea = ref<HTMLElement | null>(null);
 const uploading = ref(false);
 
 async function uploadBackup(files: File[] | null) {
-  if (!files?.length) {
+  if (uploading.value || !files?.length) {
     return;
   }
   const file = files.find(f => f.name.toLowerCase().endsWith(".zip"));
