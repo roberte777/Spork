@@ -82,10 +82,10 @@
       </div>
 
       <p
-        v-if="plainDescription"
+        v-if="descriptionText"
         class="sp-rrow__desc"
       >
-        {{ plainDescription }}
+        {{ descriptionText }}
       </p>
 
       <slot name="actions">
@@ -148,6 +148,7 @@ import RecipeContextMenu from "./RecipeContextMenu/RecipeContextMenu.vue";
 import RecipeFavoriteBadge from "./RecipeFavoriteBadge.vue";
 import type { ContextMenuItem } from "./RecipeContextMenu/RecipeContextMenu.vue";
 import { compactDuration } from "~/lib/recipe/compact-duration";
+import { plainDescription } from "~/lib/recipe/plain-description";
 import type { TagOut } from "~/lib/api/types/recipe";
 
 interface Props {
@@ -222,12 +223,7 @@ const timeText = computed(() => compactDuration(props.totalTimeSeconds, i18n.loc
 const hasRating = computed(() => !!props.rating || !!userRatings.value.find(r => r.recipeId === props.recipeId)?.rating);
 
 // One quiet line of description: the markdown markers would only get in the way here
-const plainDescription = computed(() => (props.description || "")
-  .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
-  .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
-  .replace(/[*_`#>~]+/g, "")
-  .replace(/\s+/g, " ")
-  .trim());
+const descriptionText = computed(() => plainDescription(props.description));
 </script>
 
 <style scoped>

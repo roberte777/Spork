@@ -128,6 +128,7 @@ import type { TimelineEventEdit } from "./RecipeTimelineContextMenu.vue";
 import { useStaticRoutes } from "~/composables/api";
 import { useUserStore } from "~/composables/store/use-user-store";
 import type { RecipeSummary, RecipeTimelineEventOut } from "~/lib/api/types/recipe";
+import { plainDescription } from "~/lib/recipe/plain-description";
 import UserAvatar from "~/components/Domain/User/UserAvatar.vue";
 import SafeMarkdown from "~/components/global/SafeMarkdown.vue";
 
@@ -168,26 +169,20 @@ const userName = computed(() => users.value.find(user => user.id === props.event
 const showUserName = computed(() => !!userName.value && !props.event.subject.includes(userName.value));
 
 const timeText = computed(() => {
-  if (!props.event.timestamp) {
+  // Only system events carry a real time of day. "Made this" entries pick just a day (saved at
+  // the end of it) and meal-plan entries are stamped when the scheduler ran; the day heading
+  // above already says when
+  if (!props.event.timestamp || props.event.eventType !== "system") {
     return "";
   }
-  const date = new Date(props.event.timestamp);
-  // "Made this" entries only pick a day and are saved at 23:59:59 local time; the day heading
-  // above already says when, and "11:59 PM" would be made up
-  if (date.getHours() === 23 && date.getMinutes() === 59 && date.getSeconds() === 59) {
-    return "";
-  }
-  return new Intl.DateTimeFormat(i18n.locale.value, { hour: "numeric", minute: "2-digit" }).format(date);
+  return new Intl.DateTimeFormat(i18n.locale.value, { hour: "numeric", minute: "2-digit" }).format(new Date(props.event.timestamp));
 });
 
 const metaText = computed(() => [showUserName.value ? userName.value : "", timeText.value].filter(Boolean).join(" · "));
 
 const recipeLink = computed(() => (attrs.selected || !props.recipe ? "" : `/g/${groupSlug.value}/r/${props.recipe.slug}`));
 
-const recipeDescription = computed(() => (props.recipe?.description || "")
-  .replace(/[*_`#>~[\]]+/g, "")
-  .replace(/\s+/g, " ")
-  .trim());
+const recipeDescription = computed(() => plainDescription(props.recipe?.description));
 
 const hideImage = ref(false);
 const imageKey = ref(1);

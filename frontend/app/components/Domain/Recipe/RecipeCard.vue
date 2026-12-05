@@ -41,10 +41,10 @@
       </h3>
 
       <p
-        v-if="plainDescription"
+        v-if="descriptionText"
         class="sp-rcard__desc"
       >
-        {{ plainDescription }}
+        {{ descriptionText }}
       </p>
 
       <RecipeChips
@@ -117,6 +117,7 @@ import RecipeCardRating from "./RecipeCardRating.vue";
 import { useLoggedInState } from "~/composables/use-logged-in-state";
 import { useUserSelfRatings } from "~/composables/use-users";
 import { compactDuration } from "~/lib/recipe/compact-duration";
+import { plainDescription } from "~/lib/recipe/plain-description";
 import type { TagOut } from "~/lib/api/types/recipe";
 
 interface Props {
@@ -164,12 +165,7 @@ const recipeRoute = computed<string>(() => {
 const cursor = computed(() => showRecipeContent.value ? "pointer" : "auto");
 
 // One quiet line of description: the markdown markers would only get in the way here
-const plainDescription = computed(() => (props.description || "")
-  .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
-  .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
-  .replace(/[*_`#>~]+/g, "")
-  .replace(/\s+/g, " ")
-  .trim());
+const descriptionText = computed(() => plainDescription(props.description));
 
 const timeText = computed(() => compactDuration(props.totalTimeSeconds, i18n.locale.value) || props.totalTime?.trim() || "");
 
