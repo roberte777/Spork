@@ -64,6 +64,4 @@ There are two (optional) [environment variables](../installation/backend-config.
 
 ## Examples
 
-Example configurations for several Identity Providers have been provided by the Community in the [GitHub Discussions](https://github.com/roberte777/Spork/discussions/categories/oauth-provider-example).
-
-If you don't see your provider and have successfully set it up, please consider [creating your own example](https://github.com/roberte777/Spork/discussions/new?category=oauth-provider-example) so that others can have a smoother setup.
+Example configurations for several Identity Providers have been provided by the Mealie community in its [GitHub Discussions](https://github.com/mealie-recipes/mealie/discussions/categories/oauth-provider-example). Spork uses the same OIDC settings.

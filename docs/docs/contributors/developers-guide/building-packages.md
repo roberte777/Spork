@@ -1,6 +1,6 @@
 # Building Packages
 
-Released packages are [built and published via GitHub actions](maintainers.md#drafting-releases).
+Each pull request merged into `main` cuts a release: a patch bump by default, or a minor bump with the `minor version` label. The `no release` label skips it. The release builds the Docker image and pushes it to `ghcr.io/roberte777/spork`. Every push to `main` also publishes the `nightly` tag.
 
 ## Python packages
 

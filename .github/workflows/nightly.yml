@@ -7,8 +7,7 @@ on:
       - main
     paths-ignore:
       - '*.md'
-      # I'm not excluding .github as changes in there might be to workflows etc
-      - '.vscode/**'
+      # .github is not excluded, since a change there may be to a workflow
       - 'docs/**'
 
 concurrency:

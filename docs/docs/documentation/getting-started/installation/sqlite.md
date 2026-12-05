@@ -11,7 +11,7 @@ SQLite is a popular, open source, self-contained, zero-configuration database th
 ```yaml
 services:
   spork:
-    image: ghcr.io/roberte777/spork:v3.32.0 # (3)
+    image: ghcr.io/roberte777/spork:v0.1.0 # (3)
     container_name: spork
     restart: always
     ports:
