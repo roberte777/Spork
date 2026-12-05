@@ -1,5 +1,8 @@
 <template>
-  <div class="sp-page-title mt-4">
+  <div
+    class="sp-page-title mt-4"
+    :class="{ 'sp-page-title--start': align === 'start' }"
+  >
     <section class="sp-page-title__head">
       <div
         v-if="$slots.header"
@@ -53,12 +56,15 @@ withDefaults(defineProps<{
   title?: string;
   squiggle?: boolean;
   squiggleWidth?: number;
+  /** "start" lines everything up on the left, for pages whose content is a list or grid */
+  align?: "center" | "start";
 }>(), {
   divider: false,
   eyebrow: "",
   title: "",
   squiggle: true,
   squiggleWidth: 112,
+  align: "center",
 });
 </script>
 
@@ -68,6 +74,15 @@ withDefaults(defineProps<{
   flex-direction: column;
   align-items: center;
   text-align: center;
+}
+
+.sp-page-title--start .sp-page-title__head {
+  align-items: flex-start;
+  text-align: start;
+}
+
+.sp-page-title--start .sp-page-title__art {
+  justify-content: flex-start;
 }
 
 .sp-page-title__art {
@@ -100,6 +115,8 @@ withDefaults(defineProps<{
 }
 
 .sp-page-title__title {
+  /* No browser heading margin: eyebrow, title and squiggle read as one group */
+  margin: 0 0 4px;
   font-family: var(--sp-font-display);
   font-variation-settings: var(--sp-display-variation);
   font-weight: 600;

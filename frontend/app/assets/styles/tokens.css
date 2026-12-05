@@ -45,7 +45,7 @@
   --sp-grain-opacity: 0.34;
   --sp-scrim-rgb: 46, 28, 24;
   --sp-scrim-opacity: 0.34;
-  --sp-glass: rgba(var(--v-theme-background), 0.78);
+  --sp-glass: rgba(var(--v-theme-background), 0.9);
   /* Light fill for things that must stay light in both modes (awning stripes, switch thumbs) */
   --sp-cream: rgb(var(--v-theme-surface));
 }
@@ -62,7 +62,7 @@
   --sp-grain-opacity: 0.28;
   --sp-scrim-rgb: 8, 4, 5;
   --sp-scrim-opacity: 0.55;
-  --sp-glass: rgba(var(--v-theme-background), 0.74);
+  --sp-glass: rgba(var(--v-theme-background), 0.88);
   /* Cream at night: a lit awning, a visible switch thumb */
   --sp-cream: #e9dccf;
 }

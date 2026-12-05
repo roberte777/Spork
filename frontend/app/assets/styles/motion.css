@@ -172,11 +172,11 @@
 
 /* ---- Entrances ---- */
 .sp-rise-in {
-  animation: sp-rise-in var(--sp-dur-enter) var(--sp-ease-out) both;
+  animation: sp-rise-in var(--sp-dur-enter) var(--sp-ease-out) backwards;
 }
 
 .sp-pop-in {
-  animation: sp-pop-in var(--sp-dur-slow) var(--sp-ease-out) both;
+  animation: sp-pop-in var(--sp-dur-slow) var(--sp-ease-out) backwards;
 }
 
 /*
@@ -185,7 +185,7 @@
  */
 .sp-stagger > *,
 .sp-stagger-item {
-  animation: sp-rise-in var(--sp-dur-enter) var(--sp-ease-out) both;
+  animation: sp-rise-in var(--sp-dur-enter) var(--sp-ease-out) backwards;
   animation-delay: calc(min(var(--i, 0), 10) * 45ms);
 }
 
@@ -252,7 +252,7 @@
 }
 
 [data-reveal="shown"] {
-  animation: sp-rise-in var(--sp-dur-enter) var(--sp-ease-out) both;
+  animation: sp-rise-in var(--sp-dur-enter) var(--sp-ease-out) backwards;
   animation-delay: calc(min(var(--i, 0), 10) * 45ms);
 }
 
