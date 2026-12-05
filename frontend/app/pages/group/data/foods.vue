@@ -50,7 +50,7 @@
     >
       <v-card-text>
         {{ $t('data-pages.foods.delete-unused-confirm', { count: unusedFoodIds.length }, unusedFoodIds.length) }}
-        <ul style="margin: 0.5rem 0 0; padding-left: 1.25rem; font-size: 0.85rem; color: rgba(var(--v-theme-on-surface), 0.7); line-height: 1.8;">
+        <ul class="sp-unused-list">
           <li v-for="name in unusedFoodNamesPreview" :key="name">
             {{ name }}
           </li>
@@ -176,21 +176,22 @@
       @bulk-action="handleBulkAction"
     >
       <template #table-button-row>
-        <BaseButton @click="mergeDialog = true">
-          <template #icon>
-            {{ $globals.icons.externalLink }}
-          </template>
+        <v-btn
+          variant="outlined"
+          :prepend-icon="$globals.icons.swapHorizontal"
+          @click="mergeDialog = true"
+        >
           {{ $t("data-pages.combine") }}
-        </BaseButton>
-
-        <v-divider vertical class="mx-2" />
-
-        <BaseButton color="error" :loading="loadingEmpty" @click="openDeleteUnusedDialog">
-          <template #icon>
-            {{ $globals.icons.broom }}
-          </template>
+        </v-btn>
+        <v-btn
+          variant="outlined"
+          color="error"
+          :prepend-icon="$globals.icons.broom"
+          :loading="loadingEmpty"
+          @click="openDeleteUnusedDialog"
+        >
           {{ $t("data-pages.delete-unused") }}
-        </BaseButton>
+        </v-btn>
       </template>
 
       <template #[`item.recipeCount`]="{ item }">
@@ -199,15 +200,11 @@
       </template>
 
       <template #[`item.label`]="{ item }">
-        <MultiPurposeLabel v-if="item.label" :label="item.label">
-          {{ item.label.name }}
-        </MultiPurposeLabel>
+        <GroupLabelPill v-if="item.label" :label="item.label" />
       </template>
 
       <template #[`item.onHand`]="{ item }">
-        <v-icon :color="item.onHand ? 'success' : undefined">
-          {{ item.onHand ? $globals.icons.check : $globals.icons.close }}
-        </v-icon>
+        <GroupDataBoolean :value="item.onHand" />
       </template>
 
       <template #[`item.substitutions`]="{ item }">
@@ -219,21 +216,32 @@
       </template>
 
       <template #table-button-bottom>
-        <BaseButton @click="seedDialog = true">
-          <template #icon>
-            {{ $globals.icons.database }}
-          </template>
+        <v-btn
+          variant="text"
+          :prepend-icon="$globals.icons.database"
+          @click="seedDialog = true"
+        >
           {{ $t("data-pages.seed") }}
-        </BaseButton>
+        </v-btn>
       </template>
 
       <template #edit-dialog-custom-action>
-        <BaseButton edit @click="aliasManagerDialog = true">
+        <v-btn
+          variant="tonal"
+          color="secondary"
+          :prepend-icon="$globals.icons.tags"
+          @click="aliasManagerDialog = true"
+        >
           {{ $t("data-pages.manage-aliases") }}
-        </BaseButton>
-        <BaseButton edit @click="substitutionManagerDialog = true">
+        </v-btn>
+        <v-btn
+          variant="tonal"
+          color="secondary"
+          :prepend-icon="$globals.icons.swapHorizontal"
+          @click="substitutionManagerDialog = true"
+        >
           {{ $t("data-pages.foods.manage-substitutions") }}
-        </BaseButton>
+        </v-btn>
       </template>
 
       <template #edit-dialog-bottom>
@@ -254,13 +262,13 @@
           {{ $t("data-pages.foods.delete-affects-recipes", { count: affectedRecipesTotal }) }}
           <ul class="mt-1 pl-5 mb-0">
             <li v-for="recipe in affectedRecipes.slice(0, 5)" :key="recipe.slug">
-              <NuxtLink :to="recipe.url" class="text-white">{{ recipe.name }}</NuxtLink>
+              <NuxtLink :to="recipe.url">{{ recipe.name }}</NuxtLink>
             </li>
           </ul>
           <NuxtLink
             v-if="affectedRecipesTotal > 5"
             :to="affectedRecipesMoreLink"
-            class="text-white d-inline-block mt-1"
+            class="d-inline-block mt-1"
           >
             {{ $t("data-pages.foods.delete-affects-recipes-more", { count: affectedRecipesTotal }) }}
           </NuxtLink>
@@ -284,7 +292,7 @@ import type {
   IngredientFoodAlias,
   IngredientFoodSubstitution,
 } from "~/lib/api/types/recipe";
-import MultiPurposeLabel from "~/components/Domain/ShoppingList/MultiPurposeLabel.vue";
+import GroupLabelPill from "~/components/Domain/Group/GroupLabelPill.vue";
 import { useLocales } from "~/composables/use-locales";
 import { normalizeFilter } from "~/composables/use-utils";
 import { alert } from "~/composables/use-toast";
@@ -722,3 +730,16 @@ async function assignSelected() {
   foodStore.actions.refresh();
 }
 </script>
+
+<style scoped>
+.sp-unused-list {
+  max-height: 260px;
+  overflow-y: auto;
+  margin: 10px 0 0;
+  padding: 8px 12px 8px 30px;
+  border-radius: var(--sp-radius-md);
+  background: var(--sp-foam);
+  font-size: 0.9375rem;
+  line-height: 1.8;
+}
+</style>

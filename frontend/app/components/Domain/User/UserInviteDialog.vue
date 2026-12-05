@@ -4,9 +4,15 @@
     :title="$t('profile.get-invite-link')"
     :icon="$globals.icons.accountPlusOutline"
     color="primary"
+    :loading="loading"
+    disable-submit-on-enter
   >
-    <v-container>
-      <v-form class="mt-5">
+    <v-form
+      ref="inviteForm"
+      class="sp-invite"
+      @submit.prevent="submitInvite"
+    >
+      <template v-if="(groups && groups.length) || (households && households.length)">
         <v-select
           v-if="groups && groups.length"
           v-model="selectedGroup"
@@ -14,7 +20,6 @@
           item-title="name"
           item-value="id"
           :return-object="false"
-          variant="filled"
           :label="$t('group.user-group')"
           :rules="[validators.required]"
         />
@@ -25,40 +30,51 @@
           item-title="name"
           item-value="id"
           :return-object="false"
-          variant="filled"
           :label="$t('household.user-household')"
           :rules="[validators.required]"
         />
-        <v-row>
-          <v-col cols="9">
-            <v-text-field
-              v-model="generatedSignupLink"
-              :label="$t('profile.invite-link')"
-              type="text"
-              readonly
-              variant="filled"
-            />
-          </v-col>
-          <v-col
-            cols="3"
-            class="pl-1 mt-3"
-          >
-            <AppButtonCopy
-              :icon="false"
-              color="secondary"
-              :copy-text="generatedSignupLink"
-            />
-          </v-col>
-        </v-row>
+      </template>
+
+      <section class="sp-invite__block">
+        <p class="sp-invite__title">
+          {{ $t('profile.share-the-link') }}
+        </p>
+        <p class="sp-invite__hint">
+          {{ $t('profile.share-the-link-hint') }}
+          <template v-if="!generatedSignupLink && groups && groups.length">
+            {{ $t('profile.choose-group-for-link') }}
+          </template>
+        </p>
+        <div class="sp-invite__link">
+          <code class="sp-invite__code">{{ generatedSignupLink || '…' }}</code>
+          <AppButtonCopy
+            :icon="false"
+            color="primary"
+            :copy-text="generatedSignupLink"
+          />
+        </div>
+      </section>
+
+      <section class="sp-invite__block">
+        <p class="sp-invite__title">
+          {{ $t('profile.or-send-by-email') }}
+        </p>
         <v-text-field
           v-model="sendTo"
           :label="$t('user.email')"
+          :prepend-inner-icon="$globals.icons.email"
           :rules="[validators.email]"
-          variant="outlined"
-          @keydown.enter="sendInvite"
+          type="email"
         />
-      </v-form>
-    </v-container>
+      </section>
+      <!-- Lets Enter submit even when the selects make this a multi-field form; @submit.prevent keeps it in-page -->
+      <button
+        type="submit"
+        class="d-sr-only"
+        tabindex="-1"
+        aria-hidden="true"
+      />
+    </v-form>
     <template #custom-card-action>
       <BaseButton
         :disabled="!validEmail"
@@ -79,6 +95,7 @@ import AppButtonCopy from "~/components/global/AppButtonCopy.vue";
 import BaseButton from "~/components/global/BaseButton.vue";
 import { validators } from "~/composables/use-validators";
 import { alert } from "~/composables/use-toast";
+import type { VForm } from "~/types/auto-forms";
 import type { GroupOut } from "~/lib/api/types/user";
 import type { HouseholdOut } from "~/lib/api/types/household";
 import { useGroups } from "~/composables/use-groups";
@@ -160,6 +177,16 @@ const validEmail = computed(() => {
   return valid === true;
 });
 
+// Enter sends only when the whole form is valid, so an admin can't skip the group and household
+const inviteForm = ref<VForm | null>(null);
+
+async function submitInvite() {
+  if (!validEmail.value || loading.value) return;
+  const validation = await inviteForm.value?.validate();
+  if (validation && !validation.valid) return;
+  await sendInvite();
+}
+
 // Watchers (replacing options API watchers)
 watch(inviteDialog, (val) => {
   if (val && !isAdmin.value) {
@@ -176,3 +203,49 @@ watch(selectedHousehold, (newVal) => {
 // initial fetch
 fetchGroupsAndHouseholds();
 </script>
+
+<style scoped>
+.sp-invite {
+  padding: 4px 24px 8px;
+}
+
+.sp-invite__block + .sp-invite__block {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 2px dashed var(--sp-line);
+}
+
+.sp-invite__title {
+  font-weight: 800;
+}
+
+.sp-invite__hint {
+  margin: 2px 0 10px;
+  font-size: 0.875rem;
+  color: var(--sp-ink-muted);
+}
+
+.sp-invite__title + .v-input {
+  margin-top: 10px;
+}
+
+.sp-invite__link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.sp-invite__code {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: var(--sp-radius-sm);
+  background: var(--sp-foam);
+  border: 1px dashed var(--sp-line-strong);
+  font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  font-size: 0.8125rem;
+  word-break: break-all;
+  user-select: all;
+}
+</style>

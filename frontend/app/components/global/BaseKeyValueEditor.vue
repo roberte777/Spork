@@ -28,6 +28,7 @@
         variant="text"
         color="error"
         size="small"
+        :aria-label="$t('general.delete-with-name', { name: key })"
         @click="removeEntry(key)"
       >
         <v-icon>{{ $globals.icons.delete }}</v-icon>
@@ -58,6 +59,7 @@
         variant="text"
         color="primary"
         size="small"
+        :aria-label="$t('general.add')"
         :disabled="!newKey?.trim()"
         @click="addEntry"
       >

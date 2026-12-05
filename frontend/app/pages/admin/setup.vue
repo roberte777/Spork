@@ -1,283 +1,257 @@
 <template>
-  <v-container
-    fluid
-    class="d-flex justify-center  align-start  fill-height"
-  >
-    <!-- Header: the café awning, as on the sign-in card -->
-    <v-card class="elevation-4" width="1200" :class="{ 'my-10': $vuetify.display.mdAndUp }">
+  <div class="sp-setup">
+    <div class="sp-setup__card">
       <BaseAwning :stripes="21" />
 
-      <!-- Stepper Wizard -->
-      <v-stepper v-model="currentPage" mobile-breakpoint="sm" alt-labels>
-        <v-stepper-header>
-          <v-stepper-item
-            :value="Pages.LANDING"
-            :icon="$globals.icons.wave"
-            :complete="currentPage > Pages.LANDING"
-            :color="getStepperColor(currentPage, Pages.LANDING)"
-            :title="$t('general.start')"
+      <!-- Progress: dots with labels on wide screens, "step x of y" and a bar on phones -->
+      <nav
+        class="sp-steps"
+        :aria-label="$t('admin.setup.progress')"
+      >
+        <ol class="sp-steps__list">
+          <li
+            v-for="step in steps"
+            :key="step.value"
+            class="sp-steps__item"
+            :class="{
+              'sp-steps__item--done': currentPage > step.value,
+              'sp-steps__item--current': currentPage === step.value,
+            }"
+            :aria-current="currentPage === step.value ? 'step' : undefined"
+          >
+            <span class="sp-steps__dot">
+              <v-icon
+                v-if="currentPage > step.value"
+                size="16"
+                :icon="$globals.icons.check"
+              />
+              <template v-else>{{ step.value }}</template>
+            </span>
+            <span class="sp-steps__label">{{ step.title }}</span>
+          </li>
+        </ol>
+        <p class="sp-steps__compact">
+          {{ $t('admin.setup.step-of', { step: currentPage, total: steps.length }) }}
+          <span class="sp-steps__compact-title">· {{ currentStep.title }}</span>
+        </p>
+        <div
+          class="sp-steps__bar"
+          aria-hidden="true"
+        >
+          <span
+            class="sp-steps__bar-fill"
+            :style="{ transform: `scaleX(${currentPage / steps.length})` }"
           />
-          <v-divider />
-          <v-stepper-item
-            :value="Pages.USER_INFO"
-            :icon="$globals.icons.user"
-            :complete="currentPage > Pages.USER_INFO"
-            :color="getStepperColor(currentPage, Pages.USER_INFO)"
-            :title="$t('user-registration.account-details')"
-          />
-          <v-divider />
-          <v-stepper-item
-            :value="Pages.PAGE_2"
-            :icon="$globals.icons.cog"
-            :complete="currentPage > Pages.PAGE_2"
-            :color="getStepperColor(currentPage, Pages.PAGE_2)"
-            :title="$t('settings.site-settings')"
-          />
-          <v-divider />
-          <v-stepper-item
-            :value="Pages.AI_PROVIDERS"
-            :icon="$globals.icons.robot"
-            :complete="currentPage > Pages.AI_PROVIDERS"
-            :color="getStepperColor(currentPage, Pages.AI_PROVIDERS)"
-            :title="$t('group.ai-provider-settings.ai-providers')"
-          />
-          <v-divider />
-          <v-stepper-item
-            :value="Pages.CONFIRM"
-            :icon="$globals.icons.chefHat"
-            :complete="currentPage > Pages.CONFIRM"
-            :color="getStepperColor(currentPage, Pages.CONFIRM)"
-            :title="$t('admin.maintenance.summary-title')"
-          />
-          <v-divider />
-          <v-stepper-item
-            :value="Pages.END"
-            :icon="$globals.icons.check"
-            :complete="currentPage > Pages.END"
-            :color="getStepperColor(currentPage, Pages.END)"
-            :title="$t('admin.setup.setup-complete')"
-          />
-        </v-stepper-header>
-        <v-progress-linear
-          v-if="isSubmitting && currentPage === Pages.CONFIRM"
-          color="primary"
-          indeterminate
-          class="mb-2"
-        />
+        </div>
+      </nav>
 
-        <v-stepper-window :transition="false" class="stepper-window">
-          <!-- LANDING -->
-          <v-stepper-window-item :value="Pages.LANDING">
-            <v-container class="mb-12">
-              <div class="d-flex justify-center">
-                <AppLogo />
+      <v-progress-linear
+        v-if="isSubmitting && currentPage === Pages.CONFIRM"
+        color="primary"
+        indeterminate
+      />
+
+      <v-window
+        v-model="currentPage"
+        class="sp-setup__window"
+        :touch="false"
+      >
+        <v-window-item
+          v-for="step in steps"
+          :key="step.value"
+          :value="step.value"
+          :eager="step.value === Pages.USER_INFO"
+        >
+          <section class="sp-setup__step">
+            <header class="sp-setup__head">
+              <div
+                class="sp-setup__art"
+                :class="[`sp-setup__art--${step.tint}`, { 'sp-setup__art--small': step.value !== Pages.LANDING }]"
+              >
+                <BaseDoodle
+                  :name="step.doodle"
+                  :size="step.value === Pages.LANDING ? 92 : 68"
+                  animation="bob"
+                />
+                <BaseDoodle
+                  name="sparkle"
+                  :size="20"
+                  tint="none"
+                  animation="twinkle"
+                  class="sp-setup__sparkle"
+                />
               </div>
-              <v-card-title class="text-headline-medium my-5 justify-center text-center text-break text-pre-wrap">
-                {{ $t('admin.setup.welcome-to-spork-get-started') }}
-              </v-card-title>
-              <p class="text-body-1 text-center">
+              <span class="sp-eyebrow">{{ step.eyebrow }}</span>
+              <h1 class="sp-setup__title">
+                {{ step.heading }}
+              </h1>
+              <BaseSquiggle
+                class="sp-setup__squiggle"
+                :width="92"
+              />
+              <p
+                v-if="step.description"
+                class="sp-setup__desc"
+              >
+                {{ step.description }}
+              </p>
+            </header>
+
+            <!-- LANDING -->
+            <div
+              v-if="step.value === Pages.LANDING"
+              class="sp-setup__landing"
+            >
+              <v-btn
+                color="primary"
+                variant="flat"
+                size="large"
+                class="sp-setup__begin"
+                :append-icon="$globals.icons.arrowRightBold"
+                @click="onNext"
+              >
+                {{ $t('admin.setup.lets-begin') }}
+              </v-btn>
+              <p class="sp-setup__or">
                 {{ $t('admin.setup.previous-spork-instance') }}
               </p>
-              <v-btn
-                to="backups"
-                rounded
-                variant="outlined"
-                color="primary"
-                class="text-subtitle-2 d-flex mx-auto my-3"
-                style="width: fit-content;"
-              >
-                {{ $t('settings.backup.restore-backup') }}
-              </v-btn>
-              <v-btn
-                :to="groupSlug ? `/g/${groupSlug}` : '/login'"
-                rounded
-                variant="outlined"
-                color="grey-lighten-1"
-                class="text-subtitle-2 d-flex mx-auto"
-                style="width: fit-content;"
-              >
-                {{ $t('admin.setup.already-set-up-bring-to-homepage') }}
-              </v-btn>
-            </v-container>
-
-            <v-stepper-actions
-              class="justify-end"
-              :disabled="isSubmitting"
-              next-text="general.next"
-              @click:next="onNext"
-            >
-              <template #next>
+              <div class="sp-setup__alt">
                 <v-btn
-                  variant="flat"
-                  color="success"
-                  :disabled="isSubmitting"
-                  :loading="isSubmitting"
-                  :text="$t('general.next')"
-                  @click="onNext"
-                />
-              </template>
-              <template #prev />
-            </v-stepper-actions>
-          </v-stepper-window-item>
-
-          <!-- USER INFO -->
-          <v-stepper-window-item :value="Pages.USER_INFO" eager>
-            <v-container max-width="880">
-              <UserRegistrationForm />
-            </v-container>
-            <v-stepper-actions
-              :disabled="isSubmitting"
-              prev-text="general.back"
-              @click:prev="onPrev"
-            >
-              <template #next>
+                  to="backups"
+                  variant="outlined"
+                  :prepend-icon="$globals.icons.backupRestore"
+                >
+                  {{ $t('settings.backup.restore-backup') }}
+                </v-btn>
                 <v-btn
-                  variant="flat"
-                  color="success"
-                  :disabled="isSubmitting"
-                  :loading="isSubmitting"
-                  :text="$t('general.next')"
-                  @click="onNext"
-                />
-              </template>
-            </v-stepper-actions>
-          </v-stepper-window-item>
+                  :to="groupSlug ? `/g/${groupSlug}` : '/login'"
+                  variant="text"
+                >
+                  {{ $t('admin.setup.already-set-up-bring-to-homepage') }}
+                </v-btn>
+              </div>
+            </div>
 
-          <!-- COMMON SETTINGS -->
-          <v-stepper-window-item :value="Pages.PAGE_2">
-            <v-container max-width="880">
-              <v-card-title class="headline pa-0">
-                {{ $t('admin.setup.common-settings-for-new-sites') }}
-              </v-card-title>
+            <!-- USER INFO -->
+            <div
+              v-else-if="step.value === Pages.USER_INFO"
+              class="sp-setup__body"
+            >
+              <UserRegistrationForm hide-title />
+            </div>
+
+            <!-- COMMON SETTINGS -->
+            <div
+              v-else-if="step.value === Pages.PAGE_2"
+              class="sp-setup__body"
+            >
               <AutoForm
                 v-model="commonSettings"
                 :items="commonSettingsForm"
               />
-            </v-container>
-            <v-stepper-actions
-              :disabled="isSubmitting"
-              prev-text="general.back"
-              @click:prev="onPrev"
-            >
-              <template #next>
-                <v-btn
-                  variant="flat"
-                  color="success"
-                  :disabled="isSubmitting"
-                  :loading="isSubmitting"
-                  :text="$t('general.next')"
-                  @click="onNext"
-                />
-              </template>
-            </v-stepper-actions>
-          </v-stepper-window-item>
+            </div>
 
-          <!-- AI PROVIDERS -->
-          <v-stepper-window-item :value="Pages.AI_PROVIDERS">
-            <v-container max-width="880">
-              <v-card-title class="headline pa-0">
-                {{ $t('group.ai-provider-settings.ai-providers') }}
-              </v-card-title>
-              <v-card-subtitle class="px-0 py-2 text-wrap">
-                {{ $t('group.ai-provider-settings.ai-providers-description') }}
-              </v-card-subtitle>
+            <!-- AI PROVIDERS -->
+            <div
+              v-else-if="step.value === Pages.AI_PROVIDERS"
+              class="sp-setup__body"
+            >
               <GroupAIProviderSettingsEditor
                 v-if="group?.aiProviderSettings"
                 v-model="group.aiProviderSettings"
                 hide-header
-                class="mt-4"
                 @create="handleCreateProvider"
                 @update="handleUpdateProvider"
                 @delete="handleDeleteProvider"
               />
-            </v-container>
-            <v-stepper-actions
-              :disabled="isSubmitting"
-              prev-text="general.back"
-              @click:prev="onPrev"
-            >
-              <template #next>
-                <v-btn
-                  variant="flat"
-                  color="success"
-                  :disabled="isSubmitting"
-                  :loading="isSubmitting"
-                  :text="$t('general.next')"
-                  @click="onNext"
-                />
-              </template>
-            </v-stepper-actions>
-          </v-stepper-window-item>
+            </div>
 
-          <!-- CONFIRMATION -->
-          <v-stepper-window-item :value="Pages.CONFIRM">
-            <v-container max-width="880">
-              <v-card-title class="headline pa-0">
-                {{ $t('general.confirm-how-does-everything-look') }}
-              </v-card-title>
-              <v-list>
-                <template v-for="(item, idx) in confirmationData">
-                  <v-list-item
+            <!-- CONFIRMATION -->
+            <div
+              v-else-if="step.value === Pages.CONFIRM"
+              class="sp-setup__body"
+            >
+              <dl class="sp-setup__summary">
+                <template
+                  v-for="(item, idx) in confirmationData"
+                  :key="idx"
+                >
+                  <div
                     v-if="item.display"
-                    :key="idx"
-                    class="px-0"
+                    class="sp-setup__summary-row"
                   >
-                    <v-list-item-title>{{ item.text }}</v-list-item-title>
-                    <v-list-item-subtitle>{{ item.value }}</v-list-item-subtitle>
-                  </v-list-item>
-                  <v-divider
-                    v-if="idx !== confirmationData.length - 1"
-                    :key="`divider-${idx}`"
-                  />
+                    <dt>{{ item.text }}</dt>
+                    <dd>{{ item.value || '—' }}</dd>
+                  </div>
                 </template>
-              </v-list>
-            </v-container>
-            <v-stepper-actions
-              :disabled="isSubmitting"
-              prev-text="general.back"
-              @click:prev="onPrev"
-            >
-              <template #next>
-                <BaseButton
-                  create
-                  flat
-                  :disabled="isSubmitting"
-                  :loading="isSubmitting"
-                  :icon="$globals.icons.check"
-                  :text="$t('general.submit')"
-                  @click="onNext"
-                />
-              </template>
-            </v-stepper-actions>
-          </v-stepper-window-item>
+              </dl>
+            </div>
 
-          <!-- END -->
-          <v-stepper-window-item :value="Pages.END">
-            <EndPageContent />
-            <v-stepper-actions
-              :disabled="isSubmitting"
-              prev-text="general.back"
-              @click:prev="onPrev"
+            <!-- END -->
+            <div
+              v-else-if="step.value === Pages.END"
+              class="sp-setup__body"
             >
-              <template #next>
-                <BaseButton
-                  flat
-                  color="primary"
-                  :disabled="isSubmitting"
-                  :loading="isSubmitting"
-                  :icon="$globals.icons.home"
-                  :text="$t('general.home')"
-                  @click="onFinish"
-                />
-              </template>
-            </v-stepper-actions>
-          </v-stepper-window-item>
-        </v-stepper-window>
-      </v-stepper>
+              <EndPageContent />
+            </div>
+          </section>
+        </v-window-item>
+      </v-window>
 
-      <!-- Dialog Language -->
-    </v-card>
-  </v-container>
+      <!-- Back / next. Stays in reach at the bottom of the screen on phones. -->
+      <footer
+        v-if="currentPage !== Pages.LANDING"
+        class="sp-setup__actions"
+      >
+        <v-btn
+          variant="text"
+          size="large"
+          :disabled="isSubmitting"
+          :prepend-icon="$globals.icons.backArrow"
+          @click="onPrev"
+        >
+          {{ $t('general.back') }}
+        </v-btn>
+        <v-spacer />
+        <v-btn
+          v-if="currentPage === Pages.END"
+          color="primary"
+          variant="flat"
+          size="large"
+          :disabled="isSubmitting"
+          :loading="isSubmitting"
+          :prepend-icon="$globals.icons.home"
+          @click="onFinish"
+        >
+          {{ $t('general.home') }}
+        </v-btn>
+        <v-btn
+          v-else-if="currentPage === Pages.CONFIRM"
+          color="primary"
+          variant="flat"
+          size="large"
+          :disabled="isSubmitting"
+          :loading="isSubmitting"
+          :prepend-icon="$globals.icons.check"
+          @click="onNext"
+        >
+          {{ $t('general.submit') }}
+        </v-btn>
+        <v-btn
+          v-else
+          color="primary"
+          variant="flat"
+          size="large"
+          :disabled="isSubmitting"
+          :loading="isSubmitting"
+          :append-icon="$globals.icons.arrowRightBold"
+          @click="onNext"
+        >
+          {{ $t('general.next') }}
+        </v-btn>
+      </footer>
+    </div>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -290,6 +264,8 @@ import { useGroupSelf } from "~/composables/use-groups";
 import { useAIProviders } from "~/composables/use-ai-providers";
 import UserRegistrationForm from "~/components/Domain/User/UserRegistrationForm.vue";
 import GroupAIProviderSettingsEditor from "~/components/Domain/Group/GroupAIProviderSettingsEditor.vue";
+import EndPageContent from "~/components/Domain/Admin/Setup/EndPageContent.vue";
+import type { DoodleName } from "~/lib/doodles";
 import type { AIProviderCreate, AIProviderUpdate } from "~/lib/api/types/group";
 
 definePageMeta({
@@ -358,15 +334,75 @@ enum Pages {
   END = 6,
 }
 
-function getStepperColor(currentPage: Pages, page: Pages) {
-  if (currentPage == page) {
-    return "primary";
-  }
-  if (currentPage > page) {
-    return "success";
-  }
-  return "";
+// One entry per step: what the progress bar calls it and how the step introduces itself
+interface SetupStep {
+  value: Pages;
+  title: string;
+  eyebrow: string;
+  heading: string;
+  description: string;
+  doodle: DoodleName;
+  tint: "blush" | "matcha" | "caramel" | "lavender";
 }
+
+const steps = computed<SetupStep[]>(() => [
+  {
+    value: Pages.LANDING,
+    title: i18n.t("general.start"),
+    eyebrow: i18n.t("admin.setup.eyebrow-landing"),
+    heading: i18n.t("admin.setup.welcome-heading"),
+    description: i18n.t("admin.setup.landing-description"),
+    doodle: "cup",
+    tint: "caramel",
+  },
+  {
+    value: Pages.USER_INFO,
+    title: i18n.t("user-registration.account-details"),
+    eyebrow: i18n.t("admin.setup.eyebrow-account"),
+    heading: i18n.t("user-registration.account-details"),
+    description: i18n.t("admin.setup.account-description"),
+    doodle: "heart",
+    tint: "blush",
+  },
+  {
+    value: Pages.PAGE_2,
+    title: i18n.t("settings.site-settings"),
+    eyebrow: i18n.t("admin.setup.eyebrow-settings"),
+    heading: i18n.t("admin.setup.common-settings-for-new-sites"),
+    description: i18n.t("admin.setup.settings-description"),
+    doodle: "sprig",
+    tint: "matcha",
+  },
+  {
+    value: Pages.AI_PROVIDERS,
+    title: i18n.t("group.ai-provider-settings.ai-providers"),
+    eyebrow: i18n.t("admin.setup.eyebrow-ai"),
+    heading: i18n.t("group.ai-provider-settings.ai-providers"),
+    description: i18n.t("group.ai-provider-settings.ai-providers-description"),
+    doodle: "sparkle",
+    tint: "lavender",
+  },
+  {
+    value: Pages.CONFIRM,
+    title: i18n.t("admin.maintenance.summary-title"),
+    eyebrow: i18n.t("admin.setup.eyebrow-confirm"),
+    heading: i18n.t("general.confirm-how-does-everything-look"),
+    description: i18n.t("admin.setup.confirm-description"),
+    doodle: "list",
+    tint: "matcha",
+  },
+  {
+    value: Pages.END,
+    title: i18n.t("admin.setup.step-done"),
+    eyebrow: i18n.t("admin.setup.eyebrow-done"),
+    heading: i18n.t("admin.setup.all-done"),
+    description: i18n.t("admin.setup.here-are-a-few-things-to-help-you-get-started"),
+    doodle: "croissant",
+    tint: "caramel",
+  },
+]);
+
+const currentStep = computed(() => steps.value.find(step => step.value === currentPage.value) ?? steps.value[0]!);
 
 // ================================================================
 // Forms
@@ -580,6 +616,9 @@ async function handleSubmit(page: number) {
       if (await accountDetails.validate()) {
         currentPage.value += 1;
       }
+      else {
+        revealFirstError();
+      }
       break;
     case Pages.CONFIRM:
       await submitAll();
@@ -590,6 +629,18 @@ async function handleSubmit(page: number) {
       break;
   }
   isSubmitting.value = false;
+}
+
+// Bring the first field with a problem into view (clear of the Back/Next bar) and put the cursor in it
+function revealFirstError() {
+  nextTick(() => {
+    const field = document.querySelector<HTMLElement>(".v-window-item--active .v-input--error");
+    if (!field) {
+      return;
+    }
+    field.scrollIntoView({ block: "center", behavior: "smooth" });
+    field.querySelector<HTMLInputElement>("input")?.focus({ preventScroll: true });
+  });
 }
 
 // ================================================================
@@ -618,41 +669,367 @@ async function onFinish() {
 }
 </script>
 
-<style>
-.icon-white {
-  fill: white;
+<style scoped>
+.sp-setup {
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 40px 16px 48px;
 }
 
-.icon-container {
+.sp-setup__card {
+  position: relative;
+  width: 100%;
+  max-width: 880px;
+  align-self: flex-start;
+  background: var(--sp-surface);
+  border: 1px solid var(--sp-line);
+  border-radius: var(--sp-radius-xl);
+  box-shadow: var(--sp-shadow-lg);
+  overflow: clip;
+  animation: sp-rise-in var(--sp-dur-enter) var(--sp-ease-out) both;
+}
+
+/* ---- Progress ---- */
+.sp-steps {
+  padding: 18px 28px 0;
+}
+
+.sp-steps__list {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: none;
+}
+
+.sp-steps__item {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 100%;
+  gap: 6px;
+  text-align: center;
+  color: var(--sp-ink-muted);
+}
+
+/* The line joining each dot to the next */
+.sp-steps__item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 15px;
+  left: calc(50% + 20px);
+  right: calc(-50% + 20px);
+  border-top: 2px dashed var(--sp-line-strong);
+}
+
+.sp-steps__item--done:not(:last-child)::after {
+  border-top-style: solid;
+  border-top-color: var(--sp-secondary);
+}
+
+.sp-steps__dot {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--sp-foam);
+  font-weight: 800;
+  font-size: 0.875rem;
+  transition:
+    background-color var(--sp-dur) var(--sp-ease-out),
+    transform var(--sp-dur) var(--sp-ease-pop);
+}
+
+.sp-steps__item--done .sp-steps__dot {
+  background: var(--sp-secondary-soft);
+  color: var(--sp-secondary-ink);
+}
+
+.sp-steps__item--current .sp-steps__dot {
+  background: var(--sp-primary);
+  color: rgb(var(--v-theme-on-primary));
+  box-shadow: 0 0 0 4px var(--sp-primary-soft);
+  transform: scale(1.08);
+}
+
+.sp-steps__label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.25;
+  max-width: 13ch;
+}
+
+.sp-steps__item--current .sp-steps__label {
+  color: var(--sp-ink);
+}
+
+.sp-steps__compact,
+.sp-steps__bar {
+  display: none;
+}
+
+/* ---- Steps ---- */
+.sp-setup__window {
+  overflow: visible;
+}
+
+.sp-setup__step {
+  padding: 28px 40px 8px;
+}
+
+.sp-setup__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.sp-setup__art {
+  --sp-blob: var(--sp-primary-soft);
   position: relative;
-  margin-top: 2.5rem;
+  display: grid;
+  place-items: center;
+  width: 136px;
+  height: 112px;
+  margin-bottom: 6px;
+  color: var(--sp-ink);
 }
 
-.icon-divider {
-  width: 100%;
-  margin-bottom: -2.5rem;
+.sp-setup__art::before {
+  content: "";
+  position: absolute;
+  inset: 6% 8% 4% 8%;
+  border-radius: 46% 54% 52% 48% / 55% 45% 55% 45%;
+  background: var(--sp-blob);
+  transform: rotate(-6deg);
+  z-index: 0;
 }
 
-.icon-avatar {
-  border-color: rgba(0, 0, 0, 0.12);
-  border: 2px;
+.sp-setup__art > * {
+  position: relative;
 }
 
-.v-stepper-item__avatar.v-avatar.v-stepper-item__avatar.v-avatar {
-  width: 3rem !important; /** Override inline style :( */
-  height: 3rem !important; /** Override inline style :( */
-  margin-inline-end: 0; /** reset weird margin */
+.sp-setup__art--matcha {
+  --sp-blob: var(--sp-secondary-soft);
+}
 
-  .v-icon {
-    font-size: 1.4rem;
+.sp-setup__art--caramel {
+  --sp-blob: var(--sp-caramel-soft);
+}
+
+.sp-setup__art--lavender {
+  --sp-blob: var(--sp-info-soft);
+}
+
+.sp-setup__sparkle {
+  position: absolute;
+  top: 2px;
+  right: 6px;
+  color: var(--sp-primary);
+}
+
+.sp-setup__head .sp-eyebrow {
+  color: var(--sp-primary-ink);
+}
+
+.sp-setup__title {
+  margin: 2px 0 0;
+  max-width: 24ch;
+  font-family: var(--sp-font-display);
+  font-variation-settings: var(--sp-display-variation);
+  font-weight: 600;
+  font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.sp-setup__squiggle {
+  margin-top: 2px;
+  color: var(--sp-primary);
+}
+
+.sp-setup__desc {
+  margin-top: 10px;
+  max-width: 56ch;
+  color: var(--sp-ink-muted);
+  line-height: 1.55;
+}
+
+.sp-setup__body {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.sp-setup__landing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 28px;
+  text-align: center;
+}
+
+.sp-setup__begin {
+  min-width: 220px;
+}
+
+.sp-setup__or {
+  margin-top: 18px;
+  font-size: 0.9375rem;
+  color: var(--sp-ink-muted);
+}
+
+.sp-setup__alt {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.sp-setup__summary {
+  margin: 0;
+  padding: 4px 18px;
+  border-radius: var(--sp-radius-md);
+  background: var(--sp-foam);
+}
+
+.sp-setup__summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+}
+
+.sp-setup__summary-row + .sp-setup__summary-row {
+  border-top: 1px dashed var(--sp-line-strong);
+}
+
+.sp-setup__summary-row dt {
+  font-weight: 700;
+  color: var(--sp-ink-muted);
+}
+
+.sp-setup__summary-row dd {
+  margin: 0;
+  font-weight: 800;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+/* ---- Back / next ---- */
+.sp-setup__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 16px 28px 20px;
+  border-top: 2px dashed var(--sp-line);
+}
+
+@media (max-width: 759.98px) {
+  .sp-setup {
+    padding: 0;
+  }
+
+  .sp-setup__card {
+    min-height: 100vh;
+    min-height: 100dvh;
+    border-radius: 0;
+    border: 0;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .sp-steps {
+    padding: 14px 16px 0;
+  }
+
+  .sp-steps__list {
+    display: none;
+  }
+
+  .sp-steps__compact {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 800;
+    color: var(--sp-ink-muted);
+    margin-bottom: 8px;
+  }
+
+  .sp-steps__compact-title {
+    color: var(--sp-ink);
+  }
+
+  .sp-steps__bar {
+    display: block;
+    height: 6px;
+    border-radius: var(--sp-radius-pill);
+    background: var(--sp-foam);
+    overflow: hidden;
+  }
+
+  .sp-steps__bar-fill {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--sp-primary);
+    transform-origin: left center;
+    transition: transform var(--sp-dur-slow) var(--sp-ease-out);
+  }
+
+  .sp-setup__step {
+    padding: 20px 16px 8px;
+  }
+
+  .sp-setup__art {
+    width: 112px;
+    height: 92px;
+  }
+
+  /* The form steps keep their doodle small so the fields start higher */
+  .sp-setup__art--small {
+    width: 84px;
+    height: 68px;
+    margin-bottom: 2px;
+  }
+
+  .sp-setup__art--small :deep(.sp-doodle:not(.sp-setup__sparkle)) {
+    width: 48px;
+    height: 48px;
+  }
+
+  .sp-setup__head {
+    margin-bottom: 18px;
+  }
+
+  .sp-setup__actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 3;
+    margin-top: 12px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--sp-line);
+    background: var(--sp-glass);
+    backdrop-filter: blur(14px) saturate(1.3);
+    -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  }
+
+  .sp-setup__actions .v-btn:last-child {
+    flex: 1 1 auto;
   }
 }
+</style>
 
-.v-stepper--alt-labels .v-stepper-header .v-divider {
-  margin: 48px -42px 0 !important;
+<style>
+/* Phones: focusing or scrolling to a field keeps it clear of the sticky Back/Next bar */
+@media (max-width: 759.98px) {
+  html:has(.sp-setup) {
+    scroll-padding-bottom: 112px;
+  }
 }
 </style>

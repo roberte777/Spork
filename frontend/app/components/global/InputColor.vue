@@ -1,34 +1,37 @@
 <template>
   <v-text-field
     v-model="modelValue"
+    class="sp-color"
     :label="$t('general.color')"
   >
-    <template #prepend>
-      <v-btn
-        class="elevation-0"
-        size="small"
-        height="30px"
-        width="30px"
-        :color="modelValue || 'grey'"
-        @click="setRandomHex"
-      >
-        <v-icon color="white">
-          {{ $globals.icons.refreshCircle }}
-        </v-icon>
-      </v-btn>
+    <template #prepend-inner>
+      <span
+        class="sp-color__swatch"
+        :style="{ background: modelValue || 'var(--sp-foam)' }"
+        aria-hidden="true"
+      />
     </template>
-    <template #append>
+    <template #append-inner>
+      <v-btn
+        variant="text"
+        size="small"
+        :icon="$globals.icons.refreshCircle"
+        :aria-label="$t('general.random-color')"
+        @click="setRandomHex"
+      />
       <v-menu
         v-model="menu"
-        start
-        nudge-left="30"
-        nudge-top="20"
+        location="bottom end"
         :close-on-content-click="false"
       >
         <template #activator="{ props }">
-          <v-icon v-bind="props">
-            {{ $globals.icons.formatColorFill }}
-          </v-icon>
+          <v-btn
+            v-bind="props"
+            variant="text"
+            size="small"
+            :icon="$globals.icons.formatColorFill"
+            :aria-label="$t('general.pick-a-color')"
+          />
         </template>
         <v-card>
           <v-card-text class="pa-0">
@@ -64,3 +67,15 @@ function setRandomHex() {
   modelValue.value = getRandomHex();
 }
 </script>
+
+<style scoped>
+.sp-color__swatch {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px var(--sp-surface),
+    0 0 0 3px var(--sp-line-strong);
+}
+</style>

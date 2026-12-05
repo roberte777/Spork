@@ -1,67 +1,81 @@
 <template>
-  <v-container class="narrow-container">
-    <BasePageTitle class="mb-2">
-      <template #header>
-        <v-img
-          width="100%"
-          max-height="125"
-          max-width="125"
-          src="/svgs/manage-profile.svg"
-        />
+  <v-container class="sp-admin-detail">
+    <SettingsPageHeader
+      :eyebrow="$t('admin.eyebrow')"
+      :title="$t('user.admin-user-creation')"
+      image="/svgs/manage-profile.svg"
+      tint="lavender"
+    >
+      {{ $t('admin.create-user-description') }}
+      <template #actions>
+        <v-btn
+          variant="text"
+          class="ml-n3"
+          :prepend-icon="$globals.icons.backArrow"
+          to="/admin/manage/users"
+        >
+          {{ $t("admin.back-to-users") }}
+        </v-btn>
       </template>
-      <template #title>
-        {{ $t('user.admin-user-creation') }}
-      </template>
-    </BasePageTitle>
-    <AppToolbar back />
+    </SettingsPageHeader>
     <v-form
       ref="refNewUserForm"
       @submit.prevent="handleSubmit"
     >
-      <v-card variant="outlined">
-        <v-card-text>
-          <v-sheet>
-            <v-row>
-              <v-col cols="6">
-                <v-select
-                  v-model="selectedGroup"
-                  :items="groups || []"
-                  item-title="name"
-                  return-object
-                  variant="filled"
-                  :label="$t('group.user-group')"
-                  :rules="[validators.required]"
-                />
-              </v-col>
-              <v-col cols="6">
-                <v-select
-                  v-model="newUserData.household"
-                  :disabled="!selectedGroup"
-                  :items="households"
-                  item-title="name"
-                  item-value="name"
-                  variant="filled"
-                  :label="$t('household.user-household')"
-                  :hint="selectedGroup ? '' : $t('group.you-must-select-a-group-before-selecting-a-household')"
-                  persistent-hint
-                  :rules="[validators.required]"
-                />
-              </v-col>
-            </v-row>
-          </v-sheet>
-          <AutoForm
-            v-model="newUserData"
-            :items="userForm"
-            :disabled-fields="disabledFields"
-          />
-        </v-card-text>
-      </v-card>
-      <div class="d-flex pa-2">
-        <BaseButton
-          type="submit"
-          class="ml-auto"
+      <SettingsSection
+        :icon="$globals.icons.accountPlusOutline"
+        tint="lavender"
+        :title="$t('admin.new-user')"
+        :description="$t('admin.new-user-description')"
+        sticky-actions
+      >
+        <v-row dense>
+          <v-col
+            cols="12"
+            sm="6"
+          >
+            <v-select
+              v-model="selectedGroup"
+              :items="groups || []"
+              item-title="name"
+              return-object
+              :label="$t('group.user-group')"
+              :rules="[validators.required]"
+            />
+          </v-col>
+          <v-col
+            cols="12"
+            sm="6"
+          >
+            <v-select
+              v-model="newUserData.household"
+              :disabled="!selectedGroup"
+              :items="households"
+              item-title="name"
+              item-value="name"
+              :label="$t('household.user-household')"
+              :hint="selectedGroup ? '' : $t('group.you-must-select-a-group-before-selecting-a-household')"
+              persistent-hint
+              :rules="[validators.required]"
+            />
+          </v-col>
+        </v-row>
+        <AutoForm
+          v-model="newUserData"
+          :items="userForm"
+          :disabled-fields="disabledFields"
         />
-      </div>
+        <template #actions>
+          <v-btn
+            type="submit"
+            color="primary"
+            variant="flat"
+            :prepend-icon="$globals.icons.createAlt"
+          >
+            {{ $t("admin.create-user") }}
+          </v-btn>
+        </template>
+      </SettingsSection>
     </v-form>
   </v-container>
 </template>
@@ -73,6 +87,8 @@ import { useUserForm } from "~/composables/use-users";
 import { validators } from "~/composables/use-validators";
 import type { GroupOut, UserIn } from "~/lib/api/types/user";
 import type { VForm } from "~/types/auto-forms";
+import SettingsPageHeader from "~/components/Domain/Settings/SettingsPageHeader.vue";
+import SettingsSection from "~/components/Domain/Settings/SettingsSection.vue";
 
 definePageMeta({
   layout: "admin",

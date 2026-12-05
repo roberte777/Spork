@@ -1,97 +1,139 @@
 <template>
-  <v-container>
-    <BasePageTitle divider>
-      <template #header>
-        <v-img
-          width="100%"
-          max-height="200"
-          max-width="200"
-          class="mb-2"
-          src="/svgs/manage-data-migrations.svg"
-        />
-      </template>
-      <template #title>
-        {{ $t('migration.recipe-data-migrations') }}
-      </template>
+  <v-container class="sp-migrate">
+    <SettingsPageHeader
+      :eyebrow="$t('migration.eyebrow')"
+      :title="$t('migration.recipe-data-migrations')"
+      image="/svgs/manage-data-migrations.svg"
+      tint="lavender"
+    >
       {{ $t('migration.recipe-data-migrations-explanation') }}
-    </BasePageTitle>
-    <v-container :class="$vuetify.display.smAndDown ? 'px-0': ''">
-      <BaseCardSectionTitle :title="$t('migration.new-migration')" />
-      <v-card
-        variant="outlined"
-        :loading="state.loading"
-        style="border-color: lightgrey;"
-      >
-        <v-card-title> {{ $t('migration.choose-migration-type') }} </v-card-title>
-        <v-card-text
-          v-if="content"
-          class="pb-0"
-        >
-          <div class="mb-2">
-            <BaseOverflowButton
+    </SettingsPageHeader>
+
+    <SettingsSection
+      :icon="$globals.icons.import"
+      tint="lavender"
+      :title="$t('migration.new-migration')"
+      :description="$t('migration.new-migration-description')"
+    >
+      <v-progress-linear
+        v-if="state.loading"
+        indeterminate
+        color="primary"
+        class="mb-3"
+      />
+      <ol class="sp-migrate__steps">
+        <li class="sp-migrate__step">
+          <span class="sp-migrate__num">1</span>
+          <div class="sp-migrate__step-body">
+            <v-select
               v-model="state.migrationType"
-              mode="model"
               :items="items"
+              item-title="text"
+              item-value="value"
+              :label="$t('migration.choose-migration-type')"
+              hide-details
+              class="sp-migrate__type"
             />
-          </div>
-          {{ content.text }}
-          <v-treeview
-            v-if="content.tree && Array.isArray(content.tree)"
-            :key="state.migrationType"
-            density="compact"
-            :items="content.tree"
-          >
-            <template #prepend="{ item }">
-              <v-icon> {{ item.icon }}</v-icon>
-            </template>
-          </v-treeview>
-        </v-card-text>
-
-        <v-card-title class="mt-0">
-          {{ $t('general.upload-file') }}
-        </v-card-title>
-        <v-card-text>
-          <AppButtonUpload
-            :accept="content.acceptedFileType || '.zip'"
-            class="mb-2"
-            :post="false"
-            file-name="file"
-            :text-btn="false"
-            @uploaded="setFileObject"
-          />
-          {{ state.fileObject.name || $t('migration.no-file-selected') }}
-        </v-card-text>
-
-        <v-card-text>
-          <v-checkbox v-model="state.addMigrationTag">
-            <template #label>
-              <i18n-t keypath="migration.tag-all-recipes">
-                <template #tag-name>
-                  <b class="mx-1"> {{ state.migrationType }} </b>
+            <div
+              v-if="content"
+              class="sp-migrate__about"
+            >
+              <p>{{ content.text }}</p>
+              <v-treeview
+                v-if="content.tree && Array.isArray(content.tree)"
+                :key="state.migrationType"
+                density="compact"
+                :items="content.tree"
+                class="sp-migrate__tree"
+              >
+                <template #prepend="{ item }">
+                  <v-icon size="18">
+                    {{ item.icon }}
+                  </v-icon>
                 </template>
-              </i18n-t>
-            </template>
-          </v-checkbox>
-        </v-card-text>
+              </v-treeview>
+            </div>
+          </div>
+        </li>
+        <li class="sp-migrate__step">
+          <span class="sp-migrate__num">2</span>
+          <div class="sp-migrate__step-body">
+            <p class="sp-migrate__label">
+              {{ $t('general.upload-file') }}
+            </p>
+            <div class="sp-migrate__file">
+              <AppButtonUpload
+                :accept="content.acceptedFileType || '.zip'"
+                :post="false"
+                file-name="file"
+                @uploaded="setFileObject"
+              >
+                <template #default="{ isSelecting, onButtonClick }">
+                  <v-btn
+                    variant="outlined"
+                    :loading="isSelecting"
+                    :prepend-icon="$globals.icons.upload"
+                    @click="onButtonClick"
+                  >
+                    {{ $t('settings.backup.choose-a-file') }}
+                  </v-btn>
+                </template>
+              </AppButtonUpload>
+              <span
+                class="sp-migrate__filename"
+                :class="{ 'sp-migrate__filename--set': state.fileObject.name }"
+              >
+                <v-icon
+                  size="18"
+                  :icon="state.fileObject.name ? $globals.icons.zip : $globals.icons.file"
+                />
+                {{ state.fileObject.name || $t('migration.no-file-selected') }}
+              </span>
+            </div>
+            <v-checkbox
+              v-model="state.addMigrationTag"
+              hide-details
+              class="mt-2"
+            >
+              <template #label>
+                <i18n-t
+                  keypath="migration.tag-all-recipes"
+                  tag="span"
+                >
+                  <template #tag-name>
+                    <b class="mx-1"> {{ state.migrationType }} </b>
+                  </template>
+                </i18n-t>
+              </template>
+            </v-checkbox>
+          </div>
+        </li>
+      </ol>
+      <template #actions>
+        <v-btn
+          color="primary"
+          variant="flat"
+          :disabled="!state.fileObject.name"
+          :loading="state.loading"
+          :prepend-icon="$globals.icons.import"
+          @click="startMigration"
+        >
+          {{ $t("migration.start-migration") }}
+        </v-btn>
+      </template>
+    </SettingsSection>
 
-        <v-card-actions class="justify-end">
-          <BaseButton
-            :disabled="!state.fileObject.name"
-            submit
-            @click="startMigration"
-          >
-            {{ $t("general.submit") }}
-          </BaseButton>
-        </v-card-actions>
-      </v-card>
-    </v-container>
-    <v-container class="$vuetify.display.smAndDown ? 'px-0': ''">
-      <BaseCardSectionTitle :title="$t('migration.previous-migrations')" />
+    <SettingsSection
+      :icon="$globals.icons.timelineText"
+      tint="foam"
+      :title="$t('migration.previous-migrations')"
+      :description="$t('migration.previous-migrations-description')"
+    >
       <ReportTable
         :items="state.reports"
         @delete="deleteReport"
       />
-    </v-container>
+    </SettingsSection>
   </v-container>
 </template>
 
@@ -100,6 +142,8 @@ import type { ReportSummary } from "~/lib/api/types/reports";
 import type { MenuItem } from "~/components/global/BaseOverflowButton.vue";
 import { useUserApi } from "~/composables/api";
 import type { SupportedMigrations } from "~/lib/api/types/group";
+import SettingsPageHeader from "~/components/Domain/Settings/SettingsPageHeader.vue";
+import SettingsSection from "~/components/Domain/Settings/SettingsSection.vue";
 
 interface TreeNode {
   id?: number;
@@ -507,4 +551,88 @@ const content = computed(() => {
 });
 </script>
 
-<style lang="scss" scoped></style>
+<style scoped>
+.sp-migrate {
+  max-width: 920px;
+  padding-bottom: 40px;
+}
+
+.sp-migrate__steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sp-migrate__step {
+  display: flex;
+  gap: 14px;
+}
+
+.sp-migrate__num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-top: 12px;
+  border-radius: 50%;
+  background: var(--sp-info-soft);
+  color: color-mix(in srgb, var(--sp-info) var(--sp-ink-mix), var(--sp-ink));
+  font-weight: 800;
+  font-size: 0.875rem;
+}
+
+.sp-migrate__step-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sp-migrate__type {
+  max-width: 420px;
+}
+
+.sp-migrate__about {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: var(--sp-radius-md);
+  background: var(--sp-foam);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.sp-migrate__tree {
+  margin-top: 10px;
+  background: transparent;
+  font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  font-size: 0.875rem;
+}
+
+.sp-migrate__label {
+  margin-top: 14px;
+  font-weight: 800;
+}
+
+.sp-migrate__file {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 8px;
+}
+
+.sp-migrate__filename {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--sp-ink-muted);
+  overflow-wrap: anywhere;
+}
+
+.sp-migrate__filename--set {
+  color: var(--sp-ink);
+  font-weight: 700;
+}
+</style>

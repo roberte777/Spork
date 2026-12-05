@@ -12,7 +12,9 @@
           :size="small ? 'small' : undefined"
           icon
           v-bind="props"
-          variant="flat"
+          variant="text"
+          class="sp-help"
+          :aria-label="$t('general.help')"
           @click.stop
         >
           <v-icon :small="small">
@@ -20,7 +22,10 @@
           </v-icon>
         </v-btn>
       </template>
-      <v-card max-width="300px">
+      <v-card
+        max-width="300px"
+        class="sp-help__card"
+      >
         <v-card-text>
           <slot />
         </v-card-text>
@@ -42,4 +47,12 @@ defineProps({
 });
 </script>
 
-<style scoped></style>
+<style scoped>
+.sp-help {
+  color: var(--sp-ink-muted);
+}
+
+.sp-help__card {
+  background: var(--sp-caramel-soft);
+}
+</style>

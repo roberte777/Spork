@@ -1,81 +1,84 @@
 <template>
-  <div>
-    <v-card-title class="pt-0">
-      <v-icon
-        size="large"
-        class="mr-3"
-      >
-        {{ $globals.icons.user }}
-      </v-icon>
-      <span class="headline"> {{ $t("user-registration.account-details") }}</span>
-    </v-card-title>
-    <v-divider />
-    <v-card-text class="mt-2">
-      <v-form
-        ref="domAccountForm"
-        v-model="isFormValid"
-        @submit.prevent
-      >
-        <v-text-field
-          v-model="accountDetails.username.value"
-          autofocus
-          v-bind="inputAttrs"
-          :label="$t('user.username')"
-          :prepend-icon="$globals.icons.user"
-          :rules="[validators.required]"
-          :error-messages="usernameErrorMessages"
-          @blur="validateUsername"
+  <div class="sp-regform">
+    <h3
+      v-if="!hideTitle"
+      class="sp-regform__title"
+    >
+      <span class="sp-icon-tile">
+        <v-icon
+          :icon="$globals.icons.user"
+          size="20"
         />
-        <v-text-field
-          v-model="accountDetails.fullName.value"
-          v-bind="inputAttrs"
-          :label="$t('user.full-name')"
-          :prepend-icon="$globals.icons.user"
-          :rules="[validators.required]"
-        />
-        <v-text-field
-          v-model="accountDetails.email.value"
-          v-bind="inputAttrs"
-          :prepend-icon="$globals.icons.email"
-          :label="$t('user.email')"
-          :rules="[validators.required, validators.email]"
-          :error-messages="emailErrorMessages"
-          @blur="validateEmail"
-        />
-        <v-text-field
-          v-model="credentials.password1.value"
-          v-bind="inputAttrs"
-          :type="pwFields.inputType.value"
-          :append-inner-icon="pwFields.passwordIcon.value"
-          :prepend-icon="$globals.icons.lock"
-          :label="$t('user.password')"
-          :rules="[validators.required, validators.minLength(8), validators.maxLength(258)]"
-          @click:append-inner="pwFields.togglePasswordShow"
-        />
+      </span>
+      {{ $t("user-registration.account-details") }}
+    </h3>
+    <v-form
+      ref="domAccountForm"
+      v-model="isFormValid"
+      class="sp-regform__form"
+      @submit.prevent
+    >
+      <v-text-field
+        v-model="accountDetails.username.value"
+        autofocus
+        v-bind="inputAttrs"
+        :label="$t('user.username')"
+        :prepend-inner-icon="$globals.icons.user"
+        autocomplete="username"
+        :rules="[validators.required]"
+        :error-messages="usernameErrorMessages"
+        @blur="validateUsername"
+      />
+      <v-text-field
+        v-model="accountDetails.fullName.value"
+        v-bind="inputAttrs"
+        :label="$t('user.full-name')"
+        autocomplete="name"
+        :rules="[validators.required]"
+      />
+      <v-text-field
+        v-model="accountDetails.email.value"
+        v-bind="inputAttrs"
+        :prepend-inner-icon="$globals.icons.email"
+        :label="$t('user.email')"
+        type="email"
+        autocomplete="email"
+        :rules="[validators.required, validators.email]"
+        :error-messages="emailErrorMessages"
+        @blur="validateEmail"
+      />
+      <v-text-field
+        v-model="credentials.password1.value"
+        v-bind="inputAttrs"
+        :type="pwFields.inputType.value"
+        :append-inner-icon="pwFields.passwordIcon.value"
+        :prepend-inner-icon="$globals.icons.lock"
+        :label="$t('user.password')"
+        autocomplete="new-password"
+        :rules="[validators.required, validators.minLength(8), validators.maxLength(258)]"
+        @click:append-inner="pwFields.togglePasswordShow"
+      />
 
-        <UserPasswordStrength v-model="credentials.password1.value" />
+      <UserPasswordStrength v-model="credentials.password1.value" />
 
-        <v-text-field
-          v-model="credentials.password2.value"
-          v-bind="inputAttrs"
-          :type="pwFields.inputType.value"
-          :append-inner-icon="pwFields.passwordIcon.value"
-          :prepend-icon="$globals.icons.lock"
-          :label="$t('user.confirm-password')"
-          :rules="[validators.required, credentials.passwordMatch]"
-          @click:append-inner="pwFields.togglePasswordShow"
-        />
-        <div class="px-2">
-          <v-checkbox
-            v-model="accountDetails.advancedOptions.value"
-            :label="$t('user.enable-advanced-content')"
-          />
-          <p class="text-caption mt-n4">
-            {{ $t("user.enable-advanced-content-description") }}
-          </p>
-        </div>
-      </v-form>
-    </v-card-text>
+      <v-text-field
+        v-model="credentials.password2.value"
+        v-bind="inputAttrs"
+        :type="pwFields.inputType.value"
+        :append-inner-icon="pwFields.passwordIcon.value"
+        :prepend-inner-icon="$globals.icons.lock"
+        :label="$t('user.confirm-password')"
+        autocomplete="new-password"
+        :rules="[validators.required, credentials.passwordMatch]"
+        @click:append-inner="pwFields.togglePasswordShow"
+      />
+      <SettingsSwitchRow
+        v-model="accountDetails.advancedOptions.value"
+        class="sp-regform__advanced"
+        :label="$t('user.enable-advanced-content')"
+        :description="$t('user.enable-advanced-content-description')"
+      />
+    </v-form>
   </div>
 </template>
 
@@ -84,13 +87,20 @@ import { validators } from "~/composables/use-validators";
 import { useUserRegistrationForm } from "~/composables/use-users/user-registration-form";
 import { usePasswordField } from "~/composables/use-passwords";
 import UserPasswordStrength from "~/components/Domain/User/UserPasswordStrength.vue";
+import SettingsSwitchRow from "~/components/Domain/Settings/SettingsSwitchRow.vue";
 
 definePageMeta({ layout: "blank" });
+
+withDefaults(defineProps<{
+  /** Leave out the "Account details" heading, for pages that give the form their own */
+  hideTitle?: boolean;
+}>(), {
+  hideTitle: false,
+});
 
 const inputAttrs = {
   validateOnBlur: true,
   class: "pb-1",
-  variant: "solo-filled" as any,
 };
 const emit = defineEmits(["update:modelValue"]);
 const isFormValid = ref(false);
@@ -114,39 +124,28 @@ watch(
 );
 </script>
 
-<style lang="css" scoped>
-.icon-primary {
-  fill: var(--v-primary-base);
+<style scoped>
+.sp-regform__title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 16px;
+  font-family: var(--sp-font-display);
+  font-variation-settings: var(--sp-title-variation);
+  font-weight: 600;
+  font-size: 1.3rem;
 }
 
-.icon-white {
-  fill: white;
-}
-
-.icon-container {
+.sp-regform__form {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  width: 100%;
-  position: relative;
-  margin-top: 2.5rem;
+  gap: 2px;
 }
 
-.icon-divider {
-  width: 100%;
-  margin-bottom: -2.5rem;
-}
-
-.icon-avatar {
-  border-color: rgba(0, 0, 0, 0.12);
-  border: 2px;
-}
-
-.bg-off-white {
-  background: #f5f8fa;
-}
-
-.preferred-width {
-  width: 840px;
+.sp-regform__advanced {
+  margin-top: 6px;
+  padding: 12px 16px;
+  border-radius: var(--sp-radius-md);
+  background: var(--sp-foam);
 }
 </style>

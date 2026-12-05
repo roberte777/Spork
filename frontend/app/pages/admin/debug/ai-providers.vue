@@ -1,120 +1,124 @@
 <template>
-  <v-container class="pa-0">
-    <v-container>
-      <BaseCardSectionTitle :title="$t('admin.debug-ai-providers')">
-        {{ $t('admin.debug-ai-providers-description') }}
-        <br>
-        <DocLink
-          class="mt-2"
-          link="/documentation/getting-started/installation/ai-providers"
-        />
-      </BaseCardSectionTitle>
-    </v-container>
+  <v-container class="sp-debug">
+    <SettingsPageHeader
+      :eyebrow="$t('admin.debug-eyebrow')"
+      :title="$t('admin.debug-ai-providers')"
+      doodle="sparkle"
+      tint="lavender"
+    >
+      {{ $t('admin.debug-ai-providers-description') }}
+      <template #actions>
+        <DocLink link="/documentation/getting-started/installation/ai-providers" />
+      </template>
+    </SettingsPageHeader>
     <v-form
       ref="uploadForm"
       @submit.prevent="testOpenAI"
     >
-      <div>
-        <v-card-text>
-          <v-container class="pa-0">
-            <v-row>
-              <v-col cols="12" md="6">
-                <v-select
-                  v-if="groups"
-                  v-model="selectedGroupId"
-                  :items="groups"
-                  item-title="name"
-                  item-value="id"
-                  :label="$t('group.group')"
-                  density="compact"
-                  variant="outlined"
-                  clearable
-                  hide-details
-                />
-              </v-col>
-              <v-col cols="12" md="6">
-                <v-select
-                  v-model="selectedProviderId"
-                  :items="groupProviders"
-                  item-title="name"
-                  item-value="id"
-                  :label="$t('group.ai-provider-settings.ai-provider')"
-                  density="compact"
-                  variant="outlined"
-                  clearable
-                  hide-details
-                  :disabled="!selectedGroupId"
-                />
-              </v-col>
-            </v-row>
-            <v-row>
-              <v-col
-                cols="auto"
-                align-self="center"
+      <SettingsSection
+        :icon="$globals.icons.robot"
+        tint="lavender"
+        :title="$t('admin.run-test')"
+        :description="$t('admin.debug-ai-test-description')"
+      >
+        <v-row dense>
+          <v-col
+            cols="12"
+            md="6"
+          >
+            <v-select
+              v-if="groups"
+              v-model="selectedGroupId"
+              :items="groups"
+              item-title="name"
+              item-value="id"
+              :label="$t('group.group')"
+              clearable
+              hide-details
+            />
+          </v-col>
+          <v-col
+            cols="12"
+            md="6"
+          >
+            <v-select
+              v-model="selectedProviderId"
+              :items="groupProviders"
+              item-title="name"
+              item-value="id"
+              :label="$t('group.ai-provider-settings.ai-provider')"
+              clearable
+              hide-details
+              :disabled="!selectedGroupId"
+            />
+          </v-col>
+        </v-row>
+        <div class="sp-debug__image">
+          <AppButtonUpload
+            v-if="!uploadedImage"
+            url="none"
+            file-name="image"
+            accept="image/*"
+            :post="false"
+            @uploaded="uploadImage"
+          >
+            <template #default="{ isSelecting, onButtonClick }">
+              <v-btn
+                variant="outlined"
+                :loading="isSelecting"
+                :prepend-icon="$globals.icons.fileImage"
+                @click="onButtonClick"
               >
-                <AppButtonUpload
-                  v-if="!uploadedImage"
-                  class="ml-auto"
-                  url="none"
-                  file-name="image"
-                  accept="image/*"
-                  :text="$t('recipe.upload-image')"
-                  :text-btn="false"
-                  :post="false"
-                  @uploaded="uploadImage"
-                />
-                <v-btn
-                  v-if="!!uploadedImage"
-                  color="error"
-                  @click="clearImage"
-                >
-                  <v-icon start>
-                    {{ $globals.icons.close }}
-                  </v-icon>
-                  {{ $t("recipe.remove-image") }}
-                </v-btn>
-              </v-col>
-              <v-spacer />
-            </v-row>
-            <v-row
-              v-if="uploadedImage && uploadedImagePreviewUrl"
-              style="max-width: 25%;"
+                {{ $t('recipe.upload-image') }}
+              </v-btn>
+            </template>
+          </AppButtonUpload>
+          <template v-else>
+            <v-img
+              v-if="uploadedImagePreviewUrl"
+              :src="uploadedImagePreviewUrl"
+              class="sp-debug__preview"
+              max-width="220"
+            />
+            <v-btn
+              variant="text"
+              color="error"
+              :prepend-icon="$globals.icons.close"
+              @click="clearImage"
             >
-              <v-spacer />
-              <v-col cols="12">
-                <v-img :src="uploadedImagePreviewUrl" />
-              </v-col>
-              <v-spacer />
-            </v-row>
-          </v-container>
-        </v-card-text>
-        <v-card-actions>
-          <BaseButton
+              {{ $t("recipe.remove-image") }}
+            </v-btn>
+          </template>
+        </div>
+        <template #actions>
+          <v-btn
             type="submit"
+            color="primary"
+            variant="flat"
             :disabled="!selectedProviderId"
-            :text="$t('admin.run-test')"
-            :icon="$globals.icons.check"
             :loading="loading"
-            class="ml-auto"
-          />
-        </v-card-actions>
-      </div>
+            :prepend-icon="$globals.icons.play"
+          >
+            {{ $t('admin.run-test') }}
+          </v-btn>
+        </template>
+      </SettingsSection>
     </v-form>
-    <v-divider
+    <SettingsSection
       v-if="response"
-      class="mt-4"
-    />
-    <v-container
-      v-if="response"
-      class="ma-0 pa-0"
+      class="mt-5"
+      :icon="$globals.icons.textBox"
+      tint="matcha"
+      :title="$t('admin.test-results')"
     >
-      <v-card-title> {{ $t('admin.test-results') }} </v-card-title>
-      <v-card-text> {{ response }} </v-card-text>
-    </v-container>
+      <pre class="sp-debug__result">{{ response }}</pre>
+    </SettingsSection>
   </v-container>
 </template>
 
 <script setup lang="ts">
+import SettingsPageHeader from "~/components/Domain/Settings/SettingsPageHeader.vue";
+import SettingsSection from "~/components/Domain/Settings/SettingsSection.vue";
 import { useAdminApi } from "~/composables/api";
 import { useGroups } from "~/composables/use-groups";
 import { alert } from "~/composables/use-toast";
@@ -185,3 +189,33 @@ async function testOpenAI() {
   }
 }
 </script>
+
+<style scoped>
+.sp-debug {
+  max-width: 920px;
+  padding-bottom: 40px;
+}
+
+.sp-debug__image {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.sp-debug__preview {
+  border-radius: var(--sp-radius-md);
+}
+
+.sp-debug__result {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: var(--sp-radius-md);
+  background: var(--sp-foam);
+  font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  font-size: 0.8125rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+</style>

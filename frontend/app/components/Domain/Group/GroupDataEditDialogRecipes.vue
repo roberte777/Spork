@@ -1,9 +1,12 @@
 <template>
-  <div v-if="recipes.length > 0 || loadFailed" class="mt-4">
-    <div class="text-subtitle-2 mb-1">
+  <div v-if="recipes.length > 0 || loadFailed" class="sp-assoc mt-4">
+    <div class="sp-assoc__title">
       {{ $t("data-pages.associated-recipes") }}
     </div>
-    <v-list density="compact">
+    <v-list
+      density="compact"
+      class="sp-assoc__list"
+    >
       <v-list-item
         v-for="recipe in recipes"
         :key="recipe.slug"
@@ -67,3 +70,18 @@ const emit = defineEmits<{
   (e: "retry"): void;
 }>();
 </script>
+
+<style scoped>
+.sp-assoc__title {
+  margin: 0 0 6px 2px;
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: var(--sp-ink-muted);
+}
+
+.sp-assoc__list {
+  padding: 4px;
+  border-radius: var(--sp-radius-md);
+  background: var(--sp-foam);
+}
+</style>

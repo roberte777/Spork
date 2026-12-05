@@ -60,8 +60,15 @@
     @confirm="$emit('deleteOne', deleteTarget.id)"
   >
     <v-card-text>
-      {{ $t("general.confirm-delete-generic") }}
-      <p v-if="deleteTarget" class="mt-4 mb-0 font-weight-bold">
+      <p>{{ $t("general.confirm-delete-generic") }}</p>
+      <p
+        v-if="deleteTarget"
+        class="sp-delete-target"
+      >
+        <v-icon
+          :icon="icon"
+          size="18"
+        />
         {{ deleteTarget.name || deleteTarget.title || deleteTarget.id }}
       </p>
       <slot name="delete-dialog-bottom" />
@@ -80,65 +87,75 @@
     @confirm="$emit('bulk-action', 'delete-selected', bulkDeleteTarget)"
   >
     <v-card-text>
-      <p class="h4">
+      <p class="mb-3">
         {{ $t('general.confirm-delete-generic-items') }}
       </p>
-      <v-card variant="outlined">
-        <v-virtual-scroll height="400" item-height="25" :items="bulkDeleteTarget">
-          <template #default="{ item }">
-            <v-list-item class="pb-2">
-              <v-list-item-title>{{ item.name || item.title || item.id }}</v-list-item-title>
-            </v-list-item>
-          </template>
-        </v-virtual-scroll>
-      </v-card>
+      <ul class="sp-delete-list">
+        <li
+          v-for="item in bulkDeleteTarget"
+          :key="item.id"
+        >
+          {{ item.name || item.title || item.id }}
+        </li>
+      </ul>
       <slot name="delete-dialog-bottom" />
     </v-card-text>
   </BaseDialog>
 
-  <BaseCardSectionTitle
+  <SettingsSection
+    class="sp-data-section"
     :icon="icon"
-    section
     :title="title"
-  />
-
-  <CrudTable
-    :headers="tableHeaders"
-    :table-config="tableConfig"
-    :data="data || []"
-    :bulk-actions="bulkActions"
-    :initial-sort="initialSort"
-    @edit-one="editEventHandler"
-    @delete-one="deleteEventHandler"
-    @bulk-action="handleBulkAction"
   >
     <template
-      v-for="slotName in itemSlotNames"
-      #[slotName]="slotProps"
+      v-if="(data || []).length > 0"
+      #aside
     >
-      <slot
-        :name="slotName"
-        v-bind="slotProps"
-      />
+      <span class="sp-sticker sp-sticker--foam">
+        {{ $t("data-pages.item-count", { count: (data || []).length }, (data || []).length) }}
+      </span>
     </template>
-    <template #button-row>
-      <BaseButton
-        create
-        @click="createDialog = true"
+    <CrudTable
+      :headers="tableHeaders"
+      :table-config="tableConfig"
+      :data="data || []"
+      :bulk-actions="bulkActions"
+      :initial-sort="initialSort"
+      @edit-one="editEventHandler"
+      @delete-one="deleteEventHandler"
+      @bulk-action="handleBulkAction"
+    >
+      <template
+        v-for="slotName in itemSlotNames"
+        #[slotName]="slotProps"
       >
-        {{ $t("general.create") }}
-      </BaseButton>
-      <slot name="table-button-row" />
-    </template>
-    <template #button-bottom>
-      <slot name="table-button-bottom" />
-    </template>
-  </CrudTable>
+        <slot
+          :name="slotName"
+          v-bind="slotProps"
+        />
+      </template>
+      <template #primary>
+        <BaseButton
+          create
+          @click="createDialog = true"
+        >
+          {{ $t("general.create") }}
+        </BaseButton>
+      </template>
+      <template #button-row>
+        <slot name="table-button-row" />
+      </template>
+      <template #button-bottom>
+        <slot name="table-button-bottom" />
+      </template>
+    </CrudTable>
+  </SettingsSection>
 </template>
 
 <script setup lang="ts">
 import type { TableHeaders, TableConfig, BulkAction } from "~/components/global/CrudTable.vue";
 import type { AutoFormItems } from "~/types/auto-forms";
+import SettingsSection from "~/components/Domain/Settings/SettingsSection.vue";
 
 const slots = useSlots();
 
@@ -250,6 +267,50 @@ async function bulkDeleteEventHandler(items: Array<any>) {
     await props.onDeleteDialogOpen(items);
   }
   bulkDeleteDialog.value = true;
-  console.log("Bulk Delete Event Handler", items);
 }
 </script>
+
+<style scoped>
+.sp-data-section {
+  margin-top: 8px;
+}
+
+/* Phones: the rows are cards already, so the section drops its own frame */
+@media (max-width: 599.98px) {
+  .sp-data-section {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .sp-data-section :deep(.sp-set__head) {
+    padding: 4px 2px 0;
+  }
+
+  .sp-data-section :deep(.sp-set__body) {
+    padding: 14px 0 0;
+  }
+}
+
+.sp-delete-target {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 8px 14px;
+  border-radius: var(--sp-radius-sm);
+  background: var(--sp-error-soft);
+  color: color-mix(in srgb, var(--sp-error) var(--sp-ink-mix), var(--sp-ink));
+  font-weight: 800;
+}
+
+.sp-delete-list {
+  max-height: 320px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 8px 12px 8px 32px;
+  border-radius: var(--sp-radius-md);
+  background: var(--sp-foam);
+  line-height: 1.9;
+}
+</style>

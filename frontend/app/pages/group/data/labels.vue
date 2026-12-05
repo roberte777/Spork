@@ -49,7 +49,7 @@
     >
       <v-card-text>
         {{ $t('data-pages.labels.delete-unused-confirm', { count: unusedLabelIds.length }, unusedLabelIds.length) }}
-        <ul style="margin: 0.5rem 0 0; padding-left: 1.25rem; font-size: 0.85rem; color: rgba(var(--v-theme-on-surface), 0.7); line-height: 1.8;">
+        <ul class="sp-unused-list">
           <li v-for="name in unusedLabelNamesPreview" :key="name">
             {{ name }}
           </li>
@@ -77,38 +77,37 @@
       @bulk-action="handleBulkAction"
     >
       <template #[`item.name`]="{ item }">
-        <MultiPurposeLabel
+        <GroupLabelPill
           v-if="item"
           :label="item"
-        >
-          {{ item.name }}
-        </MultiPurposeLabel>
+        />
       </template>
 
       <template #create-dialog-top>
-        <MultiPurposeLabel v-if="createForm.data.name" :label="createForm.data" class="my-2" />
+        <GroupLabelPill v-if="createForm.data.name" :label="createForm.data" class="my-2 ml-2" />
       </template>
 
       <template #edit-dialog-top>
-        <MultiPurposeLabel v-if="editForm.data.name" :label="editForm.data" class="my-2" />
+        <GroupLabelPill v-if="editForm.data.name" :label="editForm.data" class="my-2 ml-2" />
       </template>
 
       <template #table-button-row>
-        <BaseButton @click="mergeDialog = true">
-          <template #icon>
-            {{ $globals.icons.externalLink }}
-          </template>
+        <v-btn
+          variant="outlined"
+          :prepend-icon="$globals.icons.swapHorizontal"
+          @click="mergeDialog = true"
+        >
           {{ $t("data-pages.combine") }}
-        </BaseButton>
-
-        <v-divider vertical class="mx-2" />
-
-        <BaseButton color="error" :loading="loadingEmpty" @click="openDeleteUnusedDialog">
-          <template #icon>
-            {{ $globals.icons.broom }}
-          </template>
+        </v-btn>
+        <v-btn
+          variant="outlined"
+          color="error"
+          :prepend-icon="$globals.icons.broom"
+          :loading="loadingEmpty"
+          @click="openDeleteUnusedDialog"
+        >
           {{ $t("data-pages.delete-unused") }}
-        </BaseButton>
+        </v-btn>
       </template>
     </GroupDataPage>
   </div>
@@ -117,7 +116,7 @@
 <script setup lang="ts">
 import { validators } from "~/composables/use-validators";
 import { useUserApi } from "~/composables/api";
-import MultiPurposeLabel from "~/components/Domain/ShoppingList/MultiPurposeLabel.vue";
+import GroupLabelPill from "~/components/Domain/Group/GroupLabelPill.vue";
 import { fieldTypes } from "~/composables/forms";
 import type { MultiPurposeLabelOut, MultiPurposeLabelSummary } from "~/lib/api/types/labels";
 import type { AutoFormItems } from "~/types/auto-forms";
@@ -260,3 +259,16 @@ async function confirmDeleteUnused() {
   unusedLabels.value = [];
 }
 </script>
+
+<style scoped>
+.sp-unused-list {
+  max-height: 260px;
+  overflow-y: auto;
+  margin: 10px 0 0;
+  padding: 8px 12px 8px 30px;
+  border-radius: var(--sp-radius-md);
+  background: var(--sp-foam);
+  font-size: 0.9375rem;
+  line-height: 1.8;
+}
+</style>
