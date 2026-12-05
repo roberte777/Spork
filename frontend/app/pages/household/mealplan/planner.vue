@@ -189,6 +189,7 @@ import type { MealsByDate } from "~/composables/use-group-mealplan";
 import { getScaledRecipes, getWeekRange, useMealplans } from "~/composables/use-group-mealplan";
 import { useHouseholdSelf } from "~/composables/use-households";
 import { getDayElementId, useMealPlanDateFormat } from "~/composables/use-mealplan-dates";
+import { MEALPLAN_MULTI_COLUMN_MIN_WIDTH } from "~/lib/theme/breakpoints";
 import { useUserMealPlanPreferences } from "~/composables/use-users/preferences";
 
 definePageMeta({
@@ -204,14 +205,13 @@ const route = useRoute();
 const router = useRouter();
 const i18n = useI18n();
 const isDesktop = useIsDesktopShell();
-// MealPlanLayout shows one column of days while the plan is narrower than this (a container query on its
-// width, which matches this element's), and that's where the day strip helps to get around
-const ONE_COLUMN_MAX_WIDTH = 600;
+// MealPlanLayout shows one column of days while the plan is narrower than MEALPLAN_MULTI_COLUMN_MIN_WIDTH (a
+// container query on its width, which matches this element's), and that's where the day strip helps to get around
 const planRef = ref<HTMLElement | null>(null);
 const { width: viewportWidth } = useDisplay();
 // before the plan is measured, the screen width is the closest guess
 const { width: planWidth } = useElementSize(planRef, { width: viewportWidth.value, height: 0 });
-const isWideGrid = computed(() => planWidth.value >= ONE_COLUMN_MAX_WIDTH);
+const isWideGrid = computed(() => planWidth.value >= MEALPLAN_MULTI_COLUMN_MIN_WIDTH);
 const dateFormat = useMealPlanDateFormat();
 const { household, actions: householdActions } = useHouseholdSelf();
 const { shoppingLists, open: shoppingListDialog, addAllToList, addShoppingList } = useAddToShoppingListDialog();

@@ -241,14 +241,25 @@ async function countItems(listId: string, onlyChecked: boolean) {
   return data?.total ?? null;
 }
 
-async function fetchCounts(ids: string[]) {
+// lists whose counts have been asked for and not arrived yet, so a refresh meanwhile doesn't ask again
+const counting = new Set<string>();
+
+/** Counts the given lists that have no counts yet and aren't being counted */
+async function fetchCounts(listIds: string[]) {
+  const ids = listIds.filter(id => !counts.value.has(id) && !counting.has(id));
+  ids.forEach(id => counting.add(id));
   let next = 0;
   async function worker() {
     while (next < ids.length) {
       const id = ids[next++]!;
-      const [total, checked] = await Promise.all([countItems(id, false), countItems(id, true)]);
-      if (total !== null && checked !== null) {
-        counts.value = new Map(counts.value).set(id, { checked, total });
+      try {
+        const [total, checked] = await Promise.all([countItems(id, false), countItems(id, true)]);
+        if (total !== null && checked !== null) {
+          counts.value = new Map(counts.value).set(id, { checked, total });
+        }
+      }
+      finally {
+        counting.delete(id);
       }
     }
   }
@@ -279,29 +290,30 @@ watch(
   },
 );
 
+// Once the lists are in, either open the only list or show the page and count the lists on it
+function showPage() {
+  ready.value = true;
+  fetchCounts(shoppingListChoices.value.map(list => list.id));
+}
+
 watch(
-  () => shoppingListChoices,
-  () => {
-    if (!disableRedirect.value && shoppingListChoices.value.length === 1) {
-      navigateTo(`/shopping-lists/${shoppingListChoices.value[0].id}`);
+  shoppingListChoices,
+  async (choices) => {
+    if (!shoppingLists.value) return;
+    if (!disableRedirect.value && choices.length === 1) {
+      // a failed or cancelled navigation leaves us here, so show the page after all
+      const failure = await navigateTo(`/shopping-lists/${choices[0]!.id}`);
+      if (failure) showPage();
     }
     else {
-      ready.value = true;
+      showPage();
     }
   },
   {
     deep: true,
+    immediate: true,
   },
 );
-
-// Count only the lists on screen, and none when the page is about to open the only list.
-// After the redirect watcher, so a list toggle has already turned the redirect off.
-const shownListIds = computed(() => shoppingListChoices.value.map(list => list.id));
-watch(shownListIds, (ids) => {
-  const willRedirect = !disableRedirect.value && ids.length === 1;
-  const missing = ids.filter(id => !counts.value.has(id));
-  if (!willRedirect && missing.length) fetchCounts(missing);
-}, { immediate: true });
 
 async function fetchShoppingLists() {
   const { data } = await userApi.shopping.lists.getAll(1, -1, { orderBy: "name", orderDirection: "asc" });

@@ -49,14 +49,14 @@ type Cell
  * screen, each week gets a heading.
  *
  * Each week takes a block of 100 `order` values: its heading, then (in one column) its whole-week card, then
- * its days by their place in the week, then (in more columns) its whole-week card.
+ * its days by their place in the week, then (in more columns) its whole-week card. The entrance stagger
+ * follows the same visual order in each layout, so the cards fade in top to bottom.
  */
 const cells = computed<Cell[]>(() => {
   const weekCount = props.mealplans.filter(plan => plan.endDate).length;
   const result: Cell[] = [];
   let week = 0;
   let dayInWeek = 0;
-  let position = 0;
   let needsDivider = weekCount > 1;
 
   props.mealplans.forEach((plan, index) => {
@@ -80,7 +80,7 @@ const cells = computed<Cell[]>(() => {
         key: `week-${plan.date.toISOString()}`,
         plan,
         index,
-        style: { "--mp-order": base + 99, "--mp-order-one-column": base + 1, "--i": position++ },
+        style: { "--mp-order": base + 99, "--mp-order-one-column": base + 1 },
       });
       week += 1;
       dayInWeek = 0;
@@ -93,9 +93,19 @@ const cells = computed<Cell[]>(() => {
         id: getDayElementId(plan.date),
         plan,
         index,
-        style: { "--mp-order": base + 2 + dayInWeek++, "--i": position++ },
+        style: { "--mp-order": base + 2 + dayInWeek++ },
       });
     }
+  });
+
+  // stagger indexes in on-screen order: the plans' own order in more columns, the week card first in one
+  const plans = result.filter(cell => cell.kind === "plan");
+  plans.forEach((cell, i) => {
+    cell.style["--mp-i"] = i;
+  });
+  const oneColumnOrder = (cell: Cell) => Number(cell.style["--mp-order-one-column"] ?? cell.style["--mp-order"]);
+  [...plans].sort((a, b) => oneColumnOrder(a) - oneColumnOrder(b)).forEach((cell, i) => {
+    cell.style["--mp-i-one-column"] = i;
   });
 
   return result;
@@ -145,6 +155,7 @@ function getDay(day: MealsByDate): Days {
 }
 
 .mp-layout__cell {
+  --i: var(--mp-i-one-column, 0);
   /* clear the top bar and the day strip when a day is scrolled to */
   scroll-margin-top: calc(var(--sp-topbar-height) + 116px);
 }
@@ -171,9 +182,14 @@ function getDay(day: MealsByDate): Days {
   border-top: 2px dashed var(--sp-line-strong);
 }
 
+/* 600px is MEALPLAN_MULTI_COLUMN_MIN_WIDTH in ~/lib/theme/breakpoints (CSS can't read it); change both together */
 @container (min-width: 600px) {
   .mp-layout__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mp-layout__cell {
+    --i: var(--mp-i, 0);
   }
 
   .mp-layout__cell--week {
