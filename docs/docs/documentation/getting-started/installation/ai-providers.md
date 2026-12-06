@@ -35,8 +35,6 @@ The **Import with AI** page, found under *Create ➞ Import with AI*, creates a 
 
 Every source you provide is read, and the results are combined into one description of the recipe. Content you paste alongside a URL, a video, or photos adds to them rather than replacing them, so a page that only partly loaded can be topped up by hand. Where your own content disagrees with the other sources it wins, so it doubles as a place for notes: what to name the recipe, a correction to an ingredient, a step the video skipped over. If content is the only thing you provide, it's simply the recipe's source material.
 
-You can also optionally have the recipe translated into your own language.
-
 ### Organizers
 
 Spork asks AI which tags, categories, and tools the recipe refers to, and always matches what comes back against the organizers you already have, so an import doesn't create a near-duplicate of a tag you're already using.
@@ -57,13 +55,13 @@ This means an import with photos attached is read by your image provider even if
 
 Each AI task Spork performs has its own prompt. Group managers can customize them from the AI section of the group settings page, and admins can do the same for any group from the group management page.
 
-- **Instructions for all prompts** are added to every prompt that produces recipe data, such as building the recipe, parsing ingredients, or translating. This is the place for preferences that apply everywhere, like "use metric units".
+- **Instructions for all prompts** are added to every prompt that produces recipe data, such as building the recipe or parsing ingredients. This is the place for preferences that apply everywhere, like "use metric units".
 - **Append** adds your own instructions to a single prompt. Spork's prompt is kept, so you still get improvements to it in future updates, and your instructions take priority wherever the two conflict.
 - **Override** replaces a prompt entirely. Future updates to Spork's prompt won't apply to yours, so Spork lets you know when the prompt you replaced has changed. You can then compare it against yours, or reset to the default.
 
 Some prompts are *system* prompts. These transcribe your source material as faithfully as possible before it's turned into a recipe, so the instructions for all prompts aren't added to them. You can still append to or override them individually, but this usually isn't necessary, and can make imports less reliable.
 
-Spork's prompts are written in English, but that doesn't change the language of your recipes: they keep the language of their source unless you choose to translate them. You can write your own instructions in any language.
+You can write your own instructions in any language.
 
 Whatever you write, Spork still adds the data a task needs (such as your list of units when parsing ingredients) after your prompt.
 

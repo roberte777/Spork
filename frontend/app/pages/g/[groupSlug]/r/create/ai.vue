@@ -85,12 +85,6 @@
           @update:model-value="handleIsEditJson"
         />
         <RecipeCreateOption
-          v-model="translateRecipe"
-          :label="$t('recipe.should-translate-description')"
-          :hint="$t('recipe.create-hint-translate')"
-          :disabled="state.loading"
-        />
-        <RecipeCreateOption
           v-model="createNewOrganizers"
           :label="$t('recipe.create-new-organizers')"
           :hint="$t('recipe.create-hint-new-organizers')"
@@ -183,7 +177,6 @@ const state = reactive({
   isEditJSON: false,
 });
 
-const i18n = useI18n();
 const api = useUserApi();
 const auth = useSporkAuth();
 const route = useRoute();
@@ -207,13 +200,11 @@ const createStatus = ref<string | null>(null);
 const {
   stayInEditMode,
   parseRecipe,
-  translateRecipe,
   createNewOrganizers,
   navigateToRecipe,
 } = useNewRecipeOptions({
   enableImportKeywords: false,
   enableImportCategories: false,
-  enableTranslateRecipe: true,
   enableCreateNewOrganizers: true,
 });
 
@@ -271,7 +262,6 @@ async function createRecipe() {
       url: recipeUrl.value,
       images: uploadedImages.value,
       documents: documentFiles.value,
-      translateLanguage: translateRecipe.value ? i18n.locale.value : null,
       createNewOrganizers: createNewOrganizers.value,
     },
     (message: string) => createStatus.value = message,

@@ -446,7 +446,6 @@ class RecipeController(BaseRecipeController):
         self,
         content: Annotated[str | None, Form()] = None,
         url: Annotated[str | None, Form()] = None,
-        translate_language: Annotated[str | None, Form(alias="translateLanguage")] = None,
         create_new_organizers: Annotated[bool, Form(alias="createNewOrganizers")] = False,
         images: list[UploadFile] = File(default_factory=list),
         documents: list[UploadFile] = File(default_factory=list),
@@ -454,13 +453,11 @@ class RecipeController(BaseRecipeController):
         """
         Create a recipe from any combination of content (HTML, JSON, or text), images, a URL, and
         uploaded documents (PDF, Word, ODT, Markdown, plain text, RTF, or HTML), using AI.
-        Optionally specify a language for it to translate the recipe to.
         """
 
         req = ScrapeRecipeAI(
             content=content,
             url=url,
-            translate_language=translate_language,
             create_new_organizers=create_new_organizers,
         )
         async for event in self._create_recipe_with_ai(req, images, documents):
@@ -477,7 +474,6 @@ class RecipeController(BaseRecipeController):
         self,
         content: Annotated[str | None, Form()] = None,
         url: Annotated[str | None, Form()] = None,
-        translate_language: Annotated[str | None, Form(alias="translateLanguage")] = None,
         create_new_organizers: Annotated[bool, Form(alias="createNewOrganizers")] = False,
         images: list[UploadFile] = File(default_factory=list),
         documents: list[UploadFile] = File(default_factory=list),
@@ -490,7 +486,6 @@ class RecipeController(BaseRecipeController):
         req = ScrapeRecipeAI(
             content=content,
             url=url,
-            translate_language=translate_language,
             create_new_organizers=create_new_organizers,
         )
         async for event in self._create_recipe_with_ai(req, images, documents):
@@ -512,7 +507,6 @@ class RecipeController(BaseRecipeController):
                 images=images,
                 url=req.url,
                 documents=documents,
-                translate_language=req.translate_language,
                 create_new_organizers=req.create_new_organizers,
                 on_progress=on_progress,
             )
@@ -564,14 +558,13 @@ class RecipeController(BaseRecipeController):
     async def create_recipe_from_image(
         self,
         images: list[UploadFile] = File(...),
-        translate_language: str | None = Query(None, alias="translateLanguage"),
     ):
         """
         Deprecated in favor of `/create/ai`, which accepts images alongside other content.
         Kept so existing integrations keep working.
         """
 
-        req = ScrapeRecipeAI(translate_language=translate_language)
+        req = ScrapeRecipeAI()
         async for event in self._create_recipe_with_ai(req, images):
             if isinstance(event.data, SSEDataEventDone):
                 return event.data.slug

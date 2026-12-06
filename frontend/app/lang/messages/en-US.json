@@ -291,9 +291,9 @@
     },
     "ai-prompts": {
       "ai-prompts": "AI Prompts",
-      "ai-prompts-description": "Customize the instructions Spork gives your AI provider for each task. Spork's prompts are written in English, but that doesn't change the language of your recipes: they keep the language of their source unless you choose to translate them. You can write your own instructions in any language.",
+      "ai-prompts-description": "Customize the instructions Spork gives your AI provider for each task. You can write your own instructions in any language.",
       "global-instructions": "Instructions for All Prompts",
-      "global-instructions-description": "Added to every prompt that produces recipe data, such as building recipes, parsing ingredients, and translating. System prompts aren't affected.",
+      "global-instructions-description": "Added to every prompt that produces recipe data, such as building recipes and parsing ingredients. System prompts aren't affected.",
       "global-instructions-placeholder": "e.g. Always use metric units.",
       "prompts": "Prompts",
       "system": "System",
@@ -317,7 +317,6 @@
         "recipes-parse-recipe-ingredients": "Parse Ingredients",
         "recipes-parse-recipe-video": "Recipe from Video",
         "recipes-resolve-organizers": "Assign Organizers",
-        "recipes-translate-recipe": "Translate Recipe",
         "system-compile-source": "Read Source Material",
         "system-transcribe-audio": "Transcribe Audio"
       },
@@ -327,7 +326,6 @@
         "recipes-parse-recipe-ingredients": "Used by the AI ingredient parser to split each ingredient into its quantity, unit, food, and note.",
         "recipes-parse-recipe-video": "Turns a video's transcript and caption into a recipe.",
         "recipes-resolve-organizers": "Picks the tags, categories, and tools for an imported recipe.",
-        "recipes-translate-recipe": "Translates an imported recipe into the language you choose.",
         "system-compile-source": "Reads webpages, photos, and text into a plain-text record of the recipe.",
         "system-transcribe-audio": "Transcribes audio when your audio provider can't transcribe it directly."
       }
@@ -759,7 +757,6 @@
     "create-recipes": "Create Recipes",
     "import-with-zip": "Import with .zip",
     "crop-and-rotate-the-image": "Crop and rotate the image so that only the text is visible, and it's in the correct orientation.",
-    "should-translate-description": "Translate the recipe into my language",
     "bulk-url-import": "Bulk URL Import",
     "debug-scraper": "Debug Scraper",
     "create-a-recipe-by-providing-the-name-all-recipes-must-have-unique-names": "Create a recipe by providing the name. All recipes must have unique names.",
@@ -920,7 +917,6 @@
     "create-hint-stay-in-edit-mode": "Open the new recipe ready to edit",
     "create-hint-parse-ingredients": "Split each ingredient into amount, unit and food",
     "create-hint-json-editor": "Edit the data as structured JSON",
-    "create-hint-translate": "For recipes written in another language",
     "create-hint-new-organizers": "Also add tags, categories and tools you don't have yet",
     "create-hint-set-categories-and-tags": "Choose categories and tags for each link",
     "create-hint-use-ai": "Read the page with AI instead of the usual importer",
@@ -1166,7 +1162,6 @@
     "manage-users": "Manage Users",
     "site-settings": "Site Settings",
     "tags": "Tags",
-    "language": "Language",
     "maintenance": "Maintenance",
     "parser": "Parser",
     "developer": "Developer",
@@ -1282,20 +1277,13 @@
     "token-required": "Token Required",
     "password-strength-label": "Password strength"
   },
-  "language-dialog": {
-    "translated": "translated",
-    "choose-language": "Choose Language",
-    "select-description": "Choose the language for the Spork UI. The setting only applies to you, not other users.",
-    "how-to-contribute-description": "Is something not translated yet, mistranslated, or your language missing from the list? {read-the-docs-link} on how to contribute!",
-    "read-the-docs": "Read the docs"
-  },
   "data-pages": {
     "foods": {
       "delete-affects-recipes": "Warning: this food is used in {count} recipe(s). Deleting it will leave an empty ingredient in the recipe(s).",
       "delete-affects-recipes-more": "View all {count} recipes",
       "merge-dialog-text": "Combining the selected foods will merge the source food and target food into a single food. The source food will be deleted and all of the references to the source food will be updated to point to the target food.",
       "merge-food-example": "Merging {food1} into {food2}",
-      "seed-dialog-text": "Seed the database with foods based on your local language. This will create over 500 common foods, along with the labels used to group them, that can be used to organize your database. Foods are translated via a community effort.",
+      "seed-dialog-text": "Seed the database with over 500 common foods, along with the labels used to group them, that can be used to organize your database.",
       "seed-dialog-warning": "You already have some items in your database. A new item will not be added if an item with the same name already exists.",
       "combine-food": "Combine Food",
       "source-food": "Source Food",
@@ -1314,7 +1302,7 @@
       "reverse-substitution-add": "Also use {food} in place of {substitute}"
     },
     "units": {
-      "seed-dialog-text": "Seed the database with common units based on your local language.",
+      "seed-dialog-text": "Seed the database with common units.",
       "combine-unit-description": "Combining the selected units will merge the Source Unit and Target Unit into a single unit. The {source-unit-will-be-deleted} and all of the references to the Source Unit will be updated to point to the Target Unit.",
       "combine-unit": "Combine Unit",
       "source-unit": "Source Unit",
@@ -1397,7 +1385,6 @@
     "data-management": "Data Management",
     "data-management-description": "Select which data set you want to make changes to.",
     "select-data": "Select Data",
-    "select-language": "Select Language",
     "columns": "Columns",
     "combine": "Combine",
     "delete-unused": "Delete Unused",
@@ -1467,7 +1454,7 @@
     "group-details": "Group Details",
     "group-details-description": "Before you create an account you'll need to create a group. Your group will only contain you, but you'll be able to invite others later. Members in your group can share meal plans, shopping lists, recipes, and more!",
     "use-seed-data": "Use Seed Data",
-    "use-seed-data-description": "Spork ships with a collection of Foods, Units, and Labels that can be used to populate your group with helpful data for organizing your recipes. These are translated into the language you currently have selected. You can always add to or modify this data later.",
+    "use-seed-data-description": "Spork ships with a collection of Foods, Units, and Labels that can be used to populate your group with helpful data for organizing your recipes. You can always add to or modify this data later.",
     "account-details": "Account Details",
     "welcome-eyebrow": "Pull up a chair"
   },

@@ -43,9 +43,6 @@ class ScrapeRecipeAI(SporkModel):
     url: str | None = None
     """Optional URL of the recipe source. Always fetched, and combined with any other source"""
 
-    translate_language: str | None = None
-    """Optional language to translate the recipe into"""
-
     create_new_organizers: bool = False
     """Whether to create tags, categories, and tools that don't already exist in the group"""
 
@@ -54,7 +51,6 @@ class ScrapeRecipeAI(SporkModel):
             "example": {
                 "content": "<html>...</html>",
                 "url": "https://myfavoriterecipes.com/recipes",
-                "translateLanguage": "English",
                 "createNewOrganizers": False,
             },
         }

@@ -51,7 +51,6 @@ class AIRecipeService(RecipeService):
         images: list[UploadFile] | None = None,
         url: str | None = None,
         documents: list[UploadFile] | None = None,
-        translate_language: str | None = None,
         create_new_organizers: bool = False,
         on_progress: Callable[[str], Awaitable[None]] | None = None,
     ) -> RecipeOut:
@@ -76,7 +75,6 @@ class AIRecipeService(RecipeService):
                 images=local_images,
                 url=url,
                 document_content=document_content,
-                translate_language=translate_language,
                 create_new_organizers=create_new_organizers,
                 on_progress=on_progress,
             )
@@ -97,7 +95,6 @@ class AIRecipeService(RecipeService):
         images: list[Path] | None = None,
         url: str | None = None,
         document_content: str | None = None,
-        translate_language: str | None = None,
         create_new_organizers: bool = False,
         on_progress: Callable[[str], Awaitable[None]] | None = None,
     ) -> RecipeDraft:
@@ -117,7 +114,6 @@ class AIRecipeService(RecipeService):
         ctx = WorkflowContext(
             input=workflow_input,
             options=WorkflowOptions(
-                translate_language=translate_language,
                 create_new_organizers=create_new_organizers,
             ),
             repos=self.repos,

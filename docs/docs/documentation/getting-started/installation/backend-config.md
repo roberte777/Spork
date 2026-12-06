@@ -336,7 +336,7 @@ The examples below provide copy-ready Docker Compose environment configurations 
 
 Setting the following environment variables lets you replace Spork's name and logo in the UI. Any variable left unset falls back to the default Spork branding, so you can override just the pieces you care about.
 
-This only covers the app name (top navigation bar, browser tab title, installed PWA name) and the logo (top navigation bar, login/setup pages, favicon). It does not change every other place "Spork" appears — translation strings, outgoing emails, and links to the project's own site/docs are unaffected.
+This only covers the app name (top navigation bar, browser tab title, installed PWA name) and the logo (top navigation bar, login/setup pages, favicon). It does not change every other place "Spork" appears — UI text, outgoing emails, and links to the project's own site/docs are unaffected.
 
 | Variables              | Default   | Description                                                          |
 | ---------------------- | :-------: | ---------------------------------------------------------------------|
