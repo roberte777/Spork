@@ -184,10 +184,6 @@ class UserOut(UserBase, SporkOutModel):
     cache_key: str
     model_config = ConfigDict(from_attributes=True)
 
-    @property
-    def is_default_user(self) -> bool:
-        return self.email == settings._DEFAULT_EMAIL.strip().lower()
-
     @classmethod
     def loader_options(cls) -> list[LoaderOption]:
         return [joinedload(User.group), joinedload(User.household), joinedload(User.tokens)]

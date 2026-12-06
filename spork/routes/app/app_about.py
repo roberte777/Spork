@@ -37,7 +37,6 @@ def get_app_info(session: Session = Depends(generate_session)):
 
     return AppInfo(
         version=APP_VERSION,
-        demo_status=settings.IS_DEMO,
         production=settings.PRODUCTION,
         allow_signup=settings.ALLOW_SIGNUP,
         default_group_slug=default_group_slug,
@@ -66,7 +65,6 @@ def get_startup_info(session: Session = Depends(generate_session)):
 
     return AppStartupInfo(
         is_first_login=is_first_login,
-        is_demo=settings.IS_DEMO,
     )
 
 

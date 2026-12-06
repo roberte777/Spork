@@ -13,7 +13,6 @@ from spork.services.migrations import (
     ChowdownMigrator,
     CooknMigrator,
     CopyMeThatMigrator,
-    MealieAlphaMigrator,
     MyRecipeBoxMigrator,
     NextcloudMigrator,
     PaprikaMigrator,
@@ -53,7 +52,6 @@ class GroupMigrationController(BaseUserController):
             table: dict[SupportedMigrations, type[BaseMigrator]] = {
                 SupportedMigrations.chowdown: ChowdownMigrator,
                 SupportedMigrations.copymethat: CopyMeThatMigrator,
-                SupportedMigrations.mealie_alpha: MealieAlphaMigrator,
                 SupportedMigrations.nextcloud: NextcloudMigrator,
                 SupportedMigrations.paprika: PaprikaMigrator,
                 SupportedMigrations.tandoor: TandoorMigrator,

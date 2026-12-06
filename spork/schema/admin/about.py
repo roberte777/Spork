@@ -13,7 +13,6 @@ class AppStatistics(SporkModel):
 class AppInfo(SporkModel):
     production: bool
     version: str
-    demo_status: bool
     allow_signup: bool
     allow_password_login: bool
     default_group_slug: str | None = None
@@ -53,8 +52,6 @@ class AppStartupInfo(SporkModel):
     on indicates that the 'changeme@example.com' user is still in the database. Once
     it is removed, this will always return False.
     """
-
-    is_demo: bool
 
 
 class AdminAboutInfo(AppInfo):
