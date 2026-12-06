@@ -148,7 +148,7 @@ def content_with_meta(group_slug: str, recipe: RecipeOut) -> str:
             f"{__app_settings.BASE_URL}/api/media/recipes/{recipe.id}/images/original.webp?version={recipe.image}"
         )
     else:
-        image_url = "https://raw.githubusercontent.com/roberte777/Spork/9571816ac4eed5beacfc0abf6c03eff1427fd0eb/frontend/static/icons/android-chrome-512x512.png"
+        image_url = "https://raw.githubusercontent.com/roberte777/Spork/abfd82deff0e7c17b1376706711202c63445b556/frontend/public/icons/android-chrome-512x512.png"
 
     ingredients: list[str] = []
     for ing in recipe.recipe_ingredient:
