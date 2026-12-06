@@ -52,8 +52,6 @@ class WorkflowInput(BaseModel):
 class WorkflowOptions(BaseModel):
     """How the source material should be processed."""
 
-    translate_language: str | None = None
-
     resolve_organizers: bool = True
     """Whether to ask the provider for the recipe's tags, categories, and tools"""
 

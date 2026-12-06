@@ -32,9 +32,8 @@ class EnrichInstructionsStep(WorkflowStep):
     links to, the duration it states, and the heading it opens with.
 
     It's a request of its own, rather than part of the build prompt, so that smaller models only
-    have one job per request. It runs after translation so the details are found in the recipe's
-    final wording, and reads the draft rather than the source since every detail it adds refines
-    data that's already in the recipe.
+    have one job per request. It reads the draft rather than the source since every detail it
+    adds refines data that's already in the recipe.
     """
 
     name = "enrich-instructions"

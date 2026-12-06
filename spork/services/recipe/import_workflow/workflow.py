@@ -7,19 +7,16 @@ from .steps import (
     CompileSourceStep,
     EnrichInstructionsStep,
     ResolveOrganizersStep,
-    TranslateRecipeStep,
 )
 
 DEFAULT_WORKFLOW_STEPS: list[WorkflowStep] = [
     CompileSourceStep(),
     BuildRecipeStep(),
-    TranslateRecipeStep(),
     EnrichInstructionsStep(),
     ResolveOrganizersStep(),
 ]
 
 ENRICHMENT_WORKFLOW_STEPS: list[WorkflowStep] = [
-    TranslateRecipeStep(),
     EnrichInstructionsStep(),
     ResolveOrganizersStep(),
 ]

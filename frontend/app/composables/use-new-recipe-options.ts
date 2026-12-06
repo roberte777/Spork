@@ -5,7 +5,6 @@ export interface UseNewRecipeOptionsProps {
   enableImportCategories?: boolean;
   enableStayInEditMode?: boolean;
   enableParseRecipe?: boolean;
-  enableTranslateRecipe?: boolean;
   enableCreateNewOrganizers?: boolean;
 }
 
@@ -15,7 +14,6 @@ export function useNewRecipeOptions(props: UseNewRecipeOptionsProps = {}) {
     enableImportCategories = true,
     enableStayInEditMode = true,
     enableParseRecipe = true,
-    enableTranslateRecipe = false,
     enableCreateNewOrganizers = false,
   } = props;
 
@@ -66,17 +64,6 @@ export function useNewRecipeOptions(props: UseNewRecipeOptionsProps = {}) {
     },
   });
 
-  const translateRecipe = computed({
-    get() {
-      if (!enableTranslateRecipe) return false;
-      return recipeCreatePreferences.value.translateRecipe;
-    },
-    set(v: boolean) {
-      if (!enableTranslateRecipe) return;
-      recipeCreatePreferences.value.translateRecipe = v;
-    },
-  });
-
   const createNewOrganizers = computed({
     get() {
       if (!enableCreateNewOrganizers) return false;
@@ -113,7 +100,6 @@ export function useNewRecipeOptions(props: UseNewRecipeOptionsProps = {}) {
     importCategories,
     stayInEditMode,
     parseRecipe,
-    translateRecipe,
     createNewOrganizers,
 
     // Helper functions
@@ -124,7 +110,6 @@ export function useNewRecipeOptions(props: UseNewRecipeOptionsProps = {}) {
     enableImportCategories,
     enableStayInEditMode,
     enableParseRecipe,
-    enableTranslateRecipe,
     enableCreateNewOrganizers,
   };
 }

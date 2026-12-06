@@ -43,7 +43,7 @@ export default defineNuxtConfig({
         {
           property: "og:image",
           content:
-            "https://raw.githubusercontent.com/roberte777/Spork/9571816ac4eed5beacfc0abf6c03eff1427fd0eb/frontend/static/icons/android-chrome-512x512.png",
+            "https://raw.githubusercontent.com/roberte777/Spork/abfd82deff0e7c17b1376706711202c63445b556/frontend/public/icons/android-chrome-512x512.png",
         },
         { charset: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
@@ -227,7 +227,8 @@ export default defineNuxtConfig({
       navigateFallback: "/",
       navigateFallbackAllowlist: [/^(?!\/api|\/docs)/],
       globPatterns: ["**/*.{js,css,html,png,svg,ico}"],
-      globIgnores: ["404.html", "200.html", "index.html"],
+      // Install screenshots appear only in the browser's install dialog, so they aren't precached
+      globIgnores: ["404.html", "200.html", "index.html", "screenshots/**"],
       cleanupOutdatedCaches: true,
       skipWaiting: true,
       clientsClaim: true,

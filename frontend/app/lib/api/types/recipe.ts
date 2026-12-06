@@ -586,7 +586,6 @@ export interface ScrapeRecipe {
 export interface ScrapeRecipeAI {
   content?: string | null;
   url?: string | null;
-  translateLanguage?: string | null;
   createNewOrganizers?: boolean;
 }
 export interface ScrapeRecipeBase {
