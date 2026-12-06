@@ -29,7 +29,7 @@
         <v-btn
           class="mt-2"
           color="primary"
-          href="https://roberte777.github.io/Spork/documentation/getting-started/authentication/oidc-v2/#email-verification"
+          href="https://roberte777.github.io/Spork/documentation/getting-started/authentication/oidc/#email-verification"
           target="_blank"
         >
           OpenID Connect (OIDC)
