@@ -66,7 +66,7 @@ Strings are stored in json format located in [spork/lang/messages](https://githu
 
 ### Quick frontend localization with VS Code
 
-[i18n Ally for VScode](https://marketplace.visualstudio.com/items?itemName=lokalise.i18n-ally) is helpful for generating new strings to translate using Code Actions. It also has a nice feature, which shows translations in-place when editing code.
+[i18n Ally for VScode](https://marketplace.visualstudio.com/items?itemName=lokalise.i18n-ally) is helpful for generating new strings using Code Actions. It also has a nice feature, which shows the text in-place when editing code.
 
 A few settings must be tweaked to make the most of its features. Some settings are stored on project level, but most of them have to be set manually in your workspace or user settings.\
 We've found that the following settings work best:

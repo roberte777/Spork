@@ -21,7 +21,6 @@ AI recipe creation is now a single endpoint that takes content and images togeth
 | `content` | Raw HTML, a schema.org Recipe JSON string, or plain text |
 | `url` | Fetched (or, for a video, transcribed), and saved as the recipe's source |
 | `images` | Zero or more image files. The first becomes the recipe's image |
-| `translateLanguage` | Optional language to translate the recipe into |
 | `createNewOrganizers` | Whether to create tags, categories, and tools that don't already exist |
 
 At least one of `content`, `url`, or `images` is required. Every field you send is used: passing a `url` and `content` together compiles both and merges them, rather than one replacing the other. There is also a `/recipes/create/ai/stream` variant that reports progress over SSE, which is what the Spork frontend uses.

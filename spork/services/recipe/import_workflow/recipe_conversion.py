@@ -51,8 +51,7 @@ def to_recipe(ctx: WorkflowContext, openai_recipe: OpenAIRecipe) -> RecipeDraft:
     """
     Turns a provider's recipe into a draft recipe.
 
-    Shared by every step that produces one, so that a recipe the provider rewrites, such as a
-    translation, is converted exactly the way the original was.
+    Kept apart from the step that builds the recipe so the conversion lives in one place.
     """
 
     compiled = ctx.compiled_source

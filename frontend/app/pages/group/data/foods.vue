@@ -74,25 +74,6 @@
         <div class="pb-2">
           {{ $t("data-pages.foods.seed-dialog-text") }}
         </div>
-        <v-autocomplete
-          v-model="locale"
-          :items="locales"
-          item-title="name"
-          :custom-filter="normalizeFilter"
-          :label="$t('data-pages.select-language')"
-          class="my-3"
-          hide-details
-          variant="outlined"
-          offset
-        >
-          <template #item="{ item, props }">
-            <v-list-item v-bind="props">
-              <v-list-item-subtitle>
-                {{ item.raw.progress }}% {{ $t("language-dialog.translated") }}
-              </v-list-item-subtitle>
-            </v-list-item>
-          </template>
-        </v-autocomplete>
 
         <v-alert v-if="foods && foods.length > 0" type="error" class="mb-0 text-body-2">
           {{ $t("data-pages.foods.seed-dialog-warning") }}
@@ -279,7 +260,6 @@
 </template>
 
 <script setup lang="ts">
-import type { LocaleObject } from "@nuxtjs/i18n";
 import RecipeDataAliasManagerDialog from "~/components/Domain/Recipe/RecipeDataAliasManagerDialog.vue";
 import RecipeDataSubstitutionManagerDialog from "~/components/Domain/Recipe/RecipeDataSubstitutionManagerDialog.vue";
 import type { ReverseSubstitutionChanges } from "~/components/Domain/Recipe/RecipeDataSubstitutionManagerDialog.vue";
@@ -683,18 +663,7 @@ async function confirmDeleteUnused() {
 // Seed
 
 const seedDialog = ref(false);
-const locale = ref("");
-
-const { locales: LOCALES, locale: currentLocale } = useLocales();
-
-onMounted(() => {
-  locale.value = currentLocale.value;
-  foodStore.actions.refresh();
-});
-
-const locales = LOCALES.filter(locale =>
-  (i18n.locales.value as LocaleObject[]).map(i18nLocale => i18nLocale.code).includes(locale.value as any),
-);
+const { locale } = useLocales();
 
 async function seedDatabase() {
   const { data } = await userApi.seeders.foods({ locale: locale.value });

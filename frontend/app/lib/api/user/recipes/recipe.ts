@@ -244,7 +244,6 @@ export class RecipeAPI extends BaseCRUDAPI<RecipeCreate, RecipeOut, RecipeDraft,
       url?: string | null;
       images?: (Blob | File)[];
       documents?: File[];
-      translateLanguage?: string | null;
       createNewOrganizers?: boolean;
     },
     onProgress?: (message: string) => void,
@@ -260,9 +259,6 @@ export class RecipeAPI extends BaseCRUDAPI<RecipeCreate, RecipeOut, RecipeDraft,
     (payload.documents || []).forEach((document) => {
       formData.append("documents", document, document.name);
     });
-    if (payload.translateLanguage) {
-      formData.append("translateLanguage", payload.translateLanguage);
-    }
     if (payload.createNewOrganizers) {
       formData.append("createNewOrganizers", "true");
     }

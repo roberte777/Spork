@@ -68,7 +68,7 @@ class StructuredDataCompiler(SourceCompiler):
         return cleaner.clean_image(data.get("image"), default="")[0] or None
 
     def _language_from_html(self) -> str | None:
-        """The page's declared language, e.g. `<html lang="de">`, so translation can be skipped when it matches."""
+        """The page's declared language, e.g. `<html lang="de">`, recorded on the compiled source."""
 
         lang = self.soup.html.get("lang") if self.soup.html else None
         if not isinstance(lang, str):
