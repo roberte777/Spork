@@ -1,9 +1,5 @@
 # Development: Getting Started
 
-!!! warning
-    Be sure to use the [Nightly version](https://roberte777.github.io/Spork/) of the docs to ensure you're up to date with
-    the latest changes.
-
 After reading through the [Code Contributions Guide](../developers-guide/code-contributions.md) and forking the repo you can start working.
 
 ## Prerequisites
@@ -63,20 +59,3 @@ We use the vue-i18n package. Strings are stored in json format located in [front
 ### Backend
 
 Strings are stored in json format located in [spork/lang/messages](https://github.com/roberte777/Spork/tree/main/spork/lang/messages).
-
-### Quick frontend localization with VS Code
-
-[i18n Ally for VScode](https://marketplace.visualstudio.com/items?itemName=lokalise.i18n-ally) is helpful for generating new strings to translate using Code Actions. It also has a nice feature, which shows translations in-place when editing code.
-
-A few settings must be tweaked to make the most of its features. Some settings are stored on project level, but most of them have to be set manually in your workspace or user settings.\
-We've found that the following settings work best:
-
-```
-  "i18n-ally.enabledFrameworks": ["vue"],
-  "i18n-ally.extract.autoDetect": true,
-  "i18n-ally.dirStructure": "auto",
-  "i18n-ally.extract.targetPickingStrategy": "global-previous",
-  "i18n-ally.displayLanguage": "en-US",
-  "i18n-ally.keystyle": "nested",
-  "i18n-ally.sourceLanguage": "en-US",
-```

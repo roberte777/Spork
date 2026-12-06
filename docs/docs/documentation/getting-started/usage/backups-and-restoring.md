@@ -2,7 +2,7 @@
 
 Spork provides an integrated mechanic for doing full installation backups of the database.
 
-Navigate to Settings > Admin Settings > Backups or manually by adding `/admin/backups` to your instance URL.
+Open the Backups page from the admin area, or add `/admin/backups` to your instance URL.
 
 From this page, you will be able to:
 
@@ -18,7 +18,7 @@ From this page, you will be able to:
 
 ## Restoring from a Backup
 
-To restore from a backup it needs to be uploaded to your instance which can be done through the web portal. On the top left of the page you'll see an upload button. Click this button and select the backup file you want to upload and it will be available to import shortly. You can alternatively use one of the backups you see on the screen, if one exists.
+To restore from a backup, first upload it to your instance from the Backups page. Once uploaded, it appears in the list of backups. You can also restore one of the backups already in the list.
 
 Before importing it's critical that you understand the following:
 
@@ -30,10 +30,10 @@ Before importing it's critical that you understand the following:
     If you are unable to log in after restoring and no "Invalid credentials" error is shown, restart the Spork container and try again.
 
 !!! tip
-    If for some reason the restore does not succeed, you can review the logs of what the issue may be, download the backup .ZIP and edit the contents of database.json to potentially resolve the issue. For example, if you receive an error restoring 'shopping-list' you can edit out the contents of that list while allowing other sections to restore. If you would like any assistance on this, reach out over Discord.
+    If for some reason the restore does not succeed, you can review the logs of what the issue may be, download the backup .ZIP and edit the contents of database.json to potentially resolve the issue. For example, if you receive an error restoring 'shopping-list' you can edit out the contents of that list while allowing other sections to restore. If you need help, [open an issue on GitHub](https://github.com/roberte777/Spork/issues).
 
 !!! warning
-    Prior to beta-v5 using a mis-matched version of the database backup will result in an error that will prevent you from using the instance of Spork requiring you to remove all data and reinstall. Post beta-v5 performing a mismatched restore will throw an error and alert the user of the issue.
+    A backup can be restored into an instance running the same or a newer version of Spork. Restoring a backup made by a newer version is not supported.
 
 ### Postgres Note
 
@@ -46,5 +46,3 @@ ALTER USER spork WITH SUPERUSER;
 
 ALTER USER spork WITH NOSUPERUSER;
 ```
-
-For more information see [GitHub Issue #1500](https://github.com/mealie-recipes/mealie/issues/1500)

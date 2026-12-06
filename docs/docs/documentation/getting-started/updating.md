@@ -1,33 +1,13 @@
 # Updating Spork
 
 !!! warning "Read The Release Notes"
-    You MUST read the release notes prior to upgrading your container. Spork has a robust backup and restore system for managing your data. Pre-v1.0.0 versions of Spork use a different database structure, so if you are upgrading from pre-v1.0.0 to v1.0.0, you MUST backup your data and then re-import it. Even if you are already on v1.0.0, it is strongly recommended to backup all data before updating.
+    Read the release notes before you upgrade your container, and back up your data first. Spork migrates its database automatically on startup, but a backup lets you roll back if something goes wrong.
 
     ### Before Upgrading
      - [Read The Release Notes](https://github.com/roberte777/Spork/releases)
      - Identify Breaking Changes
      - Create a Backup and Download from the UI
      - Upgrade
-
-!!! info "Improved Image Processing"
-    Starting with :octicons-tag-24: v3.7.0, we updated our image processing algorithm to improve image quality and compression. New image processing can be up to 40%-50% smaller on disk while providing higher resolution thumbnails. To take advantage of these improvements on older recipes, you can run our image-processing script:
-
-    ```shell
-    docker exec -it spork bash
-    python /opt/spork/lib64/python3.14/site-packages/spork/scripts/reprocess_images.py
-    ```
-
-    ### Options
-     - `--workers N`: Number of worker threads (default: 2, safe for low-powered devices)
-     - `--force-all`: Reprocess all recipes regardless of current image state
-
-    ### Example
-    ```shell
-    python /opt/spork/lib64/python3.14/site-packages/spork/scripts/reprocess_images.py --workers 8
-    ```
-
-## Upgrading to Spork v1 or later
-If you are upgrading from pre-v1.0.0 to v1.0.0 or later (v2.0.0, etc.), make sure you read [Migrating to Mealie v1](./migrating-to-mealie-v1.md)!
 
 ## Backing Up Your Data
 
@@ -40,3 +20,16 @@ For all setups using Docker, the updating process looks something like this:
 - If you are not using the latest tag, change the version (image tag) in your docker-compose file
 - Pull the latest image using `docker compose pull`
 - Start the container again using `docker compose up -d`
+
+## Reprocessing Recipe Images
+
+Spork includes a script that reprocesses existing recipe images. It can shrink images on disk and produce sharper thumbnails for recipes whose images were processed by an older algorithm.
+
+```shell
+docker exec -it spork bash
+python /opt/spork/lib64/python3.14/site-packages/spork/scripts/reprocess_images.py
+```
+
+### Options
+ - `--workers N`: Number of worker threads (default: 2, safe for low-powered devices)
+ - `--force-all`: Reprocess all recipes regardless of current image state

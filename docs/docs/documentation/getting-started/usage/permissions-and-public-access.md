@@ -22,14 +22,14 @@ The **Manage household** permission lets a user make the server send requests th
 
 The **Manage group** and **Organize group data** permissions are separate. Users need **Organize group data** to add new foods, units, tags, categories, or tools, including when creating missing ingredients during recipe parsing.
 
-Administrators can configure these settings on the User Management page (navigate to Settings > Admin Settings > Users or append `/admin/manage/users` to your instance URL).
+Administrators can configure these settings on the User Management page (open Users in the admin area, or append `/admin/manage/users` to your instance URL).
 
 ## Public Recipe Access
 
 By default, groups and households are set to private, meaning only logged-in users may access the group/household. In order for a recipe to be viewable by public (not logged-in) users, three criteria must be met:
 
 1. The group must not be private
-2. The household must not be private, _and_ the household setting for allowing users outside of your group to see your recipes must be enabled. These can be toggled on the Household Management page (navigate to Settings > Admin Settings > Households or append `/admin/manage/households` to your instance URL)
+2. The household must not be private, _and_ the household setting for allowing users outside of your group to see your recipes must be enabled. These can be toggled on the Household Management page (open Households in the admin area, or append `/admin/manage/households` to your instance URL)
 3. The recipe must be set to public. This can be toggled for each recipe individually, or in bulk using the Recipe Data Management page
 
 Additionally, if the group is not private, public users can view all public group data (public recipes, public cookbooks, etc.) from the home page.

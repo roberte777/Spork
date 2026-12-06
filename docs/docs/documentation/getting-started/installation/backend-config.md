@@ -24,7 +24,7 @@
 | LOG_LEVEL                     |         info          | Logging level (e.g. critical, error, warning, info, debug)                                                                                              |
 | DAILY_SCHEDULE_TIME           |         23:45         | The time of day to run daily server tasks, in HH:MM format. Use the server's local time, *not* UTC                                                      |
 
-<super>\*</super> Starting in v1.4.0 this was changed to default to `false` as part of a security review of the application.
+<super>\*</super> Defaults to `false` so that only invited users can sign up.
 
 #### Listening address
 
@@ -123,20 +123,18 @@ Spork can trust a username forwarded by a reverse proxy that has already authent
 
 ### OpenID Connect (OIDC)
 
-:octicons-tag-24: v1.4.0
-
-For usage, see [Usage - OpenID Connect](../authentication/oidc-v2.md)
+For usage, see [Usage - OpenID Connect](../authentication/oidc.md)
 
 | Variables                                                                           | Default | Description                                                                                                                                                                                                                                                                                            |
 | ----------------------------------------------------------------------------------- | :-----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | OIDC_AUTH_ENABLED                                                                   |  False  | Enables authentication via OpenID Connect                                                                                                                                                                                                                                                              |
 | OIDC_SIGNUP_ENABLED                                                                 |  True   | Enables new users to be created when signing in for the first time with OIDC                                                                                                                                                                                                                           |
-| OIDC_REQUIRES_EMAIL_VERIFICATION <br/> :octicons-tag-24: v3.21.0                    |  True   | Requires the `email_verified` claim to be true before a user can sign in. This prevents an unverified email from being used to match an existing account. Only disable this if your identity provider does not emit the `email_verified` claim. For more information see [this page](../authentication/oidc-v2.md#email-verification)                    |
+| OIDC_REQUIRES_EMAIL_VERIFICATION                                                    |  True   | Requires the `email_verified` claim to be true before a user can sign in. This prevents an unverified email from being used to match an existing account. Only disable this if your identity provider does not emit the `email_verified` claim. For more information see [this page](../authentication/oidc.md#email-verification)                    |
 | OIDC_CONFIGURATION_URL<super>[&dagger;][secrets]</super>                            |  None   | The URL to the OIDC configuration of your provider. This is usually something like https://auth.example.com/.well-known/openid-configuration                                                                                                                                                           |
 | OIDC_CLIENT_ID<super>[&dagger;][secrets]</super>                                    |  None   | The client id of your configured client in your provider                                                                                                                                                                                                                                               |
-| OIDC_CLIENT_SECRET<super>[&dagger;][secrets]</super> <br/> :octicons-tag-24: v2.0.0 |  None   | The client secret of your configured client in your provider                                                                                                                                                                                                                                           |
-| OIDC_USER_GROUP                                                                     |  None   | If specified, only users belonging to this group or to the `OIDC_ADMIN_GROUP` will be able to successfully authenticate. For more information see [this page](../authentication/oidc-v2.md#groups)                                                                                                     |
-| OIDC_ADMIN_GROUP                                                                    |  None   | If specified, users belonging to this group will be made an admin. For more information see [this page](../authentication/oidc-v2.md#groups)                                                                                                                                                           |
+| OIDC_CLIENT_SECRET<super>[&dagger;][secrets]</super>                                |  None   | The client secret of your configured client in your provider                                                                                                                                                                                                                                           |
+| OIDC_USER_GROUP                                                                     |  None   | If specified, only users belonging to this group or to the `OIDC_ADMIN_GROUP` will be able to successfully authenticate. For more information see [this page](../authentication/oidc.md#groups)                                                                                                     |
+| OIDC_ADMIN_GROUP                                                                    |  None   | If specified, users belonging to this group will be made an admin. For more information see [this page](../authentication/oidc.md#groups)                                                                                                                                                           |
 | OIDC_AUTO_REDIRECT                                                                  |  False  | If `True`, then the login page will be bypassed an you will be sent directly to your Identity Provider. You can still get to the login page by adding `?direct=1` to the login URL                                                                                                                     |
 | OIDC_PROVIDER_NAME                                                                  |  OAuth  | The provider name is shown in SSO login button. "Login with <OIDC_PROVIDER_NAME\>"                                                                                                                                                                                                                     |
 | OIDC_REMEMBER_ME                                                                    |  False  | Because redirects bypass the login screen, you can't tick the "Remember Me" checkbox. Setting this to true treats an OIDC login as if it had been checked, so the session survives closing the browser                                                                                              |
@@ -152,8 +150,6 @@ For usage, see [Usage - OpenID Connect](../authentication/oidc-v2.md)
 | OIDC_NATIVE_CONFIDENTIAL                                                            |  True   | When `False`, the native client is treated as a public client: the client secret is omitted from the token exchange and PKCE alone is used. Only takes effect when `OIDC_NATIVE_CLIENT_ID` is set. The web login client is not affected.                                                               |
 
 ### AI
-
-:octicons-tag-24: v1.7.0
 
 Spork supports various integrations using AI. For more information, check out our [AI Providers documentation](./ai-providers.md).
 
@@ -227,7 +223,7 @@ blocked, rather than using it for every import.
 
 ### Theming
 
-Setting the following environmental variables will change the theme of the frontend. Note that the themes are the same for all users. This is a break-change when migration from v0.x.x -> 1.x.x.
+Setting the following environmental variables will change the theme of the frontend. Note that the themes are the same for all users.
 
 !!! info
     If you're setting these variables but not seeing these changes persist, try removing the `#` character. Also, depending on which syntax you're using, double-check you're using quotes correctly.
@@ -336,7 +332,7 @@ The examples below provide copy-ready Docker Compose environment configurations 
 
 Setting the following environment variables lets you replace Spork's name and logo in the UI. Any variable left unset falls back to the default Spork branding, so you can override just the pieces you care about.
 
-This only covers the app name (top navigation bar, browser tab title, installed PWA name) and the logo (top navigation bar, login/setup pages, favicon). It does not change every other place "Spork" appears — translation strings, outgoing emails, and links to the project's own site/docs are unaffected.
+This only covers the app name (top navigation bar, browser tab title, installed PWA name) and the logo (top navigation bar, login/setup pages, favicon). It does not change every other place "Spork" appears — other UI text, outgoing emails, and links to the project's own site/docs are unaffected.
 
 | Variables              | Default   | Description                                                          |
 | ---------------------- | :-------: | ---------------------------------------------------------------------|
@@ -358,8 +354,8 @@ environment:
 
 ### Docker Secrets
 
-> <super>&dagger;</super> Starting in version `2.4.2`, any environment variable in the preceding lists with a dagger
-> symbol next to them support the Docker Compose secrets pattern, below.
+> <super>&dagger;</super> Any environment variable in the preceding lists with a dagger
+> symbol next to them supports the Docker Compose secrets pattern, below.
 [Docker Compose secrets][docker-secrets] can be used to secure sensitive information regarding the Spork implementation
 by managing control of each secret independently from the single `.env` file. This is helpful for users that may need
 different levels of access for various, sensitive environment variables, such as differentiating between hardening
