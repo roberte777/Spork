@@ -15,9 +15,9 @@
     1. Click on your name in the upper left corner to get to your settings
     2. In the bottom right, select `Manage Data`
     3. In the Management page, make sure that a little orange button says `Foods`
-    4. If your Foods database is empty, click `Seed` and choose your language. You should end up with a list of foods. (Wait a bit for seeding to happen, and try not to seed more than once or you will have duplicates)
+    4. If your Foods database is empty, click `Seed`. You should end up with a list of foods. (Wait a bit for seeding to happen, and try not to seed more than once or you will have duplicates)
     5. Click the little orange `Foods` button and now choose `Units`.
-    6. Click `Seed` and choose your language. You should end up with a list of units (e.g. `tablespoon`)
+    6. Click `Seed`. You should end up with a list of units (e.g. `tablespoon`)
 
     Initial seeding of Units is pretty complete, but there are many Foods in the world. You'll probably find that you need to add Foods to the database during parsing for the first several recipes. Once you have a well-populated Food database, there are API routes to parse ingredients automatically in bulk. But this is not a good idea without a very complete set of Foods.
 

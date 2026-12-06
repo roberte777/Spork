@@ -665,10 +665,6 @@ async function confirmDeleteUnused() {
 const seedDialog = ref(false);
 const { locale } = useLocales();
 
-onMounted(() => {
-  foodStore.actions.refresh();
-});
-
 async function seedDatabase() {
   const { data } = await userApi.seeders.foods({ locale: locale.value });
 

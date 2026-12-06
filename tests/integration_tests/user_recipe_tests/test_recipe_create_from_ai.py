@@ -1060,6 +1060,28 @@ def test_create_preserves_sections_and_nutrition(
     assert recipe["nutrition"]["proteinContent"] == "12"
 
 
+def test_create_structures_iso_times(
+    api_client: TestClient,
+    unique_user: TestUser,
+    monkeypatch: pytest.MonkeyPatch,
+    openai_recipe: OpenAIRecipe,
+):
+    """ISO times become structured durations, while free-text times are kept as written."""
+
+    built = openai_recipe.model_copy(update={"total_time": "PT1H30M", "prep_time": "overnight"})
+    AIResponses(recipe=built).install(monkeypatch)
+
+    r = post_ai(api_client, unique_user, {"content": random_string()})
+    assert r.status_code == 201
+
+    slug = json.loads(r.text)
+    recipe = api_client.get(api_routes.recipes_slug(slug), headers=unique_user.token).json()
+    assert recipe["totalTimeSeconds"] == 5400
+    assert recipe["totalTime"] is None
+    assert recipe["prepTimeSeconds"] is None
+    assert recipe["prepTime"] == "overnight"
+
+
 @pytest.mark.parametrize("field", ["sodium_content", "cholesterol_content"])
 def test_create_ignores_unparseable_nutrition(
     api_client: TestClient,
