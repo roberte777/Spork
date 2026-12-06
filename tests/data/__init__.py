@@ -37,8 +37,6 @@ migrations_chowdown = CWD / "migrations/chowdown.zip"
 
 migrations_copymethat = CWD / "migrations/copymethat.zip"
 
-migrations_mealie = CWD / "migrations/mealie.zip"
-
 migrations_nextcloud = CWD / "migrations/nextcloud.zip"
 
 migrations_tandoor = CWD / "migrations/tandoor.zip"

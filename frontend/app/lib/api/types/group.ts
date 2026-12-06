@@ -11,7 +11,6 @@ export type SupportedMigrations =
   | "chowdown"
   | "copymethat"
   | "paprika"
-  | "mealie_alpha"
   | "tandoor"
   | "plantoeat"
   | "myrecipebox"

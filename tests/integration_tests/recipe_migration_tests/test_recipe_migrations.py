@@ -1,10 +1,8 @@
 import json
-import os
 from dataclasses import dataclass, field
 from gzip import GzipFile
 from io import BytesIO
 from pathlib import Path
-from tempfile import TemporaryDirectory
 from uuid import UUID
 from zipfile import ZipFile
 
@@ -82,17 +80,6 @@ test_cases = [
         nutrition_entries=set(),
     ),
     MigrationTestData(
-        typ=SupportedMigrations.mealie_alpha,
-        archive=test_data.migrations_mealie,
-        search_slug="old-fashioned-beef-stew",
-        nutrition_filter={
-            "cholesterolContent",
-            "saturatedFatContent",
-            "transFatContent",
-            "unsaturatedFatContent",
-        },
-    ),
-    MigrationTestData(
         typ=SupportedMigrations.tandoor,
         archive=test_data.migrations_tandoor,
         search_slug="texas-red-chili",
@@ -147,7 +134,6 @@ test_ids = [
     "paprika_archive",
     "chowdown_archive",
     "copymethat_archive",
-    "mealie_alpha_archive",
     "tandoor_archive",
     "plantoeat_archive",
     "plantoeat_csv",
@@ -252,69 +238,6 @@ def test_plantoeat_rejects_invalid_file_type(api_client: TestClient, unique_user
     assert "ZIP" in report["entries"][0]["message"] or "CSV" in report["entries"][0]["message"]
 
 
-def test_bad_mealie_alpha_data_is_ignored(api_client: TestClient, unique_user: TestUser):
-    with TemporaryDirectory() as tmpdir:
-        with ZipFile(test_data.migrations_mealie) as zf:
-            zf.extractall(tmpdir)
-
-        invalid_recipe_dir = os.path.join(tmpdir, "spork_2021-Dec-08", "recipes", "invalid-recipe")
-        os.makedirs(invalid_recipe_dir, exist_ok=True)
-        invalid_json_path = os.path.join(invalid_recipe_dir, "invalid-recipe.json")
-        try:
-            with open(invalid_json_path, "w"):
-                pass  # write nothing to the file, which is invalid JSON
-        except Exception:
-            raise Exception(os.listdir(tmpdir))  # noqa: B904
-
-        modified_test_data = os.path.join(tmpdir, "modified-test-data.zip")
-        with ZipFile(modified_test_data, "w") as zf:
-            for root, _, files in os.walk(tmpdir):
-                for file in files:
-                    file_path = os.path.join(root, file)
-                    zf.write(file_path, arcname=os.path.relpath(file_path, tmpdir))
-
-        payload = {
-            "migration_type": SupportedMigrations.mealie_alpha.value,
-        }
-
-        file_payload = {
-            "archive": Path(modified_test_data).read_bytes(),
-        }
-
-        response = api_client.post(
-            api_routes.groups_migrations,
-            data=payload,
-            files=file_payload,
-            headers=unique_user.token,
-        )
-
-        assert response.status_code == 200
-        report_id = response.json()["id"]
-
-    # Validate Results
-    response = api_client.get(api_routes.groups_reports_item_id(report_id), headers=unique_user.token)
-
-    assert response.status_code == 200
-    response_json = response.json()
-    assert response_json["entries"]
-
-    failed_item = None
-    failed_item_count = 0
-    for item in response_json["entries"]:
-        if item["success"]:
-            continue
-
-        failed_item = item
-        failed_item_count += 1
-
-    assert failed_item
-    assert failed_item_count == 1
-
-    report_entry = ReportEntryOut.model_validate(failed_item)
-    assert report_entry.message == "Failed to import invalid-recipe.json"
-    assert report_entry.exception == "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
-
-
 def test_recipekeeper_imports_categories_and_yield(api_client: TestClient, unique_user_fn_scoped: TestUser) -> None:
     """Recipe Keeper categories and yields were dropped by the migrator's snake_case alias keys."""
     unique_user = unique_user_fn_scoped
@@ -400,40 +323,6 @@ def _run_migration(api_client: TestClient, user: TestUser, typ: SupportedMigrati
     return assert_deserialize(response)
 
 
-def test_mealie_alpha_migration_cannot_reach_another_group(
-    api_client: TestClient, unique_user_fn_scoped: TestUser, g2_user: TestUser
-) -> None:
-    """A tool id or sub-recipe slug from another group must not move that tool or expose that recipe."""
-    unique_user = unique_user_fn_scoped
-    other_tool_name = random_string()
-    other_tool = g2_user.repos.tools.create(ToolSave(name=other_tool_name, group_id=g2_user.group_id))
-    other_slug = api_client.post(api_routes.recipes, json={"name": random_string()}, headers=g2_user.token).json()
-
-    slug = random_string().lower()
-    recipe = {
-        "name": slug,
-        "slug": slug,
-        "extras": {},
-        "tags": [],
-        "tools": [{"id": str(other_tool.id), "groupId": unique_user.group_id, "name": "owned", "slug": "owned"}],
-        "recipeIngredient": [
-            {"note": "x", "referencedRecipe": {"id": None, "name": "placeholder", "slug": other_slug, "extras": {}}}
-        ],
-    }
-    archive = _zip_bytes({f"recipes/{slug}/{slug}.json": json.dumps(recipe)})
-    _run_migration(api_client, unique_user, SupportedMigrations.mealie_alpha, archive)
-
-    untouched = g2_user.repos.tools.get_one(other_tool.id)
-    assert untouched
-    assert str(untouched.group_id) == g2_user.group_id
-    assert untouched.name == other_tool_name
-
-    imported = assert_deserialize(api_client.get(api_routes.recipes_slug(slug), headers=unique_user.token))
-    assert [t["groupId"] for t in imported["tools"]] == [unique_user.group_id]
-    assert imported["tools"][0]["id"] != str(other_tool.id)
-    assert all(ing["referencedRecipe"] is None for ing in imported["recipeIngredient"])
-
-
 def test_nextcloud_migration_cannot_take_over_another_groups_tool(
     api_client: TestClient, unique_user_fn_scoped: TestUser, g2_user: TestUser
 ) -> None:
@@ -456,6 +345,35 @@ def test_nextcloud_migration_cannot_take_over_another_groups_tool(
     assert untouched
     assert str(untouched.group_id) == g2_user.group_id
     assert untouched.name == other_tool_name
+
+
+def test_nextcloud_malformed_recipe_is_reported_and_others_import(
+    api_client: TestClient, unique_user_fn_scoped: TestUser
+) -> None:
+    """One recipe the cleaner rejects becomes one failed report entry, and the rest of the archive still imports."""
+    unique_user = unique_user_fn_scoped
+    good_name = random_string()
+    bad_name = random_string()
+    good = {"name": good_name, "recipeIngredient": ["1 cup flour"], "recipeInstructions": ["Mix."]}
+    bad = {"name": bad_name, "recipeIngredient": 5, "recipeInstructions": ["Mix."]}
+    archive = _zip_bytes(
+        {
+            f"{good_name}/recipe.json": json.dumps(good),
+            f"{bad_name}/recipe.json": json.dumps(bad),
+        }
+    )
+
+    report = _run_migration(api_client, unique_user, SupportedMigrations.nextcloud, archive)
+
+    assert report["status"] == "partial"
+    failed = [ReportEntryOut.model_validate(entry) for entry in report["entries"] if not entry["success"]]
+    assert len(failed) == 1
+    assert failed[0].message == f"Failed to import {bad_name}"
+    assert failed[0].exception == "TypeError: Unexpected type for ingredients: <class 'int'>, 5"
+    assert [entry["success"] for entry in report["entries"]].count(True) == 1
+
+    response = api_client.get(api_routes.recipes_slug(slugify(good_name)), headers=unique_user.token)
+    assert RecipeOut.model_validate(assert_deserialize(response)).name == good_name
 
 
 def test_migration_rejects_archive_over_size_limit(
@@ -563,27 +481,3 @@ def test_reimport_attaches_image_to_renamed_duplicate(
     for recipe_slug in (slug, f"{slug}-1"):
         response = api_client.get(api_routes.recipes_slug(recipe_slug), headers=unique_user.token)
         assert RecipeOut.model_validate(assert_deserialize(response)).image
-
-
-def test_mealie_alpha_reimport_copies_files_to_renamed_duplicate(
-    api_client: TestClient, unique_user_fn_scoped: TestUser
-) -> None:
-    unique_user = unique_user_fn_scoped
-    name = random_string()
-    slug = slugify(name)
-    recipe = {"name": name, "slug": slug, "tags": [], "categories": [], "extras": {}}
-    archive = _zip_bytes(
-        {
-            f"export/recipes/{slug}/{slug}.json": json.dumps(recipe),
-            f"export/recipes/{slug}/assets/note.txt": "kept",
-        }
-    )
-
-    for _ in range(2):
-        report = _run_migration(api_client, unique_user, SupportedMigrations.mealie_alpha, archive)
-        assert all(entry["success"] for entry in report["entries"])
-
-    for recipe_slug in (slug, f"{slug}-1"):
-        response = api_client.get(api_routes.recipes_slug(recipe_slug), headers=unique_user.token)
-        recipe_id = UUID(assert_deserialize(response)["id"])
-        assert (RecipeOut.directory_from_id(recipe_id) / "assets" / "note.txt").read_text() == "kept"

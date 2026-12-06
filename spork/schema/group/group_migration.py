@@ -8,7 +8,6 @@ class SupportedMigrations(enum.StrEnum):
     chowdown = "chowdown"
     copymethat = "copymethat"
     paprika = "paprika"
-    mealie_alpha = "mealie_alpha"
     tandoor = "tandoor"
     plantoeat = "plantoeat"
     myrecipebox = "myrecipebox"

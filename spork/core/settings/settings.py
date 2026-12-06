@@ -152,8 +152,6 @@ class AppSettings(AppLoggingSettings):
     STATIC_FILES: str = str(PACKAGE_DIR / "frontend")
     """path to static files directory (ex. `spork/dist`)"""
 
-    IS_DEMO: bool = False
-
     HOST_IP: str = "*"
 
     API_HOST: str = ""

@@ -575,11 +575,6 @@ function getAppInfo() {
           value: data.production ? i18n.t("about.production") : i18n.t("about.development"),
         },
         {
-          name: i18n.t("about.demo-status"),
-          icon: $globals.icons.testTube,
-          value: data.demoStatus ? i18n.t("about.demo") : i18n.t("about.not-demo"),
-        },
-        {
           name: i18n.t("about.api-port"),
           mono: true,
           icon: $globals.icons.api,

@@ -5,7 +5,6 @@ from pydantic import UUID4
 from sqlalchemy import select, update
 
 from spork.assets import users as users_assets
-from spork.core.config import get_app_settings
 from spork.db.models.recipe.recipe import RecipeModel
 from spork.db.models.users.user_to_recipe import UserToRecipe
 from spork.schema.user.user import PrivateUser, UserRatingOut
@@ -13,18 +12,10 @@ from spork.schema.user.user import PrivateUser, UserRatingOut
 from ..db.models.users import User
 from .repository_generic import GroupRepositoryGeneric
 
-settings = get_app_settings()
-
 
 class RepositoryUsers(GroupRepositoryGeneric[PrivateUser, User]):
     def update_password(self, id, password: str):
         entry = self._query_one(match_value=id)
-        if settings.IS_DEMO:
-            user_to_update = self.schema.model_validate(entry)
-            if user_to_update.is_default_user:
-                # do not update the default user in demo mode
-                return user_to_update
-
         entry.update_password(password)
         self.session.commit()
 
@@ -44,22 +35,7 @@ class RepositoryUsers(GroupRepositoryGeneric[PrivateUser, User]):
 
         return new_user
 
-    def update(self, match_value: str | int | UUID4, new_data: dict | PrivateUser) -> PrivateUser:  # type: ignore[override]
-        if settings.IS_DEMO:
-            user_to_update = self.get_one(match_value)
-            if user_to_update and user_to_update.is_default_user:
-                # do not update the default user in demo mode
-                return user_to_update
-
-        return super().update(match_value, new_data)
-
     def delete(self, value: str | UUID4, match_key: str | None = None) -> PrivateUser:
-        if settings.IS_DEMO:
-            user_to_delete = self.get_one(value, match_key)
-            if user_to_delete and user_to_delete.is_default_user:
-                # do not update the default user in demo mode
-                return user_to_delete
-
         self._reassign_recipes(self._query_one(value, match_key))
         entry = super().delete(value, match_key)
         # Delete the user's directory

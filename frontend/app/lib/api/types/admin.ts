@@ -8,7 +8,6 @@
 export interface AdminAboutInfo {
   production: boolean;
   version: string;
-  demoStatus: boolean;
   allowSignup: boolean;
   allowPasswordLogin: boolean;
   defaultGroupSlug?: string | null;
@@ -43,7 +42,6 @@ export interface BackupFile {
 export interface AppInfo {
   production: boolean;
   version: string;
-  demoStatus: boolean;
   allowSignup: boolean;
   allowPasswordLogin: boolean;
   defaultGroupSlug?: string | null;
@@ -59,7 +57,6 @@ export interface AppInfo {
 }
 export interface AppStartupInfo {
   isFirstLogin: boolean;
-  isDemo: boolean;
 }
 export interface AppStatistics {
   totalRecipes: number;

@@ -15,9 +15,6 @@
       While we generally keep everything in our <a class="text-primary" href="https://github.com/roberte777/Spork/releases" target="_blank">GitHub release notes</a>,
       sometimes certain changes require some extra attention.
     </p>
-    <p>
-      Announcements are English-only; they're one-off messages from the maintainers, not a replacement for our release notes. Some elements may still be translated.
-    </p>
     <hr class="mt-2 mb-4">
     <p>
       You can opt out of announcements in your user settings:

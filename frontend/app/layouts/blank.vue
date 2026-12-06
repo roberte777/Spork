@@ -2,15 +2,6 @@
   <v-app>
     <TheSnackbar />
 
-    <v-banner
-      v-if="$appInfo.demoStatus"
-      sticky
-    >
-      <div class="text-center">
-        <b> {{ $t("demo.info_message_with_version", { version: $appInfo.version }) }} </b>
-      </div>
-    </v-banner>
-
     <v-main>
       <NuxtPage />
     </v-main>
