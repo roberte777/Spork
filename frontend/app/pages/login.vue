@@ -182,7 +182,6 @@ const auth = useSporkAuth();
 const { $appInfo, $axios } = useNuxtApp();
 const { loggedIn } = useLoggedInState();
 const groupSlug = computed(() => auth.user.value?.groupSlug);
-const isDemo = ref(false);
 const isFirstLogin = ref(false);
 const activityPreferences = useUserActivityPreferences();
 const { getDefaultActivityRoute } = useDefaultActivity();
@@ -210,7 +209,6 @@ const form = reactive({
 // first would skip the first-login redirect to /admin/setup.
 await useAsyncData(useAsyncKey(), async () => {
   const data = await $axios.get<AppStartupInfo>("/api/app/about/startup-info");
-  isDemo.value = data.data.isDemo;
   isFirstLogin.value = data.data.isFirstLogin;
 
   if (data.data.isFirstLogin) {
@@ -228,7 +226,7 @@ whenever(
   () => loggedIn.value && groupSlug.value,
   () => {
     // First-login setup always takes priority
-    if (!isDemo.value && isFirstLogin.value && auth.user.value?.admin) {
+    if (isFirstLogin.value && auth.user.value?.admin) {
       router.push("/admin/setup");
       return;
     }

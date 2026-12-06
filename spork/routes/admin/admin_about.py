@@ -21,7 +21,6 @@ class AdminAboutController(BaseAdminController):
             production=settings.PRODUCTION,
             version=APP_VERSION,
             versionLatest=get_latest_version(),
-            demo_status=settings.IS_DEMO,
             api_port=settings.API_PORT,
             api_docs=settings.API_DOCS,
             db_type=settings.DB_ENGINE,

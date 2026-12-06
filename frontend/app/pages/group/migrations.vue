@@ -159,7 +159,6 @@ interface MigrationContent {
 }
 
 const MIGRATIONS = {
-  mealie: "mealie_alpha",
   chowdown: "chowdown",
   copymethat: "copymethat",
   myrecipebox: "myrecipebox",
@@ -188,17 +187,12 @@ const state = reactive({
   addMigrationTag: false,
   loading: false,
   treeState: true,
-  migrationType: MIGRATIONS.mealie as SupportedMigrations,
+  migrationType: MIGRATIONS.chowdown as SupportedMigrations,
   fileObject: {} as File,
   reports: [] as ReportSummary[],
 });
 
 const items: MenuItem[] = [
-  {
-    text: i18n.t("migration.mealie-pre-v1.title"),
-    value: MIGRATIONS.mealie,
-    divider: true,
-  },
   {
     text: i18n.t("migration.chowdown.title"),
     value: MIGRATIONS.chowdown,
@@ -237,56 +231,6 @@ const items: MenuItem[] = [
   },
 ];
 const _content: Record<string, MigrationContent> = {
-  [MIGRATIONS.mealie]: {
-    text: i18n.t("migration.mealie-pre-v1.description-long"),
-    acceptedFileType: ".zip",
-    tree: [
-      {
-        icon: $globals.icons.zip,
-        title: "mealie.zip",
-        children: [
-          {
-            title: "recipes",
-            icon: $globals.icons.folderOutline,
-            children: [
-              {
-                title: "recipe-name",
-                icon: $globals.icons.folderOutline,
-                children: [
-                  { title: "recipe-name.json", icon: $globals.icons.codeJson },
-                  {
-                    title: "images",
-                    icon: $globals.icons.folderOutline,
-                    children: [
-                      { title: "original.webp", icon: $globals.icons.codeJson },
-                      { title: "full.jpg", icon: $globals.icons.fileImage },
-                      { title: "thumb.jpg", icon: $globals.icons.fileImage },
-                    ],
-                  },
-                ],
-              },
-              {
-                title: "recipe-name-1",
-                icon: $globals.icons.folderOutline,
-                children: [
-                  { title: "recipe-name-1.json", icon: $globals.icons.codeJson },
-                  {
-                    title: "images",
-                    icon: $globals.icons.folderOutline,
-                    children: [
-                      { title: "original.webp", icon: $globals.icons.codeJson },
-                      { title: "full.jpg", icon: $globals.icons.fileImage },
-                      { title: "thumb.jpg", icon: $globals.icons.fileImage },
-                    ],
-                  },
-                ],
-              },
-            ],
-          },
-        ],
-      },
-    ],
-  },
   [MIGRATIONS.chowdown]: {
     text: i18n.t("migration.chowdown.description-long"),
     acceptedFileType: ".zip",

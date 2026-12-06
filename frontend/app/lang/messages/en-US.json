@@ -8,16 +8,12 @@
     "database-url": "Database URL",
     "default-group": "Default Group",
     "default-household": "Default Household",
-    "demo": "Demo",
-    "demo-status": "Demo Status",
     "development": "Development",
     "docs": "Docs",
     "github": "GitHub",
-    "not-demo": "Not Demo",
     "production": "Production",
     "version": "Version",
-    "unknown-version": "unknown",
-    "sponsor": "Sponsor"
+    "unknown-version": "unknown"
   },
   "asset": {
     "assets": "Assets",
@@ -523,10 +519,6 @@
       "description-long": "Spork can import recipes from the Paprika application. Export your recipes from paprika, rename the export extension to .zip and upload it below.",
       "title": "Paprika Recipe Manager"
     },
-    "mealie-pre-v1": {
-      "description-long": "Spork can import recipes from the Mealie application from a pre v1.0 release. Export your recipes from your old instance, and upload the zip file below. Note that only recipes can be imported from the export. This applies only to instances older than v1.0. A backup taken from v1.0 or later should be restored with the backup and restore tools.",
-      "title": "Mealie Pre v1.0"
-    },
     "tandoor": {
       "description-long": "Spork can import recipes from Tandoor. Export your data in the \"Default\" format, then upload the .zip below.",
       "title": "Tandoor Recipes"
@@ -537,7 +529,7 @@
     },
     "recipe-data-migrations": "Recipe Data Migrations",
     "recipe-data-migrations-explanation": "Recipes can be migrated from another supported application to Spork. This is a great way to get started with Spork. Moving data between Spork instances, or restoring an earlier Spork backup, is done with the backup and restore tools instead.",
-    "migration-description": "Coming from another application, or a version of Mealie older than v1.0? Check out migrations and see if your data can be imported.",
+    "migration-description": "Coming from another application? Check out migrations and see if your data can be imported.",
     "choose-migration-type": "Choose Migration Type",
     "tag-all-recipes": "Tag all recipes with {tag-name} tag",
     "recipe-1": "Recipe 1",
@@ -1489,9 +1481,6 @@
   "markdown-editor": {
     "preview-markdown-button-label": "Preview Markdown"
   },
-  "demo": {
-    "info_message_with_version": "This is a Demo for version: {version}"
-  },
   "admin": {
     "maintenance": {
       "storage-details": "Storage Details",
@@ -1527,7 +1516,7 @@
       "actions-title": "Actions"
     },
     "ingredients-natural-language-processor": "Ingredients Natural Language Processor",
-    "ingredients-natural-language-processor-explanation": "Spork uses Conditional Random Fields (CRFs) for parsing and processing ingredients. The model used for ingredients is based off a data set of over 100,000 ingredients from a dataset compiled by the New York Times. Note that as the model is trained in English only, you may have varied results when using the model in other languages. This page is a playground for testing the model.",
+    "ingredients-natural-language-processor-explanation": "Spork uses the ingredient-parser library, a model trained on English recipe ingredients, to split each ingredient into an amount, unit, food, and note. This page is a playground for testing it.",
     "ingredients-natural-language-processor-explanation-2": "It's not perfect, but it yields great results in general and is a good starting point for manually parsing ingredients into individual fields. Alternatively, you can also use the \"Brute\" processor that uses a pattern matching technique to identify ingredients.",
     "nlp": "NLP",
     "brute": "Brute",
