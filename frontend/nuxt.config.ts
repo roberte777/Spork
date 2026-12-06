@@ -227,7 +227,8 @@ export default defineNuxtConfig({
       navigateFallback: "/",
       navigateFallbackAllowlist: [/^(?!\/api|\/docs)/],
       globPatterns: ["**/*.{js,css,html,png,svg,ico}"],
-      globIgnores: ["404.html", "200.html", "index.html"],
+      // Install screenshots appear only in the browser's install dialog, so they aren't precached
+      globIgnores: ["404.html", "200.html", "index.html", "screenshots/**"],
       cleanupOutdatedCaches: true,
       skipWaiting: true,
       clientsClaim: true,
