@@ -26,17 +26,6 @@ To deploy spork on your local network, it is highly recommended to use Docker to
 
     Due to a build dependency limitation, Spork is not supported on 32bit ARM systems. If you're running into this limitation on a newer Raspberry Pi, please consider upgrading to a 64bit operating system on the Raspberry Pi.
 
-## Migrating From Other V1 Versions
-
-We've gone through a few versions of Spork v1 deployment targets. We have settled on a single container deployment, and we've begun publishing the nightly container on github containers. If you're looking to move from the old nightly (split containers _or_ the omni image) to the new nightly, there are a few things you need to do:
-
-1. Take a backup just in case!
-2. Replace the image for the API container with `ghcr.io/roberte777/spork:v0.1.0`
-3. Take the external port from the frontend container and set that as the port mapped to port `9000` on the new container. The frontend is now served on port 9000 from the new container, so it will need to be mapped for you to have access.
-4. Restart the container
-
-For an example of what these changes look like, see the new [SQLite](./sqlite.md) or [PostgreSQL](./postgres.md) docker-compose examples. The container swap should be seemless, at least that's our hope!
-
 ## Step 1: Deployment Type
 
 SQLite is a popular, open source, self-contained, zero-configuration database that is the ideal choice for Spork when you have 1-20 Users and your concurrent write operations will be some-what limited.
@@ -50,7 +39,7 @@ You can find the relevant ready to use docker-compose files for supported instal
 
 ## Step 2: Setting up your files.
 
-The following steps were tested on a Ubuntu 20.04 server, but should work for most other Linux distributions. These steps are not required, but this is how I generally will setup services on my server.
+The following steps work on most Linux distributions. They are not required; they are one way to organize services on a server.
 
 1. SSH into your server and navigate to the home directory of the user you want to run Spork as. If that is your current user, you can use `cd ~` to ensure you're in the right directory.
 2. Create a directory called `docker` and navigate into it: `mkdir docker && cd docker` (this is optional, if you organize your docker installs separate from everything else)
@@ -75,11 +64,7 @@ After you've configured your database and updated the `docker-compose.yaml` file
 $ docker compose up -d
 ```
 
-You should see the containers start up without error. You should now be able to access the Spork frontend at [http://localhost:9925](http://localhost:9925).
-
-!!! warning "Default Username"
-
-    Note that the default username (below) has been changed from previous versions
+You should see the container start up without error. You should now be able to access Spork at [http://localhost:9925](http://localhost:9925).
 
 !!! tip "Default Credentials"
 
@@ -93,7 +78,7 @@ After the startup is complete, you should see a login screen. Use the default cr
 
 ## Step 6: Backup
 
-While v1.0.0 is a great step to data-stability and security, it's not a backup. Spork provides a full site data backup mechanism through the UI.
+Spork provides a full site data backup mechanism through the UI, but it does not make backups for you.
 
 These backups are just plain .zip files that you can download from the UI or access via the mounted volume on your system. For complete data protection you MUST store these backups somewhere safe, outside of the server where they are deployed.
 
@@ -105,7 +90,7 @@ See all available tags on [GitHub](https://github.com/roberte777/Spork/pkgs/cont
 
 `ghcr.io/roberte777/spork:nightly`
 
-The nightly build are the latest and greatest builds that are built directly off of every commit to the `main` branch and as such may contain bugs. These are great to help the community catch bugs before they hit the stable release or if you like living on the edge.
+The nightly build is built from every commit to the `main` branch and may contain bugs. Use it to help catch bugs before they reach a release, or if you like living on the edge.
 
 `ghcr.io/roberte777/spork:<version>`
 
@@ -114,15 +99,3 @@ We also provide versioned containers that allow to pin to a specific release. Ea
 `ghcr.io/roberte777/spork:latest`
 
 The latest tag provides the latest released image of Spork.
-
----
-
-**These tags are no longer updated**
-
-`spork:frontend-v1.0.0beta-x` **and** `spork:api-v1.0.0beta-x`
-
-These are the tags for the latest beta release of the frontend docker-container. These are currently considered the latest and most stable releases and the recommended way of using Spork.
-
-`spork:frontend-nightly`**and** `spork:api-nightly`
-
-The nightly build are the latest and greatest builds that are built directly off of every commit to the `main` branch and as such may contain bugs. These are great to help the community catch bugs before they hit the stable release or if you like living on the edge.

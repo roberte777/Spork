@@ -67,9 +67,11 @@ Spork also has the concept of cookbooks. These can be created inside of a group 
 
 ## Meal Planning
 
-Spork uses a calendar like view to help you plan your meals. It shows you the previous day and the next 6 days by default. You can toggle through the calendar by clicking the arrows on the top of the page. In editor mode, you can use the random recipe buttons or manually add an entry.
+Spork plans your meals on a calendar. Show earlier or later days to move through it, or pick **Today** to jump back. You can choose how many days or weeks the planner shows when it opens.
 
-In edit mode, drag entries to reorder them within a day or move them to another day. Your order is saved and also shown in the planner's view mode. Newly added entries are placed after the last entry of the same meal type, without rearranging existing entries.
+Choose **Edit plan** to add a recipe or a note to a day, or let Spork pick a random recipe. You can also plan a meal for the whole week rather than a specific day.
+
+While editing, drag entries to reorder them within a day or move them to another day. Your order is saved and also shown when you are not editing. Newly added entries are placed after the last entry of the same meal type, without rearranging existing entries.
 
 Integrations can also [reorder meal plan entries through the API](api-usage.md#meal-plan-ordering).
 
@@ -107,28 +109,23 @@ Recipe fields are left empty for note entries.
 
 ## Shopping Lists
 
-The shopping lists feature is a great way to keep track of what you need to buy for your next meal. You can add items directly to the shopping list or link a recipe and all of it's ingredients to track meals during the week.
+Shopping lists keep track of what you need to buy. Add items by hand, or add a recipe and all of its ingredients. From the meal planner you can add a day, a week, or the whole plan to a list.
 
-Managing shopping lists can be done from the Sidebar > Shopping Lists.
+Open your lists from **Shopping Lists** in the navigation. On a list you can:
 
-Here you will be able to:
+- Check off items as you shop, and uncheck them if you change your mind
+- Add, edit, remove, and drag items to reorder them
+- See which recipes are on the list, and take a recipe off again
+- Group items under labels, and reorder the labels with **Reorder Labels**
+- Copy the list as text or Markdown
+- Keep your screen on while you shop
 
-- See items already on the Shopping List
-- See linked recipes with ingredients
-    - Toggling via the 'Pot' icon will show you the linked recipe, allowing you to click to access it.
-- Check off an item
-- Add / Change / Remove / Sort Items via the grid icon
-    - Be sure if you are modifying an ingredient to click the 'Save' icon.
-- Add / Change / Remove / Sort Labels
-    - 'No Label' will always be on the top, others can be Reordered via the 'Reorder Labels' button
-
-!!! tip
-    If you accidentally checked off an item, you can uncheck it by expanding 'items checked' and unchecking it. This will add it back to the Shopping List.
+Lists work offline. Changes made without a connection stay on your device and are sent when you are back online.
 
 !!! tip
     You can use Labels to categorize your ingredients. You may want to Label by Food Type (Frozen, Fresh, etc), by Store, Tool, Recipe, or more. Play around with this to see what works best for you.
 
-[See FAQ for more information](../getting-started/faq.md)
+[See the FAQ for more information](./faq.md)
 
 ## Integrations
 
@@ -201,11 +198,11 @@ Managing a robust collection of recipes inevitably requires a lot of data. Spork
         - Categorize
         - Delete
 - Foods
-    - Import/Seed your database with a collection of over 200 foods!
+    - Seed your database with over 500 common foods
     - Merge Foods into a single food entry
     - Export as JSON
 - Units
-    - Import/Seed your database with a collection of the most common units of measurement
+    - Seed your database with the most common units of measurement
     - Merge Units into a single unit entry
     - Export as JSON
 
@@ -255,7 +252,7 @@ flowchart TB
 
 ### Site Settings
 
-The site settings page contains general information about your installation like the application version, some configuration details, and some utilities to help you confirm your installation is working as expected. For example, you can use the Email Configuration section to validate that your email credentials are set up correctly and that the email service is working as expected. Additionally, there is a docker-volume utility that will confirm your volumes are configured and shared correctly between the front and backend of the application.
+The site settings page contains general information about your installation like the application version, some configuration details, and some utilities to help you confirm your installation is working as expected. For example, you can use the Email Configuration section to validate that your email credentials are set up correctly and that the email service is working as expected.
 
 ### Users, Households, and Groups
 
@@ -263,8 +260,7 @@ There is a small management area for users, households, and groups.
 
 ### Backups
 
-The backups page provides a full system backup of your installation including all assets and images related to recipes. These are archived into a zip file and stored on the server but can also be downloaded through the UI. Due to some issues in the past, Spork no longer performs automatic backups; **it is advised that during setup you also set up a backup strategy to ensure your data is not lost.**
-
+The backups page provides a full system backup of your installation including all assets and images related to recipes. These are archived into a zip file and stored on the server but can also be downloaded through the UI. Spork does not make backups automatically; **set up a backup strategy during installation so your data is not lost.**
 
 !!! note
-    This is **NOT** the same as backups in v0.5.4. We've greatly simplified how backups are managed at the database level and we are now taking a full snapshot of the database and restoring it. If you're looking to export your recipes to move to an alternative service, this is likely not the way you'll want to export that data. You'll likely want to handle that through the group data exports page or through the API itself.
+    A backup is a full snapshot of the database, meant for restoring a Spork installation. To move your recipes to another service, export them from the group data pages or through the API instead.

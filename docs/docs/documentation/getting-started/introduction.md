@@ -1,33 +1,36 @@
 # About The Project
 
-Spork is a self hosted recipe manager and meal planner with a RestAPI backend and a reactive frontend application built in Vue for a pleasant user experience for the whole family. Easily add recipes into your database by providing the url and Spork will automatically import the relevant data or add a family recipe with the UI editor. Spork also provides an API for interactions from 3rd party applications.
+Spork is a self-hosted recipe manager, meal planner, and shopping list with a REST API backend and a Vue frontend. Add a recipe by pasting its URL and Spork imports the details, or type a family recipe into the editor. Other apps can work with your data through the API.
+
+Spork is a fork of [Mealie](https://github.com/mealie-recipes/mealie). It is English only.
 
 ## Key Features
 
-- 🔍 Smart search, mix & match of "quoted literal searches" and keyword search. Fuzzy search ("is it brocolli or broccoli?") is also available when using a Postgres database.
-- 🏷️ Tag recipes with categories or tags for flexible sorting
+- 🔍 Search recipes by keyword or "quoted phrase". With a Postgres database, search also forgives typos ("brocolli" finds "broccoli").
+- 🏷️ Organize recipes with categories, tags, tools, and cookbooks
 - 🕸 Import recipes from around the web by URL
-- 📱 Progressive Web App
-- 📆 Create Meal Plans
-- 🛒 Generate Shopping Lists
-- 🏠 Separate Users into Households and share Recipes
-- 🐳 Easy setup with Docker
-- 🎨 Customize your interface with color themed layouts
-- ➕ Plus tons more!
-  - Flexible API
-    - Custom key/value pairs for recipes
-    - Webhook support
-    - Interactive API Documentation thanks to [FastAPI](https://fastapi.tiangolo.com/) and [Swagger](https://petstore.swagger.io/)
-  - Raw JSON Recipe Editor
-  - Migration from other platforms
+- 🤖 Optionally import recipes from photos, videos, or pasted text with an [AI provider](./installation/ai-providers.md)
+- 📆 Plan meals on a calendar
+- 🛒 Build shopping lists from your recipes and meal plan
+- 🏠 Split users into households that share recipes but keep their own meal plans and lists
+- 📱 Install it as a Progressive Web App
+- 🐳 Deploy it with Docker
+- ➕ Plus:
+  - A REST API with interactive docs from [FastAPI](https://fastapi.tiangolo.com/)
+    - Custom key/value pairs on recipes
+    - Scheduled webhooks and event notifiers
+  - A raw JSON recipe editor
+  - Import from other apps:
     - Chowdown
     - Nextcloud Cookbook
     - Copy Me That
     - Paprika
+    - Plan to Eat
+    - Recipe Keeper
+    - My Recipe Box
     - Tandoor Recipes
     - DVO Cook'n X3
-  - Random Meal Plan generation
-    - Advanced rule configuration to fine tune random recipes
+  - Random meal plan picks, narrowed by rules you set
 
 ## FAQ
 
@@ -35,13 +38,11 @@ See the [Frequently Asked Questions page](./faq.md)
 
 ## Built With
 
-- [Vue.js](https://vuejs.org/)
+- [Nuxt](https://nuxt.com/) and [Vue.js](https://vuejs.org/)
 - [Vuetify](https://vuetifyjs.com/en/)
 - [FastAPI](https://fastapi.tiangolo.com/)
 - [Docker](https://www.docker.com/)
 
-<!-- CONTRIBUTING -->
-
 ## Contributing
 
-Contributions are what make the open source community such an amazing place to learn, develop, and create. Any contributions you make are **greatly appreciated**. See the [Contributors Guide](../../contributors/non-coders.md) for help getting started.
+Contributions are welcome. See the [Contributors Guide](../../contributors/non-coders.md) to get started.

@@ -1,7 +1,5 @@
 # AI Integration
 
-:octicons-tag-24: v1.7.0
-
 Spork's AI integration enables several features and enhancements throughout the application. To enable AI features, you must have access to an AI provider (such as OpenAI). Spork works with any OpenAI-compatible API.
 
 ## Configuration
@@ -21,9 +19,9 @@ Note that some models are capable of handling multiple features (e.g. `gpt-5` ca
 While Spork has prompts for each AI task, you can customize them with your own instructions if you'd like. See [Custom prompts](#custom-prompts) below.
 
 ## AI Features
-- The AI Ingredient Parser can be used as an alternative to the NLP and Brute Force parsers. Simply choose the AI parser while parsing ingredients (:octicons-tag-24: v1.7.0)
-- When importing a recipe via URL, if the default recipe scraper is unable to read the recipe data from a webpage, the webpage contents will be parsed by AI (:octicons-tag-24: v1.9.0)
-- The **Import with AI** page creates a recipe out of just about anything: pasted text, HTML, or JSON, photos of a recipe, a link, or any combination of them (:octicons-tag-24: v3.23.0)
+- The AI Ingredient Parser can be used as an alternative to the NLP and Brute Force parsers. Simply choose the AI parser while parsing ingredients
+- When importing a recipe via URL, if the default recipe scraper is unable to read the recipe data from a webpage, the webpage contents will be parsed by AI
+- The **Import with AI** page creates a recipe out of just about anything: pasted text, HTML, or JSON, photos of a recipe, a link, or any combination of them
 
 ## Import with AI
 
@@ -51,8 +49,6 @@ This means an import with photos attached is read by your image provider even if
 
 ## Custom prompts
 
-:octicons-tag-24: v3.30.0
-
 Each AI task Spork performs has its own prompt. Group managers can customize them from the AI section of the group settings page, and admins can do the same for any group from the group management page.
 
 - **Instructions for all prompts** are added to every prompt that produces recipe data, such as building the recipe or parsing ingredients. This is the place for preferences that apply everywhere, like "use metric units".
@@ -61,9 +57,4 @@ Each AI task Spork performs has its own prompt. Group managers can customize the
 
 Some prompts are *system* prompts. These transcribe your source material as faithfully as possible before it's turned into a recipe, so the instructions for all prompts aren't added to them. You can still append to or override them individually, but this usually isn't necessary, and can make imports less reliable.
 
-You can write your own instructions in any language.
-
 Whatever you write, Spork still adds the data a task needs (such as your list of units when parsing ingredients) after your prompt.
-
-!!! note
-    Custom prompts used to be configured with the `OPENAI_CUSTOM_PROMPT_DIR` environment variable. When you upgrade, any prompt files in that folder are imported into every group as overrides, after which the folder and the variable can be removed.

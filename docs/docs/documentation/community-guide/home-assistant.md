@@ -1,19 +1,19 @@
 !!! info
     This guide was submitted by a community member. Find something wrong? Submit a PR to get it fixed!
 
-In a lot of ways, Home Assistant is why this project exists! Since Spork has a robust API it makes it a great fit for interacting with Home Assistant and pulling information into your dashboard.
+Spork's API makes it a good fit for Home Assistant. You can pull meal plan information into your dashboard.
 
 ## Display Today's Meal in Lovelace
 
 You can use the Spork API to get access to meal plans in Home Assistant like in the image below.
 
-![api-extras-gif](../../assets/img/home-assistant-card.png)
+![A Home Assistant picture card showing tonight's dinner](../../assets/img/home-assistant-card.png)
 
 ## Steps:
 
 ### 1. Get your API Token
 
-Create an API token from Spork's User Settings page (see [this page](https://roberte777.github.io/Spork/documentation/getting-started/api-usage/#getting-a-token) to learn how).
+Create an API token from your Spork profile (see [Getting a Token](../getting-started/api-usage.md#getting-a-token)).
 
 ### 2. Create Home Assistant Sensors
 
@@ -76,4 +76,4 @@ card_mod:
 ```
 
 !!! tip
-    Due to how Home Assistant works with images, I had to include the additional styling to get the images to not appear distorted. This requires an [additional installation](https://github.com/thomasloven/lovelace-card-mod) from HACS.
+    Due to how Home Assistant works with images, the card needs additional styling to get the images to not appear distorted. This requires an [additional installation](https://github.com/thomasloven/lovelace-card-mod) from HACS.

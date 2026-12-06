@@ -54,8 +54,7 @@ Don't forget to change the <code>mydomain.duckdns</code> into your personal doma
 Navigate to the config folder of SWAG and head to <code>proxy-confs</code>. If you used the example above, you should navigate to: <code>/etc/config/swag/nginx/proxy-confs/</code>.
 There are a lot of preconfigured files to use for different apps such as radarr, sonarr, overseerr, ...
 
-To use the bundled configuration file, simply rename <code>spork.subdomain.conf.sample</code> in the proxy-confs folder to <code>spork.subdomain.conf</code>. Currently, you will have to change the $upstream_app and $upstream_port to spork-frontend and port 3000. This will be added to the bundled config files once the beta is released.
-Alternatively, you can create a new file <code>spork.subdomain.conf</code> in proxy-confs with the following configuration:
+Create a new file <code>spork.subdomain.conf</code> in proxy-confs with the following configuration. It assumes the Spork container is named <code>spork</code> and is on the same Docker network as SWAG:
 
 !!! example "spork.subdomain.conf"
 ```yaml
@@ -72,8 +71,8 @@ server {
   location / {
     include /config/nginx/proxy.conf;
     include /config/nginx/resolver.conf;
-    set $upstream_app spork-frontend;
-    set $upstream_port 3000;
+    set $upstream_app spork;
+    set $upstream_port 9000;
     set $upstream_proto http;
     proxy_pass $upstream_proto://$upstream_app:$upstream_port;
   }

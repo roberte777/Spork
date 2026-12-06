@@ -12,12 +12,10 @@
     <p style="font-size: 0.75rem; font-weight: 500;">Set up your Foods and Units</p>
     Do the following just **once**. Doing this applies to your whole group, so be careful.
 
-    1. Click on your name in the upper left corner to get to your settings
-    2. In the bottom right, select `Manage Data`
-    3. In the Management page, make sure that a little orange button says `Foods`
-    4. If your Foods database is empty, click `Seed`. You should end up with a list of foods. (Wait a bit for seeding to happen, and try not to seed more than once or you will have duplicates)
-    5. Click the little orange `Foods` button and now choose `Units`.
-    6. Click `Seed`. You should end up with a list of units (e.g. `tablespoon`)
+    1. Open your profile and choose `Manage Data` (or go to `/group/data/foods`)
+    2. On the `Foods` page, if your Foods database is empty, click `Seed`. You should end up with a list of foods. (Wait a bit for seeding to happen, and try not to seed more than once or you will have duplicates)
+    3. Switch to the `Units` page
+    4. Click `Seed`. You should end up with a list of units (e.g. `tablespoon`)
 
     Initial seeding of Units is pretty complete, but there are many Foods in the world. You'll probably find that you need to add Foods to the database during parsing for the first several recipes. Once you have a well-populated Food database, there are API routes to parse ingredients automatically in bulk. But this is not a good idea without a very complete set of Foods.
 
@@ -27,12 +25,11 @@
 
     1. Go to a recipe
     2. Click the Edit button/icon
-    3. Scroll to the ingredients and you should see fields for Amount, Unit, Food, and Note. The Note in particular will contain the original text of the Recipe.
-    4. Click `Parse` and you will be taken to the ingredient parsing page.
-    5. Choose your parser. The `Natural Language Parser` works very well, but you can also use the `Brute Parser`, or the `AI Parser` if you've [enabled AI support](./installation/ai-providers.md).
-    6. Click `Parse All`, and your ingredients should be separated out into Units and Foods based on your seeding in Step 1 above.
-    7. For ingredients where the Unit or Food was not found, you can click a button to accept an automatically suggested Food to add to the database. Or, manually enter the Unit/Food and hit `Enter` (or click `Create`) to add it to the database
-    8. When done, click `Save All` and you will be taken back to the recipe. Now the Unit and Food fields of the recipe should be filled out.
+    3. Scroll to the ingredients and click `Parse`
+    4. Choose your parser. The `Natural Language Processor` works very well, but you can also use the `Brute Parser`, or the AI parser if you've [enabled AI support](./installation/ai-providers.md).
+    5. Spork splits each ingredient into an amount, unit, food, and note based on the foods and units you seeded above.
+    6. For each unit or food Spork doesn't recognize, create it, add the text as an alias of an existing one, or fix it by hand, then click `Next`
+    7. Review the parsed ingredients and click `Save`. The Unit and Food fields of the recipe are now filled out.
 
     Scaling up this recipe or adding it to a Shopping List will now smartly take care of ingredient amounts and duplicate combinations.
 
@@ -49,16 +46,15 @@
 
     1. Go to a recipe
     2. Click the Edit button/icon
-    3. Click the Recipe Settings gear and select `Show Nutritional Values`
+    3. Open `Recipe Settings` and turn on `Show Nutrition Values`
     4. Scroll down to manually fill out the Nutritional Values
     5. Save
 
     **Show Nutritional Values by default**
 
-    1. Click your username in the top left
-    2. Click the 'Household Settings' button
-    3. Under 'Household Recipe Preferences', click to select 'Show nutrition information'
-    4. Click 'Update'
+    1. Open your profile and choose 'Household Settings'
+    2. Under 'Household Recipe Preferences', select 'Show nutrition information'
+    3. Click 'Save household settings'
 
 
 ??? question "Why Link Ingredients to a Recipe Step?"
@@ -72,9 +68,9 @@
     1. Go to a recipe
     2. Click the Edit button/icon
     3. Scroll down to the step you want to link ingredients to
-    4. Click the ellipsis button next to the step and click 'Link Ingredients'
+    4. Open the menu next to the step and click 'Link references'
     5. Check off the Ingredient(s) that you want to link to that step
-    6. Optionally, click 'Next step' to continue linking remaining ingredients to steps, or click 'Save' to Finish
+    6. Optionally, click 'Next step' to continue linking remaining ingredients to steps, or click 'Save' to finish
     7. Click 'Save' on the Recipe
 
     You can optionally link the same ingredient to multiple steps, which is useful for prepping an ingredient in one step and using it in another.
@@ -85,9 +81,9 @@
 
     Spork can use fuzzy search, which is robust to minor typos. For example, searching for "brocolli" will still find your recipe for "broccoli soup". But fuzzy search is only functional on a Postgres database backend. To enable fuzzy search you will need to migrate to Postgres:
 
-    1. Backup your database and download the .zip file (same as when [migrating](./migrating-to-mealie-v1.md))
+    1. Create a backup and download the .zip file (see [Backups and Restoring](./usage/backups-and-restoring.md))
     2. Set up a [Postgres](./installation/postgres.md) instance of Spork
-    3. Upload the backup .zip and click to apply it (as as migration)
+    3. Upload the backup .zip on the new instance and restore it
 
 ??? question "How can I attach an image or video to a Recipe?"
 
@@ -233,7 +229,7 @@
 
     Exposing Spork or any service to the internet can pose significant security risks. Before proceeding, carefully evaluate the potential impacts on your system. Due to the unique nature of each network, we cannot provide specific steps for your setup.
 
-    There is a community guide available for one way to potentially set this up, and you could reach out on Discord for further discussion on what may be best for your network.
+    The [SWAG community guide](../community-guide/swag.md) shows one way to set up a reverse proxy.
 
 
 ??? question "Can I use fail2ban with Spork?"
@@ -253,9 +249,9 @@
 
     ### Is it safe to upgrade Spork?
 
-    Yes. If you are using the v1 branches (including beta), you can upgrade to the latest version of Spork without performing a site Export/Restore. This process was required in previous versions of Spork, however we've automated the database migration process to make it easier to upgrade. Note that if you were using the v0.5.x version, you CANNOT upgrade to the latest version automatically. You must follow the migration instructions in the documentation.
+    Yes. Spork migrates its database automatically when it starts, so you don't need to export and restore your data. Read the release notes and take a backup before you upgrade.
 
-    - [Migration From v0.5.x](./migrating-to-mealie-v1.md)
+    - [Updating Spork](./updating.md)
 
 
 ## Technical Considerations
@@ -300,7 +296,7 @@
 
     ### Why a database?
 
-    Some users of static-site generator applications like ChowDown have expressed concerns about their data being stuck in a database. Considering this is a new project, it is a valid concern to be worried about your data. Spork specifically addresses this concern by providing automatic daily backups that export your data in json, plain-text markdown files, and/or custom Jinja2 templates. **This puts you in control of how your data is represented** when exported from Spork, which means you can easily migrate to any other service provided Spork doesn't work for you.
+    Some users of static-site generator applications like ChowDown have expressed concerns about their data being stuck in a database. Spork addresses this by letting you export your recipes from the group data pages or through the API, and by making full backups that are plain .zip files. **This keeps you in control of your data**, so you can move to another service if Spork doesn't work for you.
 
     As to why we need a database?
 
@@ -310,11 +306,11 @@
 
 ## Usability
 
-??? question "Why is there no 'Keep Screen Alive' button when I access a recipe?"
+??? question "Why is there no 'Keep screen on' switch when I open a recipe?"
 
-    ### Why is there no "Keep Screen Alive" button when I access a recipe?
+    ### Why is there no "Keep screen on" switch when I open a recipe?
 
-    You've perhaps visited the Spork Demo and noticed that it had a "Keep Screen Alive" button, but it doesn't show up in your own Spork instance.
+    Spork hides the "Keep screen on" switch when your browser can't keep the screen awake.
     There are typically two possible reasons for this:
     1. You're accessing your Spork instance without using HTTPS. The Wake Lock API is only available if HTTPS is used. Read more here: https://developer.mozilla.org/en-US/docs/Web/API/Screen_Wake_Lock_API
     2. You're accessing your Spork instance on a browser which doesn't support the API. You can test this here: https://vueuse.org/core/useWakeLock/#demo
