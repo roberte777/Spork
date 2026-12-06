@@ -1,4 +1,11 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
+
+// The mock OIDC login page sets `autofocus` on its username field. WebKit applies it only after the
+// page's render-blocking Google Fonts stylesheet loads, even when a field is already focused, so it
+// can move focus mid-fill and put the claims JSON into the username field. Wait for it first.
+async function waitForMockLoginForm(page: Page) {
+    await expect(page.getByPlaceholder('Enter any user/subject')).toBeFocused();
+}
 
 test('password login', async ({ page }) => {
     const username = "changeme@example.com"
@@ -28,6 +35,7 @@ test('oidc initial login', async ({ page }) => {
 
     await page.goto('/login');
     await page.getByRole('button', { name: 'Login with OAuth' }).click();
+    await waitForMockLoginForm(page);
     await page.getByPlaceholder('Enter any user/subject').fill(username);
     await page.getByPlaceholder('Optional claims JSON value,').fill(JSON.stringify(claims));
     await page.getByRole('button', { name: 'Sign-in' }).click();
@@ -51,6 +59,7 @@ test('oidc login with user not in propery group', async ({ page }) => {
 
     await page.goto('/login');
     await page.getByRole('button', { name: 'Login with OAuth' }).click();
+    await waitForMockLoginForm(page);
     await page.getByPlaceholder('Enter any user/subject').fill(username);
     await page.getByPlaceholder('Optional claims JSON value,').fill(JSON.stringify(claims));
     await page.getByRole('button', { name: 'Sign-in' }).click();
@@ -72,6 +81,7 @@ test('oidc sequential login', async ({ page }) => {
 
     await page.goto('/login');
     await page.getByRole('button', { name: 'Login with OAuth' }).click();
+    await waitForMockLoginForm(page);
     await page.getByPlaceholder('Enter any user/subject').fill(username);
     await page.getByPlaceholder('Optional claims JSON value,').fill(JSON.stringify(claims));
     await page.getByRole('button', { name: 'Sign-in' }).click();
@@ -82,6 +92,7 @@ test('oidc sequential login', async ({ page }) => {
 
     await expect(page).toHaveURL(/\/login\?direct=1/);
     await page.getByRole('button', { name: 'Login with OAuth' }).click();
+    await waitForMockLoginForm(page);
     await page.getByPlaceholder('Enter any user/subject').fill(username);
     await page.getByPlaceholder('Optional claims JSON value,').fill(JSON.stringify(claims));
     await page.getByRole('button', { name: 'Sign-in' }).click();
@@ -102,6 +113,7 @@ test('settings page verify oidc', async ({ page }) => {
 
     await page.goto('/login');
     await page.getByRole('button', { name: 'Login with OAuth' }).click();
+    await waitForMockLoginForm(page);
     await page.getByPlaceholder('Enter any user/subject').fill(username);
     await page.getByPlaceholder('Optional claims JSON value,').fill(JSON.stringify(claims));
     await page.getByRole('button', { name: 'Sign-in' }).click();
@@ -139,6 +151,7 @@ test('oidc admin user', async ({ page }) => {
 
     await page.goto('/login');
     await page.getByRole('button', { name: 'Login with OAuth' }).click();
+    await waitForMockLoginForm(page);
     await page.getByPlaceholder('Enter any user/subject').fill(username);
     await page.getByPlaceholder('Optional claims JSON value,').fill(JSON.stringify(claims));
     await page.getByRole('button', { name: 'Sign-in' }).click();

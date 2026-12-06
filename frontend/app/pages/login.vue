@@ -46,9 +46,9 @@
       <template v-if="$appInfo.allowPasswordLogin">
         <v-text-field
           id="username"
+          ref="usernameField"
           v-model="form.email"
           :prepend-inner-icon="$globals.icons.email"
-          autofocus
           autocomplete="username"
           name="username"
           :label="$t('user.email-or-username')"
@@ -205,7 +205,10 @@ const form = reactive({
   remember: true,
 });
 
-useAsyncData(useAsyncKey(), async () => {
+// Awaited so the page renders only once this is known. Otherwise the form is usable before the
+// response lands: the prefill below would overwrite what the user is typing, and a login finishing
+// first would skip the first-login redirect to /admin/setup.
+await useAsyncData(useAsyncKey(), async () => {
   const data = await $axios.get<AppStartupInfo>("/api/app/about/startup-info");
   isDemo.value = data.data.isDemo;
   isFirstLogin.value = data.data.isFirstLogin;
@@ -215,6 +218,11 @@ useAsyncData(useAsyncKey(), async () => {
     form.password = "MyPassword";
   }
 });
+
+// Focused here instead of with Vuetify's `autofocus`, which focuses about 50ms after the field
+// renders and so can pull focus back from the password field mid-typing.
+const usernameField = ref<{ focus: () => void } | null>(null);
+watch(usernameField, field => field?.focus(), { once: true, flush: "post" });
 
 whenever(
   () => loggedIn.value && groupSlug.value,
