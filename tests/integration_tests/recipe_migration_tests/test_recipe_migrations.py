@@ -8,10 +8,12 @@ from zipfile import ZipFile
 
 import pytest
 from fastapi.testclient import TestClient
+from slugify import slugify
 
 from spork.schema.group.group_migration import SupportedMigrations
 from spork.schema.recipe.recipe import RecipeOut
 from spork.schema.recipe.recipe_organizers import ToolSave
+from spork.schema.reports.reports import ReportEntryOut
 from spork.services.migrations import _migration_base
 from spork.services.migrations.utils import migration_helpers
 from tests import data as test_data
@@ -343,6 +345,35 @@ def test_nextcloud_migration_cannot_take_over_another_groups_tool(
     assert untouched
     assert str(untouched.group_id) == g2_user.group_id
     assert untouched.name == other_tool_name
+
+
+def test_nextcloud_malformed_recipe_is_reported_and_others_import(
+    api_client: TestClient, unique_user_fn_scoped: TestUser
+) -> None:
+    """One recipe the cleaner rejects becomes one failed report entry, and the rest of the archive still imports."""
+    unique_user = unique_user_fn_scoped
+    good_name = random_string()
+    bad_name = random_string()
+    good = {"name": good_name, "recipeIngredient": ["1 cup flour"], "recipeInstructions": ["Mix."]}
+    bad = {"name": bad_name, "recipeIngredient": 5, "recipeInstructions": ["Mix."]}
+    archive = _zip_bytes(
+        {
+            f"{good_name}/recipe.json": json.dumps(good),
+            f"{bad_name}/recipe.json": json.dumps(bad),
+        }
+    )
+
+    report = _run_migration(api_client, unique_user, SupportedMigrations.nextcloud, archive)
+
+    assert report["status"] == "partial"
+    failed = [ReportEntryOut.model_validate(entry) for entry in report["entries"] if not entry["success"]]
+    assert len(failed) == 1
+    assert failed[0].message == f"Failed to import {bad_name}"
+    assert failed[0].exception == "TypeError: Unexpected type for ingredients: <class 'int'>, 5"
+    assert [entry["success"] for entry in report["entries"]].count(True) == 1
+
+    response = api_client.get(api_routes.recipes_slug(slugify(good_name)), headers=unique_user.token)
+    assert RecipeOut.model_validate(assert_deserialize(response)).name == good_name
 
 
 def test_migration_rejects_archive_over_size_limit(
