@@ -170,6 +170,10 @@ just docker-prod                    # Build and run production Docker compose
 
 4. **Testing before PRs:** Run `just py-check` and `just ui-check` before submitting PRs
 
+5. **Spec-driven changes (OpenSpec):** For a feature or behavior change, propose it first with `/openspec-propose`, build it with `/openspec-apply-change`, then `/openspec-archive-change` to merge its delta specs into `openspec/specs/`
+   - Change proposals live in `openspec/changes/`; project rules for them go in `openspec/config.yaml`
+   - `openspec init` generated the `openspec*` skills in `.agents/skills/` (symlinked into `.claude/skills/`). Regenerate them with `openspec update` instead of editing them
+
 ## Version Control & Releases
 
 Read `CONTRIBUTING.md` first. Its "Branches, commits, and pull requests" and "Writing Style" sections set the rules for branches, PR titles, PR bodies, and commit messages.
@@ -248,6 +252,7 @@ Read `CONTRIBUTING.md` first. Its "Branches, commits, and pull requests" and "Wr
 
 - `frontend/DESIGN.md` - Design direction, tokens, shared components, motion, and layout rules
 - `flake.nix` - Development tools and environment defaults
+- `openspec/` - Current specs (`specs/`), in-flight change proposals (`changes/`), and `config.yaml`
 - `Justfile` - All development tasks (`just` lists them)
 - `spork/routes/_base/base_controllers.py` - Controller base classes and patterns
 - `spork/repos/repository_factory.py` - Repository factory and available repos

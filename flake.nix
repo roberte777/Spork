@@ -30,6 +30,8 @@
           pkgs.just
           pkgs.git
           pkgs.semgrep
+          # spec-driven change proposals: openspec/
+          pkgs.openspec
           # local services: `just services`
           pkgs.process-compose
           pkgs.postgresql_17
