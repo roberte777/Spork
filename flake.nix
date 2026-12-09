@@ -71,8 +71,10 @@
           : "''${SMTP_FROM_EMAIL:=spork@example.com}"
           : "''${SMTP_AUTH_STRATEGY:=NONE}"
           : "''${BASE_URL:=http://localhost:3000}"
+          : "''${OPENSPEC_TELEMETRY:=0}"
           export DEFAULT_GROUP DEFAULT_HOUSEHOLD PRODUCTION API_PORT API_DOCS TOKEN_TIME \
-            SMTP_HOST SMTP_PORT SMTP_FROM_NAME SMTP_FROM_EMAIL SMTP_AUTH_STRATEGY BASE_URL
+            SMTP_HOST SMTP_PORT SMTP_FROM_NAME SMTP_FROM_EMAIL SMTP_AUTH_STRATEGY BASE_URL \
+            OPENSPEC_TELEMETRY
 
           # Local overrides, read from the repository root
           _spork_root="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
