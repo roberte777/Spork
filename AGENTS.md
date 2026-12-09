@@ -172,7 +172,7 @@ just docker-prod                    # Build and run production Docker compose
 
 5. **Spec-driven changes (OpenSpec):** For a feature or behavior change, propose it first with `/openspec-propose`, build it with `/openspec-apply-change`, then `/openspec-archive-change` to merge its delta specs into `openspec/specs/`
    - Change proposals live in `openspec/changes/`; project rules for them go in `openspec/config.yaml`
-   - `openspec init` generated the `openspec*` skills in `.agents/skills/` (symlinked into `.claude/skills/`). Regenerate them with `just openspec-update` instead of editing them
+   - `openspec init` generated the `openspec*` skills in `.agents/skills/` (symlinked into `.claude/skills/`). Regenerate them with `just openspec-update`, never bare `openspec update` (it reads your global profile), instead of editing them
 
 ## Version Control & Releases
 

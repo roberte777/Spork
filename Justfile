@@ -35,6 +35,10 @@ openspec-update:
     mkdir -p "$home/.config/openspec"
     echo '{"profile": "custom", "workflows": ["propose", "explore", "apply", "update", "sync", "archive"]}' \
       > "$home/.config/openspec/config.json"
+    # Unset the variables that point OpenSpec or its agents at a folder outside that home
+    elsewhere=(USERPROFILE APPDATA FLATPAK_XDG_CONFIG_HOME CODEX_HOME CLAUDE_CONFIG_DIR VIBE_HOME HERMES_HOME
+      AUTOHAND_HOME GROK_HOME SARVAM_HOME REASONIX_HOME)
+    unset "${elsewhere[@]}"
     HOME="$home" XDG_CONFIG_HOME="$home/.config" XDG_DATA_HOME="$home/.local/share" XDG_STATE_HOME="$home/.local/state" \
       OPENSPEC_TELEMETRY=0 OPEN_SPEC_INTERACTIVE=0 openspec update
 
