@@ -66,6 +66,12 @@ An assistant writes each ingredient as a quantity, unit, food and note, like "2 
 
 An assistant only adds a new food or unit to Spork when it asks to by name, and only if nothing similar already exists. When it does, it tells you which foods and units it added. Items added to a shopping list never create new foods.
 
+### Editing a recipe
+
+An assistant changes only the parts of a recipe it names: one ingredient's amount, one step's text, a tag. Everything else stays as it is, including step timers, links between steps and ingredients, and ingredient substitutions. If you edit the recipe in Spork after the assistant read it, its change is refused and it has to read the recipe again, so it can't overwrite your edit.
+
+When an assistant rewrites a step that has a timer but leaves the timer alone, it's told the timer may no longer match, and should mention it to you.
+
 ### Deleting asks first
 
 Deleting a recipe, removing a meal plan entry, removing shopping list items, and deleting a shopping list all need a confirmation. Spork tells the assistant to ask you before it confirms, and deletes nothing until it does.
