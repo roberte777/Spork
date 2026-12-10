@@ -11,7 +11,6 @@ from fastapi import HTTPException
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from pydantic import Field
-from sqlalchemy import delete, select
 from sqlalchemy.exc import IntegrityError
 
 from spork.core.exceptions import NoEntryFound, PermissionDenied
@@ -46,6 +45,7 @@ from ..recipe_edits import (
     INGREDIENT_PREFIX,
     NOTE_PREFIX,
     STEP_PREFIX,
+    Headings,
     apply_changes,
     check_changes,
     content_version,
@@ -55,14 +55,17 @@ from ..schemas import (
     DEFAULT_PER_PAGE,
     DeleteResult,
     IngredientChanges,
+    IngredientEntry,
     IngredientInput,
     IngredientResult,
     IngredientUpdate,
     InstructionChanges,
+    InstructionEntry,
     InstructionInput,
     InstructionResult,
     InstructionUpdate,
     NoteChanges,
+    NoteEntry,
     NoteInput,
     NoteResult,
     NoteUpdate,
@@ -180,7 +183,8 @@ image doesn't refuse an edit."""
 
 
 def _sorted_names(organizers: Sequence[Any]) -> list[str]:
-    return sorted((organizer.name for organizer in organizers), key=str.lower)
+    """Names in order ignoring case, with ties broken by case, so the order and version don't depend on load order."""
+    return sorted((organizer.name for organizer in organizers), key=lambda name: (name.lower(), name))
 
 
 def recipe_detail(ctx: ToolContext, recipe: RecipeOut) -> RecipeDetail:
@@ -480,7 +484,7 @@ class _Lookups:
         key = recipe_key(recipe)
         return self.links[key] if key is not None else None
 
-    def new_ingredient(self, entry: IngredientInput) -> RecipeIngredient:
+    def new_ingredient(self, entry: IngredientEntry) -> RecipeIngredient:
         return RecipeIngredient(
             title=_section(entry.section),
             quantity=entry.quantity,
@@ -516,7 +520,14 @@ class _Lookups:
         return new
 
 
-def _new_step(entry: InstructionInput) -> RecipeStep:
+INGREDIENT_HEADINGS = Headings[RecipeIngredient](
+    get=lambda ingredient: ingredient.title or None,
+    set=lambda ingredient, heading: ingredient.model_copy(update={"title": heading}),
+    only=_heading_only,
+)
+
+
+def _new_step(entry: InstructionEntry) -> RecipeStep:
     return RecipeStep(
         title=_section(entry.section) or "",
         summary=(entry.summary or "").strip(),
@@ -542,6 +553,13 @@ def _update_step(old: RecipeStep, change: InstructionUpdate) -> RecipeStep:
     return new
 
 
+STEP_HEADINGS = Headings[RecipeStep](
+    get=lambda step: step.title or None,
+    set=lambda step, heading: step.model_copy(update={"title": heading}),
+    only=lambda step: not (step.summary or step.text),
+)
+
+
 def _timer_warnings(old_steps: Sequence[RecipeStep], changes: InstructionChanges) -> list[str]:
     """Steps whose text changed while a timer they had didn't: the timer may no longer match."""
     steps = dict(zip(item_ids(STEP_PREFIX, len(old_steps)), old_steps, strict=True))
@@ -557,7 +575,7 @@ def _timer_warnings(old_steps: Sequence[RecipeStep], changes: InstructionChanges
     return warnings
 
 
-def _new_note(entry: NoteInput) -> RecipeNote:
+def _new_note(entry: NoteEntry) -> RecipeNote:
     return RecipeNote(title=entry.title, text=entry.text)
 
 
@@ -582,7 +600,7 @@ class _Organizers:
 
     def __init__(self, ctx: ToolContext) -> None:
         self.ctx = ctx
-        self.created: list[tuple[type[Tag] | type[Category] | type[Tool], Any]] = []
+        self.created: list[tuple[type[Tag] | type[Category] | type[Tool], str]] = []
 
     def resolve[T: OrganizerDraft](
         self, model: type[Tag] | type[Category] | type[Tool], draft: type[T], names: list[str]
@@ -591,11 +609,11 @@ class _Organizers:
         names = [name for name in names if name.strip()]
         if not names:
             return []
-        group_id = self.ctx.user.group_id
-        before = set(self.ctx.session.execute(select(model.id).where(model.group_id == group_id)).scalars())
+        repo = self.ctx.repos.recipes
+        before = repo.organizer_ids(model)
         found: dict[str, T] = {}
         for name in names:
-            organizer = self.ctx.repos.recipes.resolve_organizer(model, name)
+            organizer = repo.resolve_organizer(model, name)
             if organizer["id"] not in before and organizer["id"] not in found:
                 self.created.append((model, organizer["id"]))
             found.setdefault(organizer["id"], draft.model_validate(organizer))
@@ -624,9 +642,8 @@ class _Organizers:
 
     def discard_created(self) -> None:
         """Deletes the organizers this write created. Nothing links to them, since the write failed."""
-        for model, id in self.created:
-            self.ctx.session.execute(delete(model).where(model.id == id))
-        self.ctx.session.commit()
+        for model in ORGANIZER_KINDS:
+            self.ctx.repos.recipes.delete_organizers(model, [id for kind, id in self.created if kind is model])
         self.created = []
 
 
@@ -676,12 +693,12 @@ def _recipe_links(ctx: ToolContext, keys: Sequence[str | None], recipe: RecipeOu
 def _lookups(
     ctx: ToolContext,
     fields: RecipeFields,
-    entries: Sequence[IngredientInput | IngredientUpdate],
+    entries: Sequence[IngredientEntry | IngredientUpdate],
     recipe: RecipeOut | None,
 ) -> _Lookups:
     """Resolves the foods, units and linked recipes `entries` name. Raises before anything is written."""
 
-    def sent(entry: IngredientInput | IngredientUpdate, field: str) -> str | None:
+    def sent(entry: IngredientEntry | IngredientUpdate, field: str) -> str | None:
         return getattr(entry, field) if field in entry.model_fields_set else None
 
     names = NameResolver(ctx.repos).resolve(
@@ -858,33 +875,35 @@ def _update_recipe(
         if changes is not None:
             _check_removals(model, current, changes)
 
-    entries: list[IngredientInput | IngredientUpdate] = (
+    entries: list[IngredientEntry | IngredientUpdate] = (
         [*ingredient_changes.update, *ingredient_changes.add] if ingredient_changes is not None else []
     )
     lookups = _lookups(ctx, fields, entries, found)
     data = fields.scalar_data(found)
     warnings: list[str] = []
     if lists.instructions is not None:
-        data["recipe_instructions"] = apply_changes(
-            "step", STEP_PREFIX, found.recipe_instructions, lists.instructions, _update_step, _new_step
+        data["recipe_instructions"], step_warnings = apply_changes(
+            "step", STEP_PREFIX, found.recipe_instructions, lists.instructions, _update_step, _new_step, STEP_HEADINGS
         )
-        warnings = _timer_warnings(found.recipe_instructions, lists.instructions)
+        warnings += _timer_warnings(found.recipe_instructions, lists.instructions) + step_warnings
     if lists.notes is not None:
-        data["notes"] = apply_changes("note", NOTE_PREFIX, found.notes, lists.notes, _update_note, _new_note)
+        data["notes"], _ = apply_changes("note", NOTE_PREFIX, found.notes, lists.notes, _update_note, _new_note)
     RecipeDraft(**data)
 
     organizers = _Organizers(ctx)
 
     def build() -> dict[str, Any]:
         if ingredient_changes is not None:
-            data["recipe_ingredient"] = apply_changes(
+            data["recipe_ingredient"], ingredient_warnings = apply_changes(
                 "ingredient",
                 INGREDIENT_PREFIX,
                 found.recipe_ingredient,
                 ingredient_changes,
                 lookups.update_ingredient,
                 lookups.new_ingredient,
+                INGREDIENT_HEADINGS,
             )
+            warnings[:0] = ingredient_warnings
         if lists.tags is not None:
             data["tags"] = organizers.changed(Tag, TagDraft, found.tags, lists.tags)
         if lists.categories is not None:
@@ -961,7 +980,9 @@ async def update_recipe(
     Change a recipe. Call get_recipe first: pass its version, and name ingredients, steps and notes by its ids.
     Only what the call names changes. Every other field, ingredient, step and note stays exactly as it is, so never
     resend the whole recipe to change part of it. A recipe edited in Spork since your get_recipe is refused; read it
-    again. Ingredients follow the same rules as create_recipe. Check the result's warnings.
+    again. Ingredients follow the same rules as create_recipe. A section's heading belongs to the entry that starts
+    it: removing that entry moves the heading to an entry added in its place, if that has no section of its own, else
+    to the next entry of the section, and `order` moves the heading with its entry. Check the result's warnings.
     """
     fields = RecipeFields(
         name=name,

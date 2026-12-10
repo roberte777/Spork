@@ -89,9 +89,12 @@ SectionField = Field(
     description="Starts a section of the list at this entry, with this heading, such as 'Sauce'. The entries after "
     "it belong to the section until the next entry with a section.",
 )
+IgnoredIdField = Field(
+    None, description="Ignored, so an entry get_recipe returned can be sent as it is. A new entry gets its own id."
+)
 
 
-class IngredientInput(InputModel):
+class IngredientEntry(InputModel):
     """
     One ingredient: at least one of `quantity`, `unit`, `food`, `note` or `recipe`. An entry with only `section`
     is an empty heading.
@@ -116,6 +119,13 @@ class IngredientInput(InputModel):
         return recipe_key(self.recipe)
 
 
+class IngredientInput(IngredientEntry):
+    """An ingredient of a new recipe. It may be one get_recipe returned, so a recipe's list can be copied."""
+
+    id: str | None = IgnoredIdField
+    display: str | None = Field(None, description="Ignored: Spork builds it from the other fields.")
+
+
 def recipe_key(recipe: str | RecipeLinkInput | None) -> str | None:
     """The linked recipe's id or slug, when there is one."""
     if isinstance(recipe, RecipeLinkInput):
@@ -131,7 +141,7 @@ TimerField = Field(
 )
 
 
-class InstructionInput(InputModel):
+class InstructionEntry(InputModel):
     """One step: `text`, `summary` or both. An entry with only `section` is an empty heading."""
 
     section: str | None = SectionField
@@ -146,9 +156,21 @@ class InstructionInput(InputModel):
         return self
 
 
-class NoteInput(InputModel):
+class InstructionInput(InstructionEntry):
+    """A step of a new recipe. It may be one get_recipe returned, so a recipe's steps can be copied."""
+
+    id: str | None = IgnoredIdField
+
+
+class NoteEntry(InputModel):
     title: str = Field(description="The note's heading, such as 'Storage'.")
     text: str
+
+
+class NoteInput(NoteEntry):
+    """A note of a new recipe. It may be one get_recipe returned, so a recipe's notes can be copied."""
+
+    id: str | None = IgnoredIdField
 
 
 # ======================================================================================================================
@@ -177,7 +199,7 @@ class IngredientUpdate(InputModel):
     recipe: str | RecipeLinkInput | None = RecipeLinkField
 
 
-class IngredientAdd(IngredientInput):
+class IngredientAdd(IngredientEntry):
     after: str | None = AfterField
 
 
@@ -191,7 +213,7 @@ class InstructionUpdate(InputModel):
     timer_seconds: int | None = TimerField
 
 
-class InstructionAdd(InstructionInput):
+class InstructionAdd(InstructionEntry):
     after: str | None = AfterField
 
 
@@ -203,7 +225,7 @@ class NoteUpdate(InputModel):
     text: str | None = None
 
 
-class NoteAdd(NoteInput):
+class NoteAdd(NoteEntry):
     after: str | None = AfterField
 
 

@@ -462,6 +462,21 @@ def test_update_to_another_recipes_name_leaves_nothing_behind(
     assert new_tag not in names(api_client, unique_user, api_routes.organizers_tags)
 
 
+def test_failed_update_keeps_the_existing_tags_it_adds(
+    mcp_client: TestClient, api_client: TestClient, api_token: str, unique_user, full_recipe: dict
+):
+    tag = f"Dinner {random_string(5)}"
+    other = tool_data(mcp_client, api_token, "create_recipe", {"name": random_string(), "tags": [tag]})
+
+    message = update_error(mcp_client, api_token, full_recipe, {"name": other["name"], "tags": {"add": [tag]}})
+
+    assert f"A recipe named '{other['name']}' already exists" in message
+    # The tag existed before the call, so the failed write leaves it, and the recipes it's on
+    assert tag in names(api_client, unique_user, api_routes.organizers_tags)
+    assert [saved["name"] for saved in get_recipe(api_client, unique_user, other["slug"])["tags"]] == [tag]
+    assert read(mcp_client, api_token, full_recipe)["tags"] == full_recipe["tags"]
+
+
 def link_step_to_ingredients(api_client: TestClient, user: TestUser, slug: str) -> list[str]:
     """Links the recipe's first step to each of its ingredients, as the recipe editor does. Returns their ids."""
     saved = get_recipe(api_client, user, slug)
@@ -637,6 +652,56 @@ def test_add_remove_and_reorder_ingredients(
     assert all_step_links(api_client, unique_user, linked_recipe["slug"])[1] == ([linked_recipe["garlic_id"]], [])
 
 
+def test_sections_survive_removing_the_entry_that_starts_them(
+    mcp_client: TestClient, api_token: str, unique_user, pantry
+):
+    recipe = tool_data(
+        mcp_client,
+        api_token,
+        "create_recipe",
+        {
+            "name": random_string(),
+            "ingredients": [
+                {"section": "Sauce", "quantity": 2, "unit": "tablespoon", "food": "butter"},
+                {"quantity": 3, "food": "garlic"},
+                {"quantity": 1, "unit": "cup", "food": "butter"},
+            ],
+            "instructions": [
+                {"section": "Sauce", "text": "Melt the butter."},
+                {"text": "Add the garlic."},
+                {"section": "Serve", "text": "Plate it."},
+            ],
+        },
+    )
+
+    # The next entry of each section takes over its heading
+    result = update(
+        mcp_client, api_token, recipe, {"ingredients": {"remove": ["i1"]}, "instructions": {"remove": ["s1"]}}
+    )
+    assert [(i.get("section"), i.get("food")) for i in result["ingredients"]] == [("Sauce", "garlic"), (None, "butter")]
+    assert [(s.get("section"), s["text"]) for s in result["instructions"]] == [
+        ("Sauce", "Add the garlic."),
+        ("Serve", "Plate it."),
+    ]
+    assert result.get("warnings", []) == []
+
+    # A section left with no entry loses its heading, and the result says so
+    result = update(mcp_client, api_token, recipe, {"instructions": {"remove": ["s1"]}})
+    assert [(s.get("section"), s["text"]) for s in result["instructions"]] == [("Serve", "Plate it.")]
+    assert result["warnings"] == [
+        "The section 'Sauce' was removed with step s1, since no step of it is left to carry the heading. To keep it, "
+        "set its section on the step that should start it."
+    ]
+
+    # Reordering moves a heading with its entry, and the result says so
+    result = update(mcp_client, api_token, recipe, {"ingredients": {"order": ["i2", "i1"]}})
+    assert [(i.get("section"), i.get("food")) for i in result["ingredients"]] == [(None, "butter"), ("Sauce", "garlic")]
+    assert result["warnings"] == [
+        "The section 'Sauce' moved with ingredient i1, which starts it. If the section should stay where it was, set "
+        "it on the entry that should start it and clear it from this one."
+    ]
+
+
 @pytest.mark.parametrize(
     ("changes", "message"),
     [
@@ -758,6 +823,41 @@ def test_linked_recipes(mcp_client: TestClient, api_token: str, unique_user, pan
     # Sent as null, it's removed
     removed = update(mcp_client, api_token, created, {"ingredients": {"update": [{"id": "i1", "recipe": None}]}})
     assert "recipe" not in removed["ingredients"][0]
+
+
+def test_create_a_copy_from_get_recipes_lists(mcp_client: TestClient, api_token: str, unique_user, pantry):
+    sauce = tool_data(mcp_client, api_token, "create_recipe", {"name": f"Sauce {random_string(5)}"})
+    source = tool_data(
+        mcp_client,
+        api_token,
+        "create_recipe",
+        {
+            "name": random_string(),
+            "ingredients": [
+                {"section": "Base", "quantity": 1, "unit": "cup", "food": "butter", "note": "soft"},
+                {"quantity": 1, "recipe": sauce["slug"]},
+            ],
+            "instructions": [{"section": "Cook", "summary": "Melt", "text": "Melt the butter.", "timer_seconds": 60}],
+            "notes": [{"title": "Storage", "text": "Keeps a week."}],
+        },
+    )
+
+    # As an assistant copies a recipe: get_recipe's lists, ids and all, sent back unchanged
+    copy = tool_data(
+        mcp_client,
+        api_token,
+        "create_recipe",
+        {
+            "name": random_string(),
+            "ingredients": source["ingredients"],
+            "instructions": source["instructions"],
+            "notes": source["notes"],
+        },
+    )
+
+    assert copy["id"] != source["id"]
+    for field in ("ingredients", "instructions", "notes"):
+        assert copy[field] == source[field]
 
 
 def test_linked_recipe_must_exist_and_not_loop(mcp_client: TestClient, api_token: str, unique_user, pantry):

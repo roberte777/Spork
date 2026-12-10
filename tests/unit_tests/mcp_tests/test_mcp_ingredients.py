@@ -5,7 +5,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 from pydantic import TypeAdapter, ValidationError
 
 from spork.mcp_server.ingredients import NameResolver, ResolvedNames, suggest
-from spork.mcp_server.schemas import IngredientInput, InstructionInput, ShoppingListItemInput
+from spork.mcp_server.schemas import IngredientAdd, IngredientInput, InstructionInput, ShoppingListItemInput
 from spork.schema.recipe.recipe_ingredient import (
     IngredientFoodAliasCreate,
     IngredientFoodOut,
@@ -274,12 +274,17 @@ def test_plain_string_ingredients_are_rejected():
         {"note": ""},
         {"title": "Sauce"},
         {"food": "butter", "extra": "field"},
-        {"id": "i1", "food": "butter"},
     ],
 )
 def test_invalid_ingredient_entries(entry: dict):
     with pytest.raises(ValidationError):
         IngredientInput.model_validate(entry)
+
+
+@pytest.mark.parametrize("entry", [{"id": "i1", "food": "butter"}, {"display": "butter", "food": "butter"}])
+def test_added_ingredients_take_no_id_or_display(entry: dict):
+    with pytest.raises(ValidationError):
+        IngredientAdd.model_validate(entry)
 
 
 @pytest.mark.parametrize(
@@ -292,6 +297,8 @@ def test_invalid_ingredient_entries(entry: dict):
         {"food": "egg"},
         {"recipe": "pesto"},
         {"quantity": 1, "food": "egg", "recipe": {"id": str(uuid4()), "name": "Pesto", "slug": "pesto"}},
+        # As get_recipe returns it: the id and display are ignored
+        {"id": "i1", "food": "butter", "display": "butter"},
     ],
 )
 def test_valid_ingredient_entries(entry: dict):

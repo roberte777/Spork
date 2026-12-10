@@ -6,12 +6,18 @@ show or send: an ingredient's substitutions and original text, a step's links to
 Ids are positions ('i1' is the first ingredient) in the version of the recipe get_recipe returned. Spork gives steps
 new ids on every save, so positions are the only ids all three lists can share. They stay exact because update_recipe
 refuses a call whose version isn't the recipe's current one: the positions it names are the positions it read.
+
+A section heading is stored on the entry that starts the section. Removing that entry moves its heading to the entry
+that takes its place, an added one first, so the rest of the section keeps it, unless the entry was nothing but the
+heading or that entry already starts the same section. Reordering moves a heading with its entry, and the result warns
+when it does.
 """
 
 import hashlib
 import json
 from collections import defaultdict
 from collections.abc import Callable, Sequence
+from dataclasses import dataclass
 from typing import Any, Protocol
 
 from mcp.server.mcpserver.exceptions import ToolError
@@ -98,6 +104,82 @@ def check_changes[U: _Update, A: _Add](kind: str, prefix: str, count: int, chang
     _check(kind, item_ids(prefix, count), changes)
 
 
+@dataclass(frozen=True)
+class Headings[E]:
+    """How a list's entries carry section headings: each heading starts a section at the entry that carries it."""
+
+    get: Callable[[E], str | None]
+    """The heading an entry starts its section with, if any."""
+    set: Callable[[E, str], E]
+    """A copy of an entry that starts a section with this heading."""
+    only: Callable[[E], bool]
+    """Whether an entry is nothing but its heading."""
+
+
+def _keep_removed_headings[E](
+    kind: str,
+    ids: list[str],
+    existing: Sequence[E],
+    entries: dict[str, E],
+    added: dict[str | None, list[str]],
+    removed: set[str],
+    headings: Headings[E],
+) -> list[str]:
+    """
+    Moves the heading of each removed entry that starts a section to the entry that now comes first in its place, in
+    `entries`: the first one added after the entry before it, when it has no section of its own (or the same one) and
+    hasn't taken another removed heading, else the next entry of that section. `added` holds the keys of the added
+    entries by the id they follow. Returns a warning for each heading no entry is left to carry.
+    """
+    warnings = []
+    taken: set[str] = set()
+    for position, id in enumerate(ids):
+        heading = headings.get(existing[position])
+        if id not in removed or not heading or headings.only(existing[position]):
+            continue
+        before = next((kept for kept in reversed(ids[:position]) if kept not in removed), START)
+        first_added = next(iter(added[before]), None)
+        carrier = None
+        if (
+            first_added is not None
+            and first_added not in taken
+            and headings.get(entries[first_added]) in (None, heading)
+        ):
+            carrier = first_added
+            taken.add(first_added)
+        else:
+            for next_id in ids[position + 1 :]:
+                next_heading = headings.get(entries[next_id])
+                if next_id not in removed:
+                    carrier = next_id if next_heading in (None, heading) else None
+                    break
+                if next_heading:
+                    break
+        if carrier is None:
+            warnings.append(
+                f"The section '{heading}' was removed with {kind} {id}, since no {kind} of it is left to carry the "
+                f"heading. To keep it, set its section on the {kind} that should start it."
+            )
+        else:
+            entries[carrier] = headings.set(entries[carrier], heading)
+    return warnings
+
+
+def _moved_heading_warnings[E](
+    kind: str, remaining: list[str], order: list[str], entries: dict[str, E], headings: Headings[E]
+) -> list[str]:
+    """A warning for each entry starting a section that `order` put after a different set of entries."""
+    warnings = []
+    for position, id in enumerate(order):
+        heading = headings.get(entries[id])
+        if heading and set(order[:position]) != set(remaining[: remaining.index(id)]):
+            warnings.append(
+                f"The section '{heading}' moved with {kind} {id}, which starts it. If the section should stay where "
+                "it was, set it on the entry that should start it and clear it from this one."
+            )
+    return warnings
+
+
 def apply_changes[E, U: _Update, A: _Add](
     kind: str,
     prefix: str,
@@ -105,10 +187,12 @@ def apply_changes[E, U: _Update, A: _Add](
     changes: _Changes[U, A],
     update: Callable[[E, U], E],
     create: Callable[[A], E],
-) -> list[E]:
+    headings: Headings[E] | None = None,
+) -> tuple[list[E], list[str]]:
     """
-    The list after `changes`: `update` applies an update to a copy of its entry, `create` builds an added entry.
-    Entries the changes don't name come through unchanged, in their order.
+    The list after `changes`, and warnings about its section headings: `update` applies an update to a copy of its
+    entry, `create` builds an added entry. Entries the changes don't name come through unchanged, in their order,
+    except that one may take over the heading of a removed entry (see the module docstring).
     """
     ids = item_ids(prefix, len(existing))
     _check(kind, ids, changes)
@@ -117,16 +201,24 @@ def apply_changes[E, U: _Update, A: _Add](
     for change in changes.update:
         entries[change.id] = update(entries[change.id], change)
 
+    # Added entries get keys no id has, so a removed entry's heading can move onto one
+    after: dict[str | None, list[str]] = defaultdict(list)
+    for number, add in enumerate(changes.add):
+        key = f"+{number}"
+        entries[key] = create(add)
+        after[add.after].append(key)
+
     removed = set(changes.remove)
-    order = changes.order if changes.order is not None else [id for id in ids if id not in removed]
+    remaining = [id for id in ids if id not in removed]
+    order = changes.order if changes.order is not None else remaining
+    warnings: list[str] = []
+    if headings is not None:
+        warnings += _keep_removed_headings(kind, ids, existing, entries, after, removed, headings)
+        warnings += _moved_heading_warnings(kind, remaining, order, entries, headings)
 
-    after: dict[str | None, list[A]] = defaultdict(list)
-    for add in changes.add:
-        after[add.after].append(add)
-
-    result = [create(add) for add in after[START]]
+    result = [entries[key] for key in after[START]]
     for id in order:
         result.append(entries[id])
-        result.extend(create(add) for add in after[id])
-    result.extend(create(add) for add in after[None])
-    return result
+        result.extend(entries[key] for key in after[id])
+    result.extend(entries[key] for key in after[None])
+    return result, warnings
