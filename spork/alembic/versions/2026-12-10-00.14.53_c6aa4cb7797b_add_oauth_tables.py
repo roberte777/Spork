@@ -81,6 +81,7 @@ def upgrade():
         sa.Column("token_hash", sa.String(), nullable=False),
         sa.Column("grant_id", spork.db.migration_types.GUID(), nullable=False),
         sa.Column("last_used_at", spork.db.migration_types.NaiveDateTime(), nullable=False),
+        sa.Column("consumed_at", spork.db.migration_types.NaiveDateTime(), nullable=True),
         sa.Column("created_at", spork.db.migration_types.NaiveDateTime(), nullable=True),
         sa.Column("update_at", spork.db.migration_types.NaiveDateTime(), nullable=True),
         sa.ForeignKeyConstraint(["grant_id"], ["oauth_grants.id"], ondelete="CASCADE"),

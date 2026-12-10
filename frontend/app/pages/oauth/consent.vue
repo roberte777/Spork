@@ -76,7 +76,7 @@
       <v-alert
         type="error"
         variant="tonal"
-        :text="$t('oauth.consent-error')"
+        :text="framed ? $t('oauth.consent-framed') : $t('oauth.consent-error')"
       />
       <div class="sp-consent__actions">
         <v-btn
@@ -95,6 +95,7 @@
 import AppAuthCard from "~/components/Layout/AppAuthCard.vue";
 import { useUserApi } from "~/composables/api";
 import type { OAuthRequestOut } from "~/lib/api/types/oauth";
+import { isSafeRedirect } from "~/lib/oauth/redirect";
 
 definePageMeta({
   layout: "blank",
@@ -120,10 +121,13 @@ const userName = computed(() => auth.user.value?.fullName || auth.user.value?.us
 const loading = ref(true);
 const details = ref<OAuthRequestOut | null>(null);
 const deciding = ref<"allow" | "deny" | null>(null);
+// Inside another site's frame, that site could trick a click on Allow, so the choices are never shown there
+const framed = ref(false);
 
 async function load() {
   loading.value = true;
-  if (requestToken.value) {
+  framed.value = window.self !== window.top;
+  if (requestToken.value && !framed.value) {
     const { data } = await api.oauth.getRequest(requestToken.value);
     details.value = data;
   }
@@ -137,7 +141,8 @@ async function decide(approve: boolean) {
 
   deciding.value = approve ? "allow" : "deny";
   const { data } = await api.oauth.decide(requestToken.value, approve);
-  if (!data) {
+  // The server only returns redirects it accepts; checked again here because a javascript: URL would run on Spork
+  if (!data || !isSafeRedirect(data.redirectUrl)) {
     deciding.value = null;
     details.value = null;
     return;

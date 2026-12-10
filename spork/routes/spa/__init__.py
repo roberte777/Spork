@@ -62,6 +62,11 @@ class SPAStaticFiles(StaticFiles):
         elif path == "." or response.media_type == "text/html":
             response.headers["Cache-Control"] = "no-cache"
 
+        # The OAuth approval page must never load inside another site, or that site could trick a click on Allow
+        if path.strip("/").split("/")[0] == "oauth":
+            response.headers["X-Frame-Options"] = "DENY"
+            response.headers["Content-Security-Policy"] = "frame-ancestors 'none'"
+
         return response
 
 

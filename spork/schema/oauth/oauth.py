@@ -88,6 +88,7 @@ class OAuthRefreshTokenSave(SporkModel):
     token_hash: str
     grant_id: UUID4
     last_used_at: datetime
+    consumed_at: datetime | None = None
 
 
 class OAuthRefreshTokenOut(OAuthRefreshTokenSave):

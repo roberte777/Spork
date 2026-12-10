@@ -28,6 +28,8 @@ Groups 1–4 land on branch `-1`, groups 5–6 on `-2`, groups 7–9 on `-3`, an
 - [x] 2.5 Add `/api/oauth/requests/{request}`, with GET for the request details and POST for the approve or deny decision returning the redirect URL, using normal session auth. Verify integration tests for allow (code and state), deny (`access_denied` and state), an expired request JWT, and a tampered request JWT.
 - [x] 2.6 Verify end to end in an integration test: register, then authorize, then approve via `/api/oauth/requests`, then exchange the code with a PKCE verifier, then refresh. Include the missing-challenge and unregistered-redirect-URI rejections.
 
+- [x] 2.7 Harden registration and the approval page: refuse unsafe redirect URIs at registration and on every request, cap registration sizes, limit registrations per address and in total, detect refresh token reuse, and keep the approval page out of frames. Verify unit tests for each "Registration is limited" scenario, the reuse scenarios, the SPA framing headers, and Vitest tests that the page never navigates to a script URL or offers choices inside a frame.
+
 ## 3. Connected apps, cleanup and password change
 
 - [x] 3.1 Add `GET /api/oauth/connections` (the current user's grants, with client name, `approved_at` and `last_used_at`) and `DELETE /api/oauth/connections/{id}` (deletes the grant and its tokens), with `*Out` schemas, then run `just generate`. Verify integration tests show users only see and revoke their own grants, and that a revoked client's access token then fails.

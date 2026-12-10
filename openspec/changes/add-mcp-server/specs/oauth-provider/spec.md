@@ -44,6 +44,26 @@ The system SHALL accept dynamic client registration (RFC 7591) from any caller w
 - **WHEN** it calls the token endpoint with a made-up authorization code
 - **THEN** the system rejects the request with `invalid_grant`
 
+### Requirement: Registration is limited
+The system SHALL refuse a registration whose redirect URIs it would not send a browser to, so only HTTPS, HTTP to a loopback host, or an app's own scheme are allowed, never a fragment, and never a scheme the browser runs on the page, like `javascript:` or `data:`. It SHALL cap a client's name length, number and length of redirect URIs, and metadata size. It SHALL refuse registrations from an address past 20 in an hour, and SHALL refuse all registrations while 1000 clients wait for approval.
+
+#### Scenario: Script redirect URI
+- **WHEN** a client registers with the redirect URI `javascript:alert(document.domain)//`
+- **THEN** the system rejects it with `invalid_redirect_uri` and stores nothing
+
+#### Scenario: Plain HTTP to another host
+- **WHEN** a client registers with the redirect URI `http://evil.example.com/callback`
+- **THEN** the system rejects it with `invalid_redirect_uri`
+
+#### Scenario: Loopback and app redirect URIs
+- **WHEN** a client registers with `http://localhost:3118/callback` or `cursor://anysphere.cursor-mcp/oauth/callback`
+- **THEN** the system stores the client
+
+#### Scenario: Too many registrations from one address
+- **GIVEN** an address that registered 20 clients this hour
+- **WHEN** it registers another
+- **THEN** the system responds 429 with `Retry-After`
+
 ### Requirement: Unapproved clients expire
 A registered client that no user has approved within 24 hours of registration SHALL be deleted.
 
@@ -80,6 +100,14 @@ Before issuing an authorization code, the system SHALL show the signed-in user a
 - **WHEN** the user clicks Deny on the approval page
 - **THEN** the browser is redirected to the client's redirect URI with `error=access_denied` and the original `state`, and no code is issued
 
+#### Scenario: Approval page inside another site
+- **WHEN** another site loads the approval page in a frame
+- **THEN** the browser refuses to show it, because the page is served with `frame-ancestors 'none'` and `X-Frame-Options: DENY`, and the page itself offers no Allow or Deny inside a frame
+
+#### Scenario: Unsafe redirect returned to the page
+- **WHEN** the approval page receives a redirect URL with a script scheme
+- **THEN** it does not navigate and shows an error
+
 #### Scenario: Signed-out user
 - **GIVEN** a user who is not signed in
 - **WHEN** a client sends them to the authorization endpoint
@@ -102,7 +130,7 @@ An authorization code SHALL be bound to the client, redirect URI, PKCE challenge
 - **THEN** the system rejects it with `invalid_grant`
 
 ### Requirement: Token lifetimes and refresh rotation
-Access tokens SHALL expire 1 hour after issue. A refresh token SHALL be single-use: exchanging it SHALL return a new access token and a new refresh token and invalidate the old refresh token. A refresh token unused for 90 days SHALL expire.
+Access tokens SHALL expire 1 hour after issue. A refresh token SHALL be single-use: exchanging it SHALL return a new access token and a new refresh token and invalidate the old refresh token. A refresh token unused for 90 days SHALL expire. A consumed refresh token presented more than 30 seconds after it was exchanged SHALL revoke every code and token under its grant (RFC 9700 section 4.14.2), keeping the grant.
 
 #### Scenario: Access token expires
 - **GIVEN** an access token issued 61 minutes ago
@@ -113,6 +141,17 @@ Access tokens SHALL expire 1 hour after issue. A refresh token SHALL be single-u
 - **WHEN** the client exchanges a valid refresh token
 - **THEN** it receives a new access token and a new refresh token
 - **AND** exchanging the old refresh token again fails with `invalid_grant`
+
+#### Scenario: Refresh token reused
+- **GIVEN** a refresh token exchanged 5 minutes ago
+- **WHEN** anyone exchanges it again
+- **THEN** the system rejects it with `invalid_grant`
+- **AND** the access and refresh tokens issued in its place stop working
+
+#### Scenario: Refresh token reused at once
+- **GIVEN** a refresh token exchanged 10 seconds ago
+- **WHEN** the client exchanges it again
+- **THEN** the system rejects it with `invalid_grant` and the tokens issued in its place keep working
 
 #### Scenario: Idle refresh token
 - **GIVEN** a refresh token last used 91 days ago

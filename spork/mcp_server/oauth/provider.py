@@ -8,6 +8,7 @@ from mcp.server.auth.provider import (
     AuthorizationParams,
     OAuthAuthorizationServerProvider,
     RefreshToken,
+    RegistrationError,
     TokenError,
 )
 from mcp.server.auth.settings import AuthSettings, ClientRegistrationOptions, RevocationOptions
@@ -18,7 +19,7 @@ from spork.core.config import get_app_settings
 from spork.db.db_setup import session_context
 from spork.repos.all_repositories import get_repositories
 
-from .service import SCOPE, IssuedTokens, OAuthInvalidGrant, OAuthService, PendingRequest
+from .service import SCOPE, IssuedTokens, OAuthInvalidGrant, OAuthRegistrationError, OAuthService, PendingRequest
 
 
 class SporkAuthorizationCode(AuthorizationCode):
@@ -109,7 +110,11 @@ class SporkOAuthProvider(OAuthAuthorizationServerProvider[SporkAuthorizationCode
                 confidential=confidential,
             )
 
-        client_info.client_secret = await self._run(work)
+        try:
+            client_info.client_secret = await self._run(work)
+        except OAuthRegistrationError as e:
+            code = "invalid_redirect_uri" if e.redirect_uri else "invalid_client_metadata"
+            raise RegistrationError(code, str(e)) from e
 
     # ================================================================
     # Authorization

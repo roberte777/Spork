@@ -107,7 +107,10 @@ class OAuthAuthorizationCode(SqlAlchemyBase, BaseMixins):
 
 
 class OAuthRefreshToken(SqlAlchemyBase, BaseMixins):
-    """Single use: a refresh deletes the row and issues a new one."""
+    """
+    Single use: a refresh marks the row consumed and issues a new one. Consumed rows are kept until they go
+    idle, so a consumed token presented again is recognized as reuse.
+    """
 
     __tablename__ = "oauth_refresh_tokens"
 
@@ -120,6 +123,9 @@ class OAuthRefreshToken(SqlAlchemyBase, BaseMixins):
     grant: Mapped[OAuthGrant] = orm.relationship("OAuthGrant", back_populates="refresh_tokens")
 
     last_used_at: FilterableColumn[datetime] = mapped_column(NaiveDateTime, nullable=False, index=True)
+    # When it was exchanged for a new one. Presenting a consumed token means it was copied, so every token
+    # under its grant is revoked.
+    consumed_at: Mapped[datetime | None] = mapped_column(NaiveDateTime, nullable=True)
 
     access_tokens: Mapped[list[OAuthAccessToken]] = orm.relationship(
         "OAuthAccessToken", back_populates="refresh_token", cascade="all, delete-orphan"

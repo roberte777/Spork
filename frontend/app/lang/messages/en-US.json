@@ -1606,6 +1606,7 @@
     "allow": "Allow",
     "deny": "Deny",
     "consent-error": "This connection request has expired or isn't valid. Go back to the app and connect again.",
+    "consent-framed": "For your safety, this page only works in its own tab. Go back to the app and connect again.",
     "connected-apps": "Connected Apps",
     "connected-apps-eyebrow": "your assistants",
     "connected-apps-description": "Apps you've allowed to use your Spork account, like an AI assistant. Revoke one to sign it out.",

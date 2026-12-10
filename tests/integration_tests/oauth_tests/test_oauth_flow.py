@@ -218,6 +218,16 @@ def test_unregistered_redirect_uri(oauth_client: TestClient):
     assert response.json()["error"] == "invalid_request"
 
 
+def test_script_redirect_uri_is_refused(oauth_client: TestClient):
+    response = oauth_client.post(
+        "/register",
+        json={"client_name": "Claude", "redirect_uris": ["javascript:alert(document.domain)//"]},
+    )
+
+    assert response.status_code == 400
+    assert response.json()["error"] == "invalid_redirect_uri"
+
+
 def test_made_up_code_from_unapproved_client(oauth_client: TestClient):
     registered = register_client(oauth_client)
     response = exchange_code(oauth_client, registered, "spk_oac_made-up", Pkce.new().verifier)

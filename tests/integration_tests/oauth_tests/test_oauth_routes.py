@@ -74,3 +74,13 @@ def test_spa_still_serves_other_pages(oauth_client: TestClient):
     response = oauth_client.get("/some/client/route")
     assert response.status_code == 200
     assert "spa index" in response.text
+
+
+def test_registration_is_rate_limited_per_address(rate_limited_client: TestClient):
+    body = {"client_name": "Claude", "redirect_uris": ["https://client.example.com/callback"]}
+    assert rate_limited_client.post("/register", json=body).status_code == 201
+    assert rate_limited_client.post("/register", json=body).status_code == 201
+
+    response = rate_limited_client.post("/register", json=body)
+    assert response.status_code == 429
+    assert int(response.headers["retry-after"]) > 0

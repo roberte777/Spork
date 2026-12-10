@@ -68,6 +68,7 @@ class AlchemyExporter(BaseService):
         "tokens_valid_after",
         "approved_at",
         "last_used_at",
+        "consumed_at",
     }
     """Column names restored back into datetimes. Anything stored as a `NaiveDateTime` and missing
     here comes back from a backup as a string; `test_every_datetime_column_survives_a_backup` guards

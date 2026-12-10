@@ -2,15 +2,16 @@ from datetime import UTC, datetime, timedelta
 from uuid import uuid4
 
 import pytest
-from mcp.server.auth.provider import AuthorizationParams, TokenError
+from mcp.server.auth.provider import AuthorizationParams, RegistrationError, TokenError
 from mcp.shared.auth import OAuthClientInformationFull, OAuthToken
 from pydantic import AnyUrl
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from spork.db.models.users.oauth import OAuthAccessToken, OAuthAuthorizationCode, OAuthClient, OAuthRefreshToken
+from spork.mcp_server.oauth import service as oauth_service
 from spork.mcp_server.oauth.provider import SporkAccessToken, SporkOAuthProvider
-from spork.mcp_server.oauth.service import OAuthService
+from spork.mcp_server.oauth.service import OAuthRequestError, OAuthService, redirect_uri_problem
 from spork.mcp_server.oauth.tokens import hash_token
 from spork.repos.all_repositories import get_repositories
 from tests.utils.fixture_schemas import TestUser
@@ -228,6 +229,47 @@ async def test_refresh_rotates_the_tokens(
 
 
 @pytest.mark.asyncio
+async def test_reused_refresh_token_within_the_grace_period_revokes_nothing(
+    provider: SporkOAuthProvider, clock: Clock, session: Session, unique_user: TestUser
+):
+    """A client that refreshes twice at once gets invalid_grant for the second, but stays signed in."""
+    client, tokens = await connect(provider, clock, session, unique_user)
+    assert tokens.refresh_token
+    old_refresh = await provider.load_refresh_token(client, tokens.refresh_token)
+    assert old_refresh is not None
+    rotated = await provider.exchange_refresh_token(client, old_refresh, ["spork"])
+    assert rotated.refresh_token
+
+    clock.advance(seconds=29)
+    assert await provider.load_refresh_token(client, tokens.refresh_token) is None
+
+    assert await provider.load_access_token(rotated.access_token) is not None
+    assert await provider.load_refresh_token(client, rotated.refresh_token) is not None
+
+
+@pytest.mark.asyncio
+async def test_reused_refresh_token_revokes_every_token_of_the_grant(
+    provider: SporkOAuthProvider, clock: Clock, session: Session, unique_user: TestUser
+):
+    """An old refresh token coming back means someone copied it, so the grant's tokens all stop working."""
+    client, tokens = await connect(provider, clock, session, unique_user)
+    assert tokens.refresh_token
+    old_refresh = await provider.load_refresh_token(client, tokens.refresh_token)
+    assert old_refresh is not None
+    rotated = await provider.exchange_refresh_token(client, old_refresh, ["spork"])
+    assert rotated.refresh_token
+
+    clock.advance(minutes=5)
+    assert await provider.load_refresh_token(client, tokens.refresh_token) is None
+
+    assert await provider.load_access_token(rotated.access_token) is None
+    assert await provider.load_refresh_token(client, rotated.refresh_token) is None
+    # The grant stays, so the app shows in Connected apps until the user removes it, and can ask again
+    repos = get_repositories(session, group_id=None, household_id=None)
+    assert client.client_id in [grant.client_id for grant in repos.oauth_grants.get_for_user(unique_user.user_id)]
+
+
+@pytest.mark.asyncio
 async def test_refresh_token_expires_after_90_idle_days(
     provider: SporkOAuthProvider, clock: Clock, session: Session, unique_user: TestUser
 ):
@@ -354,3 +396,103 @@ async def test_last_use_is_recorded_at_most_once_a_minute(
 
     clock.advance(seconds=2)
     assert await last_used_at() == clock.now
+
+
+# ================================================================
+# Registration rules
+
+
+@pytest.mark.parametrize(
+    "uri",
+    [
+        "https://claude.ai/api/mcp/auth_callback",
+        "http://localhost:3118/callback",
+        "http://127.0.0.1:8080/cb",
+        "http://[::1]:8080/cb",
+        "cursor://anysphere.cursor-mcp/oauth/callback",
+    ],
+)
+def test_allowed_redirect_uris(uri: str):
+    assert redirect_uri_problem(uri) is None
+
+
+@pytest.mark.parametrize(
+    "uri",
+    [
+        "javascript:alert(document.domain)//",
+        "JavaScript:alert(1)",
+        " javascript:alert(1)",
+        "java\tscript:alert(1)",
+        "data:text/html,<script>alert(1)</script>",
+        "vbscript:msgbox(1)",
+        "file:///etc/passwd",
+        "http://evil.example.com/callback",
+        "https://client.example.com/callback#fragment",
+        "https:///no-host",
+        "no-scheme",
+    ],
+)
+def test_refused_redirect_uris(uri: str):
+    assert redirect_uri_problem(uri) is not None
+
+
+def client_with(**overrides) -> OAuthClientInformationFull:
+    return OAuthClientInformationFull.model_validate({**new_client().model_dump(mode="json"), **overrides})
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("overrides", "error"),
+    [
+        ({"redirect_uris": ["javascript:alert(document.domain)//"]}, "invalid_redirect_uri"),
+        ({"redirect_uris": ["http://evil.example.com/callback"]}, "invalid_redirect_uri"),
+        ({"redirect_uris": [f"https://e{i}.example.com/cb" for i in range(11)]}, "invalid_redirect_uri"),
+        ({"redirect_uris": ["https://client.example.com/" + "a" * 2000]}, "invalid_redirect_uri"),
+        ({"client_name": "x" * 101}, "invalid_client_metadata"),
+        ({"client_uri": "https://client.example.com/" + "a" * 17000}, "invalid_client_metadata"),
+    ],
+)
+async def test_registration_is_refused(provider: SporkOAuthProvider, session: Session, overrides: dict, error: str):
+    client = client_with(**overrides)
+    with pytest.raises(RegistrationError) as raised:
+        await provider.register_client(client)
+
+    assert raised.value.error == error
+    assert session.get(OAuthClient, client.client_id) is None
+
+
+@pytest.mark.asyncio
+async def test_registration_is_refused_while_too_many_clients_wait(
+    provider: SporkOAuthProvider, clock: Clock, session: Session, monkeypatch: pytest.MonkeyPatch
+):
+    repos = get_repositories(session, group_id=None, household_id=None)
+    waiting = repos.oauth_clients.count_unapproved(clock.now - oauth_service.UNAPPROVED_CLIENT_LIFETIME)
+    monkeypatch.setattr(oauth_service, "MAX_UNAPPROVED_CLIENTS", waiting + 1)
+
+    await provider.register_client(new_client())
+    with pytest.raises(RegistrationError) as raised:
+        await provider.register_client(new_client())
+    assert raised.value.error == "invalid_client_metadata"
+
+
+def test_request_for_a_stored_script_redirect_is_refused(session: Session, clock: Clock):
+    """Registration refuses these, but a row stored some other way must still never reach the browser."""
+    evil = "javascript:alert(document.domain)//"
+    service = OAuthService(get_repositories(session, group_id=None, household_id=None), clock=clock)
+    client_id = str(uuid4())
+    service.repos.oauth_clients.create(
+        oauth_service.OAuthClientSave(
+            client_id=client_id, client_secret_hash=None, client_name="Claude", redirect_uris=[evil], client_metadata={}
+        )
+    )
+    request = oauth_service.PendingRequest(
+        client_id=client_id,
+        redirect_uri=evil,
+        redirect_uri_provided_explicitly=True,
+        code_challenge="challenge",
+        state="s",
+        scopes=["spork"],
+    )
+
+    with pytest.raises(OAuthRequestError):
+        service.decide(service.create_request(request), uuid4(), approve=False)

@@ -111,4 +111,27 @@ describe("OAuth consent page", () => {
     expect(mocks.assign).not.toHaveBeenCalled();
     expect(wrapper.text()).toContain("This connection request has expired or isn't valid.");
   });
+
+  test("never sends the browser to a script URL", async () => {
+    mocks.decide.mockResolvedValue({ data: { redirectUrl: "javascript:alert(document.domain)//?error=access_denied" } });
+    const wrapper = mountPage();
+    await flushPromises();
+
+    await wrapper.findAll("button").find(b => b.text() === "Deny")!.trigger("click");
+    await flushPromises();
+
+    expect(mocks.assign).not.toHaveBeenCalled();
+    expect(wrapper.text()).toContain("This connection request has expired or isn't valid.");
+  });
+
+  test("inside another site's frame it offers no choices", async () => {
+    vi.stubGlobal("top", {});
+    const wrapper = mountPage();
+    await flushPromises();
+
+    expect(mocks.getRequest).not.toHaveBeenCalled();
+    const text = wrapper.text();
+    expect(text).toContain("this page only works in its own tab");
+    expect(text).not.toContain("Allow");
+  });
 });

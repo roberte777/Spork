@@ -1,7 +1,7 @@
 from datetime import datetime, timedelta
 
 from pydantic import UUID4
-from sqlalchemy import Delete, delete, or_, select, update
+from sqlalchemy import Delete, delete, func, or_, select, update
 
 from spork.db.models.users.oauth import (
     OAuthAccessToken,
@@ -43,6 +43,14 @@ class RepositoryOAuthClients(RepositoryGeneric[OAuthClientOut, OAuthClient]):
         self.session.commit()
         return result.rowcount  # type: ignore[attr-defined]
 
+    def count_unapproved(self, registered_after: datetime) -> int:
+        """How many clients registered after `registered_after` no user has approved."""
+        stmt = select(func.count(OAuthClient.client_id)).where(
+            OAuthClient.created_at > registered_after,
+            ~select(OAuthGrant.id).where(OAuthGrant.client_id == OAuthClient.client_id).exists(),
+        )
+        return self.session.execute(stmt).scalar_one()
+
 
 class RepositoryOAuthGrants(RepositoryGeneric[OAuthGrantOut, OAuthGrant]):
     def get_for_user(self, user_id: UUID4) -> list[OAuthGrantOut]:
@@ -81,10 +89,19 @@ class RepositoryOAuthGrants(RepositoryGeneric[OAuthGrantOut, OAuthGrant]):
 
     def revoke(self, grant_id: UUID4) -> None:
         """Deletes the grant and every code and token issued under it."""
-        for model in (OAuthAccessToken, OAuthRefreshToken, OAuthAuthorizationCode):
-            self.session.execute(_no_sync(delete(model).where(model.grant_id == grant_id)))
+        self._delete_tokens(grant_id)
         self.session.execute(_no_sync(delete(OAuthGrant).where(OAuthGrant.id == grant_id)))
         self.session.commit()
+
+    def revoke_tokens(self, grant_id: UUID4) -> None:
+        """Deletes every code and token issued under the grant, keeping the grant, so the app must ask the user
+        again."""
+        self._delete_tokens(grant_id)
+        self.session.commit()
+
+    def _delete_tokens(self, grant_id: UUID4) -> None:
+        for model in (OAuthAccessToken, OAuthRefreshToken, OAuthAuthorizationCode):
+            self.session.execute(_no_sync(delete(model).where(model.grant_id == grant_id)))
 
 
 class RepositoryOAuthAuthorizationCodes(RepositoryGeneric[OAuthAuthorizationCodeOut, OAuthAuthorizationCode]):
@@ -112,20 +129,34 @@ class RepositoryOAuthRefreshTokens(RepositoryGeneric[OAuthRefreshTokenOut, OAuth
     def get_by_hash(self, token_hash: str) -> OAuthRefreshTokenOut | None:
         return self.get_one(token_hash, "token_hash")
 
-    def consume(self, token_hash: str) -> bool:
+    def consume(self, token_hash: str, now: datetime) -> bool:
         """
-        Deletes the refresh token and the access tokens issued with it. Returns False when it was already gone,
-        so two concurrent refreshes can't both succeed.
+        Marks the refresh token consumed and deletes the access tokens issued with it. Returns False when it was
+        already consumed or is gone, so two concurrent refreshes can't both succeed.
         """
+        result = self.session.execute(
+            update(OAuthRefreshToken)
+            .where(OAuthRefreshToken.token_hash == token_hash, OAuthRefreshToken.consumed_at.is_(None))
+            .values(consumed_at=now)
+            .execution_options(synchronize_session=False)
+        )
+        consumed = result.rowcount == 1  # type: ignore[attr-defined]
+        if consumed:
+            self._delete_access_tokens(token_hash)
+        self.session.commit()
+        return consumed
+
+    def delete_by_hash(self, token_hash: str) -> None:
+        """Deletes the refresh token and the access tokens issued with it."""
+        self._delete_access_tokens(token_hash)
+        self.session.execute(_no_sync(delete(OAuthRefreshToken).where(OAuthRefreshToken.token_hash == token_hash)))
+        self.session.commit()
+
+    def _delete_access_tokens(self, token_hash: str) -> None:
         issued_with = select(OAuthRefreshToken.id).where(OAuthRefreshToken.token_hash == token_hash)
         self.session.execute(
             _no_sync(delete(OAuthAccessToken).where(OAuthAccessToken.refresh_token_id.in_(issued_with)))
         )
-        result = self.session.execute(
-            _no_sync(delete(OAuthRefreshToken).where(OAuthRefreshToken.token_hash == token_hash))
-        )
-        self.session.commit()
-        return result.rowcount == 1  # type: ignore[attr-defined]
 
     def delete_idle(self, last_used_before: datetime) -> int:
         """Deletes refresh tokens last used before `last_used_before`, with the access tokens issued with them."""

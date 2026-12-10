@@ -104,6 +104,8 @@ The SDK's `/authorize` handler validates the client, the redirect URI and the PK
 4. **The user decides:** **Allow** or **Deny** calls `POST /api/oauth/requests/{jwt}` with `{approve: bool}`. That endpoint uses the normal session auth. It creates or updates the grant, issues the code, and returns the redirect URL (`code` and `state`, or `error=access_denied`).
 5. **The page redirects** the browser with `window.location`.
 
+The page runs on Spork's origin and navigates to a URL a stranger registered, so the redirect URI rules matter. The SDK accepts any URL, including `javascript:`. Spork refuses those at registration, again when reading a request, and the page refuses them a third time before navigating. The page must also never load inside another site's frame, where that site could trick a click on Allow. The SPA serves `/oauth/*` with `frame-ancestors 'none'` and `X-Frame-Options: DENY`, and the page shows no choices when framed, which also covers the dev server.
+
 *Alternative:* a server-rendered consent page. Rejected because it would need its own login handling, and OIDC only finishes inside the SPA.
 
 *Alternative:* a database table for pending requests. Rejected because a signed JWT needs no cleanup and the request is useless without a signed-in user anyway.
@@ -186,7 +188,8 @@ After a successful MCP `create_recipe`, `update_recipe` or `import_recipe_from_u
 - **Sub-path deployments, like `https://host/spork`:** RFC 8414 metadata sits at the origin root, which a sub-path reverse proxy doesn't route to Spork → The docs say OAuth needs Spork at the root of its host, and API tokens still work.
 - **Synchronous database work in async tools** → Run in a thread pool (Decision 7). MCP traffic from one user is light.
 - **Prompt injection through imported recipe text** that reaches the model → Every destructive tool needs `confirm: true`, the model is told to ask the user before passing it, and tools never act on another user's data.
-- **Registration spam** filling `oauth_clients` → Unapproved clients are deleted after 24 hours. If needed later, rate limiting can be added at the reverse proxy.
+- **Registration spam** filling `oauth_clients` → Each registration's size is capped. Each address gets 20 registrations an hour, counted in memory per worker. At most 1000 clients can wait for approval, and unapproved clients are deleted after 24 hours. The per-address limit trusts the address uvicorn reports, so a proxy that forwards spoofable headers weakens it, and the overall cap is the backstop.
+- **A copied refresh token** → Rotation means the real client only holds the newest token. A consumed token coming back more than 30 seconds later revokes the grant's tokens. The 30 seconds let a client that refreshes twice at once stay signed in.
 - **`fuzz.ratio` at 85 can link a near-miss name to the wrong food**, like "green onion" to "red onion" (~82, so not today, but close) → Results name the matched food for every ingredient, so the model and user can see what linked. The threshold matches what the UI parser already uses.
 - **Removing admin powers through a user copy** relies on every check reading `user.admin` → Add a test for each admin-only path a tool can reach (recipe delete, recipe update on locked recipes).
 
