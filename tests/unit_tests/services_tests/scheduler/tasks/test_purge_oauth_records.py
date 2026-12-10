@@ -5,8 +5,8 @@ from sqlalchemy import update
 from sqlalchemy.orm import Session
 
 from spork.db.models.users.oauth import OAuthClient, OAuthRefreshToken
-from spork.mcp.oauth.service import OAuthService
-from spork.mcp.oauth.tokens import hash_token
+from spork.mcp_server.oauth.service import OAuthService
+from spork.mcp_server.oauth.tokens import hash_token
 from spork.repos.all_repositories import get_repositories
 from spork.repos.repository_factory import AllRepositories
 from spork.schema.oauth.oauth import OAuthAccessTokenSave, OAuthAuthorizationCodeSave, OAuthGrantOut

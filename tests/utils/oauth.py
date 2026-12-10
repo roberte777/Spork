@@ -146,7 +146,7 @@ def connect(client: TestClient, user: TestUser, name: str = "Claude") -> tuple[R
 def access_token_works(token: str) -> bool:
     """Whether the OAuth access token still authenticates, as /mcp will check it."""
     from spork.db.db_setup import session_context
-    from spork.mcp.oauth.service import OAuthService
+    from spork.mcp_server.oauth.service import OAuthService
     from spork.repos.all_repositories import get_repositories
 
     with session_context() as session:

@@ -39,7 +39,7 @@ The current code shapes the approach in these ways:
 
 ### 1. Package layout
 
-Everything new on the backend lives in `spork/mcp/`:
+Everything new on the backend lives in `spork/mcp_server/`:
 
 - **`server.py`:** builds the `MCPServer` and registers the tools.
 - **`tools/`:** `recipes.py`, `organizers.py`, `meal_plans.py`, `shopping_lists.py`.
@@ -133,7 +133,7 @@ REST behavior is unchanged, and the existing route tests guard the refactor.
 
 ### 9. Ingredient matching
 
-`spork/mcp/ingredients.py` wraps the existing `DataMatcher`, which does exact lookups by name, plural and alias (plus abbreviation for units), then `rapidfuzz` `fuzz.ratio` at 85 for foods and 70 for units:
+`spork/mcp_server/ingredients.py` wraps the existing `DataMatcher`, which does exact lookups by name, plural and alias (plus abbreviation for units), then `rapidfuzz` `fuzz.ratio` at 85 for foods and 70 for units:
 
 - **Suggestions:** for an unmatched name, `rapidfuzz.process.extract` over the same keys at a lower cutoff (60) returns up to 5 distinct foods or units.
 - **Explicit creation:** a name in `new_foods` or `new_units` must have no `DataMatcher` match. Otherwise the call fails and returns the match.

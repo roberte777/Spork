@@ -9,9 +9,9 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from spork.db.models.users.oauth import OAuthAccessToken, OAuthAuthorizationCode, OAuthClient, OAuthRefreshToken
-from spork.mcp.oauth.provider import SporkAccessToken, SporkOAuthProvider
-from spork.mcp.oauth.service import OAuthService
-from spork.mcp.oauth.tokens import hash_token
+from spork.mcp_server.oauth.provider import SporkAccessToken, SporkOAuthProvider
+from spork.mcp_server.oauth.service import OAuthService
+from spork.mcp_server.oauth.tokens import hash_token
 from spork.repos.all_repositories import get_repositories
 from tests.utils.fixture_schemas import TestUser
 from tests.utils.oauth import REDIRECT_URI, query_params

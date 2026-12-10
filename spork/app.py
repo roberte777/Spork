@@ -1,12 +1,5 @@
 import re
-import sys
 import warnings
-from pathlib import Path
-
-# Running this file directly (`python spork/app.py`) puts spork/ on sys.path, where spork/mcp would shadow the
-# mcp SDK package
-if sys.path and Path(sys.path[0]).resolve() == Path(__file__).resolve().parent:
-    sys.path.pop(0)
 
 # pyrdfa3 is no longer being updated and has docstrings that emit syntax warnings
 warnings.filterwarnings(
@@ -28,8 +21,8 @@ from spork.core.config import get_app_settings
 from spork.core.root_logger import get_logger
 from spork.core.settings import branding
 from spork.core.settings.static import APP_VERSION
-from spork.mcp.oauth.availability import oauth_available
-from spork.mcp.oauth.routes import register_oauth_routes
+from spork.mcp_server.oauth.availability import oauth_available
+from spork.mcp_server.oauth.routes import register_oauth_routes
 from spork.middleware.body_size_limit import BodySizeLimitMiddleware
 from spork.middleware.locale_context import LocaleContextMiddleware
 from spork.routes import router, spa, utility_routes
@@ -181,7 +174,7 @@ for route in app.routes:
 
 def main():
     uvicorn.run(
-        "spork.app:app",
+        "app:app",
         host="0.0.0.0",
         port=settings.API_PORT,
         reload=True,

@@ -1,7 +1,7 @@
 import pytest
 
 from spork.core.config import get_app_settings
-from spork.mcp.oauth.availability import oauth_available
+from spork.mcp_server.oauth.availability import oauth_available
 
 
 @pytest.mark.parametrize(

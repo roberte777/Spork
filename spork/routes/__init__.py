@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 
-from spork.mcp.oauth import controller as oauth
+from spork.mcp_server.oauth import controller as oauth
 
 from . import (
     admin,

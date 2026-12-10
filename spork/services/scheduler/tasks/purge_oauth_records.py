@@ -1,5 +1,5 @@
 from spork.db.db_setup import session_context
-from spork.mcp.oauth.service import OAuthService
+from spork.mcp_server.oauth.service import OAuthService
 from spork.repos.all_repositories import get_repositories
 
 

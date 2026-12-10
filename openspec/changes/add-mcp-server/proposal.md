@@ -54,7 +54,7 @@ None. `openspec/specs/` has no capabilities yet.
 
 - **Database:** new tables for OAuth clients, authorization codes, access tokens and refresh tokens, with foreign keys to users. Needs an Alembic migration tested on SQLite and PostgreSQL.
 - **Backend:**
-  - A new `spork/mcp/` package containing the MCP server, its tools, and a Spork-backed implementation of the SDK's OAuth provider interface.
+  - A new `spork/mcp_server/` package containing the MCP server, its tools, and a Spork-backed implementation of the SDK's OAuth provider interface.
   - The SDK's auth routes (`/.well-known/*`, `/authorize`, `/token`, `/register`, `/revoke`) and `/mcp` are mounted in `spork/app.py` before the SPA catch-all.
   - New `/api/oauth/*` endpoints for the approval page and the Connected apps list.
   - A new daily scheduler task to delete unapproved clients.
