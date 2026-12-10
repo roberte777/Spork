@@ -15,6 +15,7 @@ from spork.mcp_server.oauth.provider import SporkAccessToken, SporkOAuthProvider
 from spork.mcp_server.oauth.service import OAuthRequestError, OAuthService, redirect_uri_problem
 from spork.mcp_server.oauth.tokens import hash_token
 from spork.repos.all_repositories import get_repositories
+from spork.schema.oauth import OAuthGrantOut, OAuthGrantSave
 from tests.utils.fixture_schemas import TestUser
 from tests.utils.oauth import REDIRECT_URI, query_params
 
@@ -524,7 +525,7 @@ async def test_approving_twice_at_once_returns_one_grant(
     grants = repos.oauth_grants
     create = grants.create
 
-    def create_after_the_other_tab(data):
+    def create_after_the_other_tab(data: OAuthGrantSave) -> OAuthGrantOut:
         # The other tab's request commits its grant between this request's lookup and its insert. This
         # request's pending write is committed first, as SQLite allows one writer at a time.
         session.commit()
