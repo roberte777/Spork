@@ -3,7 +3,6 @@ from datetime import datetime
 
 from anyio import to_thread
 from mcp.server.auth.provider import (
-    AccessToken,
     AuthorizationCode,
     AuthorizationParams,
     OAuthAuthorizationServerProvider,
@@ -19,6 +18,7 @@ from spork.core.config import get_app_settings
 from spork.db.db_setup import session_context
 from spork.repos.all_repositories import get_repositories
 
+from ..auth import SporkAccessToken, load_api_token
 from .service import SCOPE, IssuedTokens, OAuthInvalidGrant, OAuthRegistrationError, OAuthService, PendingRequest
 
 
@@ -28,14 +28,6 @@ class SporkAuthorizationCode(AuthorizationCode):
 
 class SporkRefreshToken(RefreshToken):
     grant_id: UUID4
-
-
-class SporkAccessToken(AccessToken):
-    """An access token that knows who it acts for: the approving user, and a label naming the client."""
-
-    user_id: UUID4
-    client_label: str
-    grant_id: UUID4 | None = None
 
 
 def oauth_auth_settings() -> AuthSettings:
@@ -200,10 +192,12 @@ class SporkOAuthProvider(OAuthAuthorizationServerProvider[SporkAuthorizationCode
     # Access and revocation
 
     async def load_access_token(self, token: str) -> SporkAccessToken | None:
+        """An OAuth access token, or failing that an API token, so /mcp accepts both."""
+
         def work(service: OAuthService) -> SporkAccessToken | None:
             stored = service.load_access_token(token)
             if stored is None:
-                return None
+                return load_api_token(service.repos.session, token)
             return SporkAccessToken(
                 token=token,
                 client_id=stored.grant.client_id,

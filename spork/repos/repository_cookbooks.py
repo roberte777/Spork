@@ -4,9 +4,11 @@ from collections.abc import Iterable
 from fastapi import HTTPException, status
 from pydantic import UUID4
 from slugify import slugify
+from sqlalchemy import ColumnElement, func
 from sqlalchemy.exc import IntegrityError
 
 from spork.db.models.household.cookbook import CookBook
+from spork.repos._utils import parse_uuid
 from spork.repos.repository_generic import HouseholdRepositoryGeneric
 from spork.schema.cookbook.cookbook import CookBookOut, CookBookSave
 from spork.schema.response.responses import ErrorResponse
@@ -27,6 +29,18 @@ class RepositoryCookbooks(HouseholdRepositoryGeneric[CookBookOut, CookBook]):
                 data.slug = slugify(f"{data.name} ({i + 1})")
 
         raise  # raise the last IntegrityError
+
+    def find_id(self, value: str) -> UUID4 | None:
+        """
+        The id of the cookbook in this repo's scope that `value` names, trying in order its id, its slug and its
+        name (ignoring case). Cookbooks can share a name, so a slug picks out the one it belongs to.
+        """
+        text = value.strip()
+        conditions: list[ColumnElement[bool]] = []
+        if (value_id := parse_uuid(text)) is not None:
+            conditions.append(CookBook.id == value_id)
+        conditions += [CookBook.slug == text, func.lower(CookBook.name) == text.lower()]
+        return self.first_id_matching(*conditions)
 
     def create_many(self, data: Iterable[CookBookSave | dict]) -> list[CookBookOut]:  # type: ignore[override]
         return [self.create(entry) for entry in data]

@@ -45,6 +45,7 @@ Everything new on the backend lives in `spork/mcp_server/`:
 - **`tools/`:** `recipes.py`, `organizers.py`, `meal_plans.py`, `shopping_lists.py`.
 - **`schemas.py`:** Pydantic input and output models for the tools.
 - **`context.py`:** turns the authenticated token into a user, repos and services.
+- **`auth.py`:** the `SporkAccessToken` both token kinds become, the API-token check, and the API-token-only verifier.
 - **`ingredients.py`:** food and unit matching, suggestions and creation rules.
 - **`oauth/`:** `provider.py` (the SDK provider protocol), `availability.py` (the `BASE_URL` checks), and the `/api/oauth/*` controller.
 
