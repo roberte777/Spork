@@ -1,38 +1,66 @@
+from collections.abc import Callable
+from dataclasses import dataclass
+from datetime import UTC, datetime
 from functools import partial
-from typing import Annotated
+from typing import Annotated, Any
 
 import sqlalchemy as sa
+from anyio import from_thread
+from fastapi import HTTPException
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from pydantic import Field
 from slugify import slugify
 
-from spork.core.exceptions import NoEntryFound
+from spork.core.exceptions import NoEntryFound, PermissionDenied
 from spork.db.models.household.cookbook import CookBook
 from spork.db.models.recipe.category import Category
 from spork.db.models.recipe.ingredient import IngredientFoodAliasModel, IngredientFoodModel
 from spork.db.models.recipe.tag import Tag
 from spork.db.models.recipe.tool import Tool
 from spork.schema.cookbook.cookbook import CookBookOut
-from spork.schema.recipe.recipe import RecipeOut, RecipeSummary
+from spork.schema.recipe.recipe import MAX_DURATION_SECONDS, RecipeDraft, RecipeOut, RecipeSummary, create_recipe_slug
+from spork.schema.recipe.recipe_ingredient import RecipeIngredient
+from spork.schema.recipe.recipe_notes import RecipeNote
+from spork.schema.recipe.recipe_nutrition import Nutrition
+from spork.schema.recipe.recipe_organizers import CategoryDraft, OrganizerDraft, TagDraft, ToolDraft
+from spork.schema.recipe.recipe_step import RecipeStep
+from spork.schema.recipe.recipe_timeline_events import RecipeTimelineEventCreate, TimelineEventType
 from spork.schema.response.pagination import OrderDirection
+from spork.services.event_bus_service.publishers import (
+    publish_recipe_created,
+    publish_recipe_deleted,
+    publish_recipe_updated,
+)
 from spork.services.query_filter.builder import QueryFilterBuilder
+from spork.services.recipe.import_workflow.exceptions import NoRecipeDataError
+from spork.services.recipe.recipe_data_service import ImageDownloadError, InvalidDomainError, NotAnImageError
+from spork.services.scraper.scraper_strategies import ForceTimeoutException
 from spork.services.urls import url_constructors as urls
 
 from ..context import ToolContext, run_tool
+from ..ingredients import NameResolver, ResolvedNames
 from ..schemas import (
     DEFAULT_PER_PAGE,
+    DeleteResult,
+    IngredientInput,
     IngredientResult,
+    InstructionInput,
     InstructionResult,
+    NoteInput,
     NoteResult,
+    NutritionInput,
     Page,
     PageNumber,
     PerPage,
     RecipeDetail,
     RecipeRef,
     RecipeSummaryResult,
+    RecipeWriteResult,
 )
-from ._common import READ_ONLY, as_uuid, pagination, to_page
+from ._common import ADDS, CHANGES, DELETES, READ_ONLY, Confirm, as_uuid, pagination, require_confirmation, to_page
+
+MAX_MINUTES = MAX_DURATION_SECONDS // 60
 
 # ======================================================================================================================
 # Converting recipes to results
@@ -89,7 +117,9 @@ def _instructions(recipe: RecipeOut) -> list[InstructionResult]:
     for step in recipe.recipe_instructions:
         if step.title:
             results.append(InstructionResult(title=step.title))
-        results.append(InstructionResult(summary=step.summary or None, text=step.text))
+        # A step that only carried a section title has nothing else to show
+        if step.text or step.summary:
+            results.append(InstructionResult(summary=step.summary or None, text=step.text))
     return results
 
 
@@ -255,12 +285,16 @@ async def search_recipes(
     )
 
 
-def _get_recipe(ctx: ToolContext, recipe: str) -> RecipeDetail:
+def find_recipe(ctx: ToolContext, recipe: str) -> RecipeOut:
+    """A recipe of the user's group, by slug or id."""
     try:
-        found = ctx.recipe_service.get_one(recipe)
+        return ctx.recipe_service.get_one(recipe)
     except NoEntryFound as e:
         raise ToolError(f"No recipe has the slug or id '{recipe}'. Call search_recipes to find it.") from e
-    return recipe_detail(ctx, found)
+
+
+def _get_recipe(ctx: ToolContext, recipe: str) -> RecipeDetail:
+    return recipe_detail(ctx, find_recipe(ctx, recipe))
 
 
 async def get_recipe(
@@ -273,6 +307,418 @@ async def get_recipe(
     return await run_tool(lambda ctx: _get_recipe(ctx, recipe))
 
 
+# ======================================================================================================================
+# Writing recipes
+
+RecipeParam = Annotated[str, Field(description="The recipe's slug or id.")]
+NameParam = Annotated[str, Field(min_length=1, description="The recipe's name.")]
+DescriptionParam = Annotated[str | None, Field(description="A short description of the recipe.")]
+ServingsParam = Annotated[float | None, Field(ge=0, description="How many servings the recipe makes.")]
+PrepMinutesParam = Annotated[int | None, Field(ge=0, le=MAX_MINUTES, description="Prep time in minutes.")]
+CookMinutesParam = Annotated[int | None, Field(ge=0, le=MAX_MINUTES, description="Cook time in minutes.")]
+TotalMinutesParam = Annotated[int | None, Field(ge=0, le=MAX_MINUTES, description="Total time in minutes.")]
+IngredientsParam = Annotated[
+    list[IngredientInput] | None,
+    Field(
+        description="The ingredients in order. Each entry is a section heading ({title}) or a structured ingredient "
+        "({quantity, unit, food, note}); free-text lines aren't accepted. Every food and unit must name one Spork "
+        "knows (search_foods and search_units find them), or be listed in new_foods or new_units."
+    ),
+]
+InstructionsParam = Annotated[
+    list[InstructionInput] | None,
+    Field(description="The steps in order. Each entry is a section heading ({title}) or a step ({text, summary})."),
+]
+NotesParam = Annotated[list[NoteInput] | None, Field(description="Notes shown below the instructions.")]
+TagsParam = Annotated[
+    list[str] | None,
+    Field(description="Tag names. Each links to the tag with that name, ignoring case, or creates it."),
+]
+CategoriesParam = Annotated[
+    list[str] | None,
+    Field(description="Category names. Each links to the category with that name, ignoring case, or creates it."),
+]
+ToolsParam = Annotated[
+    list[str] | None,
+    Field(description="Kitchen tool names. Each links to the tool with that name, ignoring case, or creates it."),
+]
+NutritionParam = Annotated[NutritionInput | None, Field(description="Nutrition per serving.")]
+SourceUrlParam = Annotated[str | None, Field(description="Where the recipe comes from.")]
+NewFoodsParam = Annotated[
+    list[str] | None,
+    Field(
+        description="Foods to create, by the exact name an ingredient uses. Only list a food after search_foods "
+        "found nothing like it: a name that matches an existing food is rejected."
+    ),
+]
+NewUnitsParam = Annotated[
+    list[str] | None,
+    Field(
+        description="Units to create, by the exact name an ingredient uses. A name that matches an existing unit "
+        "is rejected."
+    ),
+]
+
+
+@dataclass
+class RecipeFields:
+    """What a create_recipe or update_recipe call sets. None means the call leaves that field alone."""
+
+    name: str | None = None
+    description: str | None = None
+    servings: float | None = None
+    prep_minutes: int | None = None
+    cook_minutes: int | None = None
+    total_minutes: int | None = None
+    ingredients: list[IngredientInput] | None = None
+    instructions: list[InstructionInput] | None = None
+    notes: list[NoteInput] | None = None
+    tags: list[str] | None = None
+    categories: list[str] | None = None
+    tools: list[str] | None = None
+    nutrition: NutritionInput | None = None
+    source_url: str | None = None
+    new_foods: list[str] | None = None
+    new_units: list[str] | None = None
+
+    def scalar_data(self) -> dict[str, Any]:
+        """The fields that need no lookups, as `RecipeDraft` names them."""
+        data: dict[str, Any] = {}
+        if self.name is not None:
+            data["name"] = self.name.strip()
+        if self.description is not None:
+            data["description"] = self.description
+        if self.servings is not None:
+            data["recipe_servings"] = self.servings
+        for minutes, key in (
+            (self.prep_minutes, "prep_time_seconds"),
+            (self.cook_minutes, "perform_time_seconds"),
+            (self.total_minutes, "total_time_seconds"),
+        ):
+            if minutes is not None:
+                data[key] = minutes * 60
+        if self.instructions is not None:
+            data["recipe_instructions"] = _steps(self.instructions)
+        if self.notes is not None:
+            data["notes"] = [RecipeNote(title=note.title, text=note.text) for note in self.notes]
+        if self.nutrition is not None:
+            data["nutrition"] = Nutrition(**self.nutrition.model_dump())
+        if self.source_url is not None:
+            data["org_url"] = self.source_url
+        return data
+
+
+def _ingredients_from(entries: list[IngredientInput], names: ResolvedNames) -> list[RecipeIngredient]:
+    """
+    Spork keeps a section's title on its first ingredient, so a heading entry is folded into the entry after it. A
+    heading with no ingredient after it becomes an empty entry that carries only the title.
+    """
+    ingredients: list[RecipeIngredient] = []
+    heading: str | None = None
+    for entry in entries:
+        if entry.is_heading:
+            if heading is not None:
+                ingredients.append(RecipeIngredient(title=heading))
+            heading = (entry.title or "").strip()
+            continue
+
+        ingredients.append(
+            RecipeIngredient(
+                title=heading,
+                quantity=entry.quantity,
+                unit=names.unit(entry.unit),
+                food=names.food(entry.food),
+                note=(entry.note or "").strip(),
+            )
+        )
+        heading = None
+
+    if heading is not None:
+        ingredients.append(RecipeIngredient(title=heading))
+    return ingredients
+
+
+def _steps(entries: list[InstructionInput]) -> list[RecipeStep]:
+    """As with ingredients, a heading is folded into the step after it."""
+    steps: list[RecipeStep] = []
+    heading: str | None = None
+    for entry in entries:
+        if entry.is_heading:
+            if heading is not None:
+                steps.append(RecipeStep(title=heading, text=""))
+            heading = (entry.title or "").strip()
+            continue
+
+        steps.append(RecipeStep(title=heading or "", summary=entry.summary or "", text=entry.text or ""))
+        heading = None
+
+    if heading is not None:
+        steps.append(RecipeStep(title=heading, text=""))
+    return steps
+
+
+def _organizers[T: OrganizerDraft](
+    ctx: ToolContext, model: type[Tag] | type[Category] | type[Tool], draft: type[T], names: list[str]
+) -> list[T]:
+    """The group's organizers with these names, ignoring case, creating the missing ones."""
+    found: dict[str, T] = {}
+    for name in names:
+        if name.strip():
+            organizer = ctx.repos.recipes.resolve_organizer(model, name)
+            found.setdefault(organizer["id"], draft.model_validate(organizer))
+    return list(found.values())
+
+
+def _write_recipe(
+    ctx: ToolContext, fields: RecipeFields, write: Callable[[RecipeDraft], RecipeOut]
+) -> tuple[RecipeOut, ResolvedNames]:
+    """
+    Resolves and checks everything a recipe write needs, then creates the listed foods and units and writes the
+    recipe with `write`. A draft built from `fields` sets only the fields the call sent, so `patch_one` leaves the
+    others alone.
+    """
+    # Everything that can reject the call runs before anything is written
+    if fields.name is not None:
+        create_recipe_slug(fields.name)
+    entries = fields.ingredients or []
+    names = NameResolver(ctx.repos).resolve(
+        (entry.food for entry in entries),
+        (entry.unit for entry in entries),
+        fields.new_foods or [],
+        fields.new_units or [],
+    )
+    data = fields.scalar_data()
+    RecipeDraft(**data)
+
+    if fields.tags is not None:
+        data["tags"] = _organizers(ctx, Tag, TagDraft, fields.tags)
+    if fields.categories is not None:
+        data["recipe_category"] = _organizers(ctx, Category, CategoryDraft, fields.categories)
+    if fields.tools is not None:
+        data["tools"] = _organizers(ctx, Tool, ToolDraft, fields.tools)
+
+    names.create_new()
+    try:
+        if fields.ingredients is not None:
+            data["recipe_ingredient"] = _ingredients_from(fields.ingredients, names)
+        recipe = write(RecipeDraft(**data))
+    except Exception:
+        names.discard_new()
+        raise
+
+    return recipe, names
+
+
+def _attribute(ctx: ToolContext, recipe: RecipeOut, subject_key: str) -> None:
+    """Adds a timeline event naming the user and the client that made the change."""
+    ctx.repos.recipe_timeline_events.create(
+        RecipeTimelineEventCreate(
+            recipe_id=recipe.id,
+            user_id=ctx.user.id,
+            subject=ctx.translator.t(
+                subject_key, name=ctx.user.full_name or ctx.user.username, client=ctx.client_label
+            ),
+            event_type=TimelineEventType.info,
+            timestamp=datetime.now(UTC),
+        )
+    )
+
+
+def _write_result(ctx: ToolContext, recipe: RecipeOut, names: ResolvedNames | None = None) -> RecipeWriteResult:
+    return RecipeWriteResult(
+        **recipe_detail(ctx, recipe).model_dump(),
+        created_foods=[food.name for food in names.created_foods] if names else [],
+        created_units=[unit.name for unit in names.created_units] if names else [],
+    )
+
+
+def _create_recipe(ctx: ToolContext, fields: RecipeFields) -> RecipeWriteResult:
+    recipe, names = _write_recipe(ctx, fields, ctx.recipe_service.create_one)
+    _attribute(ctx, recipe, "recipe.created-via-client")
+    publish_recipe_created(ctx.publish, ctx.translator, recipe, ctx.group.slug, ctx.base_url)
+    return _write_result(ctx, recipe, names)
+
+
+async def create_recipe(
+    name: NameParam,
+    description: DescriptionParam = None,
+    servings: ServingsParam = None,
+    prep_minutes: PrepMinutesParam = None,
+    cook_minutes: CookMinutesParam = None,
+    total_minutes: TotalMinutesParam = None,
+    ingredients: IngredientsParam = None,
+    instructions: InstructionsParam = None,
+    notes: NotesParam = None,
+    tags: TagsParam = None,
+    categories: CategoriesParam = None,
+    tools: ToolsParam = None,
+    nutrition: NutritionParam = None,
+    source_url: SourceUrlParam = None,
+    new_foods: NewFoodsParam = None,
+    new_units: NewUnitsParam = None,
+) -> RecipeWriteResult:
+    """
+    Create a recipe owned by the user, with the household's default recipe settings. Ingredients are structured:
+    each food and unit must match one Spork knows, or the call saves nothing and returns the closest names to choose
+    from. To add a food or unit Spork doesn't have, list its name in new_foods or new_units. Returns the recipe as
+    saved, with the foods each ingredient linked to.
+    """
+    fields = RecipeFields(
+        name=name,
+        description=description,
+        servings=servings,
+        prep_minutes=prep_minutes,
+        cook_minutes=cook_minutes,
+        total_minutes=total_minutes,
+        ingredients=ingredients,
+        instructions=instructions,
+        notes=notes,
+        tags=tags,
+        categories=categories,
+        tools=tools,
+        nutrition=nutrition,
+        source_url=source_url,
+        new_foods=new_foods,
+        new_units=new_units,
+    )
+    return await run_tool(lambda ctx: _create_recipe(ctx, fields))
+
+
+def _update_recipe(ctx: ToolContext, recipe: str, fields: RecipeFields) -> RecipeWriteResult:
+    found = find_recipe(ctx, recipe)
+    # Checked before the write, which would refuse too, but only after new foods and organizers were created
+    if not ctx.recipe_service.can_update([found.slug]):
+        raise PermissionDenied("The recipe is locked, or its household doesn't let other households edit it.")
+
+    updated, names = _write_recipe(ctx, fields, partial(ctx.recipe_service.patch_one, found.slug))
+    _attribute(ctx, updated, "recipe.updated-via-client")
+    publish_recipe_updated(ctx.publish, ctx.translator, updated, ctx.group.slug, ctx.base_url)
+    return _write_result(ctx, updated, names)
+
+
+async def update_recipe(
+    recipe: RecipeParam,
+    name: Annotated[str | None, Field(min_length=1, description="A new name. The slug changes with it.")] = None,
+    description: DescriptionParam = None,
+    servings: ServingsParam = None,
+    prep_minutes: PrepMinutesParam = None,
+    cook_minutes: CookMinutesParam = None,
+    total_minutes: TotalMinutesParam = None,
+    ingredients: IngredientsParam = None,
+    instructions: InstructionsParam = None,
+    notes: NotesParam = None,
+    tags: TagsParam = None,
+    categories: CategoriesParam = None,
+    tools: ToolsParam = None,
+    nutrition: NutritionParam = None,
+    source_url: SourceUrlParam = None,
+    new_foods: NewFoodsParam = None,
+    new_units: NewUnitsParam = None,
+) -> RecipeWriteResult:
+    """
+    Change a recipe. Only the fields sent change. A list that is sent (ingredients, instructions, notes, tags,
+    categories, tools) replaces the recipe's whole list, so send every entry to keep, as get_recipe returns them.
+    Ingredients follow the same rules as create_recipe.
+    """
+    fields = RecipeFields(
+        name=name,
+        description=description,
+        servings=servings,
+        prep_minutes=prep_minutes,
+        cook_minutes=cook_minutes,
+        total_minutes=total_minutes,
+        ingredients=ingredients,
+        instructions=instructions,
+        notes=notes,
+        tags=tags,
+        categories=categories,
+        tools=tools,
+        nutrition=nutrition,
+        source_url=source_url,
+        new_foods=new_foods,
+        new_units=new_units,
+    )
+    return await run_tool(lambda ctx: _update_recipe(ctx, recipe, fields))
+
+
+def _delete_recipe(ctx: ToolContext, recipe: str, confirm: bool) -> DeleteResult:
+    found = find_recipe(ctx, recipe)
+    require_confirmation(confirm, f"deleting the recipe '{found.name}'")
+
+    deleted = ctx.recipe_service.delete_one(found.slug)
+    publish_recipe_deleted(ctx.publish, ctx.translator, deleted)
+    return DeleteResult(id=str(deleted.id), name=deleted.name)
+
+
+async def delete_recipe(recipe: RecipeParam, confirm: Confirm = False) -> DeleteResult:
+    """
+    Delete a recipe the user owns, for good. Get the user's approval before calling it with confirm: true; without
+    it, nothing happens.
+    """
+    return await run_tool(lambda ctx: _delete_recipe(ctx, recipe, confirm))
+
+
+def _import_recipe_from_url(
+    ctx: ToolContext, url: str, include_tags: bool, include_categories: bool
+) -> RecipeWriteResult:
+    create = partial(
+        ctx.recipe_service.create_from_url, url, include_tags=include_tags, include_categories=include_categories
+    )
+    try:
+        # The scraper is async; this tool body runs on a worker thread, so it runs on the event loop
+        recipe = from_thread.run(create)
+    except (HTTPException, NoRecipeDataError) as e:
+        raise ToolError(
+            f"No recipe could be read from {url}. Check that it's a recipe page, or write the recipe with "
+            "create_recipe instead."
+        ) from e
+    except ForceTimeoutException as e:
+        raise ToolError(f"Reading {url} took too long. Try again, or write the recipe with create_recipe.") from e
+
+    _attribute(ctx, recipe, "recipe.created-via-client")
+    publish_recipe_created(ctx.publish, ctx.translator, recipe, ctx.group.slug, ctx.base_url)
+    return _write_result(ctx, recipe)
+
+
+async def import_recipe_from_url(
+    url: Annotated[str, Field(min_length=1, description="The recipe page's URL.")],
+    include_tags: Annotated[bool, Field(description="Also add the tags the page lists.")] = False,
+    include_categories: Annotated[bool, Field(description="Also add the categories the page lists.")] = False,
+) -> RecipeWriteResult:
+    """
+    Import a recipe from a web page, as the Spork UI's import does, including its image. The recipe is owned by the
+    user. Check the result: imported ingredients may not be linked to foods.
+    """
+    return await run_tool(lambda ctx: _import_recipe_from_url(ctx, url, include_tags, include_categories))
+
+
+def _set_recipe_image_from_url(ctx: ToolContext, recipe: str, url: str) -> RecipeDetail:
+    found = find_recipe(ctx, recipe)
+    try:
+        from_thread.run(ctx.recipe_service.set_image_from_url, found.slug, url)
+    except NotAnImageError as e:
+        raise ToolError(f"{url} isn't an image. Pass the address of the image itself, not a page showing it.") from e
+    except InvalidDomainError as e:
+        raise ToolError(f"Spork isn't allowed to download from {url}.") from e
+    except ImageDownloadError as e:
+        raise ToolError(f"No image could be downloaded from {url}.") from e
+
+    return recipe_detail(ctx, ctx.recipe_service.get_one(found.id))
+
+
+async def set_recipe_image_from_url(
+    recipe: RecipeParam,
+    url: Annotated[str, Field(min_length=1, description="The image's URL.")],
+) -> RecipeDetail:
+    """Download an image and make it the recipe's picture, replacing the one it has."""
+    return await run_tool(lambda ctx: _set_recipe_image_from_url(ctx, recipe, url))
+
+
 def register(server: MCPServer) -> None:
     server.add_tool(search_recipes, annotations=READ_ONLY)
     server.add_tool(get_recipe, annotations=READ_ONLY)
+    server.add_tool(create_recipe, annotations=ADDS)
+    server.add_tool(update_recipe, annotations=CHANGES)
+    server.add_tool(delete_recipe, annotations=DELETES)
+    server.add_tool(import_recipe_from_url, annotations=ADDS.model_copy(update={"open_world_hint": True}))
+    server.add_tool(set_recipe_image_from_url, annotations=CHANGES.model_copy(update={"open_world_hint": True}))

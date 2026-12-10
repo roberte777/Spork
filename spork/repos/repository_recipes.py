@@ -250,7 +250,7 @@ class RepositoryRecipes(RecipeSuggestionMixin, HouseholdRepositoryGeneric[Recipe
         additional_ids = self.session.execute(sa.select(model.id).filter(model.slug.in_(slugs))).scalars().all()
         return ids + additional_ids
 
-    def _resolve_organizer(self, model: type[Tag] | type[Category] | type[Tool], name: str) -> dict:
+    def resolve_organizer(self, model: type[Tag] | type[Category] | type[Tool], name: str) -> dict:
         """Look up an organizer (tag/category/tool) by name in this group, creating it if absent.
 
         Matching is by name first, then by slug. Names are not unique per group, but the slug is
@@ -363,7 +363,7 @@ class RepositoryRecipes(RecipeSuggestionMixin, HouseholdRepositoryGeneric[Recipe
                         }
                     )
                 elif organizer.get("name"):
-                    resolved.append(self._resolve_organizer(model, organizer["name"]))
+                    resolved.append(self.resolve_organizer(model, organizer["name"]))
             new_data[field] = resolved
 
         entry.update(session=self.session, **new_data)

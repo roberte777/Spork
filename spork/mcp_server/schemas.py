@@ -4,10 +4,10 @@ Input and output models for the MCP tools. They describe tool I/O, not REST bodi
 """
 
 import datetime
-from typing import Annotated, Any
+from typing import Annotated, Any, Self
 from uuid import UUID
 
-from pydantic import BaseModel, Field, SerializerFunctionWrapHandler, model_serializer
+from pydantic import BaseModel, ConfigDict, Field, SerializerFunctionWrapHandler, model_serializer, model_validator
 
 DEFAULT_PER_PAGE = 20
 MAX_PER_PAGE = 100
@@ -43,6 +43,114 @@ class ItemSummary(ToolModel):
     name: str
     slug: str
     url: str = Field(description="The item's page in the Spork UI.")
+
+
+class InputModel(BaseModel):
+    """Base for structured tool input. Unknown fields are rejected, so a misspelled field isn't silently dropped."""
+
+    model_config = ConfigDict(extra="forbid")
+
+
+def _blank(value: object) -> bool:
+    return value is None or (isinstance(value, str) and not value.strip())
+
+
+# ======================================================================================================================
+# Recipe input
+
+
+class IngredientInput(InputModel):
+    """
+    One entry of a recipe's ingredient list: either a section heading (`title` alone), which starts a section that
+    the ingredients after it belong to, or an ingredient (`quantity`, `unit`, `food`, `note`, at least one of them).
+    This is the shape get_recipe returns.
+    """
+
+    title: str | None = Field(None, description="A section heading, such as 'Sauce'. Send it alone.")
+    quantity: float | None = Field(None, ge=0, description="How much, as a number: 0.5, not '1/2'.")
+    unit: str | None = Field(
+        None, description="A unit of measure Spork knows, by name or abbreviation, such as 'cup' or 'tbsp'."
+    )
+    food: str | None = Field(None, description="A food Spork knows, such as 'garlic'. Call search_foods to check.")
+    note: str | None = Field(None, description="Anything else, such as 'finely chopped' or 'salt to taste'.")
+
+    @model_validator(mode="after")
+    def _heading_or_ingredient(self) -> Self:
+        has_ingredient = not all(_blank(value) for value in (self.quantity, self.unit, self.food, self.note))
+        if _blank(self.title) and not has_ingredient:
+            raise ValueError("an ingredient needs at least one of quantity, unit, food or note, or a section title")
+        if not _blank(self.title) and has_ingredient:
+            raise ValueError(
+                "a section title is an entry of its own: send {title} first, then the section's ingredients"
+            )
+        return self
+
+    @property
+    def is_heading(self) -> bool:
+        return not _blank(self.title)
+
+
+class InstructionInput(InputModel):
+    """
+    One entry of a recipe's instructions: either a section heading (`title` alone), which starts a section that the
+    steps after it belong to, or a step (`text`, with an optional `summary`). This is the shape get_recipe returns.
+    """
+
+    title: str | None = Field(None, description="A section heading, such as 'Make the sauce'. Send it alone.")
+    summary: str | None = Field(None, description="A short title for the step.")
+    text: str | None = Field(None, description="What to do in this step.")
+
+    @model_validator(mode="after")
+    def _heading_or_step(self) -> Self:
+        if _blank(self.title) and _blank(self.text):
+            raise ValueError("a step needs text, or send a section title alone")
+        if not _blank(self.title) and not (_blank(self.text) and _blank(self.summary)):
+            raise ValueError("a section title is an entry of its own: send {title} first, then the section's steps")
+        return self
+
+    @property
+    def is_heading(self) -> bool:
+        return not _blank(self.title)
+
+
+class NoteInput(InputModel):
+    title: str = Field(description="The note's heading, such as 'Storage'.")
+    text: str
+
+
+class NutritionInput(InputModel):
+    """Nutrition per serving, as free text such as '300 kcal' or '12 g'."""
+
+    calories: str | None = None
+    carbohydrate_content: str | None = None
+    cholesterol_content: str | None = None
+    fat_content: str | None = None
+    fiber_content: str | None = None
+    protein_content: str | None = None
+    saturated_fat_content: str | None = None
+    sodium_content: str | None = None
+    sugar_content: str | None = None
+    trans_fat_content: str | None = None
+    unsaturated_fat_content: str | None = None
+
+
+# ======================================================================================================================
+# Shopping list input
+
+
+class ShoppingListItemInput(InputModel):
+    """An item to buy: a food with a quantity and unit, or just a note such as 'paper towels'."""
+
+    quantity: float | None = Field(None, gt=0, description="How much, as a number. Defaults to 1.")
+    unit: str | None = Field(None, description="A unit of measure Spork knows, by name or abbreviation.")
+    food: str | None = Field(None, description="A food Spork knows. Call search_foods to check.")
+    note: str | None = Field(None, description="Free text, such as 'paper towels' or 'ripe'.")
+
+    @model_validator(mode="after")
+    def _food_or_note(self) -> Self:
+        if _blank(self.food) and _blank(self.note):
+            raise ValueError("an item needs a food or a note")
+        return self
 
 
 # ======================================================================================================================
@@ -107,6 +215,19 @@ class RecipeDetail(ItemSummary):
     tools: list[str] = []
     nutrition: dict[str, str] = {}
     rating: float | None = None
+
+
+class RecipeWriteResult(RecipeDetail):
+    """The recipe as saved, with the foods and units the call created."""
+
+    created_foods: list[str] = Field([], description="Foods this call created, from new_foods.")
+    created_units: list[str] = Field([], description="Units this call created, from new_units.")
+
+
+class DeleteResult(ToolModel):
+    deleted: bool = True
+    id: str
+    name: str | None = None
 
 
 # ======================================================================================================================

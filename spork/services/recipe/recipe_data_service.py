@@ -55,6 +55,10 @@ class InvalidDomainError(Exception):
     pass
 
 
+class ImageDownloadError(Exception):
+    """Nothing could be downloaded from an image URL."""
+
+
 class RecipeDataService(BaseService):
     minifier: img.ABCMinifier
 

@@ -24,12 +24,17 @@ from spork.repos.all_repositories import get_repositories
 from spork.repos.repository_factory import AllRepositories
 from spork.schema.household.household import HouseholdOut
 from spork.schema.user.user import GroupOut, PrivateUser
+from spork.services.event_bus_service.event_bus_service import EventBusService
+from spork.services.event_bus_service.publishers import PublishEvent, event_publisher
 from spork.services.recipe.recipe_service import RecipeService
 
 from .auth import SporkAccessToken
 
 if TYPE_CHECKING:
     from spork.services.household_services.shopping_lists import ShoppingListService
+
+MCP_INTEGRATION_ID = "mcp"
+"""The integration id events from MCP tools carry, as an API token's would."""
 
 
 class ToolContext:
@@ -90,6 +95,15 @@ class ToolContext:
         from spork.services.household_services.shopping_lists import ShoppingListService
 
         return ShoppingListService(self.repos)
+
+    @cached_property
+    def publish(self) -> PublishEvent:
+        """
+        Publishes events the way the REST routes do. There are no background tasks outside a request, so listeners
+        run before the tool returns.
+        """
+        bus = EventBusService(bg=None, session=self.session, translator=self.translator)
+        return event_publisher(bus, MCP_INTEGRATION_ID)
 
     @property
     def base_url(self) -> str:

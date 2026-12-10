@@ -1,4 +1,3 @@
-from collections.abc import Callable
 from functools import cached_property
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
@@ -30,69 +29,12 @@ from spork.schema.response.responses import SuccessResponse
 from spork.services.event_bus_service.event_types import (
     EventOperation,
     EventShoppingListData,
-    EventShoppingListItemBulkData,
     EventTypes,
 )
+from spork.services.event_bus_service.publishers import publish_list_item_events, publish_shopping_list_deleted
 from spork.services.household_services.shopping_lists import ShoppingListService
 
 item_router = APIRouter(prefix="/households/shopping/items", tags=["Households: Shopping List Items"])
-
-
-def publish_list_item_events(publisher: Callable, items_collection: ShoppingListItemsCollectionOut) -> None:
-    items_by_list_id: dict[UUID4, list[ShoppingListItemOut]]
-    if items_collection.created_items:
-        items_by_list_id = {}
-        for item in items_collection.created_items:
-            items_by_list_id.setdefault(item.shopping_list_id, []).append(item)
-
-        for shopping_list_id, items in items_by_list_id.items():
-            publisher(
-                EventTypes.shopping_list_updated,
-                document_data=EventShoppingListItemBulkData(
-                    operation=EventOperation.create,
-                    shopping_list_id=shopping_list_id,
-                    shopping_list_item_ids=[item.id for item in items],
-                ),
-                # since these are all the same shopping list, they share a group_id and household_id
-                group_id=items[0].group_id,
-                household_id=items[0].household_id,
-            )
-
-    if items_collection.updated_items:
-        items_by_list_id = {}
-        for item in items_collection.updated_items:
-            items_by_list_id.setdefault(item.shopping_list_id, []).append(item)
-
-        for shopping_list_id, items in items_by_list_id.items():
-            publisher(
-                EventTypes.shopping_list_updated,
-                document_data=EventShoppingListItemBulkData(
-                    operation=EventOperation.update,
-                    shopping_list_id=shopping_list_id,
-                    shopping_list_item_ids=[item.id for item in items],
-                ),
-                # since these are all the same shopping list, they share a group_id and household_id
-                group_id=items[0].group_id,
-                household_id=items[0].household_id,
-            )
-
-    if items_collection.deleted_items:
-        items_by_list_id = {}
-        for item in items_collection.deleted_items:
-            items_by_list_id.setdefault(item.shopping_list_id, []).append(item)
-
-        for shopping_list_id, items in items_by_list_id.items():
-            publisher(
-                EventTypes.shopping_list_updated,
-                document_data=EventShoppingListItemBulkData(
-                    operation=EventOperation.delete,
-                    shopping_list_id=shopping_list_id,
-                    shopping_list_item_ids=[item.id for item in items],
-                ),
-                # since these are all the same shopping list, they share a group_id and household_id
-                group_id=items[0].group_id,
-                household_id=items[0].household_id,
-            )
 
 
 @controller(item_router)
@@ -226,13 +168,7 @@ class ShoppingListController(BaseCrudController):
     def delete_one(self, item_id: UUID4):
         shopping_list = self.mixins.delete_one(item_id)  # type: ignore
         if shopping_list:
-            self.publish_event(
-                event_type=EventTypes.shopping_list_deleted,
-                document_data=EventShoppingListData(operation=EventOperation.delete, shopping_list_id=shopping_list.id),
-                group_id=shopping_list.group_id,
-                household_id=shopping_list.household_id,
-                message=self.t("notifications.generic-deleted", name=shopping_list.name),
-            )
+            publish_shopping_list_deleted(self.publish_event, self.translator, shopping_list)
 
         return shopping_list
 

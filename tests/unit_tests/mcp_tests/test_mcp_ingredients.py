@@ -1,0 +1,294 @@
+from uuid import uuid4
+
+import pytest
+from mcp.server.mcpserver.exceptions import ToolError
+from pydantic import TypeAdapter, ValidationError
+
+from spork.mcp_server.ingredients import NameResolver, ResolvedNames, suggest
+from spork.mcp_server.schemas import IngredientInput, InstructionInput, ShoppingListItemInput
+from spork.mcp_server.tools.recipes import _ingredients_from, _steps
+from spork.schema.recipe.recipe_ingredient import (
+    IngredientFoodAliasCreate,
+    IngredientFoodOut,
+    IngredientFoodSave,
+    IngredientUnitOut,
+    IngredientUnitSave,
+)
+from spork.schema.response.pagination import PaginationQuery
+from tests.utils.fixture_schemas import TestUser
+
+
+def food_names(user: TestUser) -> set[str]:
+    return {food.name for food in user.repos.ingredient_foods.page_all(PaginationQuery(page=1, per_page=-1)).items}
+
+
+def unit_names(user: TestUser) -> set[str]:
+    return {unit.name for unit in user.repos.ingredient_units.page_all(PaginationQuery(page=1, per_page=-1)).items}
+
+
+@pytest.fixture(scope="module")
+def foods(unique_user: TestUser) -> dict[str, IngredientFoodOut]:
+    """A fresh group's foods: each test module gets its own user and group."""
+    created = {}
+    for name, plural, aliases in [
+        ("chicken breast", "chicken breasts", []),
+        ("garlic", None, []),
+        ("garlic powder", None, []),
+        ("scallion", None, ["green onion"]),
+    ]:
+        created[name] = unique_user.repos.ingredient_foods.create(
+            IngredientFoodSave(
+                name=name,
+                plural_name=plural,
+                aliases=[IngredientFoodAliasCreate(name=alias) for alias in aliases],
+                group_id=unique_user.group_id,
+            )
+        )
+    return created
+
+
+@pytest.fixture(scope="module")
+def units(unique_user: TestUser) -> dict[str, IngredientUnitOut]:
+    created = {}
+    for name, abbreviation in [("tablespoon", "tbsp"), ("cup", "c")]:
+        created[name] = unique_user.repos.ingredient_units.create(
+            IngredientUnitSave(name=name, abbreviation=abbreviation, group_id=unique_user.group_id)
+        )
+    return created
+
+
+def resolve(user: TestUser, foods=(), units=(), new_foods=(), new_units=(), allow_creation=True) -> ResolvedNames:
+    return NameResolver(user.repos, allow_creation=allow_creation).resolve(foods, units, new_foods, new_units)
+
+
+# ======================================================================================================================
+# Food and unit matching
+
+
+def test_exact_names_match_ignoring_case(unique_user: TestUser, foods, units):
+    names = resolve(unique_user, foods=["Garlic"], units=["CUP"])
+
+    assert names.food("Garlic") == foods["garlic"]
+    assert names.unit("CUP") == units["cup"]
+
+
+def test_plural_matches_singular(unique_user: TestUser, foods, units):
+    before = food_names(unique_user)
+
+    names = resolve(unique_user, foods=["chicken breasts"])
+
+    assert names.food("chicken breasts") == foods["chicken breast"]
+    assert not names.new_foods
+    assert food_names(unique_user) == before
+
+
+def test_alias_matches(unique_user: TestUser, foods, units):
+    assert resolve(unique_user, foods=["green onion"]).food("green onion") == foods["scallion"]
+
+
+def test_unit_abbreviation_matches(unique_user: TestUser, foods, units):
+    assert resolve(unique_user, units=["tbsp"]).unit("tbsp") == units["tablespoon"]
+
+
+def test_near_miss_matches_fuzzily(unique_user: TestUser, foods, units):
+    # A typo still links, as the ingredient parser's matching does
+    assert resolve(unique_user, foods=["chiken breast"]).food("chiken breast") == foods["chicken breast"]
+
+
+def test_blank_names_are_ignored(unique_user: TestUser, foods, units):
+    names = resolve(unique_user, foods=[None, " "], units=[""])
+
+    assert names.food(None) is None
+    assert names.unit(" ") is None
+
+
+# ======================================================================================================================
+# Unmatched names block the write
+
+
+def test_unknown_food_lists_suggestions_and_saves_nothing(unique_user: TestUser, foods, units):
+    before = food_names(unique_user), unit_names(unique_user)
+
+    with pytest.raises(ToolError) as error:
+        resolve(unique_user, foods=["garlic bulb", "garlic"], units=["cup"])
+
+    message = str(error.value)
+    assert "Nothing was saved" in message
+    assert "'garlic bulb' matches no food" in message
+    assert "'garlic'" in message.split("'garlic bulb' matches no food")[1]
+    assert "new_foods" in message
+    assert (food_names(unique_user), unit_names(unique_user)) == before
+
+
+def test_every_unmatched_name_is_listed(unique_user: TestUser, foods, units):
+    with pytest.raises(ToolError) as error:
+        resolve(unique_user, foods=["garlic bulb", "dragonfruit"], units=["smidgen"])
+
+    message = str(error.value)
+    assert "'garlic bulb'" in message
+    assert "'dragonfruit'" in message
+    assert "The unit 'smidgen' matches no unit" in message
+
+
+def test_suggestions_are_distinct_closest_first_and_at_most_five(foods):
+    garlic = foods["garlic"]
+    # Two keys of one food, as its name and plural are
+    assert suggest("garlic bulb", {"garlic": garlic, "garlics": garlic}) == ["garlic"]
+
+    many = {
+        f"garlic {letter}": garlic.model_copy(update={"id": uuid4(), "name": f"garlic {letter}"})
+        for letter in "abcdefgh"
+    }
+    assert len(suggest("garlic", many)) == 5
+
+
+def test_names_below_the_suggestion_cutoff_are_not_suggested(unique_user: TestUser, foods, units):
+    with pytest.raises(ToolError) as error:
+        resolve(unique_user, foods=["xylophone"])
+
+    assert "Closest" not in str(error.value)
+
+
+# ======================================================================================================================
+# Explicit creation of foods and units
+
+
+def test_listed_new_food_is_created_only_by_create_new(unique_user: TestUser, foods, units):
+    before = food_names(unique_user)
+
+    names = resolve(
+        unique_user, foods=["gochujang", "garlic"], units=["pinch"], new_foods=["Gochujang"], new_units=["pinch"]
+    )
+    assert names.new_foods == {"gochujang": "Gochujang"}
+    assert names.new_units == {"pinch": "pinch"}
+    assert food_names(unique_user) == before
+
+    names.create_new()
+    assert "Gochujang" in food_names(unique_user)
+    assert "pinch" in unit_names(unique_user)
+    assert names.food("gochujang") == names.created_foods[0]
+    assert names.unit("pinch") == names.created_units[0]
+    assert names.food("garlic") == foods["garlic"]
+
+
+def test_discard_new_deletes_what_create_new_created(unique_user: TestUser, foods, units):
+    names = resolve(unique_user, foods=["sumac"], units=["dash"], new_foods=["sumac"], new_units=["dash"])
+    names.create_new()
+    assert "sumac" in food_names(unique_user)
+
+    names.discard_new()
+
+    assert "sumac" not in food_names(unique_user)
+    assert "dash" not in unit_names(unique_user)
+
+
+def test_listed_name_that_matches_an_existing_food_is_rejected(unique_user: TestUser, foods, units):
+    before = food_names(unique_user)
+
+    with pytest.raises(ToolError) as error:
+        resolve(unique_user, foods=["chicken breasts"], new_foods=["chicken breasts"])
+
+    message = str(error.value)
+    assert "new_foods lists 'chicken breasts', but it matches the existing food 'chicken breast'" in message
+    assert food_names(unique_user) == before
+
+
+def test_listed_name_that_matches_an_existing_unit_is_rejected(unique_user: TestUser, foods, units):
+    with pytest.raises(ToolError) as error:
+        resolve(unique_user, units=["tbsp"], new_units=["tbsp"])
+
+    assert "matches the existing unit 'tablespoon'" in str(error.value)
+
+
+def test_listed_name_no_entry_uses_is_rejected(unique_user: TestUser, foods, units):
+    with pytest.raises(ToolError) as error:
+        resolve(unique_user, foods=["garlic"], new_foods=["za'atar"])
+
+    assert "new_foods lists 'za'atar', but no entry names that food" in str(error.value)
+
+
+def test_creation_can_be_turned_off(unique_user: TestUser, foods, units):
+    with pytest.raises(ToolError) as error:
+        resolve(unique_user, foods=["gochugaru"], allow_creation=False)
+
+    message = str(error.value)
+    assert "new_foods" not in message
+    assert "put 'gochugaru' in the note" in message
+
+    with pytest.raises(ToolError, match="can't create foods"):
+        resolve(unique_user, foods=["gochugaru"], new_foods=["gochugaru"], allow_creation=False)
+
+
+# ======================================================================================================================
+# Structured input
+
+
+def test_plain_string_ingredients_are_rejected():
+    with pytest.raises(ValidationError):
+        TypeAdapter(list[IngredientInput]).validate_python(["2 cups flour"])
+
+
+@pytest.mark.parametrize(
+    "entry",
+    [
+        {},
+        {"title": "  "},
+        {"note": ""},
+        {"title": "Sauce", "food": "butter"},
+        {"food": "butter", "extra": "field"},
+    ],
+)
+def test_invalid_ingredient_entries(entry: dict):
+    with pytest.raises(ValidationError):
+        IngredientInput.model_validate(entry)
+
+
+@pytest.mark.parametrize("entry", [{"title": "Sauce"}, {"note": "salt to taste"}, {"quantity": 2}, {"food": "egg"}])
+def test_valid_ingredient_entries(entry: dict):
+    IngredientInput.model_validate(entry)
+
+
+def test_invalid_instruction_and_item_entries():
+    with pytest.raises(ValidationError):
+        InstructionInput.model_validate({"summary": "no text"})
+    with pytest.raises(ValidationError):
+        InstructionInput.model_validate({"title": "Prep", "text": "Chop."})
+    with pytest.raises(ValidationError):
+        ShoppingListItemInput.model_validate({"quantity": 2, "unit": "cup"})
+
+
+def test_section_titles_fold_into_the_next_entry(unique_user: TestUser, foods, units):
+    entries = [
+        IngredientInput(title="Sauce"),
+        IngredientInput(quantity=2, unit="tbsp", food="garlic"),
+        IngredientInput(note="salt to taste"),
+        IngredientInput(title="Empty section"),
+        IngredientInput(title="Topping"),
+        IngredientInput(food="scallion"),
+        IngredientInput(title="Trailing"),
+    ]
+    names = resolve(unique_user, foods=["garlic", "scallion"], units=["tbsp"])
+
+    ingredients = _ingredients_from(entries, names)
+
+    assert [(i.title, i.food.name if i.food else None, i.note) for i in ingredients] == [
+        ("Sauce", "garlic", ""),
+        (None, None, "salt to taste"),
+        ("Empty section", None, ""),
+        ("Topping", "scallion", ""),
+        ("Trailing", None, ""),
+    ]
+    assert ingredients[0].unit == units["tablespoon"]
+    assert ingredients[0].quantity == 2
+
+    steps = _steps(
+        [InstructionInput(title="Prep"), InstructionInput(text="Chop.", summary="Chop"), InstructionInput(text="Stir.")]
+    )
+    assert [(step.title, step.summary, step.text) for step in steps] == [("Prep", "Chop", "Chop."), ("", "", "Stir.")]
+
+
+def test_listed_name_that_already_exists_is_rejected(unique_user: TestUser, foods, units):
+    with pytest.raises(ToolError) as error:
+        resolve(unique_user, foods=["Garlic"], new_foods=["Garlic"])
+
+    assert "new_foods lists 'Garlic', but that food exists already" in str(error.value)

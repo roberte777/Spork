@@ -1,40 +1,20 @@
-from collections.abc import Callable
-
 from pydantic import UUID4
 
 from spork.db.db_setup import session_context
 from spork.repos.all_repositories import get_repositories
-from spork.routes.households.controller_shopping_lists import publish_list_item_events
 from spork.schema.response.pagination import OrderDirection, PaginationQuery
 from spork.schema.user.user import DEFAULT_INTEGRATION_ID
 from spork.services.event_bus_service.event_bus_service import EventBusService
-from spork.services.event_bus_service.event_types import EventDocumentDataBase, EventTypes
+from spork.services.event_bus_service.publishers import PublishEvent, publish_list_item_events
+from spork.services.event_bus_service.publishers import event_publisher as event_publisher_for
 from spork.services.household_services.shopping_lists import ShoppingListService
 
 MAX_CHECKED_ITEMS = 100
 
 
-def _create_publish_event(event_bus_service: EventBusService):
-    def publish_event(
-        event_type: EventTypes,
-        document_data: EventDocumentDataBase,
-        group_id: UUID4,
-        household_id: UUID4 | None,
-        message: str = "",
-    ):
-        event_bus_service.dispatch(
-            integration_id=DEFAULT_INTEGRATION_ID,
-            group_id=group_id,
-            household_id=household_id,
-            event_type=event_type,
-            document_data=document_data,
-            message=message,
-        )
-
-    return publish_event
-
-
-def _trim_list_items(shopping_list_service: ShoppingListService, shopping_list_id: UUID4, event_publisher: Callable):
+def _trim_list_items(
+    shopping_list_service: ShoppingListService, shopping_list_id: UUID4, event_publisher: PublishEvent
+):
     pagination = PaginationQuery(
         page=1,
         per_page=-1,
@@ -60,7 +40,7 @@ def delete_old_checked_list_items():
             group_repos = get_repositories(session, group_id=group.id)
             households = group_repos.households.page_all(PaginationQuery(page=1, per_page=-1)).items
             event_bus_service = EventBusService(session=session)
-            event_publisher = _create_publish_event(event_bus_service)
+            event_publisher = event_publisher_for(event_bus_service, DEFAULT_INTEGRATION_ID)
 
             for household in households:
                 household_repos = get_repositories(session, group_id=group.id, household_id=household.id)

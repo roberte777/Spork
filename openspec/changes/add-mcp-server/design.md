@@ -129,8 +129,8 @@ Service exceptions such as `NoEntryFound`, `PermissionDenied` and validation err
 Logic the tools need but that only exists in route handlers moves into services, and the routes call the new methods:
 
 - `RecipeService.set_image_from_url(slug, url)`, moved from `POST /{slug}/image`.
-- `RecipeService.create_from_url(url, include_tags, include_categories)`, which runs the scraper, applies the scraper context, and calls `create_one`.
-- Recipe and shopping list event publishing becomes a small helper that takes `EventBusService`, so routes (with `BackgroundTasks`) and tools (synchronous, `bg=None`) publish the same events.
+- `RecipeService.create_from_url(url, include_tags, include_categories)`, which runs the scraper, applies the scraper context, and calls `create_one`. The context step is its own method, `create_from_scraped`, which the route calls after running the scraper itself, so the route's scraper stays where its tests patch it.
+- Recipe, meal plan and shopping list event publishing becomes small helpers in `spork/services/event_bus_service/publishers.py` that take a publish function, so routes (with `BackgroundTasks`) and tools (synchronous, `bg=None`) publish the same events.
 
 REST behavior is unchanged, and the existing route tests guard the refactor.
 
@@ -149,7 +149,7 @@ REST behavior is unchanged, and the existing route tests guard the refactor.
 
 ### 11. Attribution
 
-After a successful MCP `create_recipe`, `update_recipe` or `import_recipe_from_url`, the tool adds a `RecipeTimelineEvent` with type `info` and a subject from new backend `en-US` strings (`recipe.created-via-client` and `recipe.updated-via-client`), with the user and the client label filled in. `RecipeService.create_one` already adds its own "recipe created" system event, and that stays.
+After a successful MCP `create_recipe`, `update_recipe` or `import_recipe_from_url`, the tool adds a `RecipeTimelineEvent` with type `info` and a subject from new backend `en-US` strings (`recipe.created-via-client` and `recipe.updated-via-client`), with the user and the client label filled in. The subject is stored as rendered text, since the `<key>|<name>` form other `info` events use carries only one value. `RecipeService.create_one` already adds its own "recipe created" system event, and that stays.
 
 ### 12. Tool results and pagination
 
