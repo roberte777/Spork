@@ -34,6 +34,7 @@ from .tool import recipes_to_tools
 if TYPE_CHECKING:
     from ..group import Group, GroupMealPlan
     from ..household import Household, ShoppingListItemRecipeReference, ShoppingListRecipeReference
+    from ..household.gathering import GatheringItem
     from ..users import User
     from . import Category, Tag, Tool
 
@@ -77,6 +78,10 @@ class RecipeModel(SqlAlchemyBase, BaseMixins):
 
     meal_entries: Mapped[list[GroupMealPlan]] = orm.relationship(
         "GroupMealPlan", back_populates="recipe", cascade="all, delete-orphan"
+    )
+    # Deleting a recipe removes it from every gathering it was on
+    gathering_items: Mapped[list[GatheringItem]] = orm.relationship(
+        "GatheringItem", back_populates="recipe", cascade="all, delete-orphan"
     )
 
     # General Recipe Properties

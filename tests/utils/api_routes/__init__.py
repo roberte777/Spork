@@ -101,6 +101,8 @@ households_cookbooks = "/api/households/cookbooks"
 """`/api/households/cookbooks`"""
 households_events_notifications = "/api/households/events/notifications"
 """`/api/households/events/notifications`"""
+households_gatherings = "/api/households/gatherings"
+"""`/api/households/gatherings`"""
 households_invitations = "/api/households/invitations"
 """`/api/households/invitations`"""
 households_invitations_email = "/api/households/invitations/email"
@@ -425,6 +427,36 @@ def households_events_notifications_item_id(item_id):
 def households_events_notifications_item_id_test(item_id):
     """`/api/households/events/notifications/{item_id}/test`"""
     return f"{prefix}/households/events/notifications/{item_id}/test"
+
+
+def households_gatherings_gathering_id(gathering_id):
+    """`/api/households/gatherings/{gathering_id}`"""
+    return f"{prefix}/households/gatherings/{gathering_id}"
+
+
+def households_gatherings_gathering_id_audience(gathering_id):
+    """`/api/households/gatherings/{gathering_id}/audience`"""
+    return f"{prefix}/households/gatherings/{gathering_id}/audience"
+
+
+def households_gatherings_gathering_id_items(gathering_id):
+    """`/api/households/gatherings/{gathering_id}/items`"""
+    return f"{prefix}/households/gatherings/{gathering_id}/items"
+
+
+def households_gatherings_gathering_id_items_item_id(gathering_id, item_id):
+    """`/api/households/gatherings/{gathering_id}/items/{item_id}`"""
+    return f"{prefix}/households/gatherings/{gathering_id}/items/{item_id}"
+
+
+def households_gatherings_gathering_id_items_item_id_assignee(gathering_id, item_id):
+    """`/api/households/gatherings/{gathering_id}/items/{item_id}/assignee`"""
+    return f"{prefix}/households/gatherings/{gathering_id}/items/{item_id}/assignee"
+
+
+def households_gatherings_recipe_usage_recipe_id(recipe_id):
+    """`/api/households/gatherings/recipe-usage/{recipe_id}`"""
+    return f"{prefix}/households/gatherings/recipe-usage/{recipe_id}"
 
 
 def households_mealplans_ical_token(token):

@@ -84,6 +84,14 @@
     "group": {
         "report-deleted": "Report deleted."
     },
+    "gathering": {
+        "not-found": "This gathering doesn't exist, or you can't see it",
+        "item-not-found": "This item isn't on the gathering",
+        "recipe-not-found": "That recipe isn't in your group",
+        "manage-forbidden": "Only the gathering's creator or a household manager can change it",
+        "item-forbidden": "Only the person who added this item, the person bringing it, or the gathering's creator can change it",
+        "assignee-not-in-audience": "That person can't see this gathering, so they can't be assigned to it"
+    },
     "exceptions": {
         "permission-denied": "You do not have permission to perform this action",
         "recursive-recipe-link": "A recipe cannot reference itself, either directly or indirectly",
