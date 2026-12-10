@@ -166,13 +166,13 @@
       <template v-else>
         <section class="gt-detail__section">
           <h2 class="gt-detail__heading">
-            {{ $t("gathering.unclaimed") }}
+            {{ $t(GATHERING_LABELS.onTheMenu) }}
           </h2>
           <p
             v-if="!grouped.unclaimed.length"
             class="gt-detail__quiet"
           >
-            {{ $t("gathering.nothing-unclaimed") }}
+            {{ $t(GATHERING_LABELS.everythingHasSomeone) }}
           </p>
           <ul
             v-else
@@ -194,7 +194,7 @@
           class="gt-detail__section"
         >
           <h2 class="gt-detail__heading">
-            {{ $t("gathering.bringing") }}
+            {{ $t(GATHERING_LABELS.whoIsMakingWhat) }}
           </h2>
           <div
             v-for="bringer in grouped.bringers"
@@ -229,6 +229,7 @@ import GatheringItemDialog from "~/components/Domain/Gathering/GatheringItemDial
 import GatheringItemRow from "~/components/Domain/Gathering/GatheringItemRow.vue";
 import GatheringShoppingListDialog from "~/components/Domain/Gathering/GatheringShoppingListDialog.vue";
 import {
+  GATHERING_LABELS,
   browserTimeZone,
   duplicateRecipeIds,
   formatGatheringWhen,

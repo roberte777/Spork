@@ -2,6 +2,20 @@ import type { MaybeRefOrGetter, Ref } from "vue";
 import { useUserApi } from "~/composables/api";
 import type { GatheringAudience, GatheringItemOut, GatheringSummary } from "~/lib/api/types/household";
 
+/**
+ * i18n keys for the words that say who's making what. They live in one place so a later
+ * per-gathering style (a potluck, or cooking together) only has to swap this set.
+ */
+export const GATHERING_LABELS = {
+  onTheMenu: "gathering.on-the-menu",
+  everythingHasSomeone: "gathering.everything-has-someone",
+  whoIsMakingWhat: "gathering.who-is-making-what",
+  makeIt: "gathering.make-it",
+  unassign: "gathering.unassign",
+  whoIsMaking: "gathering.who-is-making",
+  changeWhoIsMaking: "gathering.change-who-is-making",
+} as const;
+
 /** The editable details of a gathering, as the editor form holds them */
 export interface GatheringDraft {
   name: string;
@@ -119,6 +133,18 @@ export function groupGatheringItems(items: GatheringItemOut[]) {
   }
 
   return { unclaimed, bringers: [...bringers.values()] };
+}
+
+/**
+ * Recipe items the shopping-list step starts with checked: the current user's, or every recipe
+ * item when no one has picked anything yet (everyone cooking together, say).
+ */
+export function preselectedShoppingItemIds(items: GatheringItemOut[], currentUserId: string): string[] {
+  const recipeItems = items.filter(item => item.recipe);
+  if (!recipeItems.some(item => item.assignedUserId)) {
+    return recipeItems.map(item => item.id);
+  }
+  return recipeItems.filter(item => item.assignedUserId === currentUserId).map(item => item.id);
 }
 
 /** Recipe ids that appear on more than one item of the gathering */

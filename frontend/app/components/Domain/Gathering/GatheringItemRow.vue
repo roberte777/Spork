@@ -43,7 +43,7 @@
         class="gt-item__claim"
         @click="emit('assign', currentUserId)"
       >
-        {{ $t("gathering.claim") }}
+        {{ $t(GATHERING_LABELS.makeIt) }}
       </v-btn>
       <v-btn
         v-else-if="item.assignedUserId === currentUserId"
@@ -52,7 +52,7 @@
         class="gt-item__claim"
         @click="emit('assign', null)"
       >
-        {{ $t("gathering.unclaim") }}
+        {{ $t(GATHERING_LABELS.unassign) }}
       </v-btn>
 
       <v-menu location="bottom end">
@@ -61,14 +61,14 @@
             icon
             variant="text"
             class="gt-item__icon"
-            :aria-label="$t('gathering.assign')"
+            :aria-label="$t(GATHERING_LABELS.changeWhoIsMaking)"
             v-bind="menuProps"
           >
             <v-icon :icon="$globals.icons.user" />
           </v-btn>
         </template>
         <v-list density="compact">
-          <v-list-subheader>{{ $t("gathering.who-is-bringing") }}</v-list-subheader>
+          <v-list-subheader>{{ $t(GATHERING_LABELS.whoIsMaking) }}</v-list-subheader>
           <v-list-item
             :active="!item.assignedUserId"
             :title="$t('gathering.nobody-yet')"
@@ -110,6 +110,7 @@
 </template>
 
 <script setup lang="ts">
+import { GATHERING_LABELS } from "~/composables/use-gatherings";
 import type { GatheringAudienceMember, GatheringItemOut } from "~/lib/api/types/household";
 
 withDefaults(defineProps<{

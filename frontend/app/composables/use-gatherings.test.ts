@@ -2,6 +2,7 @@ import { describe, expect, test } from "vitest";
 import {
   duplicateRecipeIds,
   formatGatheringWhen,
+  preselectedShoppingItemIds,
   groupGatheringItems,
   splitGatherings,
 } from "./use-gatherings";
@@ -32,7 +33,7 @@ function item(id: string, assignedUserId: string | null = null, recipeId: string
     id,
     gatheringId: "gathering",
     recipeId,
-    recipe: null,
+    recipe: recipeId ? ({ id: recipeId, name: recipeId, slug: recipeId } as GatheringItemOut["recipe"]) : null,
     title: id,
     note: null,
     addedById: null,
@@ -109,5 +110,21 @@ describe("duplicateRecipeIds", () => {
   test("finds recipes that appear more than once", () => {
     const duplicates = duplicateRecipeIds([item("a", null, "r1"), item("b", null, "r2"), item("c", "sam", "r1"), item("d")]);
     expect([...duplicates]).toEqual(["r1"]);
+  });
+});
+
+describe("preselectedShoppingItemIds", () => {
+  test("checks the current user's recipe items", () => {
+    const items = [item("ham", "me", "r1"), item("pie", "sam", "r2"), item("rolls", null, "r3"), item("ice", "me")];
+    expect(preselectedShoppingItemIds(items, "me")).toEqual(["ham"]);
+  });
+
+  test("checks every recipe item when no one has picked anything", () => {
+    const items = [item("ham", null, "r1"), item("pie", null, "r2"), item("ice")];
+    expect(preselectedShoppingItemIds(items, "me")).toEqual(["ham", "pie"]);
+  });
+
+  test("checks nothing when others are making everything", () => {
+    expect(preselectedShoppingItemIds([item("ham", "sam", "r1")], "me")).toEqual([]);
   });
 });

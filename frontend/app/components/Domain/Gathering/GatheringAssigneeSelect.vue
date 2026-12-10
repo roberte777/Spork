@@ -4,7 +4,7 @@
     :items="choices"
     item-title="title"
     item-value="value"
-    :label="$t('gathering.who-is-bringing')"
+    :label="$t(GATHERING_LABELS.whoIsMaking)"
     :prepend-inner-icon="$globals.icons.user"
   >
     <template #item="{ props: itemProps, item }">
@@ -17,6 +17,7 @@
 </template>
 
 <script setup lang="ts">
+import { GATHERING_LABELS } from "~/composables/use-gatherings";
 import type { GatheringAudienceMember } from "~/lib/api/types/household";
 
 const props = withDefaults(defineProps<{

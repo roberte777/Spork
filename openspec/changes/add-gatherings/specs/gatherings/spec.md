@@ -160,11 +160,15 @@ An item's adder, its assignee, or the gathering's creator SHALL be able to edit 
 - **THEN** the request is forbidden and the item remains
 
 ### Requirement: Gathering detail layout
-The gathering page SHALL show the items in two sections: Unclaimed, and Who's bringing what. The second section groups items by assignee. Within each section or group, items appear in the order they were added.
+The gathering page SHALL show the items in two sections: On the Menu for unclaimed items, and Who's Making What for assigned ones. The second section groups items by assignee and is hidden while nothing is assigned. Within each section or group, items appear in the order they were added.
 
 #### Scenario: Items grouped by assignee
 - **WHEN** a gathering has one unclaimed item and two items assigned to Sam
-- **THEN** the page shows the unclaimed item under Unclaimed and both of Sam's items under Sam in Who's bringing what
+- **THEN** the page shows the unclaimed item under On the Menu and both of Sam's items under Sam in Who's Making What
+
+#### Scenario: Nothing assigned
+- **WHEN** a gathering has items and none of them is assigned
+- **THEN** the page shows them all under On the Menu and no Who's Making What section
 
 ### Requirement: Deleting a recipe removes its items
 Deleting a recipe SHALL delete every gathering item that references it. The recipe delete confirmation SHALL say how many gatherings the recipe is on whenever that number is above zero.
@@ -197,11 +201,15 @@ When a user is deleted or leaves the gathering's household or group, items assig
 - **THEN** the gathering remains and a household manager of the owning household can still edit and delete it
 
 ### Requirement: Add gathering recipes to a shopping list
-The gathering page SHALL offer an Add to shopping list action that opens the existing recipe-to-shopping-list dialog. The dialog lists the gathering's recipe items, with items assigned to the current user preselected. Free-text items SHALL NOT appear in the dialog.
+The gathering page SHALL offer an Add to shopping list action that opens the existing recipe-to-shopping-list dialog. The dialog lists the gathering's recipe items. Items assigned to the current user start checked, or every recipe item does when none is assigned to anyone. Free-text items SHALL NOT appear in the dialog.
 
 #### Scenario: Current user's items preselected
 - **WHEN** a user with two assigned recipe items opens Add to shopping list on a gathering with five recipe items and one free-text item
 - **THEN** the dialog lists the five recipe items with the user's two preselected, and leaves out the free-text item
+
+#### Scenario: Nothing assigned
+- **WHEN** a user opens Add to shopping list on a gathering where no item is assigned
+- **THEN** every recipe item starts checked
 
 ### Requirement: Gatherings navigation
 The app's main navigation SHALL include a Gatherings entry for signed-in members of the current group, alongside Timeline and Cookbooks. It links to the gatherings list. On phones the entry SHALL be reachable from the More sheet.

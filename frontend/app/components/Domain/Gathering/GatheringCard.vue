@@ -34,12 +34,6 @@
       <p class="gt-card__meta">
         <span>{{ $t("gathering.item-count", gathering.itemCount) }}</span>
         <span
-          v-if="gathering.unclaimedCount"
-          class="sp-sticker sp-sticker--lavender"
-        >
-          {{ $t("gathering.unclaimed-count", { count: gathering.unclaimedCount }) }}
-        </span>
-        <span
           v-if="gathering.audience === 'group'"
           class="sp-sticker sp-sticker--matcha"
         >

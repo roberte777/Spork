@@ -15,7 +15,7 @@
       <v-card-text>
         <template v-if="recipeItems.length">
           <p class="gt-shop__hint">
-            {{ $t("gathering.choose-recipes-hint") }}
+            {{ noneAssigned ? $t("gathering.choose-recipes-hint-all") : $t("gathering.choose-recipes-hint") }}
           </p>
           <v-checkbox
             v-for="item in recipeItems"
@@ -29,7 +29,7 @@
               <span class="gt-shop__label">
                 <span>{{ item.title }}</span>
                 <span class="gt-shop__bringer">
-                  {{ item.assignedUser ? item.assignedUser.fullName || item.assignedUser.username : $t("gathering.unclaimed") }}
+                  {{ item.assignedUser ? item.assignedUser.fullName || item.assignedUser.username : $t("gathering.nobody-yet") }}
                 </span>
               </span>
             </template>
@@ -59,6 +59,7 @@
 import RecipeDialogAddToShoppingList from "~/components/Domain/Recipe/RecipeDialogAddToShoppingList.vue";
 import type { RecipeWithScale } from "~/components/Domain/Recipe/RecipeDialogAddToShoppingList.vue";
 import { useAddToShoppingListDialog } from "~/composables/shopping-list-page/use-add-to-shopping-list-dialog";
+import { preselectedShoppingItemIds } from "~/composables/use-gatherings";
 import type { GatheringItemOut } from "~/lib/api/types/household";
 
 const props = defineProps<{
@@ -72,14 +73,13 @@ const { shoppingLists, open: listDialog, addAllLoading: loading, addAllToList, a
 
 /** Free-text items have nothing to shop for, so only recipe items are offered */
 const recipeItems = computed(() => props.items.filter(item => item.recipe));
+const noneAssigned = computed(() => !recipeItems.value.some(item => item.assignedUserId));
 const selectedIds = ref<string[]>([]);
 const chosenRecipes = ref<RecipeWithScale[]>([]);
 
 watch(dialog, (open) => {
   if (open) {
-    selectedIds.value = recipeItems.value
-      .filter(item => item.assignedUserId === props.currentUserId)
-      .map(item => item.id);
+    selectedIds.value = preselectedShoppingItemIds(props.items, props.currentUserId);
   }
 });
 
