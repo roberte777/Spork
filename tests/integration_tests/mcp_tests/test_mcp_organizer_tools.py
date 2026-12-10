@@ -111,5 +111,33 @@ def test_search_units_matches_abbreviations(
     assert result["items"][0]["abbreviation"] == "tbsp"
 
 
+def test_search_foods_matches_aliases(
+    mcp_client: TestClient, api_client: TestClient, api_token: str, unique_user: TestUser
+):
+    alias = f"scallion{random_string(5)}"
+    food = post(
+        api_client,
+        unique_user,
+        api_routes.foods,
+        {"name": f"green onion {random_string(5)}", "aliases": [{"name": alias}]},
+    )
+
+    result = tool_data(mcp_client, api_token, "search_foods", {"query": alias.upper()})
+    assert [item["id"] for item in result["items"]] == [food["id"]]
+    assert result["items"][0]["aliases"] == [alias]
+
+
+def test_search_units_matches_aliases(
+    mcp_client: TestClient, api_client: TestClient, api_token: str, unique_user: TestUser
+):
+    alias = f"tbl{random_string(5)}"
+    unit = post(
+        api_client, unique_user, api_routes.units, {"name": f"spoon {random_string(5)}", "aliases": [{"name": alias}]}
+    )
+
+    result = tool_data(mcp_client, api_token, "search_units", {"query": alias})
+    assert [item["id"] for item in result["items"]] == [unit["id"]]
+
+
 def test_search_foods_needs_a_query(mcp_client: TestClient, api_token: str):
     assert "query" in tool_error(mcp_client, api_token, "search_foods", {"query": ""})

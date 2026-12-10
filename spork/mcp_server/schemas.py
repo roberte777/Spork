@@ -59,6 +59,10 @@ class RecipeSummaryResult(ItemSummary):
     rating: float | None = None
 
 
+class RecipeRef(ItemSummary):
+    """A recipe that something else refers to."""
+
+
 class IngredientResult(ToolModel):
     """
     One entry of a recipe's ingredient list: a section heading (`title` alone), or an ingredient. The headings
@@ -70,6 +74,9 @@ class IngredientResult(ToolModel):
     unit: str | None = None
     food: str | None = None
     note: str | None = None
+    recipe: RecipeRef | None = Field(
+        None, description="Another recipe this ingredient calls for, such as a sauce made separately."
+    )
     display: str | None = Field(None, description="The ingredient as the recipe page shows it.")
 
 
@@ -143,10 +150,6 @@ class UnitResult(ToolModel):
 
 # ======================================================================================================================
 # Meal plans
-
-
-class RecipeRef(ItemSummary):
-    """A recipe that something else refers to."""
 
 
 class MealPlanEntryResult(ToolModel):

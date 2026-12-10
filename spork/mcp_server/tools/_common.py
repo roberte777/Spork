@@ -1,5 +1,4 @@
 from collections.abc import Callable, Sequence
-from uuid import UUID
 
 from mcp_types import ToolAnnotations
 from pydantic import BaseModel
@@ -10,13 +9,6 @@ from ..schemas import Page
 
 READ_ONLY = ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hint=True, open_world_hint=False)
 """Annotations for tools that only read."""
-
-
-def as_uuid(value: str) -> UUID | None:
-    try:
-        return UUID(value)
-    except ValueError:
-        return None
 
 
 def pagination(

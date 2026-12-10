@@ -1,17 +1,20 @@
 from collections.abc import Sequence
 
 from pydantic import UUID4
-from sqlalchemy import func, select, update
+from sqlalchemy import ColumnElement, func, select, update
 from sqlalchemy.orm import joinedload, with_expression
 
 from spork.db.models.household.shopping_list import ShoppingListItem
 from spork.db.models.recipe.ingredient import (
+    IngredientFoodAliasModel,
     IngredientFoodModel,
     RecipeIngredientModel,
     RecipeIngredientSubstitutionModel,
 )
 from spork.schema.recipe.recipe_ingredient import IngredientFoodOut
+from spork.schema.response.pagination import PaginationQuery
 
+from ._utils import parse_uuid
 from .repository_generic import GroupRepositoryGeneric
 
 
@@ -25,6 +28,46 @@ class RepositoryFood(GroupRepositoryGeneric[IngredientFoodOut, IngredientFoodMod
             .scalar_subquery()
         )
         return q.options(with_expression(IngredientFoodModel.recipe_count, count_sq))
+
+    def find_id(self, value: str) -> UUID4 | None:
+        """
+        The id of the group's food that `value` names, trying in order its id, its name, its plural name and
+        its aliases. Names are compared normalized, so case and accents don't matter.
+        """
+        normalized = IngredientFoodModel.normalize(value)
+        conditions: list[ColumnElement[bool]] = []
+        if (value_id := parse_uuid(value)) is not None:
+            conditions.append(IngredientFoodModel.id == value_id)
+        conditions += [
+            IngredientFoodModel.name_normalized == normalized,
+            IngredientFoodModel.plural_name_normalized == normalized,
+            IngredientFoodModel.aliases.any(IngredientFoodAliasModel.name_normalized == normalized),
+        ]
+        return self.first_id_matching(*conditions)
+
+    def search_with_aliases(self, search: str) -> list[IngredientFoodOut]:
+        """
+        Every one of the group's foods that `search` matches: by name or plural name as page_all's search
+        matches them, or by an alias that contains it. Name matches come first, in page_all's order.
+        """
+        found = self.page_all(PaginationQuery(page=1, per_page=-1), search=search).items
+        normalized = IngredientFoodAliasModel.normalize(search)
+        if not normalized:
+            return found
+
+        seen = {food.id for food in found}
+        stmt = (
+            self._query()
+            .filter_by(**self._filter_builder())
+            .where(
+                IngredientFoodModel.aliases.any(
+                    IngredientFoodAliasModel.name_normalized.contains(normalized, autoescape=True)
+                )
+            )
+            .order_by(IngredientFoodModel.name_normalized)
+        )
+        by_alias = [self.schema.model_validate(food) for food in self.session.execute(stmt).unique().scalars()]
+        return found + [food for food in by_alias if food.id not in seen]
 
     def _get_food(self, id: UUID4) -> IngredientFoodModel:
         stmt = select(self.model).filter_by(**self._filter_builder(**{"id": id}))

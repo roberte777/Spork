@@ -13,7 +13,6 @@ from mcp.server.streamable_http_manager import StreamableHTTPSessionManager
 from mcp.server.transport_security import TransportSecuritySettings
 from starlette.routing import Route
 
-from spork.core.config import get_app_settings
 from spork.core.settings.static import APP_VERSION
 
 from .auth import ApiTokenVerifier
@@ -34,12 +33,20 @@ Results include a `url` for each item's page in Spork; share it when the user wa
 """.strip()
 
 
+API_TOKEN_ISSUER = "http://localhost"
+"""
+A stand-in issuer for API-token-only auth. The SDK requires an issuer URL but uses it only for OAuth metadata,
+which isn't served then. BASE_URL can't fill in: a value without a scheme (e.g. "spork.lan:9000") fails the
+SDK's URL validation, and that only turns OAuth off, so it must not stop the app from starting.
+"""
+
+
 def _api_token_auth_settings() -> AuthSettings:
     """
     Auth settings for when Spork can't be an OAuth server. Without a resource server URL there's no protected
     resource metadata to point clients at, which is right: only API tokens work.
     """
-    return AuthSettings(issuer_url=get_app_settings().BASE_URL, resource_server_url=None, required_scopes=[SCOPE])
+    return AuthSettings(issuer_url=API_TOKEN_ISSUER, resource_server_url=None, required_scopes=[SCOPE])
 
 
 def build_mcp_server(oauth: bool) -> MCPServer:

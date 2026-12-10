@@ -4,9 +4,10 @@ from pydantic import UUID4, BaseModel
 from sqlalchemy import select, update
 
 from spork.db.models.household.shopping_list import ShoppingListItem
-from spork.db.models.recipe.ingredient import IngredientUnitModel
+from spork.db.models.recipe.ingredient import IngredientUnitAliasModel, IngredientUnitModel
 from spork.lang.providers import get_locale_context
 from spork.schema.recipe.recipe_ingredient import IngredientUnitOut, StandardizedUnitType
+from spork.schema.response.pagination import PaginationQuery
 
 from .repository_generic import GroupRepositoryGeneric
 
@@ -36,6 +37,30 @@ class RepositoryUnit(GroupRepositoryGeneric[IngredientUnitOut, IngredientUnitMod
                         self._standardized_unit_map[val.strip().lower()] = unit_key
 
         return self._standardized_unit_map
+
+    def search_with_aliases(self, search: str) -> list[IngredientUnitOut]:
+        """
+        Every one of the group's units that `search` matches: by name, plural or abbreviation as page_all's
+        search matches them, or by an alias that contains it. Name matches come first, in page_all's order.
+        """
+        found = self.page_all(PaginationQuery(page=1, per_page=-1), search=search).items
+        normalized = IngredientUnitAliasModel.normalize(search)
+        if not normalized:
+            return found
+
+        seen = {unit.id for unit in found}
+        stmt = (
+            self._query()
+            .filter_by(**self._filter_builder())
+            .where(
+                IngredientUnitModel.aliases.any(
+                    IngredientUnitAliasModel.name_normalized.contains(normalized, autoescape=True)
+                )
+            )
+            .order_by(IngredientUnitModel.name_normalized)
+        )
+        by_alias = [self.schema.model_validate(unit) for unit in self.session.execute(stmt).unique().scalars()]
+        return found + [unit for unit in by_alias if unit.id not in seen]
 
     def _get_unit(self, id: UUID4) -> IngredientUnitModel:
         stmt = select(self.model).filter_by(**self._filter_builder(**{"id": id}))
