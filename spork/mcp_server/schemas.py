@@ -79,79 +79,170 @@ class RecipeLinkInput(InputModel):
         return str(self.id) if self.id is not None else (self.slug or "").strip()
 
 
+RecipeLinkField = Field(
+    None,
+    description="Another recipe this ingredient calls for, such as a sauce made separately: its slug or id, or the "
+    "object get_recipe returns.",
+)
+SectionField = Field(
+    None,
+    description="Starts a section of the list at this entry, with this heading, such as 'Sauce'. The entries after "
+    "it belong to the section until the next entry with a section.",
+)
+
+
 class IngredientInput(InputModel):
     """
-    One entry of a recipe's ingredient list: either a section heading (`title` alone), which starts a section that
-    the ingredients after it belong to, or an ingredient (`quantity`, `unit`, `food`, `note`, `recipe`, at least one
-    of them). This is the shape get_recipe returns, so its list can be sent back as it is.
+    One ingredient: at least one of `quantity`, `unit`, `food`, `note` or `recipe`. An entry with only `section`
+    is an empty heading.
     """
 
-    title: str | None = Field(None, description="A section heading, such as 'Sauce'. Send it alone.")
+    section: str | None = SectionField
     quantity: float | None = Field(None, ge=0, description="How much, as a number: 0.5, not '1/2'.")
-    unit: str | None = Field(
-        None, description="A unit of measure Spork knows, by name or abbreviation, such as 'cup' or 'tbsp'."
-    )
+    unit: str | None = Field(None, description="A unit of measure Spork knows, by name, such as 'cup' or 'tablespoon'.")
     food: str | None = Field(None, description="A food Spork knows, such as 'garlic'. Call search_foods to check.")
     note: str | None = Field(None, description="Anything else, such as 'finely chopped' or 'salt to taste'.")
-    recipe: str | RecipeLinkInput | None = Field(
-        None,
-        description="Another recipe this ingredient calls for, such as a sauce made separately: its slug or id, or "
-        "the object get_recipe returns. Leave it out to keep the link the ingredient has; send null to remove it.",
-    )
-    display: str | None = Field(None, description="Ignored: get_recipe returns it, and Spork recomputes it.")
+    recipe: str | RecipeLinkInput | None = RecipeLinkField
 
     @model_validator(mode="after")
-    def _heading_or_ingredient(self) -> Self:
-        values = (self.quantity, self.unit, self.food, self.note, self.recipe)
-        has_ingredient = not all(_blank(value) for value in values)
-        if _blank(self.title) and not has_ingredient:
-            raise ValueError(
-                "an ingredient needs at least one of quantity, unit, food, note or recipe, or a section title"
-            )
-        if not _blank(self.title) and has_ingredient:
-            raise ValueError(
-                "a section title is an entry of its own: send {title} first, then the section's ingredients"
-            )
+    def _not_empty(self) -> Self:
+        values = (self.section, self.quantity, self.unit, self.food, self.note, self.recipe)
+        if all(_blank(value) for value in values):
+            raise ValueError("an ingredient needs at least one of quantity, unit, food, note or recipe")
         return self
-
-    @property
-    def is_heading(self) -> bool:
-        return not _blank(self.title)
 
     @property
     def recipe_key(self) -> str | None:
-        """The linked recipe's id or slug, when the entry names one."""
-        if isinstance(self.recipe, RecipeLinkInput):
-            return self.recipe.key
-        return self.recipe.strip() if self.recipe and self.recipe.strip() else None
+        return recipe_key(self.recipe)
+
+
+def recipe_key(recipe: str | RecipeLinkInput | None) -> str | None:
+    """The linked recipe's id or slug, when there is one."""
+    if isinstance(recipe, RecipeLinkInput):
+        return recipe.key
+    return recipe.strip() if recipe and recipe.strip() else None
+
+
+TimerField = Field(
+    None,
+    ge=1,
+    le=2147483647,
+    description="The step's timer, in seconds. When a step's duration changes, change its timer to match.",
+)
 
 
 class InstructionInput(InputModel):
-    """
-    One entry of a recipe's instructions: either a section heading (`title` alone), which starts a section that the
-    steps after it belong to, or a step (`text`, `summary` or both). This is the shape get_recipe returns.
-    """
+    """One step: `text`, `summary` or both. An entry with only `section` is an empty heading."""
 
-    title: str | None = Field(None, description="A section heading, such as 'Make the sauce'. Send it alone.")
+    section: str | None = SectionField
     summary: str | None = Field(None, description="A short title for the step.")
     text: str | None = Field(None, description="What to do in this step.")
+    timer_seconds: int | None = TimerField
 
     @model_validator(mode="after")
-    def _heading_or_step(self) -> Self:
-        if _blank(self.title) and _blank(self.text) and _blank(self.summary):
-            raise ValueError("a step needs text or a summary, or send a section title alone")
-        if not _blank(self.title) and not (_blank(self.text) and _blank(self.summary)):
-            raise ValueError("a section title is an entry of its own: send {title} first, then the section's steps")
+    def _not_empty(self) -> Self:
+        if all(_blank(value) for value in (self.section, self.summary, self.text)):
+            raise ValueError("a step needs text or a summary")
         return self
-
-    @property
-    def is_heading(self) -> bool:
-        return not _blank(self.title)
 
 
 class NoteInput(InputModel):
     title: str = Field(description="The note's heading, such as 'Storage'.")
     text: str
+
+
+# ======================================================================================================================
+# Recipe changes
+#
+# update_recipe edits the entries of a list by the ids get_recipe returned. Only what a change names is touched, so
+# leaving an entry out of a call never changes or deletes it.
+
+ItemId = Annotated[str, Field(description="The entry's id, as get_recipe returned it.")]
+AfterField = Field(
+    None,
+    description="Where to add it: after the entry with this id, or 'start' for the top. Leave it out to add it at "
+    "the end. Entries added after the same entry keep the order they're sent in.",
+)
+
+
+class IngredientUpdate(InputModel):
+    """Changes to one ingredient. Only the fields sent change; send null to clear one."""
+
+    id: ItemId
+    section: str | None = SectionField
+    quantity: float | None = Field(None, ge=0)
+    unit: str | None = None
+    food: str | None = None
+    note: str | None = None
+    recipe: str | RecipeLinkInput | None = RecipeLinkField
+
+
+class IngredientAdd(IngredientInput):
+    after: str | None = AfterField
+
+
+class InstructionUpdate(InputModel):
+    """Changes to one step. Only the fields sent change; send null to clear one."""
+
+    id: ItemId
+    section: str | None = SectionField
+    summary: str | None = None
+    text: str | None = None
+    timer_seconds: int | None = TimerField
+
+
+class InstructionAdd(InstructionInput):
+    after: str | None = AfterField
+
+
+class NoteUpdate(InputModel):
+    """Changes to one note. Only the fields sent change."""
+
+    id: ItemId
+    title: str | None = None
+    text: str | None = None
+
+
+class NoteAdd(NoteInput):
+    after: str | None = AfterField
+
+
+RemoveField: Any = Field([], description="The ids of the entries to delete.")
+OrderField = Field(
+    None,
+    description="To reorder the list: every id that remains after `remove`, each once, in the new order. Entries "
+    "in `add` are then placed by their `after`.",
+)
+
+
+class IngredientChanges(InputModel):
+    update: list[IngredientUpdate] = []
+    add: list[IngredientAdd] = []
+    remove: list[str] = RemoveField
+    order: list[str] | None = OrderField
+
+
+class InstructionChanges(InputModel):
+    update: list[InstructionUpdate] = []
+    add: list[InstructionAdd] = []
+    remove: list[str] = RemoveField
+    order: list[str] | None = OrderField
+
+
+class NoteChanges(InputModel):
+    update: list[NoteUpdate] = []
+    add: list[NoteAdd] = []
+    remove: list[str] = RemoveField
+    order: list[str] | None = OrderField
+
+
+class OrganizerChanges(InputModel):
+    add: list[str] = Field(
+        [], description="Names to add. Each links to the one with that name, ignoring case, or creates it."
+    )
+    remove: list[str] = Field(
+        [], description="Names to remove from the recipe, ignoring case. Nothing is deleted from Spork."
+    )
 
 
 class NutritionInput(InputModel):
@@ -208,12 +299,8 @@ class RecipeRef(ItemSummary):
 
 
 class IngredientResult(ToolModel):
-    """
-    One entry of a recipe's ingredient list: a section heading (`title` alone), or an ingredient. The headings
-    come before the ingredients of their section.
-    """
-
-    title: str | None = Field(None, description="A section heading. Section entries have no other field.")
+    id: str = Field(description="Names this entry in update_recipe, for this version of the recipe only.")
+    section: str | None = Field(None, description="The heading of the section this entry starts.")
     quantity: float | None = None
     unit: str | None = None
     food: str | None = None
@@ -225,19 +312,23 @@ class IngredientResult(ToolModel):
 
 
 class InstructionResult(ToolModel):
-    """One entry of a recipe's instructions: a section heading (`title` alone), or a step."""
-
-    title: str | None = Field(None, description="A section heading. Section entries have no other field.")
+    id: str = Field(description="Names this step in update_recipe, for this version of the recipe only.")
+    section: str | None = Field(None, description="The heading of the section this step starts.")
     summary: str | None = None
     text: str | None = None
+    timer_seconds: int | None = Field(None, description="The step's timer, in seconds.")
 
 
 class NoteResult(ToolModel):
+    id: str = Field(description="Names this note in update_recipe, for this version of the recipe only.")
     title: str
     text: str
 
 
 class RecipeDetail(ItemSummary):
+    version: str = Field(
+        description="Pass it to update_recipe, which refuses the change if the recipe changed since this read."
+    )
     description: str | None = None
     image_url: str | None = None
     source_url: str | None = None
@@ -265,6 +356,7 @@ class RecipeWriteResult(RecipeDetail):
 
     created_foods: list[str] = Field([], description="Foods this call created, from new_foods.")
     created_units: list[str] = Field([], description="Units this call created, from new_units.")
+    warnings: list[str] = Field([], description="Things the change may have left wrong. Tell the user about them.")
 
 
 class DeleteResult(ToolModel):

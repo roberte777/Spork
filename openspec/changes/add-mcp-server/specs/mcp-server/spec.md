@@ -87,7 +87,7 @@ Successful tools SHALL return JSON structured content holding ids, names, slugs,
 - **THEN** only "Chicken Chili" is returned
 
 ### Requirement: Recipe read
-`get_recipe` SHALL return a recipe by slug or id with every authorable field: name, description, servings, prep, cook and total time, ingredients (with sections), instructions (with sections), notes, tags, categories, tools, nutrition, source URL, image link and UI link.
+`get_recipe` SHALL return a recipe by slug or id with every authorable field: name, description, servings, prep, cook and total time, ingredients, steps and notes, each with an id and any section it starts, step timers, a version, tags, categories, tools, nutrition, source URL, image link and UI link.
 
 #### Scenario: Read by slug
 - **WHEN** a client calls `get_recipe` with slug `chicken-chili`
@@ -105,10 +105,10 @@ Successful tools SHALL return JSON structured content holding ids, names, slugs,
 - **THEN** it returns a tool error and nothing is created
 
 ### Requirement: Structured ingredients only
-Recipe authoring tools SHALL accept ingredients only as structured entries, either `{quantity, unit, food, note}` (all optional, at least one present) or a section title, and SHALL NOT accept free-text ingredient lines for parsing.
+Recipe authoring tools SHALL accept ingredients only as structured entries, `{quantity, unit, food, note, recipe}` (all optional, at least one present), with an optional `section` that starts a section at that entry, and SHALL NOT accept free-text ingredient lines for parsing.
 
 #### Scenario: Section title and ingredients
-- **WHEN** a client sends ingredients `[{title: "Sauce"}, {quantity: 2, unit: "tablespoon", food: "butter"}]`
+- **WHEN** a client sends ingredients `[{section: "Sauce", quantity: 2, unit: "tablespoon", food: "butter"}]`
 - **THEN** the recipe shows a "Sauce" section containing "2 tablespoons butter"
 
 #### Scenario: Free-text line
@@ -178,15 +178,44 @@ Recipe writes SHALL take tags, categories and tools by name. Each name SHALL lin
 - **THEN** the category "Korean" is created and linked
 
 ### Requirement: Recipe update
-`update_recipe` SHALL change only the fields the call includes. Ingredients, instructions, tags, categories and tools, when included, SHALL replace the recipe's whole list. It SHALL use the same ingredient and organizer rules as creation.
+`update_recipe` SHALL change only what the call names: scalar fields it includes, ingredients, steps and notes it names by id, tags, categories and tools it adds or removes by name, and nutrition values it includes. Every entry the call doesn't name SHALL keep everything it has, including step links, step timers, substitutions and original text. It SHALL use the same ingredient and organizer rules as creation.
 
 #### Scenario: Change only the servings
-- **WHEN** a client calls `update_recipe` with only `servings: 6`
+- **WHEN** a client calls `update_recipe` with the current version and only `servings: 6`
 - **THEN** the servings become 6 and every other field is unchanged
 
-#### Scenario: Replace ingredients
-- **WHEN** a client calls `update_recipe` with a new ingredients list
-- **THEN** the recipe's ingredients are exactly the new list
+### Requirement: Recipe update checks the version
+`update_recipe` SHALL require the `version` from `get_recipe`, and SHALL save nothing when the recipe's editable content changed since that version.
+
+#### Scenario: Recipe edited since it was read
+- **GIVEN** a client read a recipe, and the user then edited its description in Spork
+- **WHEN** the client calls `update_recipe` with the version it read
+- **THEN** it returns a tool error telling it to read the recipe again, and nothing is saved
+
+### Requirement: Recipe lists are edited by id
+`update_recipe` SHALL edit ingredients, steps and notes by the ids `get_recipe` returned: update by id, add after an id, remove by id, and reorder. A call that names an unknown id, or uses one inconsistently, SHALL save nothing.
+
+#### Scenario: Edit one ingredient
+- **GIVEN** a recipe whose steps link to its two ingredients
+- **WHEN** a client updates the quantity of ingredient `i2` only
+- **THEN** `i2` has the new quantity, keeps its step link and substitutions and drops its original text, and `i1` is unchanged
+
+#### Scenario: Remove one step and add another
+- **GIVEN** a recipe with two steps, each linked to an ingredient
+- **WHEN** a client removes `s1` and adds a step after `s2`
+- **THEN** the remaining step keeps its own link and the new step has none
+
+#### Scenario: Step text edited without its timer
+- **WHEN** a client changes the text of a step that has a timer and leaves the timer alone
+- **THEN** the timer is kept and the result warns that it may no longer match
+
+#### Scenario: Unknown id
+- **WHEN** a client updates ingredient `i9` on a recipe with one ingredient
+- **THEN** it returns a tool error naming `i9`, and nothing is saved
+
+#### Scenario: Failed write leaves nothing behind
+- **WHEN** an update that adds a new tag fails because the new name is taken
+- **THEN** the tag it created is deleted again
 
 ### Requirement: Recipe import from URL
 `import_recipe_from_url` SHALL scrape the URL the same way the UI's import does, including the image, and SHALL create a recipe owned by the user.
@@ -198,6 +227,10 @@ Recipe writes SHALL take tags, categories and tools by name. Each name SHALL lin
 #### Scenario: Page has no recipe
 - **WHEN** the URL has no recipe the scraper can read
 - **THEN** it returns a tool error and nothing is created
+
+#### Scenario: URL Spork can't fetch
+- **WHEN** the URL's host doesn't exist, or points at a private or local address
+- **THEN** it returns a tool error saying which, and nothing is created
 
 ### Requirement: Recipe image from URL
 `set_recipe_image_from_url` SHALL download the image at the URL and set it as the recipe's image, applying the same validation as the UI's image-from-URL action.
