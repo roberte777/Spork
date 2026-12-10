@@ -32,22 +32,19 @@ def _no_sync(stmt: Delete) -> Delete:
 
 class RepositoryOAuthClients(RepositoryGeneric[OAuthClientOut, OAuthClient]):
     def delete_unapproved(self, registered_before: datetime) -> int:
-        """Deletes clients registered before `registered_before` that no user has approved."""
+        """Deletes clients registered before `registered_before` that no user has ever approved. A client whose
+        grants were all revoked is kept, since the app still holds its client_id."""
         stmt = _no_sync(
-            delete(OAuthClient).where(
-                OAuthClient.created_at < registered_before,
-                ~select(OAuthGrant.id).where(OAuthGrant.client_id == OAuthClient.client_id).exists(),
-            )
+            delete(OAuthClient).where(OAuthClient.created_at < registered_before, OAuthClient.approved_at.is_(None))
         )
         result = self.session.execute(stmt)
         self.session.commit()
         return result.rowcount  # type: ignore[attr-defined]
 
     def count_unapproved(self, registered_after: datetime) -> int:
-        """How many clients registered after `registered_after` no user has approved."""
+        """How many clients registered after `registered_after` no user has ever approved."""
         stmt = select(func.count(OAuthClient.client_id)).where(
-            OAuthClient.created_at > registered_after,
-            ~select(OAuthGrant.id).where(OAuthGrant.client_id == OAuthClient.client_id).exists(),
+            OAuthClient.created_at > registered_after, OAuthClient.approved_at.is_(None)
         )
         return self.session.execute(stmt).scalar_one()
 
@@ -58,7 +55,14 @@ class RepositoryOAuthGrants(RepositoryGeneric[OAuthGrantOut, OAuthGrant]):
         return [self.schema.model_validate(x) for x in self.session.execute(stmt).unique().scalars().all()]
 
     def approve(self, user_id: UUID4, client_id: str, now: datetime) -> OAuthGrantOut:
-        """Creates the user's grant for the client, or stamps a fresh approval time on the existing one."""
+        """Creates the user's grant for the client, or stamps a fresh approval time on the existing one. Also
+        records the client's first approval, which keeps it from being purged as never approved."""
+        self.session.execute(
+            update(OAuthClient)
+            .where(OAuthClient.client_id == client_id, OAuthClient.approved_at.is_(None))
+            .values(approved_at=now)
+            .execution_options(synchronize_session=False)
+        )
         stmt = self._query().where(OAuthGrant.user_id == user_id, OAuthGrant.client_id == client_id)
         existing = self.session.execute(stmt).unique().scalars().one_or_none()
         if existing is None:
