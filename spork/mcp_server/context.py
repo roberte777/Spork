@@ -13,6 +13,7 @@ from fastapi import HTTPException
 from mcp.server.auth.middleware.auth_context import get_access_token
 from mcp.server.mcpserver.exceptions import ToolError
 from pydantic import ValidationError
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from spork.core import exceptions
@@ -24,12 +25,17 @@ from spork.repos.all_repositories import get_repositories
 from spork.repos.repository_factory import AllRepositories
 from spork.schema.household.household import HouseholdOut
 from spork.schema.user.user import GroupOut, PrivateUser
+from spork.services.event_bus_service.event_bus_service import EventBusService
+from spork.services.event_bus_service.publishers import PublishEvent, event_publisher
 from spork.services.recipe.recipe_service import RecipeService
 
 from .auth import SporkAccessToken
 
 if TYPE_CHECKING:
     from spork.services.household_services.shopping_lists import ShoppingListService
+
+MCP_INTEGRATION_ID = "mcp"
+"""The integration id events from MCP tools carry, as an API token's would."""
 
 
 class ToolContext:
@@ -91,6 +97,15 @@ class ToolContext:
 
         return ShoppingListService(self.repos)
 
+    @cached_property
+    def publish(self) -> PublishEvent:
+        """
+        Publishes events the way the REST routes do. There are no background tasks outside a request, so listeners
+        run before the tool returns.
+        """
+        bus = EventBusService(bg=None, session=self.session, translator=self.translator)
+        return event_publisher(bus, MCP_INTEGRATION_ID)
+
     @property
     def base_url(self) -> str:
         return get_app_settings().BASE_URL
@@ -120,15 +135,23 @@ def _validation_message(ex: ValidationError) -> str:
 
 
 @contextmanager
-def tool_errors() -> Iterator[None]:
+def tool_errors(session: Session | None = None) -> Iterator[None]:
     """
     Turns the exceptions services raise into tool errors with a message the model can act on. Anything not
     listed propagates, and the SDK reports it as a bare "Error executing tool" while logging the traceback.
+    `session` is rolled back after a write the database refused.
     """
     try:
         yield
     except ToolError:
         raise
+    except IntegrityError as e:
+        if session is not None:
+            session.rollback()
+        raise ToolError(
+            "The change wasn't saved: it would duplicate something that exists already, such as a recipe with the "
+            "same name. Change what's duplicated and call again."
+        ) from e
     except exceptions.NoEntryFound as e:
         raise ToolError(f"Not found: {e}" if str(e) else "Not found.") from e
     except exceptions.PermissionDenied as e:
@@ -151,7 +174,7 @@ def tool_errors() -> Iterator[None]:
 
 
 def _run_sync[T](token: SporkAccessToken, work: Callable[[ToolContext], T]) -> T:
-    with session_context() as session, tool_errors():
+    with session_context() as session, tool_errors(session):
         return work(ToolContext(session, token))
 
 

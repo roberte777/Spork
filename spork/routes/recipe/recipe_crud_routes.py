@@ -31,7 +31,7 @@ from spork.core import exceptions
 from spork.core.dependencies import (
     get_temporary_zip_path,
 )
-from spork.pkgs import cache, img, safehttp
+from spork.pkgs import img, safehttp
 from spork.pkgs.archive import ArchiveTooLargeError
 from spork.repos.all_repositories import get_repositories
 from spork.routes._base import controller
@@ -42,7 +42,6 @@ from spork.schema.make_dependable import make_dependable
 from spork.schema.recipe import RecipeOut, ScrapeRecipe, ScrapeRecipeData
 from spork.schema.recipe.recipe import RecipeCreate, RecipeDraft, RecipeLastMade, RecipeSummary, RecipeUrlBulkCreate
 from spork.schema.recipe.recipe_asset import RecipeAsset
-from spork.schema.recipe.recipe_organizers import CategoryDraft, TagDraft, ToolDraft
 from spork.schema.recipe.recipe_scraper import ScrapeRecipeAI, ScrapeRecipeTest
 from spork.schema.recipe.recipe_suggestion import RecipeSuggestionQuery, RecipeSuggestionResponse
 from spork.schema.recipe.request_helpers import (
@@ -58,7 +57,6 @@ from spork.schema.response.responses import (
     SSEDataEventStatus,
     SuccessResponse,
 )
-from spork.services import urls
 from spork.services.event_bus_service.event_types import (
     EventOperation,
     EventRecipeBulkData,
@@ -66,17 +64,22 @@ from spork.services.event_bus_service.event_types import (
     EventRecipeData,
     EventTypes,
 )
+from spork.services.event_bus_service.publishers import (
+    publish_recipe_created,
+    publish_recipe_deleted,
+    publish_recipe_updated,
+)
 from spork.services.openai import OpenAINotEnabledException
 from spork.services.recipe.ai_recipe_service import AIProviderNotEnabledError, AIRecipeService, DocumentReadError
 from spork.services.recipe.import_workflow.exceptions import NoRecipeDataError
 from spork.services.recipe.recipe_data_service import (
+    ImageDownloadError,
     InvalidDomainError,
     NotAnImageError,
     RecipeDataService,
 )
 from spork.services.recipe.spork_export import InvalidSporkExportError, parse_spork_export
 from spork.services.scraper.recipe_bulk_scraper import RecipeBulkScraperService
-from spork.services.scraper.scraped_extras import ScrapedExtras, ScraperContext
 from spork.services.scraper.scraper import create_from_html
 from spork.services.scraper.scraper_strategies import (
     ForceTimeoutException,
@@ -374,7 +377,9 @@ class RecipeController(BaseRecipeController):
                 include_tags=req.include_tags,
                 include_categories=req.include_categories,
             )
-            return self._finish_recipe_from_web(req, recipe, extras)
+            new_recipe = self.service.create_from_scraped(recipe, extras, req.include_tags, req.include_categories)
+            self._publish_recipe_created(new_recipe)
+            return new_recipe.slug
 
         return self._stream_recipe_creation(create)
 
@@ -403,40 +408,11 @@ class RecipeController(BaseRecipeController):
 
         return self._stream_recipe_creation(create)
 
-    def _finish_recipe_from_web(
-        self, req: ScrapeRecipe | ScrapeRecipeData, recipe: RecipeDraft, extras: ScrapedExtras | None
-    ) -> str:
-        if extras and req.include_tags:
-            ctx = ScraperContext(self.repos)
-            recipe.tags = [TagDraft.model_validate(tag) for tag in extras.use_tags(ctx)]
-
-        if extras and req.include_categories:
-            ctx = ScraperContext(self.repos)
-            recipe.recipe_category = [CategoryDraft.model_validate(category) for category in extras.use_categories(ctx)]
-
-        if extras:
-            ctx = ScraperContext(self.repos)
-            recipe.tools = [ToolDraft.model_validate(tool) for tool in extras.use_tools(ctx)]
-
-        new_recipe = self.service.create_one(recipe)
-        self._publish_recipe_created(new_recipe)
-        return new_recipe.slug
-
     def _publish_recipe_created(self, new_recipe: RecipeOut) -> None:
         if not new_recipe:
             return
 
-        self.publish_event(
-            event_type=EventTypes.recipe_created,
-            document_data=EventRecipeData(operation=EventOperation.create, recipe_slug=new_recipe.slug),
-            group_id=new_recipe.group_id,
-            household_id=new_recipe.household_id,
-            message=self.t(
-                "notifications.generic-created-with-url",
-                name=new_recipe.name,
-                url=urls.recipe_url(self.group.slug, new_recipe.slug, self.settings.BASE_URL),
-            ),
-        )
+        publish_recipe_created(self.publish_event, self.translator, new_recipe, self.group.slug, self.settings.BASE_URL)
 
     # =======================================================================
     # AI Operations
@@ -672,19 +648,7 @@ class RecipeController(BaseRecipeController):
             self.handle_exceptions(e)
             return None
 
-        if new_recipe:
-            self.publish_event(
-                event_type=EventTypes.recipe_created,
-                document_data=EventRecipeData(operation=EventOperation.create, recipe_slug=new_recipe.slug),
-                group_id=new_recipe.group_id,
-                household_id=new_recipe.household_id,
-                message=self.t(
-                    "notifications.generic-created-with-url",
-                    name=new_recipe.name,
-                    url=urls.recipe_url(self.group.slug, new_recipe.slug, self.settings.BASE_URL),
-                ),
-            )
-
+        self._publish_recipe_created(new_recipe)
         return new_recipe.slug
 
     @router.post("/{slug}/duplicate", status_code=201, response_model=RecipeOut)
@@ -718,17 +682,7 @@ class RecipeController(BaseRecipeController):
             self.handle_exceptions(e)
 
         if recipe:
-            self.publish_event(
-                event_type=EventTypes.recipe_updated,
-                document_data=EventRecipeData(operation=EventOperation.update, recipe_slug=recipe.slug),
-                group_id=recipe.group_id,
-                household_id=recipe.household_id,
-                message=self.t(
-                    "notifications.generic-updated-with-url",
-                    name=recipe.name,
-                    url=urls.recipe_url(self.group.slug, recipe.slug, self.settings.BASE_URL),
-                ),
-            )
+            publish_recipe_updated(self.publish_event, self.translator, recipe, self.group.slug, self.settings.BASE_URL)
 
         return recipe
 
@@ -766,17 +720,7 @@ class RecipeController(BaseRecipeController):
             self.handle_exceptions(e)
 
         if recipe:
-            self.publish_event(
-                event_type=EventTypes.recipe_updated,
-                document_data=EventRecipeData(operation=EventOperation.update, recipe_slug=recipe.slug),
-                group_id=recipe.group_id,
-                household_id=recipe.household_id,
-                message=self.t(
-                    "notifications.generic-updated-with-url",
-                    name=recipe.name,
-                    url=urls.recipe_url(self.group.slug, recipe.slug, self.settings.BASE_URL),
-                ),
-            )
+            publish_recipe_updated(self.publish_event, self.translator, recipe, self.group.slug, self.settings.BASE_URL)
 
         return recipe
 
@@ -815,17 +759,7 @@ class RecipeController(BaseRecipeController):
             self.handle_exceptions(e)
 
         if recipe:
-            self.publish_event(
-                event_type=EventTypes.recipe_updated,
-                document_data=EventRecipeData(operation=EventOperation.update, recipe_slug=recipe.slug),
-                group_id=recipe.group_id,
-                household_id=recipe.household_id,
-                message=self.t(
-                    "notifications.generic-updated-with-url",
-                    name=recipe.name,
-                    url=urls.recipe_url(self.group.slug, recipe.slug, self.settings.BASE_URL),
-                ),
-            )
+            publish_recipe_updated(self.publish_event, self.translator, recipe, self.group.slug, self.settings.BASE_URL)
 
         return recipe
 
@@ -838,13 +772,7 @@ class RecipeController(BaseRecipeController):
             self.handle_exceptions(e)
 
         if recipe:
-            self.publish_event(
-                event_type=EventTypes.recipe_deleted,
-                document_data=EventRecipeData(operation=EventOperation.delete, recipe_slug=recipe.slug),
-                group_id=recipe.group_id,
-                household_id=recipe.household_id,
-                message=self.t("notifications.generic-deleted", name=recipe.name),
-            )
+            publish_recipe_deleted(self.publish_event, self.translator, recipe)
 
         return recipe
 
@@ -855,10 +783,9 @@ class RecipeController(BaseRecipeController):
     async def scrape_image_url(self, slug: str, url: ScrapeRecipe):
         recipe = self.mixins.get_one(slug)
         self._require_can_update(recipe.slug)
-        data_service = RecipeDataService(recipe.id)
 
         try:
-            image_path = await data_service.scrape_image(url.url)
+            image = await self.service.set_image_from_url(recipe.slug, url.url)
         except NotAnImageError as e:
             raise HTTPException(
                 status_code=400,
@@ -869,18 +796,13 @@ class RecipeController(BaseRecipeController):
                 status_code=400,
                 detail=ErrorResponse.respond("Url is not from an allowed domain"),
             ) from e
-
-        # A failed download must not leave the recipe claiming an image, or every render
-        # asks the media route for a file that isn't there.
-        if image_path is None:
+        except ImageDownloadError as e:
             raise HTTPException(
                 status_code=400,
                 detail=ErrorResponse.respond("Image could not be downloaded"),
-            )
+            ) from e
 
-        recipe.image = cache.cache_key.new_key()
-        self.service.update_one(recipe.slug, recipe)
-        return UpdateImageResponse(image=recipe.image)
+        return UpdateImageResponse(image=image)
 
     @router.put("/{slug}/image", response_model=UpdateImageResponse, tags=["Recipe: Images and Assets"])
     def update_recipe_image(self, slug: str, image: bytes = File(...), extension: str = Form(...)):

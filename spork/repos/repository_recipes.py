@@ -250,7 +250,7 @@ class RepositoryRecipes(RecipeSuggestionMixin, HouseholdRepositoryGeneric[Recipe
         additional_ids = self.session.execute(sa.select(model.id).filter(model.slug.in_(slugs))).scalars().all()
         return ids + additional_ids
 
-    def _resolve_organizer(self, model: type[Tag] | type[Category] | type[Tool], name: str) -> dict:
+    def resolve_organizer(self, model: type[Tag] | type[Category] | type[Tool], name: str) -> dict:
         """Look up an organizer (tag/category/tool) by name in this group, creating it if absent.
 
         Matching is by name first, then by slug. Names are not unique per group, but the slug is
@@ -312,6 +312,18 @@ class RepositoryRecipes(RecipeSuggestionMixin, HouseholdRepositoryGeneric[Recipe
 
         raise RuntimeError(f"Failed to resolve organizer '{name}' after {max_attempts} attempts")
 
+    def organizer_ids(self, model: type[Tag] | type[Category] | type[Tool]) -> set[str]:
+        """The ids of this group's organizers of one kind, as strings like `resolve_organizer` returns them."""
+        ids = self.session.execute(sa.select(model.id).where(model.group_id == self.group_id)).scalars()
+        return {str(id) for id in ids}
+
+    def delete_organizers(self, model: type[Tag] | type[Category] | type[Tool], ids: Iterable[str]) -> None:
+        """Deletes this group's organizers of one kind with these ids, and commits."""
+        uuids = [UUID(id) for id in ids]
+        if uuids:
+            self.session.execute(sa.delete(model).where(model.group_id == self.group_id, model.id.in_(uuids)))
+        self.session.commit()
+
     def update(self, match_value: str | int | UUID4, new_data: dict | RecipeOut | RecipeDraft) -> RecipeOut:  # type: ignore[override]
         new_data = new_data if isinstance(new_data, dict) else new_data.model_dump()
         entry = self._query_one(match_value=match_value)
@@ -363,7 +375,7 @@ class RepositoryRecipes(RecipeSuggestionMixin, HouseholdRepositoryGeneric[Recipe
                         }
                     )
                 elif organizer.get("name"):
-                    resolved.append(self._resolve_organizer(model, organizer["name"]))
+                    resolved.append(self.resolve_organizer(model, organizer["name"]))
             new_data[field] = resolved
 
         entry.update(session=self.session, **new_data)

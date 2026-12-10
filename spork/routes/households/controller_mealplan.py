@@ -28,16 +28,13 @@ from spork.services.event_bus_service.event_types import (
     EventOperation,
     EventTypes,
 )
+from spork.services.event_bus_service.publishers import (
+    MEALPLAN_NOTIFICATION_KEYS as MEALPLAN_NOTIFICATION_KEYS,  # re-exported for existing importers
+)
+from spork.services.event_bus_service.publishers import mealplan_notification_message, publish_mealplan_event
 from spork.services.query_filter.builder import QueryFilterBuilder
 
 router = APIRouter(prefix="/households/mealplans", tags=["Households: Meal Plans"])
-
-MEALPLAN_NOTIFICATION_KEYS: dict[EventOperation, tuple[str, str]] = {
-    EventOperation.create: ("notifications.mealplan-entry-created", "notifications.mealplan-range-entry-created"),
-    EventOperation.update: ("notifications.mealplan-entry-updated", "notifications.mealplan-range-entry-updated"),
-    EventOperation.delete: ("notifications.mealplan-entry-deleted", "notifications.mealplan-range-entry-deleted"),
-}
-"""Notification message translation keys per operation, as `(day entry key, date range entry key)`"""
 
 
 @controller(router)
@@ -54,19 +51,6 @@ class GroupMealplanController(BaseCrudController):
     def _require_group_recipe(self, recipe_id: UUID | None) -> None:
         if recipe_id is not None and self.group_recipes.get_one(recipe_id, "id") is None:
             raise not_found()
-
-    def _translated_entry_type(self, entry_type) -> str:
-        value = getattr(entry_type, "value", entry_type)
-        return self.t(f"mealplan.entry-type.{value}", default=str(value))
-
-    def _notification_message(self, operation: EventOperation, entry: PlanEntryOut) -> str:
-        day_key, range_key = MEALPLAN_NOTIFICATION_KEYS[operation]
-        return self.t(
-            range_key if entry.end_date else day_key,
-            date=entry.date,
-            end_date=entry.end_date,
-            entry_type=self._translated_entry_type(entry.entry_type),
-        )
 
     def registered_exceptions(self, ex: type[Exception]) -> str:
         registered = {
@@ -146,23 +130,7 @@ class GroupMealplanController(BaseCrudController):
         self._require_group_recipe(data.recipe_id)
         data = mapper.cast(data, PlanEntrySave, group_id=self.group_id, user_id=self.user.id)
         result = self.mixins.create_one(data)
-
-        self.publish_event(
-            event_type=EventTypes.mealplan_entry_created,
-            document_data=EventMealplanData(
-                operation=EventOperation.create,
-                mealplan_id=result.id,
-                recipe_id=data.recipe_id,
-                recipe_name=result.recipe.name if result.recipe else None,
-                recipe_slug=result.recipe.slug if result.recipe else None,
-                date=data.date,
-                end_date=data.end_date,
-            ),
-            group_id=result.group_id,
-            household_id=result.household_id,
-            message=self._notification_message(EventOperation.create, result),
-        )
-
+        publish_mealplan_event(self.publish_event, self.translator, EventOperation.create, result)
         return result
 
     @router.get("/today")
@@ -209,7 +177,7 @@ class GroupMealplanController(BaseCrudController):
             ),
             group_id=result.group_id,
             household_id=result.household_id,
-            message=self._notification_message(EventOperation.create, result),
+            message=mealplan_notification_message(self.translator, EventOperation.create, result),
         )
 
         return result
@@ -243,43 +211,11 @@ class GroupMealplanController(BaseCrudController):
     def update_one(self, item_id: int, data: PlanEntryUpdate):
         self._require_group_recipe(data.recipe_id)
         result = self.mixins.update_one(data, item_id)
-
-        self.publish_event(
-            event_type=EventTypes.mealplan_entry_updated,
-            document_data=EventMealplanData(
-                operation=EventOperation.update,
-                mealplan_id=result.id,
-                recipe_id=result.recipe_id,
-                recipe_name=result.recipe.name if result.recipe else None,
-                recipe_slug=result.recipe.slug if result.recipe else None,
-                date=result.date,
-                end_date=result.end_date,
-            ),
-            group_id=result.group_id,
-            household_id=result.household_id,
-            message=self._notification_message(EventOperation.update, result),
-        )
-
+        publish_mealplan_event(self.publish_event, self.translator, EventOperation.update, result)
         return result
 
     @router.delete("/{item_id}", response_model=PlanEntryOut)
     def delete_one(self, item_id: int):
         result = self.mixins.delete_one(item_id)
-
-        self.publish_event(
-            event_type=EventTypes.mealplan_entry_deleted,
-            document_data=EventMealplanData(
-                operation=EventOperation.delete,
-                mealplan_id=result.id,
-                recipe_id=result.recipe_id,
-                recipe_name=result.recipe.name if result.recipe else None,
-                recipe_slug=result.recipe.slug if result.recipe else None,
-                date=result.date,
-                end_date=result.end_date,
-            ),
-            group_id=result.group_id,
-            household_id=result.household_id,
-            message=self._notification_message(EventOperation.delete, result),
-        )
-
+        publish_mealplan_event(self.publish_event, self.translator, EventOperation.delete, result)
         return result

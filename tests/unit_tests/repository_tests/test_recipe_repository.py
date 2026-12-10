@@ -3,9 +3,13 @@ from unittest.mock import Mock
 from uuid import UUID, uuid4
 
 import pytest
+from slugify import slugify
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from spork.db.models.recipe.category import Category
+from spork.db.models.recipe.tag import Tag
+from spork.db.models.recipe.tool import Tool
 from spork.repos.all_repositories import get_repositories
 from spork.repos.repository_factory import AllRepositories
 from spork.repos.repository_generic import RepositoryGeneric
@@ -1122,3 +1126,35 @@ def test_recipe_repo_count_all(
     assert unfiltered_database.recipes.count_all("group_id", UUID(group_id)) == 2
     assert unfiltered_database.recipes.count_all("household_id", UUID(household_id)) == 2
     assert unfiltered_database.recipes.count_all("household_id", uuid4()) == 0
+
+
+@pytest.mark.parametrize(("model", "save"), [(Tag, TagSave), (Category, CategorySave), (Tool, ToolSave)])
+def test_resolve_organizer_matches_existing_name_ignoring_case(unique_user: TestUser, model, save) -> None:
+    repos = unique_user.repos
+    name = f"Weeknight {random_string(8)}"
+    repo = {Tag: repos.tags, Category: repos.categories, Tool: repos.tools}[model]
+    existing = repo.create(save(name=name, group_id=unique_user.group_id))
+
+    resolved = repos.recipes.resolve_organizer(model, f"  {name.lower()} ")
+
+    assert resolved["id"] == str(existing.id)
+    assert resolved["name"] == name
+    assert repo.get_one(slugify(name), "slug") is not None
+
+
+@pytest.mark.parametrize("model", [Tag, Category, Tool])
+def test_resolve_organizer_creates_a_missing_organizer(unique_user: TestUser, model) -> None:
+    repos = unique_user.repos
+    name = f"Korean {random_string(8)}"
+
+    resolved = repos.recipes.resolve_organizer(model, name)
+    repos.session.commit()
+
+    created = repos.session.get(model, UUID(resolved["id"]))
+    assert created is not None
+    assert created.name == name
+    assert str(created.group_id) == str(unique_user.group_id)
+    assert resolved["slug"] == slugify(name)
+
+    # A second lookup finds it rather than creating another
+    assert repos.recipes.resolve_organizer(model, name.upper())["id"] == resolved["id"]

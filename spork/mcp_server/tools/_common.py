@@ -1,7 +1,9 @@
 from collections.abc import Callable, Sequence
+from typing import Annotated
 
+from mcp.server.mcpserver.exceptions import ToolError
 from mcp_types import ToolAnnotations
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from spork.schema.response.pagination import OrderDirection, PaginationBase, PaginationQuery
 
@@ -9,6 +11,32 @@ from ..schemas import Page
 
 READ_ONLY = ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hint=True, open_world_hint=False)
 """Annotations for tools that only read."""
+
+ADDS = ToolAnnotations(read_only_hint=False, destructive_hint=False, idempotent_hint=False, open_world_hint=False)
+"""Annotations for tools that add something and change nothing that exists."""
+
+CHANGES = ToolAnnotations(read_only_hint=False, destructive_hint=True, idempotent_hint=False, open_world_hint=False)
+"""Annotations for tools that overwrite something that exists."""
+
+DELETES = ToolAnnotations(read_only_hint=False, destructive_hint=True, idempotent_hint=True, open_world_hint=False)
+"""Annotations for tools that delete, which need `confirm: true`."""
+
+Confirm = Annotated[
+    bool,
+    Field(
+        description="Must be true for anything to happen. Ask the user to approve this first, in the conversation, "
+        "and pass true only once they have."
+    ),
+]
+
+
+def require_confirmation(confirm: bool, action: str) -> None:
+    """Refuses a destructive call the user hasn't approved. `action` completes "ask the user to approve ..."."""
+    if not confirm:
+        raise ToolError(
+            f"Confirmation required, so nothing was changed. Ask the user to approve {action}, "
+            "then call again with confirm: true."
+        )
 
 
 def pagination(

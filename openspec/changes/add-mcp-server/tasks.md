@@ -62,32 +62,33 @@ Groups 1–4 land on branch `-1`, groups 5–6 on `-2`, groups 7–9 on `-3`, an
 
 ## 7. Service refactors
 
-- [ ] 7.1 Move setting a recipe image from a URL from `POST /api/recipes/{slug}/image` into `RecipeService.set_image_from_url`, and make the route call it. Verify the existing route tests pass unchanged.
-- [ ] 7.2 Move scraper-context application on URL import into `RecipeService.create_from_url`, and make the route call it. Verify the existing scraper and route tests pass unchanged.
-- [ ] 7.3 Extract recipe and shopping list event publishing into a helper that works with or without `BackgroundTasks`, and switch the routes to it. Verify the existing event and webhook tests pass unchanged.
-- [ ] 7.4 Expose the organizer name resolver (`_resolve_organizer`) as a public repository method. Verify unit tests for case-insensitive matching and for creating a missing organizer.
+- [x] 7.1 Move setting a recipe image from a URL from `POST /api/recipes/{slug}/image` into `RecipeService.set_image_from_url`, and make the route call it. Verify the existing route tests pass unchanged.
+- [x] 7.2 Move scraper-context application on URL import into `RecipeService.create_from_url`, and make the route call it. Verify the existing scraper and route tests pass unchanged.
+- [x] 7.3 Extract recipe and shopping list event publishing into a helper that works with or without `BackgroundTasks`, and switch the routes to it. Verify the existing event and webhook tests pass unchanged.
+- [x] 7.4 Expose the organizer name resolver (`_resolve_organizer`) as a public repository method. Verify unit tests for case-insensitive matching and for creating a missing organizer.
 
 ## 8. Ingredient resolution
 
-- [ ] 8.1 Implement `spork/mcp_server/ingredients.py` on top of `DataMatcher`:
-  - exact and fuzzy matching
+- [x] 8.1 Implement `spork/mcp_server/ingredients.py` on top of `DataMatcher`:
+  - exact matching only, with the fuzzy match leading the suggestions
   - up to five suggestions at cutoff 60
   - `new_foods`/`new_units` creation only for listed names with no existing match
   - creation turned off for shopping list items
   - all names resolved before any write
 
   Verify unit tests for each scenario under "Food and unit matching", "Unmatched names block the write", and "Explicit creation of foods and units".
-- [ ] 8.2 Add the structured ingredient input model: `{quantity, unit, food, note}` with at least one field set, or `{title}`. Plain strings are rejected. Verify unit tests that a plain string fails validation and that a section title round-trips.
+- [x] 8.2 Add the structured ingredient input model: `{quantity, unit, food, note}` with at least one field set, or `{title}`. Plain strings are rejected. Verify unit tests that a plain string fails validation and that a section title round-trips.
 
 ## 9. Write tools and attribution
 
-- [ ] 9.1 Implement `create_recipe` and `update_recipe` using the ingredient resolver, organizer resolution, household defaults, and `patch_one` semantics, where a list that is sent replaces the existing list. Verify integration tests for every "Recipe creation", "Structured ingredients only", "Organizers by name" and "Recipe update" scenario, and for the locked-recipe permission error.
-- [ ] 9.2 Implement `delete_recipe` with the `confirm` requirement. Verify integration tests for missing `confirm`, owner delete, and an admin refused on someone else's recipe.
-- [ ] 9.3 Implement `import_recipe_from_url` and `set_recipe_image_from_url` on the refactored service methods. Verify integration tests with the scraper's existing HTML fixtures for success, no recipe found, and a non-image URL.
-- [ ] 9.4 Add timeline attribution (`recipe.created-via-client` and `recipe.updated-via-client` in `spork/lang/messages/en-US.json`) for create, update and import. Verify integration tests for an OAuth client name and an API token name.
-- [ ] 9.5 Implement `add_meal_plan_entry`, `update_meal_plan_entry` and `delete_meal_plan_entry` (with `confirm`). Verify integration tests for a recipe entry, a free-text "Leftovers" entry, moving an entry, and a recipe from another group.
-- [ ] 9.6 Implement `add_shopping_list_items`, `add_recipe_to_shopping_list` (with `scale`), `check_shopping_list_items`, `remove_shopping_list_items` and `delete_shopping_list` (both with `confirm`). Verify integration tests for a free-text item, an unknown food rejected with suggestions, the doubled-rice scaling scenario, checking items, and removing items.
-- [ ] 9.7 Verify with the `tools/list` integration test that exactly the 24 tools in spec "Tool catalog" are exposed, and that every destructive tool's description tells the model to get the user's approval.
+- [x] 9.1 Implement `create_recipe` and `update_recipe` using the ingredient resolver, organizer resolution, household defaults, and `patch_one` semantics, where a list that is sent replaces the existing list. Verify integration tests for every "Recipe creation", "Structured ingredients only", "Organizers by name" and "Recipe update" scenario, and for the locked-recipe permission error.
+- [x] 9.2 Implement `delete_recipe` with the `confirm` requirement. Verify integration tests for missing `confirm`, owner delete, and an admin refused on someone else's recipe.
+- [x] 9.3 Implement `import_recipe_from_url` and `set_recipe_image_from_url` on the refactored service methods. Verify integration tests with the scraper's existing HTML fixtures for success, no recipe found, and a non-image URL.
+- [x] 9.4 Add timeline attribution (`recipe.created-via-client` and `recipe.updated-via-client` in `spork/lang/messages/en-US.json`) for create, update and import. Verify integration tests for an OAuth client name and an API token name.
+- [x] 9.5 Implement `add_meal_plan_entry`, `update_meal_plan_entry` and `delete_meal_plan_entry` (with `confirm`). Verify integration tests for a recipe entry, a free-text "Leftovers" entry, moving an entry, and a recipe from another group.
+- [x] 9.6 Implement `add_shopping_list_items`, `add_recipe_to_shopping_list` (with `scale`), `check_shopping_list_items`, `remove_shopping_list_items` and `delete_shopping_list` (both with `confirm`). Verify integration tests for a free-text item, an unknown food rejected with suggestions, the doubled-rice scaling scenario, checking items, and removing items.
+- [x] 9.7 Verify with the `tools/list` integration test that exactly the 24 tools in spec "Tool catalog" are exposed, and that every destructive tool's description tells the model to get the user's approval.
+- [x] 9.9 Edit recipes by id against a version (design.md Decision 10b): `get_recipe` returns ids and a version; `update_recipe` requires the version and takes update, add, remove and order per list, and add and remove for organizers; nutrition merges; a failed write deletes the organizers it created; URLs Spork can't fetch get a clear error. Verify integration tests for each "Recipe update", "Recipe update checks the version" and "Recipe lists are edited by id" scenario.
 - [ ] 9.8 Manually, through a claude.ai connector, create a recipe that needs one new food, add it to a meal plan, add it to a shopping list doubled, and delete a test recipe after confirmation. Verify the recipe's timeline names the client.
 
 ## 10. Settings card and docs

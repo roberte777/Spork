@@ -129,17 +129,18 @@ Service exceptions such as `NoEntryFound`, `PermissionDenied` and validation err
 Logic the tools need but that only exists in route handlers moves into services, and the routes call the new methods:
 
 - `RecipeService.set_image_from_url(slug, url)`, moved from `POST /{slug}/image`.
-- `RecipeService.create_from_url(url, include_tags, include_categories)`, which runs the scraper, applies the scraper context, and calls `create_one`.
-- Recipe and shopping list event publishing becomes a small helper that takes `EventBusService`, so routes (with `BackgroundTasks`) and tools (synchronous, `bg=None`) publish the same events.
+- `RecipeService.create_from_url(url, include_tags, include_categories)`, which runs the scraper, applies the scraper context, and calls `create_one`. The context step is its own method, `create_from_scraped`, which the route calls after running the scraper itself, so the route's scraper stays where its tests patch it.
+- Recipe, meal plan and shopping list event publishing becomes small helpers in `spork/services/event_bus_service/publishers.py` that take a publish function, so routes (with `BackgroundTasks`) and tools (synchronous, `bg=None`) publish the same events.
 
 REST behavior is unchanged, and the existing route tests guard the refactor.
 
 ### 9. Ingredient matching
 
-`spork/mcp_server/ingredients.py` wraps the existing `DataMatcher`, which does exact lookups by name, plural and alias (plus abbreviation for units), then `rapidfuzz` `fuzz.ratio` at 85 for foods and 70 for units:
+`spork/mcp_server/ingredients.py` uses the existing `DataMatcher`'s index of the group's foods and units by normalized name, plural and alias (plus abbreviation for units):
 
-- **Suggestions:** for an unmatched name, `rapidfuzz.process.extract` over the same keys at a lower cutoff (60) returns up to 5 distinct foods or units.
-- **Explicit creation:** a name in `new_foods` or `new_units` must have no `DataMatcher` match. Otherwise the call fails and returns the match.
+- **Linking:** a name links only on an exact match against that index, after normalizing case, accents and punctuation. The parser's `rapidfuzz` fallback (`fuzz.ratio` at 85 for foods and 70 for units) doesn't link, because distinct foods can be close spellings: "pears" scores 88.9 against "peas".
+- **Suggestions:** an unmatched name fails the call. Its suggestions lead with the parser's fuzzy match, if any, then `rapidfuzz.process.extract` over the same keys at a lower cutoff (60), up to 5 distinct foods or units.
+- **Explicit creation:** a name in `new_foods` or `new_units` is refused only when it matches an existing food or unit exactly, and the error returns that match. A name that is only close to one, such as "pears" next to "peas", can be created.
 - **Order of work:** the whole ingredient list is resolved before anything is written. Creation of new foods and units and the recipe write then happen in one session, so a failed recipe write can't leave orphan foods behind.
 - **Shopping list items** use the same resolver with creation turned off.
 
@@ -147,9 +148,19 @@ REST behavior is unchanged, and the existing route tests guard the refactor.
 
 `RepositoryRecipes.update` already resolves organizer names case-insensitively and creates missing ones (`_resolve_organizer`), but create resolves by id only. The resolver becomes a public repository method, and the tool layer resolves tag, category and tool names to `*Out` objects before calling `create_one` or `patch_one`. The REST create path stays as it is.
 
+### 10b. Editing by id, against a version
+
+`update_recipe` used to take whole lists and guess which existing entry each sent entry stood for, so it could keep step links, timers and substitutions the tools can't carry. Every review found a new case the guess got wrong, and a wrong guess quietly damages a user's recipe: a link moves to the wrong step, a timer survives a rewrite, an omitted entry is deleted.
+
+Now `get_recipe` gives each ingredient, step and note an id (`i1`, `s1`, `n1`) and the recipe a `version`, a hash of everything `update_recipe` can change. `update_recipe` requires that version, refuses the call when the recipe changed since, and takes changes per list: `update` by id (only the fields sent), `add` after an id, `remove` by id, and an optional full `order`. Tags, categories and tools are added and removed by name. An entry the call doesn't name is copied as it is, so nothing it can't see is lost, and leaving an entry out never deletes it.
+
+The ids are positions because Spork gives steps new ids on every save. Positions are exact because the version check guarantees the call names the list it read. The version leaves out the rating and image, which `update_recipe` can't change, so a rating doesn't refuse an edit.
+
+A step whose text changes while its timer doesn't keeps the timer, and the result carries a warning so the model can fix or mention it. Organizers and foods a failed write created are deleted again.
+
 ### 11. Attribution
 
-After a successful MCP `create_recipe`, `update_recipe` or `import_recipe_from_url`, the tool adds a `RecipeTimelineEvent` with type `info` and a subject from new backend `en-US` strings (`recipe.created-via-client` and `recipe.updated-via-client`), with the user and the client label filled in. `RecipeService.create_one` already adds its own "recipe created" system event, and that stays.
+After a successful MCP `create_recipe`, `update_recipe` or `import_recipe_from_url`, the tool adds a `RecipeTimelineEvent` with type `info` and a subject from new backend `en-US` strings (`recipe.created-via-client` and `recipe.updated-via-client`), with the user and the client label filled in. The subject is stored as rendered text, since the `<key>|<name>` form other `info` events use carries only one value. `RecipeService.create_one` already adds its own "recipe created" system event, and that stays.
 
 ### 12. Tool results and pagination
 

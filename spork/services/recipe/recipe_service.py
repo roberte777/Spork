@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import shutil
+from collections.abc import Awaitable, Callable
 from datetime import UTC, datetime
 from pathlib import Path
 from shutil import copytree, rmtree
@@ -30,7 +31,7 @@ from spork.schema.recipe.recipe_ingredient import (
     IngredientUnitSave,
     RecipeIngredient,
 )
-from spork.schema.recipe.recipe_organizers import ToolSave
+from spork.schema.recipe.recipe_organizers import CategoryDraft, TagDraft, ToolDraft, ToolSave
 from spork.schema.recipe.recipe_settings import RecipeSettings
 from spork.schema.recipe.recipe_step import RecipeStep
 from spork.schema.recipe.recipe_timeline_events import RecipeTimelineEventCreate, TimelineEventType
@@ -39,8 +40,10 @@ from spork.schema.user.user import PrivateUser, UserRatingSave
 from spork.services._base_service import BaseService
 from spork.services.household_services.household_service import HouseholdService
 from spork.services.parser_services._base import DataMatcher
-from spork.services.recipe.recipe_data_service import RecipeDataService
+from spork.services.recipe.recipe_data_service import ImageDownloadError, RecipeDataService
 from spork.services.recipe.spork_export import InvalidSporkExportError
+from spork.services.scraper.scraped_extras import ScrapedExtras, ScraperContext
+from spork.services.scraper.scraper import create_from_html
 
 from .template_service import TemplateService
 
@@ -246,6 +249,47 @@ class RecipeService(RecipeServiceBase):
 
         self.repos.recipe_timeline_events.create(timeline_event_data)
         return new_recipe
+
+    async def create_from_url(
+        self,
+        url: str,
+        include_tags: bool = False,
+        include_categories: bool = False,
+        html: str | None = None,
+        on_progress: Callable[[str], Awaitable[None]] | None = None,
+    ) -> RecipeOut:
+        """Scrapes the recipe at `url`, or from `html` already fetched from it, and saves it with its image."""
+        recipe, extras = await create_from_html(
+            url,
+            self.repos,
+            self.translator,
+            html,
+            on_progress=on_progress,
+            include_tags=include_tags,
+            include_categories=include_categories,
+        )
+        return self.create_from_scraped(recipe, extras, include_tags, include_categories)
+
+    def create_from_scraped(
+        self, recipe: RecipeDraft, extras: ScrapedExtras | None, include_tags: bool, include_categories: bool
+    ) -> RecipeOut:
+        """
+        Saves a scraped recipe. The tools the page named are always linked, and its tags and categories only when
+        asked for, each created in the group when missing.
+        """
+        if extras and include_tags:
+            ctx = ScraperContext(self.repos)
+            recipe.tags = [TagDraft.model_validate(tag) for tag in extras.use_tags(ctx)]
+
+        if extras and include_categories:
+            ctx = ScraperContext(self.repos)
+            recipe.recipe_category = [CategoryDraft.model_validate(category) for category in extras.use_categories(ctx)]
+
+        if extras:
+            ctx = ScraperContext(self.repos)
+            recipe.tools = [ToolDraft.model_validate(tool) for tool in extras.use_tools(ctx)]
+
+        return self.create_one(recipe)
 
     def _transform_user_id(self, user_id: str) -> str:
         query = self.repos.users.get_one(user_id)
@@ -744,6 +788,28 @@ class RecipeService(RecipeServiceBase):
 
         return update_data
 
+    def _remove_stale_step_references(self, recipe: RecipeOut, patch_data: RecipeDraft) -> RecipeDraft:
+        """
+        A patch that replaces the ingredients or notes removes the steps' links to the entries it left out, as
+        `update_one` does. The steps are the patch's own when it sends them, and otherwise the recipe's, which the
+        patch then carries.
+        """
+        sent = patch_data.model_fields_set
+        if "recipe_ingredient" not in sent and "notes" not in sent:
+            return patch_data
+
+        merged = RecipeDraft(
+            recipe_ingredient=patch_data.recipe_ingredient if "recipe_ingredient" in sent else recipe.recipe_ingredient,
+            notes=patch_data.notes if "notes" in sent else recipe.notes,
+            recipe_instructions=patch_data.recipe_instructions
+            if "recipe_instructions" in sent
+            else [step.model_copy(deep=True) for step in recipe.recipe_instructions],
+        )
+        merged = self._remove_non_existent_ingredient_references(merged)
+        merged = self._remove_non_existent_note_references(merged)
+        patch_data.recipe_instructions = merged.recipe_instructions
+        return patch_data
+
     def _resolve_ingredient_sub_recipes(self, update_data: RecipeDraft) -> RecipeDraft:
         """Resolve all referenced_recipe slugs to IDs within the current group."""
         if not update_data.recipe_ingredient:
@@ -786,6 +852,30 @@ class RecipeService(RecipeServiceBase):
         self.check_assets(new_data, recipe.slug)
         return new_data
 
+    async def set_image_from_url(self, slug_or_id: str | UUID, url: str) -> str:
+        """
+        Downloads the image at `url` and makes it the recipe's image, returning the image's new cache key.
+
+        Raises `NotAnImageError` when the URL doesn't serve an image, `InvalidDomainError` when its host isn't
+        allowed, and `ImageDownloadError` when nothing could be downloaded. The permission check runs before the
+        download, which the later update can't undo.
+        """
+        recipe = self.get_one(slug_or_id)
+        if not self.can_update([recipe.slug]):
+            raise exceptions.PermissionDenied("You do not have permission to edit this recipe.")
+
+        image_path = await RecipeDataService(recipe.id).scrape_image(url)
+
+        # A failed download must not leave the recipe claiming an image, or every render
+        # asks the media route for a file that isn't there.
+        if image_path is None:
+            raise ImageDownloadError(f"No image could be downloaded from {url}")
+
+        recipe.image = cache.cache_key.new_key()
+        # The full recipe goes back as the update, as the route always sent it
+        self.update_one(recipe.slug, recipe)  # type: ignore[arg-type]
+        return recipe.image
+
     def update_recipe_image(self, slug: str, image: bytes, extension: str):
         recipe = self.get_one(slug)
         if not self.can_update([recipe.slug]):
@@ -810,6 +900,7 @@ class RecipeService(RecipeServiceBase):
     def patch_one(self, slug_or_id: str | UUID, patch_data: RecipeDraft) -> RecipeOut:
         recipe = self._pre_update_check(slug_or_id, patch_data)
 
+        patch_data = self._remove_stale_step_references(recipe, patch_data)
         patch_data = self._validate_reassignment(recipe, patch_data)
         new_data = self.group_recipes.patch(recipe.slug, patch_data.model_dump(exclude_unset=True))
 

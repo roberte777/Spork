@@ -183,17 +183,23 @@ def test_get_recipe_by_slug(mcp_client: TestClient, api_client: TestClient, api_
     assert result["prep_minutes"] == 10
     assert result["cook_time"] == "until thick"
     assert result["source_url"] == "https://example.com/chili"
-    assert result["ingredients"][0] == {"title": "Sauce"}
-    assert {key: result["ingredients"][1][key] for key in ("quantity", "unit", "food", "note")} == {
+    assert {key: result["ingredients"][0][key] for key in ("id", "section", "quantity", "unit", "food", "note")} == {
+        "id": "i1",
+        "section": "Sauce",
         "quantity": 2,
         "unit": tablespoon["name"],
         "food": butter["name"],
         "note": "melted",
     }
-    assert result["ingredients"][2]["note"] == "salt to taste"
-    assert "food" not in result["ingredients"][2]
-    assert result["instructions"] == [{"title": "Prep"}, {"text": "Melt the butter."}, {"text": "Stir it in."}]
-    assert result["notes"] == [{"title": "Tip", "text": "Freezes well."}]
+    assert result["ingredients"][1]["id"] == "i2"
+    assert result["ingredients"][1]["note"] == "salt to taste"
+    assert "food" not in result["ingredients"][1]
+    assert result["instructions"] == [
+        {"id": "s1", "section": "Prep", "text": "Melt the butter."},
+        {"id": "s2", "text": "Stir it in."},
+    ]
+    assert result["notes"] == [{"id": "n1", "title": "Tip", "text": "Freezes well."}]
+    assert result["version"]
     assert result["categories"] == [category["name"]]
     assert result["tools"] == [tool["name"]]
     assert result["nutrition"] == {"calories": "300", "protein_content": "20"}
