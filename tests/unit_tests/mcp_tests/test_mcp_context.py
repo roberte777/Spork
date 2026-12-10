@@ -1,5 +1,6 @@
 from collections.abc import Generator
 from threading import get_ident
+from unittest.mock import MagicMock
 
 import pytest
 from fastapi import HTTPException
@@ -8,6 +9,7 @@ from mcp.server.auth.middleware.auth_context import auth_context_var
 from mcp.server.auth.middleware.bearer_auth import AuthenticatedUser
 from mcp.server.mcpserver.exceptions import ToolError
 from pydantic import BaseModel, ValidationError
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from spork.core import exceptions
@@ -57,6 +59,16 @@ def test_tool_errors_become_tool_errors(raised: Exception, message: str):
         raise raised
 
     assert str(error.value).startswith(message)
+
+
+def test_refused_write_is_rolled_back_and_becomes_a_tool_error():
+    session = MagicMock(spec=Session)
+
+    with pytest.raises(ToolError) as error, tool_errors(session):
+        raise IntegrityError("INSERT", {}, Exception("UNIQUE constraint failed: recipes.slug"))
+
+    assert str(error.value).startswith("Nothing was saved: it would duplicate something that exists already")
+    session.rollback.assert_called_once()
 
 
 @pytest.mark.parametrize("raised", [RuntimeError("boom"), HTTPException(500, "server error")])

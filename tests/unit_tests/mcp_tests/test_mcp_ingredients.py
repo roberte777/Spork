@@ -35,6 +35,7 @@ def foods(unique_user: TestUser) -> dict[str, IngredientFoodOut]:
         ("garlic", None, []),
         ("garlic powder", None, []),
         ("scallion", None, ["green onion"]),
+        ("peas", None, []),
     ]:
         created[name] = unique_user.repos.ingredient_foods.create(
             IngredientFoodSave(
@@ -90,9 +91,47 @@ def test_unit_abbreviation_matches(unique_user: TestUser, foods, units):
     assert resolve(unique_user, units=["tbsp"]).unit("tbsp") == units["tablespoon"]
 
 
-def test_near_miss_matches_fuzzily(unique_user: TestUser, foods, units):
-    # A typo still links, as the ingredient parser's matching does
-    assert resolve(unique_user, foods=["chiken breast"]).food("chiken breast") == foods["chicken breast"]
+def test_near_miss_is_suggested_not_linked(unique_user: TestUser, foods, units):
+    # Unlike the ingredient parser, a fuzzy match doesn't link: it leads the suggestions
+    with pytest.raises(ToolError) as error:
+        resolve(unique_user, foods=["chiken breast"])
+
+    message = str(error.value)
+    assert "The food 'chiken breast' matches no food in Spork. Closest foods: 'chicken breast'" in message
+
+
+def test_close_but_distinct_food_is_not_linked(unique_user: TestUser, foods, units):
+    # 'pears' scores 88.9 against 'peas', over the parser's fuzzy threshold of 85
+    with pytest.raises(ToolError) as error:
+        resolve(unique_user, foods=["pears"])
+
+    message = str(error.value)
+    assert "The food 'pears' matches no food in Spork. Closest foods: 'peas'" in message
+    assert "list 'pears' in new_foods to create it" in message
+
+
+def test_close_but_distinct_food_can_be_created(unique_user: TestUser, foods, units):
+    names = resolve(unique_user, foods=["pears", "peas"], new_foods=["pears"])
+
+    assert names.new_foods == {"pears": "pears"}
+    assert names.food("peas") == foods["peas"]
+
+
+def test_close_but_distinct_unit_is_not_linked(unique_user: TestUser, foods, units):
+    # 'cups' isn't a name, plural or abbreviation of 'cup' here, though the parser would match it fuzzily
+    with pytest.raises(ToolError) as error:
+        resolve(unique_user, units=["cups"])
+
+    assert "The unit 'cups' matches no unit in Spork. Closest units: 'cup'" in str(error.value)
+    assert resolve(unique_user, units=["cups"], new_units=["cups"]).new_units == {"cups": "cups"}
+
+
+def test_suggestions_lead_with_the_given_match(foods):
+    garlic, powder = foods["garlic"], foods["garlic powder"]
+    by_alias = {"garlic": garlic, "garlic powder": powder}
+
+    assert suggest("garlic", by_alias) == ["garlic", "garlic powder"]
+    assert suggest("garlic", by_alias, powder) == ["garlic powder", "garlic"]
 
 
 def test_blank_names_are_ignored(unique_user: TestUser, foods, units):
@@ -243,14 +282,45 @@ def test_invalid_ingredient_entries(entry: dict):
         IngredientInput.model_validate(entry)
 
 
-@pytest.mark.parametrize("entry", [{"title": "Sauce"}, {"note": "salt to taste"}, {"quantity": 2}, {"food": "egg"}])
+@pytest.mark.parametrize(
+    "entry",
+    [
+        {"title": "Sauce"},
+        {"note": "salt to taste"},
+        {"quantity": 2},
+        {"food": "egg"},
+        {"recipe": "pesto"},
+        # What get_recipe returns, display and linked recipe included
+        {
+            "quantity": 1,
+            "food": "egg",
+            "display": "1 egg",
+            "recipe": {"id": str(uuid4()), "name": "Pesto", "slug": "pesto", "url": "https://example.com/pesto"},
+        },
+    ],
+)
 def test_valid_ingredient_entries(entry: dict):
     IngredientInput.model_validate(entry)
 
 
+def test_ingredient_recipe_link_needs_an_id_or_slug():
+    with pytest.raises(ValidationError):
+        IngredientInput.model_validate({"food": "egg", "recipe": {"name": "Pesto"}})
+
+    assert IngredientInput.model_validate({"recipe": {"slug": " pesto "}}).recipe_key == "pesto"
+    linked_id = uuid4()
+    assert IngredientInput.model_validate({"recipe": {"id": str(linked_id), "slug": "x"}}).recipe_key == str(linked_id)
+    assert IngredientInput.model_validate({"food": "egg", "recipe": None}).recipe_key is None
+
+
+@pytest.mark.parametrize("entry", [{"text": "Stir."}, {"summary": "Rest", "text": ""}, {"summary": "Rest"}])
+def test_valid_instruction_entries(entry: dict):
+    InstructionInput.model_validate(entry)
+
+
 def test_invalid_instruction_and_item_entries():
     with pytest.raises(ValidationError):
-        InstructionInput.model_validate({"summary": "no text"})
+        InstructionInput.model_validate({"summary": " ", "text": ""})
     with pytest.raises(ValidationError):
         InstructionInput.model_validate({"title": "Prep", "text": "Chop."})
     with pytest.raises(ValidationError):
@@ -282,9 +352,18 @@ def test_section_titles_fold_into_the_next_entry(unique_user: TestUser, foods, u
     assert ingredients[0].quantity == 2
 
     steps = _steps(
-        [InstructionInput(title="Prep"), InstructionInput(text="Chop.", summary="Chop"), InstructionInput(text="Stir.")]
+        [
+            InstructionInput(title="Prep"),
+            InstructionInput(text="Chop.", summary="Chop"),
+            InstructionInput(text="Stir."),
+            InstructionInput(summary="Rest", text=""),
+        ]
     )
-    assert [(step.title, step.summary, step.text) for step in steps] == [("Prep", "Chop", "Chop."), ("", "", "Stir.")]
+    assert [(step.title, step.summary, step.text) for step in steps] == [
+        ("Prep", "Chop", "Chop."),
+        ("", "", "Stir."),
+        ("", "Rest", ""),
+    ]
 
 
 def test_listed_name_that_already_exists_is_rejected(unique_user: TestUser, foods, units):

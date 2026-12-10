@@ -1,13 +1,16 @@
 """
 Food and unit names in MCP writes, matched against the group's foods and units.
 
-A name links to an existing food or unit the way the ingredient parser links them (`DataMatcher`): by name, plural,
-alias or (for units) abbreviation, ignoring case, then by fuzzy matching. Nothing else is linked or created on the
-model's behalf:
+A name links to an existing food or unit only when it matches exactly, after normalizing case, accents and
+punctuation: by name, plural, alias or (for units) abbreviation, the keys `DataMatcher` indexes them by. The
+parser's fuzzy fallback isn't used to link, since distinct foods can be close spellings of each other ('pears' scores
+88.9 against 'peas'). Nothing else is linked or created on the model's behalf:
 
-- A name that matches nothing fails the whole call, which gets back the closest existing names to choose from.
+- A name that matches nothing exactly fails the whole call, which gets back the closest existing names to choose
+  from, the parser's fuzzy match first.
 - A food or unit is created only when the call lists its name in `new_foods` or `new_units`, and only if nothing
-  existing matches it, so a model can't add "chicken breasts" next to "chicken breast".
+  existing matches it exactly, so a model can't add "chicken breasts" next to a "chicken breast" whose plural it
+  is.
 - Every name is resolved before anything is written. Creation happens afterwards, in `ResolvedNames.create_new`,
   and `discard_new` takes the new rows back out if the write they were for then fails.
 """
@@ -16,7 +19,6 @@ from collections.abc import Iterable
 from dataclasses import dataclass, field
 
 from mcp.server.mcpserver.exceptions import ToolError
-from pydantic import BaseModel
 from rapidfuzz import fuzz, process
 
 from spork.db.models._model_base import SqlAlchemyBase
@@ -40,15 +42,20 @@ def normalize(name: str) -> str:
     return SqlAlchemyBase.normalize(name)
 
 
-def suggest[T: IngredientFoodOut | IngredientUnitOut](name: str, by_alias: dict[str, T]) -> list[str]:
-    """Up to five distinct existing foods or units whose names are closest to `name`, best first."""
+def suggest[T: IngredientFoodOut | IngredientUnitOut](
+    name: str, by_alias: dict[str, T], first: T | None = None
+) -> list[str]:
+    """
+    Up to five distinct existing foods or units whose names are closest to `name`, best first. `first`, when given,
+    leads the list whatever its score.
+    """
     results = process.extract(
         normalize(name), by_alias.keys(), scorer=fuzz.ratio, score_cutoff=SUGGESTION_CUTOFF, limit=None
     )
+    candidates = ([first] if first is not None else []) + [by_alias[key] for key, _, _ in results]
     names: list[str] = []
     seen = set()
-    for key, _, _ in results:
-        item = by_alias[key]
+    for item in candidates:
         if item.id in seen:
             continue
         seen.add(item.id)
@@ -138,18 +145,20 @@ class NameResolver:
         for key, name in food_names.items():
             if key in resolved.new_foods:
                 continue
-            if (food := self.matcher.find_food_match(name)) is not None:
+            if (food := self.matcher.foods_by_alias.get(key)) is not None:
                 resolved.foods[key] = food
             else:
-                problems.append(self._unmatched("food", "new_foods", name, self.matcher.foods_by_alias))
+                closest_food = self.matcher.find_food_match(name)
+                problems.append(self._unmatched("food", "new_foods", name, self.matcher.foods_by_alias, closest_food))
 
         for key, name in unit_names.items():
             if key in resolved.new_units:
                 continue
-            if (unit := self.matcher.find_unit_match(name)) is not None:
+            if (unit := self.matcher.units_by_alias.get(key)) is not None:
                 resolved.units[key] = unit
             else:
-                problems.append(self._unmatched("unit", "new_units", name, self.matcher.units_by_alias))
+                closest_unit = self.matcher.find_unit_match(name)
+                problems.append(self._unmatched("unit", "new_units", name, self.matcher.units_by_alias, closest_unit))
 
         if problems:
             raise ToolError("Nothing was saved. Fix these names and call again:\n" + "\n".join(problems))
@@ -158,35 +167,40 @@ class NameResolver:
     def _check_new(
         self, kind: str, param: str, listed: Iterable[str], used: dict[str, str], problems: list[str]
     ) -> dict[str, str]:
-        """The listed names that may be created: used by the call, and matching nothing that exists."""
+        """
+        The listed names that may be created: used by the call, and matching nothing that exists exactly. A name only
+        close to an existing one may be created: 'pears' is a food of its own, not a misspelling of 'peas'.
+        """
+        by_alias: dict[str, IngredientFoodOut] | dict[str, IngredientUnitOut] = (
+            self.matcher.foods_by_alias if kind == "food" else self.matcher.units_by_alias
+        )
         to_create: dict[str, str] = {}
-        for name in _distinct(listed).values():
+        for key, name in _distinct(listed).items():
             if not self.allow_creation:
                 problems.append(f"- This tool can't create {kind}s, so '{name}' can't be listed in {param}.")
                 continue
 
-            existing: BaseModel | None = (
-                self.matcher.find_food_match(name) if kind == "food" else self.matcher.find_unit_match(name)
-            )
+            existing = by_alias.get(key)
             if existing is not None:
-                existing_name = getattr(existing, "name", "")
-                if normalize(existing_name) == normalize(name):
+                existing_name = existing.name
+                if normalize(existing_name) == key:
                     problems.append(f"- {param} lists '{name}', but that {kind} exists already: take it out.")
                 else:
                     problems.append(
                         f"- {param} lists '{name}', but it matches the existing {kind} '{existing_name}'. "
                         f"Use '{existing_name}' and take '{name}' out of {param}."
                     )
-            elif normalize(name) not in used:
+            elif key not in used:
                 problems.append(f"- {param} lists '{name}', but no entry names that {kind}.")
             else:
-                to_create[normalize(name)] = name
+                to_create[key] = name
         return to_create
 
     def _unmatched[T: IngredientFoodOut | IngredientUnitOut](
-        self, kind: str, param: str, name: str, by_alias: dict[str, T]
+        self, kind: str, param: str, name: str, by_alias: dict[str, T], closest: T | None
     ) -> str:
-        suggestions = suggest(name, by_alias)
+        """The problem line for a name with no exact match. `closest`, the parser's fuzzy match, leads suggestions."""
+        suggestions = suggest(name, by_alias, closest)
         message = f"- The {kind} '{name}' matches no {kind} in Spork."
         if suggestions:
             message += f" Closest {kind}s: {_quoted(suggestions)}."

@@ -136,10 +136,11 @@ REST behavior is unchanged, and the existing route tests guard the refactor.
 
 ### 9. Ingredient matching
 
-`spork/mcp_server/ingredients.py` wraps the existing `DataMatcher`, which does exact lookups by name, plural and alias (plus abbreviation for units), then `rapidfuzz` `fuzz.ratio` at 85 for foods and 70 for units:
+`spork/mcp_server/ingredients.py` uses the existing `DataMatcher`'s index of the group's foods and units by normalized name, plural and alias (plus abbreviation for units):
 
-- **Suggestions:** for an unmatched name, `rapidfuzz.process.extract` over the same keys at a lower cutoff (60) returns up to 5 distinct foods or units.
-- **Explicit creation:** a name in `new_foods` or `new_units` must have no `DataMatcher` match. Otherwise the call fails and returns the match.
+- **Linking:** a name links only on an exact match against that index, after normalizing case, accents and punctuation. The parser's `rapidfuzz` fallback (`fuzz.ratio` at 85 for foods and 70 for units) doesn't link, because distinct foods can be close spellings: "pears" scores 88.9 against "peas".
+- **Suggestions:** an unmatched name fails the call. Its suggestions lead with the parser's fuzzy match, if any, then `rapidfuzz.process.extract` over the same keys at a lower cutoff (60), up to 5 distinct foods or units.
+- **Explicit creation:** a name in `new_foods` or `new_units` is refused only when it matches an existing food or unit exactly, and the error returns that match. A name that is only close to one, such as "pears" next to "peas", can be created.
 - **Order of work:** the whole ingredient list is resolved before anything is written. Creation of new foods and units and the recipe write then happen in one session, so a failed recipe write can't leave orphan foods behind.
 - **Shopping list items** use the same resolver with creation turned off.
 

@@ -22,7 +22,7 @@ Spork users already ask AI assistants to plan meals, write recipes, and build sh
 - **Recipe authoring** takes structured ingredients only (`quantity`, `unit`, `food`, `note`, or a section title), with no free-text parser fallback.
   - Every food and unit name is matched against the database.
   - An unmatched name rejects the whole call and returns the closest existing matches.
-  - A food or unit is created only when the call lists it in `new_foods` or `new_units`, and a new name that fuzzy-matches an existing one is still rejected.
+  - A food or unit is created only when the call lists it in `new_foods` or `new_units`, and a new name that matches an existing one exactly is still rejected. A name that only resembles one is neither linked nor rejected.
   - Tags, categories and tools are referred to by name, matched without regard to case, and created when missing.
 - Destructive tools (deleting a recipe, a meal plan entry, shopping list items or a list) refuse to run unless called with `confirm: true`.
 - A recipe created or updated through MCP gets a timeline event naming the client (the OAuth client name or the API token name).

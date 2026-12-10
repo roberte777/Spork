@@ -13,6 +13,7 @@ from fastapi import HTTPException
 from mcp.server.auth.middleware.auth_context import get_access_token
 from mcp.server.mcpserver.exceptions import ToolError
 from pydantic import ValidationError
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from spork.core import exceptions
@@ -134,15 +135,23 @@ def _validation_message(ex: ValidationError) -> str:
 
 
 @contextmanager
-def tool_errors() -> Iterator[None]:
+def tool_errors(session: Session | None = None) -> Iterator[None]:
     """
     Turns the exceptions services raise into tool errors with a message the model can act on. Anything not
     listed propagates, and the SDK reports it as a bare "Error executing tool" while logging the traceback.
+    `session` is rolled back after a write the database refused.
     """
     try:
         yield
     except ToolError:
         raise
+    except IntegrityError as e:
+        if session is not None:
+            session.rollback()
+        raise ToolError(
+            "Nothing was saved: it would duplicate something that exists already, such as a recipe with the same "
+            "name. Change what's duplicated and call again."
+        ) from e
     except exceptions.NoEntryFound as e:
         raise ToolError(f"Not found: {e}" if str(e) else "Not found.") from e
     except exceptions.PermissionDenied as e:
@@ -165,7 +174,7 @@ def tool_errors() -> Iterator[None]:
 
 
 def _run_sync[T](token: SporkAccessToken, work: Callable[[ToolContext], T]) -> T:
-    with session_context() as session, tool_errors():
+    with session_context() as session, tool_errors(session):
         return work(ToolContext(session, token))
 
 
