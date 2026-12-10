@@ -76,7 +76,7 @@ class AlchemyExporter(BaseService):
     here comes back from a backup as a string; `test_every_datetime_column_survives_a_backup` guards
     against forgetting to add one."""
     look_for_date = {"date_added", "date", "end_date"}
-    look_for_time = {"scheduled_time"}
+    look_for_time = {"scheduled_time", "start_time"}
 
     class DateTimeParser(BaseModel):
         date: datetime.date | None = None
