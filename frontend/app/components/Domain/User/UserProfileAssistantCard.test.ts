@@ -8,7 +8,7 @@ import UserProfileAssistantCard from "./UserProfileAssistantCard.vue";
 
 const URL = "https://spork.example.com/mcp";
 
-function mountCard(props: { url?: string; oauthAvailable: boolean; advanced?: boolean }) {
+function mountCard(props: { url?: string | null; oauthAvailable: boolean; advanced?: boolean }) {
   return mount(UserProfileAssistantCard, {
     props: { url: URL, advanced: false, ...props },
     global: {
@@ -48,14 +48,28 @@ describe("Connect an AI assistant card", () => {
   });
 
   test("without OAuth, warns about BASE_URL and offers API tokens only", () => {
-    const wrapper = mountCard({ url: "http://localhost:8080/mcp", oauthAvailable: false });
+    const wrapper = mountCard({ url: "http://192.168.1.10:9925/mcp", oauthAvailable: false });
     const text = wrapper.text();
 
     expect(text).toContain("claude.ai and the Claude apps can't connect until an admin sets BASE_URL to an HTTPS address. API tokens still work.");
     expect(text).toContain("with an API token in place of <token>");
+    expect(text).not.toContain("Add custom connector");
+    expect(text).not.toContain("Choose Connect");
+    expect(wrapper.find("#assistant-claude-ai").exists()).toBe(false);
     expect(copied(wrapper)).toEqual([
-      "http://localhost:8080/mcp",
-      "claude mcp add --transport http spork http://localhost:8080/mcp --header \"Authorization: Bearer <token>\"",
+      "http://192.168.1.10:9925/mcp",
+      "claude mcp add --transport http spork http://192.168.1.10:9925/mcp --header \"Authorization: Bearer <token>\"",
+    ]);
+  });
+
+  test("without a server-built URL, uses the address the browser reached Spork at", () => {
+    const wrapper = mountCard({ url: null, oauthAvailable: false });
+    const url = `${window.location.origin}/mcp`;
+
+    expect(wrapper.text()).toContain(url);
+    expect(copied(wrapper)).toEqual([
+      url,
+      `claude mcp add --transport http spork ${url} --header "Authorization: Bearer <token>"`,
     ]);
   });
 

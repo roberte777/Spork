@@ -8,7 +8,7 @@ You'll find your server's address on your profile page, under **Connect an AI As
 
 claude.ai and the Claude desktop and phone apps sign in to Spork with OAuth, the same "sign in and allow" flow you've seen on other sites. For that to work:
 
-- An admin must set [`BASE_URL`](installation/backend-config.md) to your Spork address, and it must start with `https://`.
+- An admin must set [`BASE_URL`](installation/backend-config.md) to your Spork address, and it must start with `https://`, or `http://localhost` for an assistant on the same machine.
 - Spork must be served at the root of its address, like `https://spork.example.com`, not under a path like `https://example.com/spork`.
 
 If your server doesn't meet these, the **Connect an AI Assistant** card says so. You can still connect clients that take an [API token](api-usage.md#getting-a-token), such as Claude Code.

@@ -19,6 +19,7 @@ from spork.db.db_setup import session_context
 from spork.repos.all_repositories import get_repositories
 
 from ..auth import SporkAccessToken, load_api_token
+from .availability import mcp_url_for
 from .service import SCOPE, IssuedTokens, OAuthInvalidGrant, OAuthRegistrationError, OAuthService, PendingRequest
 
 
@@ -35,7 +36,7 @@ def oauth_auth_settings() -> AuthSettings:
     base_url = get_app_settings().BASE_URL
     return AuthSettings(
         issuer_url=base_url,
-        resource_server_url=f"{base_url}/mcp",
+        resource_server_url=mcp_url_for(base_url),
         client_registration_options=ClientRegistrationOptions(
             enabled=True, valid_scopes=[SCOPE], default_scopes=[SCOPE]
         ),

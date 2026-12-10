@@ -20,7 +20,7 @@ export interface AdminAboutInfo {
   allowedIframeHosts?: string[];
   brandingName?: string;
   brandingLogoUrl?: string | null;
-  mcpUrl: string;
+  mcpUrl: string | null;
   mcpOauthAvailable: boolean;
   versionLatest: string;
   apiPort: number;
@@ -56,7 +56,7 @@ export interface AppInfo {
   allowedIframeHosts?: string[];
   brandingName?: string;
   brandingLogoUrl?: string | null;
-  mcpUrl: string;
+  mcpUrl: string | null;
   mcpOauthAvailable: boolean;
 }
 export interface AppStartupInfo {

@@ -4,9 +4,9 @@
       {{ $t('mcp.server-url') }}
     </p>
     <div class="sp-assistant__code sp-inset">
-      <code class="sp-assistant__url">{{ url }}</code>
+      <code class="sp-assistant__url">{{ serverUrl }}</code>
       <AppButtonCopy
-        :copy-text="url"
+        :copy-text="serverUrl"
         btn-class="sp-assistant__copy"
       />
     </div>
@@ -30,6 +30,7 @@
 
     <div class="sp-assistant__clients">
       <section
+        v-if="oauthAvailable"
         class="sp-assistant__client"
         aria-labelledby="assistant-claude-ai"
       >
@@ -144,18 +145,25 @@
 <script setup lang="ts">
 /**
  * How to point an AI assistant at Spork's MCP server: the server URL with a copy button, and short
- * steps for claude.ai and Claude Code. Without OAuth, only API tokens work, and the card says so.
+ * steps for claude.ai and Claude Code. Without OAuth, only API tokens work, so the card says so and
+ * leaves out claude.ai.
  */
 const props = defineProps<{
-  /** The MCP server's address */
-  url: string;
+  /** The MCP server's address, or null to use `/mcp` at the address the browser reached Spork at */
+  url: string | null;
   /** Whether clients can sign in with OAuth; without it only API tokens work */
   oauthAvailable: boolean;
   /** Whether the user sees advanced features, which include the API tokens page */
   advanced: boolean;
 }>();
 
-const oauthCommand = computed(() => `claude mcp add --transport http spork ${props.url}`);
+/**
+ * Without a BASE_URL the server can't know its own address, but the browser can: it reached Spork
+ * at it, and the MCP server is at `/mcp` on the same origin.
+ */
+const serverUrl = computed(() => props.url ?? `${window.location.origin}/mcp`);
+
+const oauthCommand = computed(() => `claude mcp add --transport http spork ${serverUrl.value}`);
 const tokenCommand = computed(() => `${oauthCommand.value} --header "Authorization: Bearer <token>"`);
 
 /**

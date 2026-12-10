@@ -37,13 +37,15 @@ def test_public_about_get_app_info(
 @pytest.mark.parametrize(
     ("base_url", "mcp_url", "oauth_available"),
     [
-        ("http://localhost:8080", "http://localhost:8080/mcp", False),
+        ("http://localhost:8080", None, False),
+        ("", None, False),
         ("https://spork.example.com", "https://spork.example.com/mcp", True),
+        ("https://example.com/spork", "https://example.com/spork/mcp", False),
     ],
-    ids=["default base url", "https base url"],
+    ids=["default base url", "empty base url", "https base url", "sub-path base url"],
 )
 def test_public_about_get_app_info_mcp(
-    api_client: TestClient, monkeypatch: pytest.MonkeyPatch, base_url: str, mcp_url: str, oauth_available: bool
+    api_client: TestClient, monkeypatch: pytest.MonkeyPatch, base_url: str, mcp_url: str | None, oauth_available: bool
 ):
     monkeypatch.setattr(get_app_settings(), "BASE_URL", base_url)
 
