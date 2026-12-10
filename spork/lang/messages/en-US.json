@@ -84,6 +84,10 @@
     "group": {
         "report-deleted": "Report deleted."
     },
+    "oauth": {
+        "request-expired": "This connection request has expired. Go back to the app and connect again.",
+        "request-invalid": "This connection request isn't valid. Go back to the app and connect again."
+    },
     "gathering": {
         "not-found": "This gathering doesn't exist, or you can't see it",
         "item-not-found": "This item isn't on the gathering",

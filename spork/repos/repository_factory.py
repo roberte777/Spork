@@ -37,6 +37,13 @@ from spork.db.models.recipe.shared import RecipeShareTokenModel
 from spork.db.models.recipe.tag import Tag, recipes_to_tags
 from spork.db.models.recipe.tool import Tool, recipes_to_tools
 from spork.db.models.users import LongLiveToken, User
+from spork.db.models.users.oauth import (
+    OAuthAccessToken,
+    OAuthAuthorizationCode,
+    OAuthClient,
+    OAuthGrant,
+    OAuthRefreshToken,
+)
 from spork.db.models.users.password_reset import PasswordResetModel
 from spork.db.models.users.user_to_recipe import UserToRecipe
 from spork.repos.repository_ai_provider import GroupRepositoryAIPromptOverride, GroupRepositoryAIProvider
@@ -45,6 +52,13 @@ from spork.repos.repository_foods import RepositoryFood
 from spork.repos.repository_gatherings import RepositoryGatheringItems, RepositoryGatherings
 from spork.repos.repository_household import RepositoryHousehold, RepositoryHouseholdRecipes
 from spork.repos.repository_meal_plan_rules import RepositoryMealPlanRules
+from spork.repos.repository_oauth import (
+    RepositoryOAuthAccessTokens,
+    RepositoryOAuthAuthorizationCodes,
+    RepositoryOAuthClients,
+    RepositoryOAuthGrants,
+    RepositoryOAuthRefreshTokens,
+)
 from spork.repos.repository_units import RepositoryUnit
 from spork.schema.cookbook.cookbook import CookBookOut
 from spork.schema.group.ai_providers import AIPromptOverrideOut, AIProviderOut, AIProviderSettingsOut
@@ -67,6 +81,13 @@ from spork.schema.household.webhook import WebhookOut
 from spork.schema.labels import MultiPurposeLabelOut
 from spork.schema.meal_plan.new_meal import PlanEntryOut
 from spork.schema.meal_plan.plan_rules import PlanRulesOut
+from spork.schema.oauth.oauth import (
+    OAuthAccessTokenOut,
+    OAuthAuthorizationCodeOut,
+    OAuthClientOut,
+    OAuthGrantOut,
+    OAuthRefreshTokenOut,
+)
 from spork.schema.recipe import RecipeCommentOut, RecipeOut
 from spork.schema.recipe.recipe_ingredient import IngredientFoodOut, IngredientUnitOut
 from spork.schema.recipe.recipe_organizers import CategoryOut, TagOut, ToolOut
@@ -353,6 +374,29 @@ class AllRepositories:
         return GroupRepositoryGeneric(
             self.session, PK_TOKEN, PasswordResetModel, PrivatePasswordResetToken, group_id=self.group_id
         )
+
+    # ================================================================
+    # OAuth (not group-scoped; see repository_oauth)
+
+    @cached_property
+    def oauth_clients(self) -> RepositoryOAuthClients:
+        return RepositoryOAuthClients(self.session, PK_ID, OAuthClient, OAuthClientOut)
+
+    @cached_property
+    def oauth_grants(self) -> RepositoryOAuthGrants:
+        return RepositoryOAuthGrants(self.session, PK_ID, OAuthGrant, OAuthGrantOut)
+
+    @cached_property
+    def oauth_authorization_codes(self) -> RepositoryOAuthAuthorizationCodes:
+        return RepositoryOAuthAuthorizationCodes(self.session, PK_ID, OAuthAuthorizationCode, OAuthAuthorizationCodeOut)
+
+    @cached_property
+    def oauth_refresh_tokens(self) -> RepositoryOAuthRefreshTokens:
+        return RepositoryOAuthRefreshTokens(self.session, PK_ID, OAuthRefreshToken, OAuthRefreshTokenOut)
+
+    @cached_property
+    def oauth_access_tokens(self) -> RepositoryOAuthAccessTokens:
+        return RepositoryOAuthAccessTokens(self.session, PK_ID, OAuthAccessToken, OAuthAccessTokenOut)
 
     # ================================================================
     # Group

@@ -10,6 +10,7 @@ import { FoodAPI } from "./user/recipe-foods";
 import { UnitAPI } from "./user/recipe-units";
 import { CookbookAPI } from "./user/group-cookbooks";
 import { GatheringsAPI } from "./user/household-gatherings";
+import { OAuthAPI } from "./user/oauth";
 import { GroupRecipeActionsAPI } from "./user/group-recipe-actions";
 import { WebhooksAPI } from "./user/group-webhooks";
 import { RegisterAPI } from "./user/user-registration";
@@ -39,6 +40,7 @@ export class UserApiClient {
   public units: UnitAPI;
   public cookbooks: CookbookAPI;
   public gatherings: GatheringsAPI;
+  public oauth: OAuthAPI;
   public groupRecipeActions: GroupRecipeActionsAPI;
   public groupWebhooks: WebhooksAPI;
   public register: RegisterAPI;
@@ -71,6 +73,7 @@ export class UserApiClient {
     this.groups = new GroupAPI(requests);
     this.cookbooks = new CookbookAPI(requests);
     this.gatherings = new GatheringsAPI(requests);
+    this.oauth = new OAuthAPI(requests);
     this.groupRecipeActions = new GroupRecipeActionsAPI(requests);
     this.groupWebhooks = new WebhooksAPI(requests);
     this.register = new RegisterAPI(requests);

@@ -143,6 +143,8 @@ households_webhooks_rerun = "/api/households/webhooks/rerun"
 """`/api/households/webhooks/rerun`"""
 media_docker_validate_txt = "/api/media/docker/validate.txt"
 """`/api/media/docker/validate.txt`"""
+oauth_connections = "/api/oauth/connections"
+"""`/api/oauth/connections`"""
 organizers_categories = "/api/organizers/categories"
 """`/api/organizers/categories`"""
 organizers_categories_empty = "/api/organizers/categories/empty"
@@ -547,6 +549,16 @@ def media_recipes_recipe_id_images_timeline_timeline_event_id_file_name(recipe_i
 def media_users_user_id_file_name(user_id, file_name):
     """`/api/media/users/{user_id}/{file_name}`"""
     return f"{prefix}/media/users/{user_id}/{file_name}"
+
+
+def oauth_connections_connection_id(connection_id):
+    """`/api/oauth/connections/{connection_id}`"""
+    return f"{prefix}/oauth/connections/{connection_id}"
+
+
+def oauth_requests_request_token(request_token):
+    """`/api/oauth/requests/{request_token}`"""
+    return f"{prefix}/oauth/requests/{request_token}"
 
 
 def organizers_categories_item_id(item_id):

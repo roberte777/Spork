@@ -45,6 +45,10 @@
           # `exclude-newer` cooling window (pyproject [tool.uv]) would otherwise
           # make every uv command re-resolve and fail on in-window pins.
           export UV_FROZEN=1
+          # Python packages in the shell (semgrep's dependencies) put their site-packages on
+          # PYTHONPATH, which would shadow the versions locked in .venv. Their own executables
+          # are wrapped and don't need it.
+          unset PYTHONPATH
           # Use the pnpm above even when packageManager names another version
           export npm_config_manage_package_manager_versions=false
 

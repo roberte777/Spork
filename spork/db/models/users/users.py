@@ -13,6 +13,7 @@ from spork.db.models._model_utils.datetime import NaiveDateTime
 from spork.db.models._model_utils.guid import GUID
 
 from .._model_base import BaseMixins, FilterableColumn, SqlAlchemyBase
+from .oauth import delete_user_oauth_tokens
 from .user_to_recipe import UserToRecipe
 
 if TYPE_CHECKING:
@@ -21,6 +22,7 @@ if TYPE_CHECKING:
     from ..household.mealplan import GroupMealPlan
     from ..household.shopping_list import ShoppingList
     from ..recipe import RecipeComment, RecipeModel, RecipeTimelineEvent
+    from .oauth import OAuthGrant
     from .password_reset import PasswordResetModel
 
 
@@ -96,6 +98,7 @@ class User(SqlAlchemyBase, BaseMixins):
     comments: Mapped[list[RecipeComment]] = orm.relationship("RecipeComment", **sp_args)
     recipe_timeline_events: Mapped[list[RecipeTimelineEvent]] = orm.relationship("RecipeTimelineEvent", **sp_args)
     password_reset_tokens: Mapped[list[PasswordResetModel]] = orm.relationship("PasswordResetModel", **sp_args)
+    oauth_grants: Mapped[list[OAuthGrant]] = orm.relationship("OAuthGrant", **sp_args)
 
     owned_recipes_id: Mapped[GUID | None] = mapped_column(GUID, ForeignKey("recipes.id"))
     owned_recipes: Mapped[RecipeModel | None] = orm.relationship(
@@ -214,6 +217,11 @@ class User(SqlAlchemyBase, BaseMixins):
         # token minted in the same second as the change would have a lower `iat` and be rejected,
         # locking the user out until the clock ticked over.
         self.tokens_valid_after = datetime.now(UTC).replace(microsecond=0)
+
+        # OAuth tokens are opaque database rows rather than JWTs, so the watermark doesn't reach them. The
+        # grants stay, so the apps still show in Connected apps and only have to sign in again.
+        if (session := orm.object_session(self)) is not None:
+            delete_user_oauth_tokens(session, self.id)
 
     def _set_permissions(
         self, admin, can_manage_household=False, can_manage=False, can_invite=False, can_organize=False, **_
