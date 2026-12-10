@@ -16,11 +16,10 @@ from starlette.routing import Route
 from spork.core.settings.static import APP_VERSION
 
 from .auth import ApiTokenVerifier
+from .oauth.availability import MCP_PATH
 from .oauth.provider import SporkOAuthProvider, oauth_auth_settings
 from .oauth.service import SCOPE
 from .tools import meal_plans, organizers, recipes, shopping_lists
-
-MCP_PATH = "/mcp"
 
 INSTRUCTIONS = """
 Spork is the user's recipe manager, meal planner and shopping list app. These tools act as the signed-in user,

@@ -25,6 +25,13 @@ class AppInfo(SporkModel):
     allowed_iframe_hosts: list[str] = []
     branding_name: str = "Spork"
     branding_logo_url: str | None = None
+    mcp_url: str | None
+    """
+    Where MCP clients connect: `/mcp` at the root of BASE_URL. None when BASE_URL is empty or the default, so the
+    frontend uses the address the browser reached Spork at instead.
+    """
+    mcp_oauth_available: bool
+    """Whether clients can sign in with OAuth; without it, /mcp accepts API tokens only"""
 
 
 class AppTheme(SporkModel):

@@ -1622,6 +1622,23 @@
     "revoke-warning": "The app is signed out straight away. To use it again, connect it again from the app.",
     "no-apps-yet": "no apps connected yet"
   },
+  "mcp": {
+    "connect-an-ai-assistant": "Connect an AI Assistant",
+    "connect-description": "Let Claude or another AI assistant search your recipes, plan meals and fill your shopping lists, with the same access you have.",
+    "server-url": "Server URL",
+    "oauth-unavailable": "claude.ai and the Claude apps can't connect until an admin sets {setting} to an HTTPS address with no sub-path. API tokens still work.",
+    "claude-ai-title": "claude.ai and the Claude Apps",
+    "claude-ai-step-1": "In Claude, open Settings, then Connectors, and choose Add custom connector.",
+    "claude-ai-step-2": "Name it Spork, paste the server URL, and choose Add.",
+    "claude-ai-step-3": "Choose Connect, sign in to Spork, then choose Allow.",
+    "claude-ai-apps": "A connector you add on claude.ai also works in the Claude desktop and phone apps.",
+    "claude-code-title": "Claude Code",
+    "claude-code-run": "Run this in a terminal, then type {command} in Claude Code to sign in:",
+    "claude-code-token": "To use an API token instead, put it in place of {token}:",
+    "claude-code-token-only": "Run this in a terminal, with an API token in place of {token}:",
+    "create-a-token": "Create a token on the API Tokens page.",
+    "turn-on-advanced": "To create an API token, turn on Show advanced features in your user settings."
+  },
   "profile": {
     "welcome-user": "👋 Welcome, {0}!",
     "description": "Manage your profile, recipes, and group settings.",

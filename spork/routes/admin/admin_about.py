@@ -2,6 +2,7 @@ from fastapi import APIRouter
 
 from spork.core.release_checker import get_latest_version
 from spork.core.settings.static import APP_VERSION
+from spork.mcp_server.oauth.availability import mcp_url, oauth_available
 from spork.routes._base import BaseAdminController, controller
 from spork.schema.admin.about import AdminAboutInfo, AppStatistics, CheckAppConfig
 
@@ -36,6 +37,8 @@ class AdminAboutController(BaseAdminController):
             oidc_redirect=settings.OIDC_AUTO_REDIRECT,
             oidc_provider_name=settings.OIDC_PROVIDER_NAME,
             enable_reverse_proxy_auth=settings.REVERSE_PROXY_AUTH_READY,
+            mcp_url=mcp_url(settings),
+            mcp_oauth_available=oauth_available(settings),
         )
 
     @router.get("/statistics", response_model=AppStatistics)

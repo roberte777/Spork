@@ -20,6 +20,8 @@ export interface AdminAboutInfo {
   allowedIframeHosts?: string[];
   brandingName?: string;
   brandingLogoUrl?: string | null;
+  mcpUrl: string | null;
+  mcpOauthAvailable: boolean;
   versionLatest: string;
   apiPort: number;
   apiDocs: boolean;
@@ -54,6 +56,8 @@ export interface AppInfo {
   allowedIframeHosts?: string[];
   brandingName?: string;
   brandingLogoUrl?: string | null;
+  mcpUrl: string | null;
+  mcpOauthAvailable: boolean;
 }
 export interface AppStartupInfo {
   isFirstLogin: boolean;
