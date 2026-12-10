@@ -2,6 +2,7 @@ from datetime import datetime, timedelta
 
 from pydantic import UUID4
 from sqlalchemy import Delete, delete, func, or_, select, update
+from sqlalchemy.exc import IntegrityError
 
 from spork.db.models.users.oauth import (
     OAuthAccessToken,
@@ -66,7 +67,13 @@ class RepositoryOAuthGrants(RepositoryGeneric[OAuthGrantOut, OAuthGrant]):
         stmt = self._query().where(OAuthGrant.user_id == user_id, OAuthGrant.client_id == client_id)
         existing = self.session.execute(stmt).unique().scalars().one_or_none()
         if existing is None:
-            return self.create(OAuthGrantSave(user_id=user_id, client_id=client_id, approved_at=now))
+            try:
+                return self.create(OAuthGrantSave(user_id=user_id, client_id=client_id, approved_at=now))
+            except IntegrityError:
+                # The user approved the same app twice at once, say from two tabs, and the other request created
+                # the grant first. create() rolled back, which also undid the client's approval stamp above;
+                # the other request set that too.
+                existing = self.session.execute(stmt).unique().scalars().one()
 
         existing.approved_at = now
         self.session.commit()

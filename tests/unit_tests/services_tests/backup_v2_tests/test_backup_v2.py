@@ -72,20 +72,23 @@ def test_database_restore():
         assert snapshop_1[s1].sort(key=dict_sorter) == snapshop_2[s2].sort(key=dict_sorter)
 
 
-def test_database_restore_keeps_oauth_client_ids(session: Session, unique_user: TestUser):
+def test_database_restore_keeps_oauth_client_ids(unique_user: TestUser):
     """An OAuth client_id is a dashed UUID in a String column, so a restore must not rewrite it as a GUID."""
     redirect_uri = "https://client.example.com/callback"
     client_id = str(uuid.uuid4())
-    service = OAuthService(get_repositories(session, group_id=None, household_id=None))
-    service.register_client(
-        client_id=client_id,
-        client_name="Claude",
-        redirect_uris=[redirect_uri],
-        metadata={"client_id": client_id, "redirect_uris": [redirect_uri]},
-        confidential=False,
-    )
-    grant = service.repos.oauth_grants.approve(unique_user.user_id, client_id, service.now())
-    tokens = service._issue_tokens(grant.id)
+    # Its own session, closed before the restore: on PostgreSQL the restore drops tables, which waits on any
+    # session still holding them
+    with session_context() as setup_session:
+        service = OAuthService(get_repositories(setup_session, group_id=None, household_id=None))
+        service.register_client(
+            client_id=client_id,
+            client_name="Claude",
+            redirect_uris=[redirect_uri],
+            metadata={"client_id": client_id, "redirect_uris": [redirect_uri]},
+            confidential=False,
+        )
+        grant = service.repos.oauth_grants.approve(unique_user.user_id, client_id, service.now())
+        tokens = service._issue_tokens(grant.id)
 
     settings = get_app_settings()
     backup_v2 = BackupV2(settings.DB_URL)
