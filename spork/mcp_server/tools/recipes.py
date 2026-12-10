@@ -981,8 +981,8 @@ async def update_recipe(
     Only what the call names changes. Every other field, ingredient, step and note stays exactly as it is, so never
     resend the whole recipe to change part of it. A recipe edited in Spork since your get_recipe is refused; read it
     again. Ingredients follow the same rules as create_recipe. A section's heading belongs to the entry that starts
-    it: removing that entry moves the heading to the next entry of the section, and `order` moves the heading with
-    its entry. Check the result's warnings.
+    it: removing that entry moves the heading to an entry added in its place, if that has no section of its own, else
+    to the next entry of the section, and `order` moves the heading with its entry. Check the result's warnings.
     """
     fields = RecipeFields(
         name=name,

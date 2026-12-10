@@ -1,5 +1,7 @@
+from collections.abc import Callable
 from dataclasses import dataclass, field, replace
 from types import SimpleNamespace
+from typing import Any
 
 import pytest
 from mcp.server.mcpserver.exceptions import ToolError
@@ -198,6 +200,8 @@ def _step(value: str, section: str | None = None) -> RecipeStep:
     return RecipeStep(text=value, title=section or "")
 
 
+Make = Callable[[str, str | None], Any]
+
 LISTS = pytest.mark.parametrize(
     ("kind", "prefix", "make", "headings"),
     [("ingredient", "i", _ingredient, INGREDIENT_HEADINGS), ("step", "s", _step, STEP_HEADINGS)],
@@ -205,7 +209,9 @@ LISTS = pytest.mark.parametrize(
 
 
 @LISTS
-def test_entry_added_in_place_of_a_section_start_with_its_section_keeps_one_heading(kind, prefix, make, headings):
+def test_entry_added_in_place_of_a_section_start_with_its_section_keeps_one_heading(
+    kind: str, prefix: str, make: Make, headings: Headings[Any]
+):
     existing = [make("butter"), make("garlic", "Sauce"), make("salt")]
     changes = Changes(remove=[f"{prefix}2"], add=[Add("cream", f"{prefix}1", "Sauce")])
 
@@ -218,7 +224,9 @@ def test_entry_added_in_place_of_a_section_start_with_its_section_keeps_one_head
 
 
 @LISTS
-def test_entry_added_in_place_of_a_section_start_takes_its_heading(kind, prefix, make, headings):
+def test_entry_added_in_place_of_a_section_start_takes_its_heading(
+    kind: str, prefix: str, make: Make, headings: Headings[Any]
+):
     existing = [make("butter"), make("garlic", "Sauce"), make("salt")]
     changes = Changes(remove=[f"{prefix}2"], add=[Add("cream", f"{prefix}1")])
 
@@ -227,4 +235,34 @@ def test_entry_added_in_place_of_a_section_start_takes_its_heading(kind, prefix,
     )
 
     assert [headings.get(entry) for entry in result] == [None, "Sauce", None]
+    assert warnings == []
+
+
+@LISTS
+def test_entry_added_in_place_of_a_section_start_with_another_section_leaves_the_heading_to_the_next(
+    kind: str, prefix: str, make: Make, headings: Headings[Any]
+):
+    existing = [make("butter"), make("garlic", "Sauce"), make("salt")]
+    changes = Changes(remove=[f"{prefix}2"], add=[Add("cream", f"{prefix}1", "Other")])
+
+    result, warnings = apply_changes(
+        kind, prefix, existing, changes, lambda old, _: old, lambda add: make(add.value, add.section), headings
+    )
+
+    assert [headings.get(entry) for entry in result] == [None, "Other", "Sauce"]
+    assert warnings == []
+
+
+@LISTS
+def test_entry_added_in_place_of_two_section_starts_takes_only_the_first_heading(
+    kind: str, prefix: str, make: Make, headings: Headings[Any]
+):
+    existing = [make("butter"), make("garlic", "A"), make("cream", "B"), make("salt")]
+    changes = Changes(remove=[f"{prefix}2", f"{prefix}3"], add=[Add("pepper", f"{prefix}1")])
+
+    result, warnings = apply_changes(
+        kind, prefix, existing, changes, lambda old, _: old, lambda add: make(add.value, add.section), headings
+    )
+
+    assert [headings.get(entry) for entry in result] == [None, "A", "B"]
     assert warnings == []

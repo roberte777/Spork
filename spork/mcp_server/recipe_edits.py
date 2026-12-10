@@ -127,23 +127,34 @@ def _keep_removed_headings[E](
 ) -> list[str]:
     """
     Moves the heading of each removed entry that starts a section to the entry that now comes first in its place, in
-    `entries`: one added after the entry before it, else the next entry of that section. `added` holds the keys of the
-    added entries by the id they follow. Returns a warning for each heading no entry is left to carry.
+    `entries`: the first one added after the entry before it, when it has no section of its own (or the same one) and
+    hasn't taken another removed heading, else the next entry of that section. `added` holds the keys of the added
+    entries by the id they follow. Returns a warning for each heading no entry is left to carry.
     """
     warnings = []
+    taken: set[str] = set()
     for position, id in enumerate(ids):
         heading = headings.get(existing[position])
         if id not in removed or not heading or headings.only(existing[position]):
             continue
         before = next((kept for kept in reversed(ids[:position]) if kept not in removed), START)
+        first_added = next(iter(added[before]), None)
         carrier = None
-        for next_id in [*added[before], *ids[position + 1 :]]:
-            next_heading = headings.get(entries[next_id])
-            if next_id not in removed:
-                carrier = next_id if next_heading in (None, heading) else None
-                break
-            if next_heading:
-                break
+        if (
+            first_added is not None
+            and first_added not in taken
+            and headings.get(entries[first_added]) in (None, heading)
+        ):
+            carrier = first_added
+            taken.add(first_added)
+        else:
+            for next_id in ids[position + 1 :]:
+                next_heading = headings.get(entries[next_id])
+                if next_id not in removed:
+                    carrier = next_id if next_heading in (None, heading) else None
+                    break
+                if next_heading:
+                    break
         if carrier is None:
             warnings.append(
                 f"The section '{heading}' was removed with {kind} {id}, since no {kind} of it is left to carry the "
