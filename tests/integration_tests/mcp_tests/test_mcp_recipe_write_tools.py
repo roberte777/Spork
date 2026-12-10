@@ -646,6 +646,52 @@ def test_resent_instructions_keep_the_steps_links(
     assert all_step_links(api_client, unique_user, created["slug"]) == [([butter_id], []), ([], [])]
 
 
+def test_resent_instructions_keep_the_steps_timers(
+    mcp_client: TestClient, api_client: TestClient, api_token: str, unique_user
+):
+    created = tool_data(
+        mcp_client,
+        api_token,
+        "create_recipe",
+        {"name": random_string(), "instructions": [{"text": "Simmer."}, {"text": "Rest."}]},
+    )
+    steps = get_recipe(api_client, unique_user, created["slug"])["recipeInstructions"]
+    steps[0]["durationSeconds"] = 600
+    steps[1]["durationSeconds"] = 300
+    response = api_client.patch(
+        api_routes.recipes_slug(created["slug"]), json={"recipeInstructions": steps}, headers=unique_user.token
+    )
+    assert response.status_code == 200, response.text
+
+    instructions = [{"text": "Simmer gently."}, {"text": "Rest."}]
+    tool_data(mcp_client, api_token, "update_recipe", {"recipe": created["slug"], "instructions": instructions})
+
+    saved = get_recipe(api_client, unique_user, created["slug"])["recipeInstructions"]
+    assert [step["durationSeconds"] for step in saved] == [600, 300]
+
+
+def test_an_edited_step_does_not_take_a_removed_steps_links(
+    mcp_client: TestClient, api_client: TestClient, api_token: str, unique_user, pantry
+):
+    created = tool_data(
+        mcp_client,
+        api_token,
+        "create_recipe",
+        {
+            "name": random_string(),
+            "ingredients": [{"quantity": 1, "unit": "cup", "food": "butter"}, {"quantity": 2, "food": "garlic"}],
+            "instructions": [{"text": "Melt the butter."}, {"text": "Add the garlic."}],
+        },
+    )
+    set_step_links(api_client, unique_user, created["slug"], ingredients=[[0], [1]])
+
+    # The first step removed and the second edited: neither step is left to stand for the new one
+    instructions = [{"text": "Add the garlic and stir."}]
+    tool_data(mcp_client, api_token, "update_recipe", {"recipe": created["slug"], "instructions": instructions})
+
+    assert all_step_links(api_client, unique_user, created["slug"]) == [([], [])]
+
+
 def test_update_keeps_an_ingredients_substitutions_and_original_text(
     mcp_client: TestClient, api_client: TestClient, api_token: str, unique_user, pantry
 ):
@@ -667,13 +713,22 @@ def test_update_keeps_an_ingredients_substitutions_and_original_text(
     assert response.status_code == 200, response.text
 
     ingredients = tool_data(mcp_client, api_token, "get_recipe", {"recipe": created["slug"]})["ingredients"]
-    ingredients[0]["quantity"] = 2
     tool_data(mcp_client, api_token, "update_recipe", {"recipe": created["slug"], "ingredients": ingredients})
 
     kept = get_recipe(api_client, unique_user, created["slug"])["recipeIngredient"][0]
-    assert kept["quantity"] == 2
     assert kept["originalText"] == "1 cup butter, softened"
     assert [substitution["note"] for substitution in kept["substitutions"]] == ["margarine"]
+
+    # Edited, the original text no longer describes it
+    ingredients[0]["quantity"] = 3
+    ingredients[0]["unit"] = "tablespoon"
+    tool_data(mcp_client, api_token, "update_recipe", {"recipe": created["slug"], "ingredients": ingredients})
+
+    edited = get_recipe(api_client, unique_user, created["slug"])["recipeIngredient"][0]
+    assert edited["quantity"] == 3
+    assert edited["referenceId"] == kept["referenceId"]
+    assert not edited["originalText"]
+    assert [substitution["note"] for substitution in edited["substitutions"]] == ["margarine"]
 
 
 def test_linked_recipes(mcp_client: TestClient, api_token: str, unique_user, pantry):
@@ -709,6 +764,32 @@ def test_linked_recipes(mcp_client: TestClient, api_token: str, unique_user, pan
         {"recipe": created["slug"], "ingredients": [{"quantity": 2, "unit": "cup", "recipe": None}]},
     )
     assert "recipe" not in removed["ingredients"][0]
+
+
+def test_a_moved_entry_without_recipe_does_not_keep_a_link(
+    mcp_client: TestClient, api_client: TestClient, api_token: str, unique_user, pantry
+):
+    sauce = tool_data(mcp_client, api_token, "create_recipe", {"name": f"Sauce {random_string(5)}"})
+    created = tool_data(
+        mcp_client,
+        api_token,
+        "create_recipe",
+        {
+            "name": random_string(),
+            "ingredients": [
+                {"food": "garlic"},
+                {"quantity": 1, "unit": "cup", "food": "butter", "recipe": sauce["slug"]},
+            ],
+        },
+    )
+    butter_id = get_recipe(api_client, unique_user, created["slug"])["recipeIngredient"][1]["referenceId"]
+
+    ingredients = [{"quantity": 1, "unit": "cup", "food": "butter"}, {"food": "garlic"}]
+    tool_data(mcp_client, api_token, "update_recipe", {"recipe": created["slug"], "ingredients": ingredients})
+
+    saved = get_recipe(api_client, unique_user, created["slug"])["recipeIngredient"]
+    assert saved[0]["referenceId"] == butter_id
+    assert [ingredient["referencedRecipe"] for ingredient in saved] == [None, None]
 
 
 def test_linked_recipe_must_exist_and_not_loop(mcp_client: TestClient, api_token: str, unique_user, pantry):

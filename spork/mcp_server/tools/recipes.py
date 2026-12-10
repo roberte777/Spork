@@ -468,6 +468,16 @@ def _close_ingredient(new: _SentIngredient, old: RecipeIngredient) -> bool:
     return new.ingredient.food is not None and _id_of(new.ingredient.food) == _id_of(old.food)
 
 
+def _ingredient_content(ingredient: RecipeIngredient) -> tuple[Any, ...]:
+    """What an ingredient's original text describes: its quantity, unit, food and note."""
+    return (
+        ingredient.quantity or 0,
+        _id_of(ingredient.unit),
+        _id_of(ingredient.food),
+        (ingredient.note or "").strip(),
+    )
+
+
 def _ingredients_from(
     entries: list[IngredientInput],
     names: ResolvedNames,
@@ -479,8 +489,10 @@ def _ingredients_from(
     heading with no ingredient after it becomes an empty entry that carries only the title.
 
     Spork rebuilds every ingredient on save, and steps link to ingredients by `reference_id`. So that an update keeps
-    those links, an entry that stands for one of the recipe's `existing` ingredients keeps its `reference_id`, its
-    substitutions and original text, which entries can't send, and its linked recipe unless the entry sends `recipe`.
+    those links, an entry that stands for one of the recipe's `existing` ingredients keeps its `reference_id` and
+    substitutions, which entries can't send. It keeps the original text only while its quantity, unit, food and note
+    are unchanged, since the text would no longer describe it. An entry that leaves `recipe` out keeps the linked
+    recipe of the ingredient at its own position only: one moved from elsewhere may be another ingredient entirely.
     """
     links = links or {}
     sent: list[_SentIngredient] = []
@@ -508,15 +520,17 @@ def _ingredients_from(
         sent.append(_SentIngredient(RecipeIngredient(title=heading), sends_link=False))
 
     pairs: list[RecipeIngredient | None] = _pair_with_existing(sent, existing, _same_ingredient, _close_ingredient)
-    for item, old in zip(sent, pairs, strict=True):
+    for index, (item, old) in enumerate(zip(sent, pairs, strict=True)):
         if old is None:
             continue
         ingredient = item.ingredient
         ingredient.reference_id = old.reference_id
-        ingredient.original_text = old.original_text
+        if _ingredient_content(ingredient) == _ingredient_content(old):
+            ingredient.original_text = old.original_text
         ingredient.substitutions = [substitution.model_copy() for substitution in old.substitutions]
         # A heading never takes a link: it has no ingredient to link
-        if not item.sends_link and not _heading_only(ingredient):
+        in_place = index < len(existing) and existing[index] is old
+        if not item.sends_link and in_place and not _heading_only(ingredient):
             ingredient.referenced_recipe = old.referenced_recipe
     return [item.ingredient for item in sent]
 
@@ -571,20 +585,28 @@ def _keep_step_links(
     note_ids: set[UUID],
 ) -> None:
     """
-    Steps carry their links to ingredients and notes, which instructions can't send. So that resending instructions
-    keeps them, a step that stands for one of the recipe's `existing` steps (the same summary and text, or an edit of
-    the step at its position) takes its links, less those to ingredients and notes the recipe no longer has.
+    Steps carry their links to ingredients and notes and their timer, which instructions can't send. So that resending
+    instructions keeps them, a step that stands for one of the recipe's `existing` steps takes its timer and its links,
+    less those to ingredients and notes the recipe no longer has. A step stands for one with the same summary and
+    text, or is an edit of the step at its position: while the number of steps is unchanged, or when the two share a
+    summary or text that isn't blank. Otherwise a step added or removed earlier in the list would shift every edited
+    step onto its neighbour's links.
     """
-    pairs = _pair_with_existing(
-        steps,
-        existing,
-        lambda new, old: _step_content(new) == _step_content(old),
+    same_count = len(steps) == len(existing)
+
+    def close(new: RecipeStep, old: RecipeStep) -> bool:
+        new_summary, new_text = _step_content(new)
+        old_summary, old_text = _step_content(old)
         # A step that only carries a section title has nothing to link
-        lambda new, old: any(_step_content(new)) and any(_step_content(old)),
-    )
+        if not (new_summary or new_text) or not (old_summary or old_text):
+            return False
+        return same_count or bool(new_summary and new_summary == old_summary) or bool(new_text and new_text == old_text)
+
+    pairs = _pair_with_existing(steps, existing, lambda new, old: _step_content(new) == _step_content(old), close)
     for step, old in zip(steps, pairs, strict=True):
         if old is None:
             continue
+        step.duration_seconds = old.duration_seconds
         step.ingredient_references = [
             reference.model_copy()
             for reference in old.ingredient_references
