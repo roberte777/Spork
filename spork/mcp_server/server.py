@@ -29,6 +29,10 @@ Recipes and organizers (tags, categories, tools, cookbooks, foods, units) are sh
 Meal plans and shopping lists belong to the user's household.
 
 Results include a `url` for each item's page in Spork; share it when the user wants to open something.
+
+Recipes are the user's own work. To change one, read it with get_recipe, then change only what the user asked for,
+naming entries by the ids get_recipe returned. Don't rewrite wording, fix formatting or reorder anything the user
+didn't ask about. Tell the user about any warnings update_recipe returns.
 """.strip()
 
 

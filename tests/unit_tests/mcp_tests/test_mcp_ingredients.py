@@ -6,7 +6,6 @@ from pydantic import TypeAdapter, ValidationError
 
 from spork.mcp_server.ingredients import NameResolver, ResolvedNames, suggest
 from spork.mcp_server.schemas import IngredientInput, InstructionInput, ShoppingListItemInput
-from spork.mcp_server.tools.recipes import _ingredients_from, _steps
 from spork.schema.recipe.recipe_ingredient import (
     IngredientFoodAliasCreate,
     IngredientFoodOut,
@@ -271,10 +270,11 @@ def test_plain_string_ingredients_are_rejected():
     "entry",
     [
         {},
-        {"title": "  "},
+        {"section": "  "},
         {"note": ""},
-        {"title": "Sauce", "food": "butter"},
+        {"title": "Sauce"},
         {"food": "butter", "extra": "field"},
+        {"id": "i1", "food": "butter"},
     ],
 )
 def test_invalid_ingredient_entries(entry: dict):
@@ -285,18 +285,13 @@ def test_invalid_ingredient_entries(entry: dict):
 @pytest.mark.parametrize(
     "entry",
     [
-        {"title": "Sauce"},
+        {"section": "Sauce"},
+        {"section": "Sauce", "quantity": 2, "food": "butter"},
         {"note": "salt to taste"},
         {"quantity": 2},
         {"food": "egg"},
         {"recipe": "pesto"},
-        # What get_recipe returns, display and linked recipe included
-        {
-            "quantity": 1,
-            "food": "egg",
-            "display": "1 egg",
-            "recipe": {"id": str(uuid4()), "name": "Pesto", "slug": "pesto", "url": "https://example.com/pesto"},
-        },
+        {"quantity": 1, "food": "egg", "recipe": {"id": str(uuid4()), "name": "Pesto", "slug": "pesto"}},
     ],
 )
 def test_valid_ingredient_entries(entry: dict):
@@ -313,7 +308,15 @@ def test_ingredient_recipe_link_needs_an_id_or_slug():
     assert IngredientInput.model_validate({"food": "egg", "recipe": None}).recipe_key is None
 
 
-@pytest.mark.parametrize("entry", [{"text": "Stir."}, {"summary": "Rest", "text": ""}, {"summary": "Rest"}])
+@pytest.mark.parametrize(
+    "entry",
+    [
+        {"text": "Stir."},
+        {"summary": "Rest", "text": ""},
+        {"summary": "Rest"},
+        {"section": "Prep", "text": "Chop.", "timer_seconds": 300},
+    ],
+)
 def test_valid_instruction_entries(entry: dict):
     InstructionInput.model_validate(entry)
 
@@ -322,48 +325,9 @@ def test_invalid_instruction_and_item_entries():
     with pytest.raises(ValidationError):
         InstructionInput.model_validate({"summary": " ", "text": ""})
     with pytest.raises(ValidationError):
-        InstructionInput.model_validate({"title": "Prep", "text": "Chop."})
+        InstructionInput.model_validate({"text": "Chop.", "timer_seconds": 0})
     with pytest.raises(ValidationError):
         ShoppingListItemInput.model_validate({"quantity": 2, "unit": "cup"})
-
-
-def test_section_titles_fold_into_the_next_entry(unique_user: TestUser, foods, units):
-    entries = [
-        IngredientInput(title="Sauce"),
-        IngredientInput(quantity=2, unit="tbsp", food="garlic"),
-        IngredientInput(note="salt to taste"),
-        IngredientInput(title="Empty section"),
-        IngredientInput(title="Topping"),
-        IngredientInput(food="scallion"),
-        IngredientInput(title="Trailing"),
-    ]
-    names = resolve(unique_user, foods=["garlic", "scallion"], units=["tbsp"])
-
-    ingredients = _ingredients_from(entries, names)
-
-    assert [(i.title, i.food.name if i.food else None, i.note) for i in ingredients] == [
-        ("Sauce", "garlic", ""),
-        (None, None, "salt to taste"),
-        ("Empty section", None, ""),
-        ("Topping", "scallion", ""),
-        ("Trailing", None, ""),
-    ]
-    assert ingredients[0].unit == units["tablespoon"]
-    assert ingredients[0].quantity == 2
-
-    steps = _steps(
-        [
-            InstructionInput(title="Prep"),
-            InstructionInput(text="Chop.", summary="Chop"),
-            InstructionInput(text="Stir."),
-            InstructionInput(summary="Rest", text=""),
-        ]
-    )
-    assert [(step.title, step.summary, step.text) for step in steps] == [
-        ("Prep", "Chop", "Chop."),
-        ("", "", "Stir."),
-        ("", "Rest", ""),
-    ]
 
 
 def test_listed_name_that_already_exists_is_rejected(unique_user: TestUser, foods, units):
