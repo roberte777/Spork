@@ -149,8 +149,8 @@ def tool_errors(session: Session | None = None) -> Iterator[None]:
         if session is not None:
             session.rollback()
         raise ToolError(
-            "Nothing was saved: it would duplicate something that exists already, such as a recipe with the same "
-            "name. Change what's duplicated and call again."
+            "The change wasn't saved: it would duplicate something that exists already, such as a recipe with the "
+            "same name. Change what's duplicated and call again."
         ) from e
     except exceptions.NoEntryFound as e:
         raise ToolError(f"Not found: {e}" if str(e) else "Not found.") from e

@@ -67,7 +67,7 @@ def test_refused_write_is_rolled_back_and_becomes_a_tool_error():
     with pytest.raises(ToolError) as error, tool_errors(session):
         raise IntegrityError("INSERT", {}, Exception("UNIQUE constraint failed: recipes.slug"))
 
-    assert str(error.value).startswith("Nothing was saved: it would duplicate something that exists already")
+    assert str(error.value).startswith("The change wasn't saved: it would duplicate something that exists already")
     session.rollback.assert_called_once()
 
 

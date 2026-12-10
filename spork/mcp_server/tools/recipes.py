@@ -344,8 +344,8 @@ NewFoodsParam = Annotated[
 NewUnitsParam = Annotated[
     list[str] | None,
     Field(
-        description="Units to create, by the exact name an ingredient uses. A name that matches an existing unit "
-        "is rejected."
+        description="Units to create, by the exact name an ingredient uses. Only list a unit after search_units "
+        "found no unit it is: a name that is an existing unit's name, plural, abbreviation or alias is rejected."
     ),
 ]
 
@@ -428,18 +428,44 @@ def _id_of(item: Any) -> Any:
     return getattr(item, "id", None) if item is not None else None
 
 
-def _same_ingredient(new: RecipeIngredient, old: RecipeIngredient) -> bool:
-    """The same food, unit and note: only the quantity, title or linked recipe may differ."""
-    return (_id_of(new.food), _id_of(new.unit), (new.note or "").strip()) == (
+def _heading_only(ingredient: RecipeIngredient) -> bool:
+    """An entry that carries a section title alone: no food, unit, note, quantity or linked recipe."""
+    return not (
+        ingredient.food
+        or ingredient.unit
+        or (ingredient.note or "").strip()
+        or ingredient.quantity
+        or ingredient.referenced_recipe
+    )
+
+
+@dataclass
+class _SentIngredient:
+    ingredient: RecipeIngredient
+    sends_link: bool
+    """Whether the entry sent `recipe`. One that leaves it out keeps the link of the ingredient it stands for."""
+
+
+def _same_ingredient(new: _SentIngredient, old: RecipeIngredient) -> bool:
+    """
+    The same food, unit, note and linked recipe, and both a heading or both an ingredient: only the quantity and
+    title may differ. An entry that leaves `recipe` out matches whatever recipe the existing one links.
+    """
+    ingredient = new.ingredient
+    if _heading_only(ingredient) != _heading_only(old):
+        return False
+    if new.sends_link and _id_of(ingredient.referenced_recipe) != _id_of(old.referenced_recipe):
+        return False
+    return (_id_of(ingredient.food), _id_of(ingredient.unit), (ingredient.note or "").strip()) == (
         _id_of(old.food),
         _id_of(old.unit),
         (old.note or "").strip(),
     )
 
 
-def _close_ingredient(new: RecipeIngredient, old: RecipeIngredient) -> bool:
+def _close_ingredient(new: _SentIngredient, old: RecipeIngredient) -> bool:
     """The same food, with another unit or note."""
-    return new.food is not None and _id_of(new.food) == _id_of(old.food)
+    return new.ingredient.food is not None and _id_of(new.ingredient.food) == _id_of(old.food)
 
 
 def _ingredients_from(
@@ -453,63 +479,62 @@ def _ingredients_from(
     heading with no ingredient after it becomes an empty entry that carries only the title.
 
     Spork rebuilds every ingredient on save, and steps link to ingredients by `reference_id`. So that an update keeps
-    those links, an entry that stands for one of the recipe's `existing` ingredients keeps its `reference_id`, and
-    its linked recipe unless the entry sends `recipe`.
+    those links, an entry that stands for one of the recipe's `existing` ingredients keeps its `reference_id`, its
+    substitutions and original text, which entries can't send, and its linked recipe unless the entry sends `recipe`.
     """
     links = links or {}
-    ingredients: list[RecipeIngredient] = []
-    sends_link: list[bool] = []
+    sent: list[_SentIngredient] = []
     heading: str | None = None
     for entry in entries:
         if entry.is_heading:
             if heading is not None:
-                ingredients.append(RecipeIngredient(title=heading))
-                sends_link.append(False)
+                sent.append(_SentIngredient(RecipeIngredient(title=heading), sends_link=False))
             heading = (entry.title or "").strip()
             continue
 
         recipe_key = entry.recipe_key
-        ingredients.append(
-            RecipeIngredient(
-                title=heading,
-                quantity=entry.quantity,
-                unit=names.unit(entry.unit),
-                food=names.food(entry.food),
-                note=(entry.note or "").strip(),
-                referenced_recipe=links[recipe_key] if recipe_key is not None else None,
-            )
+        ingredient = RecipeIngredient(
+            title=heading,
+            quantity=entry.quantity,
+            unit=names.unit(entry.unit),
+            food=names.food(entry.food),
+            note=(entry.note or "").strip(),
+            referenced_recipe=links[recipe_key] if recipe_key is not None else None,
         )
-        sends_link.append("recipe" in entry.model_fields_set)
+        sent.append(_SentIngredient(ingredient, sends_link="recipe" in entry.model_fields_set))
         heading = None
 
     if heading is not None:
-        ingredients.append(RecipeIngredient(title=heading))
-        sends_link.append(False)
+        sent.append(_SentIngredient(RecipeIngredient(title=heading), sends_link=False))
 
-    pairs: list[RecipeIngredient | None] = _pair_with_existing(
-        ingredients, existing, _same_ingredient, _close_ingredient
-    )
-    for ingredient, sent, old in zip(ingredients, sends_link, pairs, strict=True):
+    pairs: list[RecipeIngredient | None] = _pair_with_existing(sent, existing, _same_ingredient, _close_ingredient)
+    for item, old in zip(sent, pairs, strict=True):
         if old is None:
             continue
+        ingredient = item.ingredient
         ingredient.reference_id = old.reference_id
-        if not sent:
+        ingredient.original_text = old.original_text
+        ingredient.substitutions = [substitution.model_copy() for substitution in old.substitutions]
+        # A heading never takes a link: it has no ingredient to link
+        if not item.sends_link and not _heading_only(ingredient):
             ingredient.referenced_recipe = old.referenced_recipe
-    return ingredients
+    return [item.ingredient for item in sent]
 
 
 def _notes_from(entries: list[NoteInput], existing: Sequence[RecipeNote] = ()) -> list[RecipeNote]:
     """
     Steps link to notes by `reference_id` too, so a note that stands for an existing one (the same title and text, or
-    an edit of the note at its position with the same title or text) keeps its `reference_id`.
+    an edit of the note at its position with the same title or text, where that one isn't blank) keeps its
+    `reference_id`.
     """
+
+    def close(new: RecipeNote, old: RecipeNote) -> bool:
+        same_title = bool(new.title.strip()) and new.title == old.title
+        same_text = bool(new.text.strip()) and new.text == old.text
+        return same_title or same_text
+
     notes = [RecipeNote(title=entry.title, text=entry.text) for entry in entries]
-    pairs = _pair_with_existing(
-        notes,
-        existing,
-        lambda new, old: (new.title, new.text) == (old.title, old.text),
-        lambda new, old: new.title == old.title or new.text == old.text,
-    )
+    pairs = _pair_with_existing(notes, existing, lambda new, old: (new.title, new.text) == (old.title, old.text), close)
     for note, old in zip(notes, pairs, strict=True):
         if old is not None:
             note.reference_id = old.reference_id
@@ -533,6 +558,41 @@ def _steps(entries: list[InstructionInput]) -> list[RecipeStep]:
     if heading is not None:
         steps.append(RecipeStep(title=heading, text=""))
     return steps
+
+
+def _step_content(step: RecipeStep) -> tuple[str, str]:
+    return ((step.summary or "").strip(), step.text.strip())
+
+
+def _keep_step_links(
+    steps: list[RecipeStep],
+    existing: Sequence[RecipeStep],
+    ingredient_ids: set[UUID],
+    note_ids: set[UUID],
+) -> None:
+    """
+    Steps carry their links to ingredients and notes, which instructions can't send. So that resending instructions
+    keeps them, a step that stands for one of the recipe's `existing` steps (the same summary and text, or an edit of
+    the step at its position) takes its links, less those to ingredients and notes the recipe no longer has.
+    """
+    pairs = _pair_with_existing(
+        steps,
+        existing,
+        lambda new, old: _step_content(new) == _step_content(old),
+        # A step that only carries a section title has nothing to link
+        lambda new, old: any(_step_content(new)) and any(_step_content(old)),
+    )
+    for step, old in zip(steps, pairs, strict=True):
+        if old is None:
+            continue
+        step.ingredient_references = [
+            reference.model_copy()
+            for reference in old.ingredient_references
+            if reference.reference_id in ingredient_ids
+        ]
+        step.note_references = [
+            reference.model_copy() for reference in old.note_references if reference.reference_id in note_ids
+        ]
 
 
 def _organizers[T: OrganizerDraft](
@@ -589,7 +649,7 @@ def _write_recipe(
     """
     Resolves and checks everything a recipe write needs, then creates the listed foods and units and writes the
     recipe with `write`. A draft built from `fields` sets only the fields the call sent, so `patch_one` leaves the
-    others alone. `existing` is the recipe an update changes, whose ingredients and notes keep their step links.
+    others alone. `existing` is the recipe an update changes, whose ingredients, notes and steps keep their step links.
     """
     # Everything that can reject the call runs before anything is written
     if fields.name is not None:
@@ -619,6 +679,15 @@ def _write_recipe(
         if fields.ingredients is not None:
             data["recipe_ingredient"] = _ingredients_from(
                 fields.ingredients, names, links, existing.recipe_ingredient if existing else ()
+            )
+        if fields.instructions is not None and existing is not None:
+            ingredients: list[RecipeIngredient] = data.get("recipe_ingredient", existing.recipe_ingredient)
+            notes: list[RecipeNote] = data.get("notes", existing.notes)
+            _keep_step_links(
+                data["recipe_instructions"],
+                existing.recipe_instructions,
+                {ingredient.reference_id for ingredient in ingredients},
+                {note.reference_id for note in notes},
             )
         recipe = write(RecipeDraft(**data))
     except Exception:
