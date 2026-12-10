@@ -3,21 +3,19 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from functools import partial
 from typing import Annotated, Any
+from uuid import UUID
 
-import sqlalchemy as sa
 from anyio import from_thread
 from fastapi import HTTPException
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from pydantic import Field
-from slugify import slugify
 
 from spork.core.exceptions import NoEntryFound, PermissionDenied
-from spork.db.models.household.cookbook import CookBook
 from spork.db.models.recipe.category import Category
-from spork.db.models.recipe.ingredient import IngredientFoodAliasModel, IngredientFoodModel
 from spork.db.models.recipe.tag import Tag
 from spork.db.models.recipe.tool import Tool
+from spork.repos.repository_factory import RepositoryOrganizer
 from spork.schema.cookbook.cookbook import CookBookOut
 from spork.schema.recipe.recipe import MAX_DURATION_SECONDS, RecipeDraft, RecipeOut, RecipeSummary, create_recipe_slug
 from spork.schema.recipe.recipe_ingredient import RecipeIngredient
@@ -58,7 +56,7 @@ from ..schemas import (
     RecipeSummaryResult,
     RecipeWriteResult,
 )
-from ._common import ADDS, CHANGES, DELETES, READ_ONLY, Confirm, as_uuid, pagination, require_confirmation, to_page
+from ._common import ADDS, CHANGES, DELETES, READ_ONLY, Confirm, pagination, require_confirmation, to_page
 
 MAX_MINUTES = MAX_DURATION_SECONDS // 60
 
@@ -70,13 +68,19 @@ def _minutes(seconds: int | None) -> int | None:
     return round(seconds / 60) if seconds else None
 
 
+def _ref(ctx: ToolContext, id: UUID, name: str, slug: str) -> RecipeRef:
+    return RecipeRef(id=id, name=name, slug=slug, url=urls.recipe_url(ctx.group.slug, slug, ctx.base_url))
+
+
 def recipe_ref(ctx: ToolContext, recipe: RecipeSummary) -> RecipeRef:
-    return RecipeRef(
-        id=recipe.id,
-        name=recipe.name,
-        slug=recipe.slug,
-        url=urls.recipe_url(ctx.group.slug, recipe.slug, ctx.base_url),
-    )
+    return _ref(ctx, recipe.id, recipe.name, recipe.slug)
+
+
+def _linked_recipe_ref(ctx: ToolContext, recipe: RecipeDraft | None) -> RecipeRef | None:
+    """The recipe an ingredient links to. A saved link always has an id, but the schema doesn't promise one."""
+    if recipe is None or recipe.id is None:
+        return None
+    return _ref(ctx, recipe.id, recipe.name or recipe.slug, recipe.slug)
 
 
 def recipe_summary(ctx: ToolContext, recipe: RecipeSummary) -> RecipeSummaryResult:
@@ -92,7 +96,7 @@ def recipe_summary(ctx: ToolContext, recipe: RecipeSummary) -> RecipeSummaryResu
     )
 
 
-def _ingredients(recipe: RecipeOut) -> list[IngredientResult]:
+def _ingredients(ctx: ToolContext, recipe: RecipeOut) -> list[IngredientResult]:
     results: list[IngredientResult] = []
     for ingredient in recipe.recipe_ingredient:
         if ingredient.title:
@@ -103,9 +107,10 @@ def _ingredients(recipe: RecipeOut) -> list[IngredientResult]:
             unit=ingredient.unit.name if ingredient.unit else None,
             food=ingredient.food.name if ingredient.food else None,
             note=ingredient.note or None,
+            recipe=_linked_recipe_ref(ctx, ingredient.referenced_recipe),
         )
         # An entry that only carried a section title has nothing else to show
-        if item.quantity is None and item.unit is None and item.food is None and item.note is None:
+        if all(value is None for value in (item.quantity, item.unit, item.food, item.note, item.recipe)):
             continue
         item.display = ingredient.display or None
         results.append(item)
@@ -138,7 +143,7 @@ def recipe_detail(ctx: ToolContext, recipe: RecipeOut) -> RecipeDetail:
         prep_time=recipe.prep_time or None,
         cook_time=recipe.perform_time or None,
         total_time=recipe.total_time or None,
-        ingredients=_ingredients(recipe),
+        ingredients=_ingredients(ctx, recipe),
         instructions=_instructions(recipe),
         notes=[NoteResult(title=note.title, text=note.text) for note in recipe.notes],
         tags=[tag.name for tag in recipe.tags],
@@ -154,18 +159,13 @@ def recipe_detail(ctx: ToolContext, recipe: RecipeOut) -> RecipeDetail:
 
 
 def _organizer_ids(
-    ctx: ToolContext, model: type[Tag] | type[Category] | type[Tool], values: list[str], kind: str, list_tool: str
-) -> list:
+    repo: RepositoryOrganizer[Any, Any], values: list[str], kind: str, list_tool: str
+) -> list[UUID | str]:
     """Ids of the group's tags, categories or tools, each named by id, slug or name (ignoring case)."""
-    ids = []
+    ids: list[UUID | str] = []
     unknown = []
     for value in values:
-        conditions = [sa.func.lower(model.name) == value.strip().lower(), model.slug == slugify(value)]
-        if (value_id := as_uuid(value)) is not None:
-            conditions.append(model.id == value_id)
-        found = ctx.session.scalars(
-            sa.select(model.id).where(model.group_id == ctx.user.group_id, sa.or_(*conditions)).limit(1)
-        ).first()
+        found = repo.find_id(value)
         if found is None:
             unknown.append(value)
         else:
@@ -177,24 +177,12 @@ def _organizer_ids(
     return ids
 
 
-def _food_ids(ctx: ToolContext, values: list[str]) -> list:
+def _food_ids(ctx: ToolContext, values: list[str]) -> list[UUID | str]:
     """Ids of the group's foods, each named by id, name, plural name or alias."""
-    ids = []
+    ids: list[UUID | str] = []
     unknown = []
     for value in values:
-        normalized = IngredientFoodModel.normalize(value)
-        conditions = [
-            IngredientFoodModel.name_normalized == normalized,
-            IngredientFoodModel.plural_name_normalized == normalized,
-            IngredientFoodModel.aliases.any(IngredientFoodAliasModel.name_normalized == normalized),
-        ]
-        if (value_id := as_uuid(value)) is not None:
-            conditions.append(IngredientFoodModel.id == value_id)
-        found = ctx.session.scalars(
-            sa.select(IngredientFoodModel.id)
-            .where(IngredientFoodModel.group_id == ctx.user.group_id, sa.or_(*conditions))
-            .limit(1)
-        ).first()
+        found = ctx.repos.ingredient_foods.find_id(value)
         if found is None:
             unknown.append(value)
         else:
@@ -208,12 +196,7 @@ def _food_ids(ctx: ToolContext, values: list[str]) -> list:
 
 def _cookbook(ctx: ToolContext, value: str) -> CookBookOut:
     """One of the group's cookbooks, named by id, slug or name (ignoring case)."""
-    conditions = [CookBook.slug == value, sa.func.lower(CookBook.name) == value.strip().lower()]
-    if (value_id := as_uuid(value)) is not None:
-        conditions.append(CookBook.id == value_id)
-    found = ctx.session.scalars(
-        sa.select(CookBook.id).where(CookBook.group_id == ctx.user.group_id, sa.or_(*conditions)).limit(1)
-    ).first()
+    found = ctx.group_repos.cookbooks.find_id(value)
     cookbook = ctx.group_repos.cookbooks.get_one(found) if found is not None else None
     if cookbook is None:
         raise ToolError(f"No cookbook named '{value}'. Call list_cookbooks to see the cookbooks that exist.")
@@ -244,9 +227,11 @@ def _search_recipes(
     result = ctx.group_repos.recipes.by_user(ctx.user.id).page_all(
         # Newest first, as the recipe list shows them, unless a text search ranks them
         pagination=pagination(page, per_page, order_direction=OrderDirection.desc, query_filter=query_filter),
-        tags=_organizer_ids(ctx, Tag, tags, "tag", "list_tags") if tags else None,
-        categories=_organizer_ids(ctx, Category, categories, "category", "list_categories") if categories else None,
-        tools=_organizer_ids(ctx, Tool, tools, "tool", "list_tools") if tools else None,
+        tags=_organizer_ids(ctx.repos.tags, tags, "tag", "list_tags") if tags else None,
+        categories=_organizer_ids(ctx.repos.categories, categories, "category", "list_categories")
+        if categories
+        else None,
+        tools=_organizer_ids(ctx.repos.tools, tools, "tool", "list_tools") if tools else None,
         foods=_food_ids(ctx, foods) if foods else None,
         require_all_tags=match_all,
         require_all_categories=match_all,

@@ -1,6 +1,5 @@
 from collections.abc import Callable, Sequence
 from typing import Annotated
-from uuid import UUID
 
 from mcp.server.mcpserver.exceptions import ToolError
 from mcp_types import ToolAnnotations
@@ -38,13 +37,6 @@ def require_confirmation(confirm: bool, action: str) -> None:
             f"Confirmation required, so nothing was changed. Ask the user to approve {action}, "
             "then call again with confirm: true."
         )
-
-
-def as_uuid(value: str) -> UUID | None:
-    try:
-        return UUID(value)
-    except ValueError:
-        return None
 
 
 def pagination(

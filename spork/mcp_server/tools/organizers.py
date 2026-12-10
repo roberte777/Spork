@@ -129,8 +129,7 @@ def _rank[T: IngredientFoodOut | IngredientUnitOut](
 
 
 def _search_foods(ctx: ToolContext, query: str, page: int, per_page: int) -> Page[FoodResult]:
-    found = ctx.repos.ingredient_foods.page_all(pagination(1, -1), override=IngredientFoodOut, search=query)
-    foods: list[IngredientFoodOut] = found.items
+    foods = ctx.repos.ingredient_foods.search_with_aliases(query)
     names = {
         str(food.id): [food.name, food.plural_name or "", *(alias.name for alias in food.aliases)] for food in foods
     }
@@ -159,8 +158,7 @@ async def search_foods(
 
 
 def _search_units(ctx: ToolContext, query: str, page: int, per_page: int) -> Page[UnitResult]:
-    found = ctx.repos.ingredient_units.page_all(pagination(1, -1), override=IngredientUnitOut, search=query)
-    units: list[IngredientUnitOut] = found.items
+    units = ctx.repos.ingredient_units.search_with_aliases(query)
     names = {
         str(unit.id): [
             unit.name,
