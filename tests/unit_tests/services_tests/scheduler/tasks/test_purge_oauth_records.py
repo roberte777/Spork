@@ -66,6 +66,18 @@ def test_approved_client_is_kept(session: Session, unique_user: TestUser):
     assert _repos(session).oauth_clients.get_one(client_id) is not None
 
 
+def test_revoked_client_is_kept(session: Session, unique_user: TestUser):
+    """The app still holds its client_id after the user disconnects it, so it can ask to connect again."""
+    client_id = _register(session, timedelta(hours=25))
+    grant = _approve(session, unique_user, client_id)
+    _repos(session).oauth_grants.revoke(grant.id)
+
+    purge_oauth_records()
+
+    session.expire_all()
+    assert _repos(session).oauth_clients.get_one(client_id) is not None
+
+
 def test_expired_codes_and_tokens_are_deleted(session: Session, unique_user: TestUser):
     repos = _repos(session)
     grant = _approve(session, unique_user, _register(session, timedelta(hours=1)))

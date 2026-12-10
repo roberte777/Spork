@@ -86,7 +86,7 @@ There are five new tables. All of them are deleted when their user or grant is d
 
 | Table | Columns | Notes |
 |---|---|---|
-| `oauth_clients` | `client_id` (PK, random), `client_secret_hash` (nullable), `client_name`, `redirect_uris` (JSON), `metadata` (JSON, the full registration), `created_at` | Public clients (PKCE, no secret) are the norm. |
+| `oauth_clients` | `client_id` (PK, random), `client_secret_hash` (nullable), `client_name`, `redirect_uris` (JSON), `metadata` (JSON, the full registration), `approved_at` (first approval, nullable), `created_at` | Public clients (PKCE, no secret) are the norm. |
 | `oauth_grants` | `id`, `user_id`, `client_id`, `approved_at`, `last_used_at`; unique on `(user_id, client_id)` | One row per approved user and client pair. This is the Connected apps list, and revoking deletes it. |
 | `oauth_authorization_codes` | `code_hash`, `grant_id`, `redirect_uri`, `redirect_uri_provided_explicitly`, `code_challenge`, `scopes`, `expires_at` | Deleted on exchange, which makes codes single-use. |
 | `oauth_refresh_tokens` | `token_hash`, `grant_id`, `last_used_at`, `created_at` | Deleted on rotation. |
@@ -159,7 +159,7 @@ After a successful MCP `create_recipe`, `update_recipe` or `import_recipe_from_u
 ### 13. Cleanup and password change
 
 - **Daily scheduler task:** `purge_oauth_records` deletes:
-  - clients created more than 24 hours ago that have no grants
+  - clients created more than 24 hours ago that no user has ever approved (`approved_at` is null)
   - expired authorization codes and access tokens
   - refresh tokens unused for 90 days
 - **Password change:** the path that sets `tokens_valid_after` also deletes the user's OAuth access and refresh tokens. The grants are kept, so the client shows in Connected apps and only has to sign in again.

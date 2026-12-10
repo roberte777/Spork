@@ -28,6 +28,9 @@ class OAuthClient(SqlAlchemyBase, BaseMixins):
     redirect_uris: Mapped[list[str]] = mapped_column(JSON, nullable=False)
     # The full registration (RFC 7591 client metadata) minus the secret
     client_metadata: Mapped[dict[str, Any]] = mapped_column("metadata", JSON, nullable=False)
+    # When a user first approved it. Kept after every grant is revoked, so the app can reconnect with the
+    # client_id it already holds instead of being purged as never approved.
+    approved_at: Mapped[datetime | None] = mapped_column(NaiveDateTime, nullable=True)
 
     grants: Mapped[list[OAuthGrant]] = orm.relationship(
         "OAuthGrant", back_populates="client", cascade="all, delete-orphan"

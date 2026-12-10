@@ -1,6 +1,7 @@
 import datetime
 import os
 import uuid
+from collections.abc import Set as AbstractSet
 from logging import Logger
 from os import path
 from textwrap import dedent
@@ -11,6 +12,7 @@ from alembic.config import Config
 from fastapi.encoders import jsonable_encoder
 from pydantic import BaseModel
 from sqlalchemy import Connection, ForeignKey, ForeignKeyConstraint, MetaData, Table, create_engine, insert, text
+from sqlalchemy import types as sqltypes
 from sqlalchemy.engine import base
 from sqlalchemy.orm import sessionmaker
 
@@ -111,19 +113,35 @@ class AlchemyExporter(BaseService):
 
         return False
 
-    def convert_types(self, data: dict) -> dict:
+    @staticmethod
+    def guid_columns(table: Table) -> set[str]:
+        """
+        Names of the table's GUID columns. Reflection reads a GUID back as UUID on Postgres and as CHAR(32) on
+        SQLite, where a String column is VARCHAR.
+        """
+        return {
+            column.name
+            for column in table.columns
+            if isinstance(column.type, sqltypes.Uuid)
+            or (isinstance(column.type, sqltypes.CHAR) and column.type.length == 32)
+        }
+
+    def convert_types(self, data: dict, guid_columns: AbstractSet[str] = frozenset()) -> dict:
         """
         walks the dictionary to restore all things that look like string representations of their complex types
         used in the context of reading a json file into a database via SQLAlchemy.
+
+        Only the keys in `guid_columns` are converted to the database's GUID form, so a UUID-shaped string in a
+        String column or inside a JSON value (such as an OAuth client_id) is restored as it was.
         """
         for key, value in data.items():
             if isinstance(value, dict):
                 data[key] = self.convert_types(value)
             elif isinstance(value, list):
-                # A table's rows, or a JSON column that may hold plain values
+                # A JSON column that may hold plain values
                 data[key] = [self.convert_types(item) if isinstance(item, dict) else item for item in value]
             elif isinstance(value, str):
-                if self.is_uuid(value):
+                if key in guid_columns and self.is_uuid(value):
                     # convert the data to the current database's native GUID type
                     data[key] = GUID.convert_value_to_guid(value, self.engine.dialect)
                 if key in self.look_for_datetime:
@@ -220,14 +238,20 @@ class AlchemyExporter(BaseService):
         """Restores all data from dictionary into the database"""
         with self.engine.begin() as connection:
             with ForeignKeyDisabler(connection, self.engine.dialect.name, logger=self.logger):
-                data = self.convert_types(db_dump)
-
                 self.meta.reflect(bind=self.engine)
+
+                # Convert every table before inserting any, since clean_rows matches foreign keys across tables
+                data: dict[str, list[dict]] = {}
+                for table_name, rows in db_dump.items():
+                    reflected = self.meta.tables.get(table_name)
+                    guid_columns = self.guid_columns(reflected) if reflected is not None else set()
+                    data[table_name] = [self.convert_types(row, guid_columns) for row in rows]
+
                 for table_name, rows in data.items():
                     if not rows:
                         continue
                     table = self.meta.tables[table_name]
-                    rows = self.clean_rows(db_dump, table, rows)
+                    rows = self.clean_rows(data, table, rows)
 
                     connection.execute(table.delete())
                     connection.execute(insert(table), rows)

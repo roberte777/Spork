@@ -27,6 +27,7 @@ def upgrade():
         sa.Column("client_name", sa.String(), nullable=True),
         sa.Column("redirect_uris", sa.JSON(), nullable=False),
         sa.Column("metadata", sa.JSON(), nullable=False),
+        sa.Column("approved_at", spork.db.migration_types.NaiveDateTime(), nullable=True),
         sa.Column("created_at", spork.db.migration_types.NaiveDateTime(), nullable=True),
         sa.Column("update_at", spork.db.migration_types.NaiveDateTime(), nullable=True),
         sa.PrimaryKeyConstraint("client_id"),
