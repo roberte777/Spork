@@ -135,6 +135,12 @@ const topLinks = computed<SideBarLink[]>(() => [
     restricted: true,
   },
   {
+    icon: $globals.icons.calendar,
+    to: `/g/${groupSlug.value}/gatherings`,
+    title: i18n.t("gathering.gatherings"),
+    restricted: true,
+  },
+  {
     icon: $globals.icons.organizers,
     title: i18n.t("general.organizers"),
     restricted: true,

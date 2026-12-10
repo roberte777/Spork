@@ -11,6 +11,12 @@
     >
       <v-card-text>
         {{ $t("recipe.delete-confirmation") }}
+        <p
+          v-if="gatheringCount"
+          class="mt-3"
+        >
+          {{ $t("gathering.recipe-on-gatherings", gatheringCount) }}
+        </p>
       </v-card-text>
     </BaseDialog>
 
@@ -195,6 +201,7 @@ import RecipeTimeline from "./RecipeTimeline.vue";
 import type { RecipeOut } from "~/lib/api/types/recipe";
 import { useUserApi } from "~/composables/api";
 import { useUserSelfRatings } from "~/composables/use-users";
+import { useRecipeGatheringUsage } from "~/composables/use-gatherings";
 
 interface Props {
   recipe: RecipeOut;
@@ -224,6 +231,7 @@ const display = useDisplay();
 const compact = computed(() => display.xs.value);
 
 const deleteDialog = ref(false);
+const { count: gatheringCount } = useRecipeGatheringUsage(() => props.recipeId, deleteDialog);
 const timelineDialog = ref(false);
 const timelineFilter = computed(() => `recipe.slug="${props.slug}"`);
 const moreLoaded = ref(false);

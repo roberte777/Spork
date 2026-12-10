@@ -17,6 +17,12 @@
       <template v-else>
         {{ $t("recipe.delete-confirmation") }}
       </template>
+      <p
+        v-if="gatheringCount"
+        class="mt-3"
+      >
+        {{ $t("gathering.recipe-on-gatherings", gatheringCount) }}
+      </p>
     </v-card-text>
   </BaseDialog>
   <BaseDialog
@@ -91,6 +97,7 @@ import { alert, loader } from "~/composables/use-toast";
 import type { GroupRecipeActionOut, HouseholdSummary } from "~/lib/api/types/household";
 import type { RecipeOut } from "~/lib/api/types/recipe";
 import { isRecipeFullyPublic } from "~/lib/recipe/recipe-visibility";
+import { useRecipeGatheringUsage } from "~/composables/use-gatherings";
 
 export interface ContextMenuIncludes {
   delete: boolean;
@@ -166,6 +173,7 @@ const { open: shoppingListDialog, shoppingLists, getShoppingLists, addShoppingLi
 const printPreferencesDialog = ref(false);
 const shareDialog = ref(false);
 const recipeDeleteDialog = ref(false);
+const { count: gatheringCount } = useRecipeGatheringUsage(() => props.recipeId, recipeDeleteDialog);
 const mealplannerDialog = ref(false);
 const recipeDuplicateDialog = ref(false);
 const recipeName = ref(props.name);
