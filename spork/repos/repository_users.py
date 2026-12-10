@@ -1,7 +1,7 @@
 import random
 import shutil
 
-from pydantic import UUID4
+from pydantic import UUID4, BaseModel
 from sqlalchemy import select, update
 
 from spork.assets import users as users_assets
@@ -10,6 +10,7 @@ from spork.db.models.users.user_to_recipe import UserToRecipe
 from spork.schema.user.user import PrivateUser, UserRatingOut
 
 from ..db.models.users import User
+from .repository_gatherings import release_user_from_gatherings, unassign_items_outside_audience
 from .repository_generic import GroupRepositoryGeneric
 
 
@@ -35,8 +36,23 @@ class RepositoryUsers(GroupRepositoryGeneric[PrivateUser, User]):
 
         return new_user
 
+    def update(self, match_value: str | int | UUID4, new_data: dict | BaseModel) -> PrivateUser:
+        before = self._query_one(match_value)
+        old_scope = (before.group_id, before.household_id)
+
+        updated = super().update(match_value, new_data)
+
+        if (updated.group_id, updated.household_id) != old_scope:
+            # A user who moves can no longer bring items to gatherings they've left the audience of
+            unassign_items_outside_audience(self.session, user_id=updated.id)
+            self.session.commit()
+
+        return updated
+
     def delete(self, value: str | UUID4, match_key: str | None = None) -> PrivateUser:
-        self._reassign_recipes(self._query_one(value, match_key))
+        user = self._query_one(value, match_key)
+        self._reassign_recipes(user)
+        release_user_from_gatherings(self.session, user.id)
         entry = super().delete(value, match_key)
         # Delete the user's directory
         shutil.rmtree(PrivateUser.get_directory(value))

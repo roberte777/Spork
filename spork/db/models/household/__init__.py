@@ -1,5 +1,6 @@
 from .cookbook import CookBook
 from .events import GroupEventNotifierModel, GroupEventNotifierOptionsModel
+from .gathering import Gathering, GatheringItem
 from .household import Household
 from .household_to_recipe import HouseholdToRecipe
 from .invite_tokens import GroupInviteToken
@@ -18,6 +19,8 @@ from .webhooks import GroupWebhooksModel
 
 __all__ = [
     "CookBook",
+    "Gathering",
+    "GatheringItem",
     "GroupEventNotifierModel",
     "GroupEventNotifierOptionsModel",
     "GroupInviteToken",

@@ -12,6 +12,7 @@ from spork.db.models.group.exports import GroupDataExportsModel
 from spork.db.models.group.preferences import GroupPreferencesModel
 from spork.db.models.household.cookbook import CookBook
 from spork.db.models.household.events import GroupEventNotifierModel
+from spork.db.models.household.gathering import Gathering, GatheringItem
 from spork.db.models.household.household import Household
 from spork.db.models.household.household_to_recipe import HouseholdToRecipe
 from spork.db.models.household.invite_tokens import GroupInviteToken
@@ -41,6 +42,7 @@ from spork.db.models.users.user_to_recipe import UserToRecipe
 from spork.repos.repository_ai_provider import GroupRepositoryAIPromptOverride, GroupRepositoryAIProvider
 from spork.repos.repository_cookbooks import RepositoryCookbooks
 from spork.repos.repository_foods import RepositoryFood
+from spork.repos.repository_gatherings import RepositoryGatheringItems, RepositoryGatherings
 from spork.repos.repository_household import RepositoryHousehold, RepositoryHouseholdRecipes
 from spork.repos.repository_meal_plan_rules import RepositoryMealPlanRules
 from spork.repos.repository_units import RepositoryUnit
@@ -48,6 +50,7 @@ from spork.schema.cookbook.cookbook import CookBookOut
 from spork.schema.group.ai_providers import AIPromptOverrideOut, AIProviderOut, AIProviderSettingsOut
 from spork.schema.group.group_exports import GroupDataExport
 from spork.schema.group.group_preferences import GroupPreferencesOut
+from spork.schema.household.gathering import GatheringItemOut, GatheringOut
 from spork.schema.household.group_events import GroupEventNotifierOut
 from spork.schema.household.group_recipe_action import GroupRecipeActionOut
 from spork.schema.household.group_shopping_list import (
@@ -428,6 +431,14 @@ class AllRepositories:
         return RepositoryCookbooks(
             self.session, PK_ID, CookBook, CookBookOut, group_id=self.group_id, household_id=self.household_id
         )
+
+    @cached_property
+    def gatherings(self) -> RepositoryGatherings:
+        return RepositoryGatherings(self.session, PK_ID, Gathering, GatheringOut, group_id=self.group_id)
+
+    @cached_property
+    def gathering_items(self) -> RepositoryGatheringItems:
+        return RepositoryGatheringItems(self.session, PK_ID, GatheringItem, GatheringItemOut)
 
     @cached_property
     def group_invite_tokens(self) -> HouseholdRepositoryGeneric[InviteTokenOut, GroupInviteToken]:

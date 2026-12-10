@@ -5,6 +5,7 @@
 /* Do not modify it by hand - just update the pydantic models and then re-run the script
 */
 
+export type GatheringAudience = "household" | "group";
 export type GroupRecipeActionType = "link" | "post";
 export type WebhookType = "mealplan";
 
@@ -15,6 +16,176 @@ export interface EmailInvitation {
 export interface EmailInvitationResponse {
   success: boolean;
   error?: string | null;
+}
+export interface GatheringAudienceMember {
+  id: string;
+  fullName: string;
+  username: string;
+  householdId: string;
+  householdName: string;
+}
+export interface GatheringCreate {
+  name: string;
+  date: string;
+  startTime?: string | null;
+  timezone: string;
+  location?: string | null;
+  description?: string | null;
+  audience?: GatheringAudience;
+}
+export interface GatheringHousehold {
+  id: string;
+  name: string;
+}
+export interface GatheringItemAssign {
+  userId?: string | null;
+}
+export interface GatheringItemCreate {
+  recipeId?: string | null;
+  title?: string | null;
+  note?: string | null;
+  assignedUserId?: string | null;
+}
+export interface GatheringItemOut {
+  id: string;
+  gatheringId: string;
+  recipeId: string | null;
+  recipe: RecipeSummary | null;
+  title: string;
+  note: string | null;
+  addedById: string | null;
+  addedBy: UserSummary | null;
+  assignedUserId: string | null;
+  assignedUser: UserSummary | null;
+  createdAt: string | null;
+}
+export interface RecipeSummary {
+  id: string;
+  userId: string;
+  householdId: string;
+  groupId: string;
+  name: string;
+  slug: string;
+  image: string | null;
+  recipeServings: number;
+  recipeYieldQuantity: number;
+  recipeYield: string | null;
+  totalTime: string | null;
+  prepTime: string | null;
+  performTime: string | null;
+  totalTimeSeconds: number | null;
+  prepTimeSeconds: number | null;
+  performTimeSeconds: number | null;
+  description: string | null;
+  recipeCategory: CategoryOut[];
+  tags: TagOut[];
+  tools: ToolOut[];
+  rating: number | null;
+  orgURL: string | null;
+  dateAdded: string | null;
+  dateUpdated: string | null;
+  createdAt: string | null;
+  updatedAt: string | null;
+}
+export interface CategoryOut {
+  id: string;
+  groupId: string;
+  name: string;
+  slug: string;
+  recipeCount: number;
+}
+export interface TagOut {
+  id: string;
+  groupId: string;
+  name: string;
+  slug: string;
+  recipeCount: number;
+}
+export interface ToolOut {
+  id: string;
+  groupId: string;
+  name: string;
+  slug: string;
+  recipeCount: number;
+  householdsWithTool: string[];
+}
+export interface UserSummary {
+  id: string;
+  groupId: string;
+  householdId: string;
+  username: string;
+  fullName: string;
+}
+export interface GatheringItemSave {
+  gatheringId: string;
+  recipeId?: string | null;
+  title: string;
+  note?: string | null;
+  addedById?: string | null;
+  assignedUserId?: string | null;
+}
+export interface GatheringItemUpdate {
+  recipeId?: string | null;
+  title?: string | null;
+  note?: string | null;
+}
+export interface GatheringOut {
+  id: string;
+  groupId: string;
+  householdId: string;
+  household: GatheringHousehold;
+  createdById: string | null;
+  createdBy: UserSummary | null;
+  name: string;
+  date: string;
+  startTime: string | null;
+  timezone: string;
+  location: string | null;
+  audience: GatheringAudience;
+  isPast: boolean;
+  description: string | null;
+  items: GatheringItemOut[];
+}
+export interface GatheringRecipeUsage {
+  count: number;
+}
+export interface GatheringSave {
+  name: string;
+  date: string;
+  startTime?: string | null;
+  timezone: string;
+  location?: string | null;
+  description?: string | null;
+  audience?: GatheringAudience;
+  groupId: string;
+  householdId: string;
+  createdById?: string | null;
+}
+export interface GatheringSummary {
+  id: string;
+  groupId: string;
+  householdId: string;
+  household: GatheringHousehold;
+  createdById: string | null;
+  createdBy: UserSummary | null;
+  name: string;
+  date: string;
+  startTime: string | null;
+  timezone: string;
+  location: string | null;
+  audience: GatheringAudience;
+  isPast: boolean;
+  itemCount: number;
+  unclaimedCount: number;
+}
+export interface GatheringUpdate {
+  name: string;
+  date: string;
+  startTime?: string | null;
+  timezone: string;
+  location?: string | null;
+  description?: string | null;
+  audience?: GatheringAudience;
 }
 export interface GroupEventNotifierCreate {
   name: string;
@@ -701,56 +872,6 @@ export interface ShoppingListRecipeRefOut {
   recipeId: string;
   recipeQuantity: number;
   recipe: RecipeSummary;
-}
-export interface RecipeSummary {
-  id: string;
-  userId: string;
-  householdId: string;
-  groupId: string;
-  name: string;
-  slug: string;
-  image: string | null;
-  recipeServings: number;
-  recipeYieldQuantity: number;
-  recipeYield: string | null;
-  totalTime: string | null;
-  prepTime: string | null;
-  performTime: string | null;
-  totalTimeSeconds: number | null;
-  prepTimeSeconds: number | null;
-  performTimeSeconds: number | null;
-  description: string | null;
-  recipeCategory: CategoryOut[];
-  tags: TagOut[];
-  tools: ToolOut[];
-  rating: number | null;
-  orgURL: string | null;
-  dateAdded: string | null;
-  dateUpdated: string | null;
-  createdAt: string | null;
-  updatedAt: string | null;
-}
-export interface CategoryOut {
-  id: string;
-  groupId: string;
-  name: string;
-  slug: string;
-  recipeCount: number;
-}
-export interface TagOut {
-  id: string;
-  groupId: string;
-  name: string;
-  slug: string;
-  recipeCount: number;
-}
-export interface ToolOut {
-  id: string;
-  groupId: string;
-  name: string;
-  slug: string;
-  recipeCount: number;
-  householdsWithTool: string[];
 }
 export interface ShoppingListRemoveRecipeParams {
   recipeDecrementQuantity?: number;
