@@ -85,59 +85,93 @@
       </div>
     </section>
 
-    <!-- Destinations, grouped -->
-    <section
+    <!-- Destinations, grouped; connecting an AI assistant follows the personal settings -->
+    <template
       v-for="group in linkGroups"
       :key="group.id"
-      class="sp-profile__section"
-      :aria-labelledby="`profile-${group.id}`"
     >
-      <div class="sp-profile__section-head">
-        <h2
-          :id="`profile-${group.id}`"
-          class="sp-profile__section-title"
-        >
-          <span
-            class="sp-icon-tile sp-profile__section-icon"
-            :class="group.tint !== 'blush' ? `sp-icon-tile--${group.tint}` : undefined"
+      <section
+        class="sp-profile__section"
+        :aria-labelledby="`profile-${group.id}`"
+      >
+        <div class="sp-profile__section-head">
+          <h2
+            :id="`profile-${group.id}`"
+            class="sp-profile__section-title"
           >
-            <v-icon
-              :icon="group.icon"
-              size="18"
-            />
-          </span>
-          {{ group.title }}
-        </h2>
-        <p class="sp-profile__section-desc">
-          {{ group.description }}
-        </p>
-      </div>
-      <div class="sp-profile__cards">
-        <div
-          v-for="(card, i) in group.cards"
-          :key="card.to"
-          class="sp-stagger-item"
-          :style="{ '--i': i }"
-        >
-          <UserProfileLinkCard
-            :link="{ text: card.linkText, to: card.to }"
-            :image="card.image"
-            :icon="card.icon"
-            :tint="card.tint"
-          >
-            <template #title>
-              {{ card.title }}
-            </template>
-            {{ card.description }}
-          </UserProfileLinkCard>
+            <span
+              class="sp-icon-tile sp-profile__section-icon"
+              :class="group.tint !== 'blush' ? `sp-icon-tile--${group.tint}` : undefined"
+            >
+              <v-icon
+                :icon="group.icon"
+                size="18"
+              />
+            </span>
+            {{ group.title }}
+          </h2>
+          <p class="sp-profile__section-desc">
+            {{ group.description }}
+          </p>
         </div>
-      </div>
-    </section>
+        <div class="sp-profile__cards">
+          <div
+            v-for="(card, i) in group.cards"
+            :key="card.to"
+            class="sp-stagger-item"
+            :style="{ '--i': i }"
+          >
+            <UserProfileLinkCard
+              :link="{ text: card.linkText, to: card.to }"
+              :image="card.image"
+              :icon="card.icon"
+              :tint="card.tint"
+            >
+              <template #title>
+                {{ card.title }}
+              </template>
+              {{ card.description }}
+            </UserProfileLinkCard>
+          </div>
+        </div>
+      </section>
+
+      <section
+        v-if="group.id === 'personal'"
+        class="sp-profile__section"
+        aria-labelledby="profile-assistant"
+      >
+        <div class="sp-profile__section-head">
+          <h2
+            id="profile-assistant"
+            class="sp-profile__section-title"
+          >
+            <span class="sp-icon-tile sp-icon-tile--lavender sp-profile__section-icon">
+              <v-icon
+                :icon="$globals.icons.robot"
+                size="18"
+              />
+            </span>
+            {{ $t('mcp.connect-an-ai-assistant') }}
+          </h2>
+          <p class="sp-profile__section-desc">
+            {{ $t('mcp.connect-description') }}
+          </p>
+        </div>
+        <UserProfileAssistantCard
+          class="sp-rise-in"
+          :url="$appInfo.mcpUrl"
+          :oauth-available="$appInfo.mcpOauthAvailable"
+          :advanced="advanced"
+        />
+      </section>
+    </template>
   </v-container>
 </template>
 
 <script setup lang="ts">
 import UserProfileLinkCard from "@/components/Domain/User/UserProfileLinkCard.vue";
+import UserProfileAssistantCard from "@/components/Domain/User/UserProfileAssistantCard.vue";
 import { useUserApi } from "~/composables/api";
 import UserAvatar from "@/components/Domain/User/UserAvatar.vue";
 import { useAsyncKey } from "~/composables/use-utils";

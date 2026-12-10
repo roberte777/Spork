@@ -92,9 +92,9 @@ Groups 1–4 land on branch `-1`, groups 5–6 on `-2`, groups 7–9 on `-3`, an
 
 ## 10. Settings card and docs
 
-- [ ] 10.1 Add `mcp_url` and `mcp_oauth_available` to `AppInfo` (`spork/schema/admin/about.py`) and `GET /api/app/about`, then run `just generate`. Verify an integration test for both values with a default `BASE_URL` and with an HTTPS `BASE_URL`.
-- [ ] 10.2 Add the **Connect an AI assistant** card to `frontend/app/pages/user/profile/index.vue` for every user. It shows the URL, a copy button, and claude.ai and Claude Code instructions, plus the `BASE_URL` warning when OAuth is unavailable. Follow `frontend/DESIGN.md` and add `en-US` strings. Verify with a Vitest test for both states and a phone-width and dark-mode check.
-- [ ] 10.3 Add `docs/docs/documentation/getting-started/ai-assistants.md`:
+- [x] 10.1 Add `mcp_url` and `mcp_oauth_available` to `AppInfo` (`spork/schema/admin/about.py`) and `GET /api/app/about`, then run `just generate`. Verify an integration test for both values with a default `BASE_URL` and with an HTTPS `BASE_URL`.
+- [x] 10.2 Add the **Connect an AI assistant** card to `frontend/app/pages/user/profile/index.vue` for every user. It shows the URL, a copy button, and claude.ai and Claude Code instructions, plus the `BASE_URL` warning when OAuth is unavailable. Follow `frontend/DESIGN.md` and add `en-US` strings. Verify with a Vitest test for both states and a phone-width and dark-mode check.
+- [x] 10.3 Add `docs/docs/documentation/getting-started/ai-assistants.md`:
   - connecting claude.ai, the Claude apps and Claude Code
   - the tool list and limits
   - food creation and delete confirmation

@@ -5,6 +5,8 @@ from spork.core.settings.settings import AppSettings
 
 LOCAL_HOSTS = frozenset({"localhost", "127.0.0.1"})
 
+MCP_PATH = "/mcp"
+
 
 def oauth_available(settings: AppSettings | None = None) -> bool:
     """
@@ -17,3 +19,9 @@ def oauth_available(settings: AppSettings | None = None) -> bool:
 
     url = urlsplit(settings.BASE_URL)
     return url.scheme == "https" or (url.scheme == "http" and url.hostname in LOCAL_HOSTS)
+
+
+def mcp_url(settings: AppSettings | None = None) -> str:
+    """The address MCP clients connect to. The MCP server is served at the root of BASE_URL."""
+    settings = settings or get_app_settings()
+    return f"{settings.BASE_URL}{MCP_PATH}"

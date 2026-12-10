@@ -72,6 +72,7 @@ nav:
       - Updating: "documentation/getting-started/updating.md"
       - FAQ: "documentation/getting-started/faq.md"
       - API: "documentation/getting-started/api-usage.md"
+      - AI Assistants: "documentation/getting-started/ai-assistants.md"
       - Road Map: "documentation/getting-started/roadmap.md"
 
       - Installation:

@@ -34,6 +34,25 @@ def test_public_about_get_app_info(
         assert as_dict["defaultGroupSlug"] == group.slug
 
 
+@pytest.mark.parametrize(
+    ("base_url", "mcp_url", "oauth_available"),
+    [
+        ("http://localhost:8080", "http://localhost:8080/mcp", False),
+        ("https://spork.example.com", "https://spork.example.com/mcp", True),
+    ],
+    ids=["default base url", "https base url"],
+)
+def test_public_about_get_app_info_mcp(
+    api_client: TestClient, monkeypatch: pytest.MonkeyPatch, base_url: str, mcp_url: str, oauth_available: bool
+):
+    monkeypatch.setattr(get_app_settings(), "BASE_URL", base_url)
+
+    as_dict = api_client.get(api_routes.app_about).json()
+
+    assert as_dict["mcpUrl"] == mcp_url
+    assert as_dict["mcpOauthAvailable"] is oauth_available
+
+
 def test_admin_about_get_app_info(api_client: TestClient, admin_user: TestUser):
     response = api_client.get(api_routes.admin_about, headers=admin_user.token)
 

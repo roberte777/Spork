@@ -8,6 +8,7 @@ from spork.core.config import get_app_settings
 from spork.core.settings.static import APP_VERSION
 from spork.db.db_setup import generate_session
 from spork.db.models.users.users import User
+from spork.mcp_server.oauth.availability import mcp_url, oauth_available
 from spork.repos.all_repositories import get_repositories
 from spork.routes._base.permissions import not_found
 from spork.schema.admin.about import AppInfo, AppStartupInfo, AppTheme
@@ -50,6 +51,8 @@ def get_app_info(session: Session = Depends(generate_session)):
         allowed_iframe_hosts=settings.allowed_iframe_hosts,
         branding_name=settings.branding.name,
         branding_logo_url="/api/app/about/branding-logo" if settings.branding.logo_file else None,
+        mcp_url=mcp_url(settings),
+        mcp_oauth_available=oauth_available(settings),
     )
 
 

@@ -4,6 +4,8 @@
 
 Spork supports long-live api tokens in the user frontend. These can be created on the `/user/profile/api-tokens` page.
 
+To connect an AI assistant such as Claude, see [AI Assistants](ai-assistants.md).
+
 ## Key Components
 
 ### Exploring Your Local API
