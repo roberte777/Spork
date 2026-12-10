@@ -279,6 +279,16 @@ const linkGroups = computed<ProfileLinkGroup[]>(() => {
           show: true,
         },
         {
+          to: "/user/profile/connected-apps",
+          title: i18n.t("oauth.connected-apps"),
+          description: i18n.t("oauth.connected-apps-description"),
+          linkText: i18n.t("oauth.manage-connected-apps"),
+          image: "/svgs/manage-api-tokens.svg",
+          icon: $globals.icons.robot,
+          tint: "lavender",
+          show: true,
+        },
+        {
           to: "/user/profile/api-tokens",
           title: i18n.t("settings.token.api-tokens"),
           description: i18n.t("profile.api-tokens-description"),

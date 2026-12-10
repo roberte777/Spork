@@ -3,6 +3,7 @@ from .delete_old_checked_shopping_list_items import delete_old_checked_list_item
 from .post_webhooks import post_group_webhooks
 from .purge_expired_share_tokens import purge_expired_tokens
 from .purge_group_exports import purge_group_data_exports
+from .purge_oauth_records import purge_oauth_records
 from .purge_password_reset import purge_password_reset_tokens
 from .purge_registration import purge_group_registration
 from .reset_locked_users import locked_user_reset
@@ -14,6 +15,7 @@ __all__ = [
     "purge_expired_tokens",
     "purge_password_reset_tokens",
     "purge_group_data_exports",
+    "purge_oauth_records",
     "purge_group_registration",
     "locked_user_reset",
 ]

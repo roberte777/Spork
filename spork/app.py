@@ -21,6 +21,8 @@ from spork.core.config import get_app_settings
 from spork.core.root_logger import get_logger
 from spork.core.settings import branding
 from spork.core.settings.static import APP_VERSION
+from spork.mcp_server.oauth.availability import oauth_available
+from spork.mcp_server.oauth.routes import register_oauth_routes
 from spork.middleware.body_size_limit import BodySizeLimitMiddleware
 from spork.middleware.locale_context import LocaleContextMiddleware
 from spork.routes import router, spa, utility_routes
@@ -134,6 +136,7 @@ async def start_scheduler():
         tasks.purge_group_data_exports,
         tasks.create_mealplan_timeline_events,
         tasks.delete_old_checked_list_items,
+        tasks.purge_oauth_records,
     )
 
     SchedulerRegistry.register_minutely(
@@ -149,16 +152,18 @@ async def start_scheduler():
     await SchedulerService.start()
 
 
-def api_routers():
+def api_routers(app: FastAPI, *, serve_spa: bool) -> None:
     app.include_router(router)
     app.include_router(media_router)
     app.include_router(utility_routes.router)
+    register_oauth_routes(app, oauth_available())
 
-    if settings.PRODUCTION and not settings.TESTING:
+    # Last: the SPA's catch-all would shadow anything registered after it
+    if serve_spa:
         spa.mount_spa(app)
 
 
-api_routers()
+api_routers(app, serve_spa=settings.PRODUCTION and not settings.TESTING)
 
 # fix routes that would get their tags duplicated by use of @controller,
 # leading to duplicate definitions in the openapi spec

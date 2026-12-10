@@ -1,5 +1,7 @@
 from fastapi import APIRouter
 
+from spork.mcp_server.oauth import controller as oauth
+
 from . import (
     admin,
     app,
@@ -22,6 +24,7 @@ router = APIRouter(prefix="/api")
 router.include_router(app.router)
 router.include_router(auth.router)
 router.include_router(users.router)
+router.include_router(oauth.router)
 router.include_router(households.router)
 router.include_router(groups.router)
 router.include_router(recipe.router)

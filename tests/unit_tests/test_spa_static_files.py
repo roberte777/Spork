@@ -119,3 +119,17 @@ async def test_directory_redirect_is_not_protocol_relative(spa_dir_with_login):
 
     assert response.status_code == 307
     assert response.headers["location"] == "/login/"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(("path", "framable"), [("oauth/consent", False), ("oauth/consent/", False), ("login", True)])
+async def test_oauth_pages_cannot_be_framed(spa_dir, path: str, framable: bool):
+    """Another site must not load the approval page in a frame and trick a click on Allow."""
+    spa = SPAStaticFiles(directory=str(spa_dir), html=True)
+    response = await spa.get_response(path, {**_SCOPE, "path": f"/{path}"})
+
+    if framable:
+        assert "x-frame-options" not in response.headers
+    else:
+        assert response.headers["x-frame-options"] == "DENY"
+        assert response.headers["content-security-policy"] == "frame-ancestors 'none'"
