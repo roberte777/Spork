@@ -1626,7 +1626,7 @@
     "connect-an-ai-assistant": "Connect an AI Assistant",
     "connect-description": "Let Claude or another AI assistant search your recipes, plan meals and fill your shopping lists, with the same access you have.",
     "server-url": "Server URL",
-    "oauth-unavailable": "claude.ai and the Claude apps can't connect until an admin sets {setting} to an HTTPS address. API tokens still work.",
+    "oauth-unavailable": "claude.ai and the Claude apps can't connect until an admin sets {setting} to an HTTPS address with no sub-path. API tokens still work.",
     "claude-ai-title": "claude.ai and the Claude Apps",
     "claude-ai-step-1": "In Claude, open Settings, then Connectors, and choose Add custom connector.",
     "claude-ai-step-2": "Name it Spork, paste the server URL, and choose Add.",

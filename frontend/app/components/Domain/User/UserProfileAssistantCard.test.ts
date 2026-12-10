@@ -1,5 +1,5 @@
 import { mount } from "@vue/test-utils";
-import { describe, expect, test } from "vitest";
+import { beforeEach, describe, expect, test, vi } from "vitest";
 import { createI18n } from "vue-i18n";
 import { createVuetify } from "vuetify";
 import * as components from "vuetify/components";
@@ -7,6 +7,8 @@ import messages from "@/lang/messages/en-US.json";
 import UserProfileAssistantCard from "./UserProfileAssistantCard.vue";
 
 const URL = "https://spork.example.com/mcp";
+
+let subPath = "";
 
 function mountCard(props: { url?: string | null; oauthAvailable: boolean; advanced?: boolean }) {
   return mount(UserProfileAssistantCard, {
@@ -30,6 +32,11 @@ function copied(wrapper: ReturnType<typeof mountCard>) {
 }
 
 describe("Connect an AI assistant card", () => {
+  beforeEach(() => {
+    subPath = "";
+    vi.stubGlobal("useRuntimeConfig", () => ({ public: { SUB_PATH: subPath } }));
+  });
+
   test("with OAuth, shows the URL and how to add it to claude.ai and Claude Code", () => {
     const wrapper = mountCard({ oauthAvailable: true });
     const text = wrapper.text();
@@ -51,7 +58,7 @@ describe("Connect an AI assistant card", () => {
     const wrapper = mountCard({ url: "http://192.168.1.10:9925/mcp", oauthAvailable: false });
     const text = wrapper.text();
 
-    expect(text).toContain("claude.ai and the Claude apps can't connect until an admin sets BASE_URL to an HTTPS address. API tokens still work.");
+    expect(text).toContain("claude.ai and the Claude apps can't connect until an admin sets BASE_URL to an HTTPS address with no sub-path. API tokens still work.");
     expect(text).toContain("with an API token in place of <token>");
     expect(text).not.toContain("Add custom connector");
     expect(text).not.toContain("Choose Connect");
@@ -71,6 +78,15 @@ describe("Connect an AI assistant card", () => {
       url,
       `claude mcp add --transport http spork ${url} --header "Authorization: Bearer <token>"`,
     ]);
+  });
+
+  test.each(["/spork", "/spork/"])("without a server-built URL, keeps the sub-path %s", (path) => {
+    subPath = path;
+    const wrapper = mountCard({ url: null, oauthAvailable: false });
+    const url = `${window.location.origin}/spork/mcp`;
+
+    expect(wrapper.text()).toContain(url);
+    expect(copied(wrapper)[0]).toBe(url);
   });
 
   test("points to API tokens for advanced users and to user settings otherwise", () => {

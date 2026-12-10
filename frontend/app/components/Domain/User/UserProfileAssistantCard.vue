@@ -149,7 +149,7 @@
  * leaves out claude.ai.
  */
 const props = defineProps<{
-  /** The MCP server's address, or null to use `/mcp` at the address the browser reached Spork at */
+  /** The MCP server's address, or null to use `/mcp` under the address the browser reached Spork at */
   url: string | null;
   /** Whether clients can sign in with OAuth; without it only API tokens work */
   oauthAvailable: boolean;
@@ -159,9 +159,10 @@ const props = defineProps<{
 
 /**
  * Without a BASE_URL the server can't know its own address, but the browser can: it reached Spork
- * at it, and the MCP server is at `/mcp` on the same origin.
+ * at it, and the MCP server is at `/mcp` under the same origin and sub-path.
  */
-const serverUrl = computed(() => props.url ?? `${window.location.origin}/mcp`);
+const subPath = useRuntimeConfig().public.SUB_PATH.replace(/\/+$/, "");
+const serverUrl = computed(() => props.url ?? `${window.location.origin}${subPath}/mcp`);
 
 const oauthCommand = computed(() => `claude mcp add --transport http spork ${serverUrl.value}`);
 const tokenCommand = computed(() => `${oauthCommand.value} --header "Authorization: Bearer <token>"`);
