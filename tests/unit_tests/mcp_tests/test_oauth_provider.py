@@ -8,6 +8,7 @@ from pydantic import AnyUrl
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from spork.db.db_setup import session_context
 from spork.db.models.users.oauth import OAuthAccessToken, OAuthAuthorizationCode, OAuthClient, OAuthRefreshToken
 from spork.mcp_server.oauth import service as oauth_service
 from spork.mcp_server.oauth.provider import SporkAccessToken, SporkOAuthProvider
@@ -496,3 +497,44 @@ def test_request_for_a_stored_script_redirect_is_refused(session: Session, clock
 
     with pytest.raises(OAuthRequestError):
         service.decide(service.create_request(request), uuid4(), approve=False)
+
+
+# ================================================================
+# Redirects and concurrent approvals
+
+
+def test_redirect_keeps_the_clients_query_byte_for_byte():
+    url = oauth_service.add_query_params("https://client.example.com/cb?team=a%20b&x=", code="spk_oac_1", state=None)
+    assert url == "https://client.example.com/cb?team=a%20b&x=&code=spk_oac_1"
+
+
+def test_redirect_without_a_query():
+    url = oauth_service.add_query_params("https://client.example.com/cb", error="access_denied", state="s 1")
+    assert url == "https://client.example.com/cb?error=access_denied&state=s+1"
+
+
+@pytest.mark.asyncio
+async def test_approving_twice_at_once_returns_one_grant(
+    provider: SporkOAuthProvider, clock: Clock, session: Session, unique_user: TestUser
+):
+    """Two tabs allowing the same app at once: the second insert hits the unique key and reuses the grant."""
+    client = new_client()
+    await provider.register_client(client)
+    repos = get_repositories(session, group_id=None, household_id=None)
+    grants = repos.oauth_grants
+    create = grants.create
+
+    def create_after_the_other_tab(data):
+        # The other tab's request commits its grant between this request's lookup and its insert. This
+        # request's pending write is committed first, as SQLite allows one writer at a time.
+        session.commit()
+        with session_context() as other:
+            get_repositories(other, group_id=None, household_id=None).oauth_grants.create(data)
+        return create(data)
+
+    grants.create = create_after_the_other_tab  # type: ignore[method-assign]
+    grant = grants.approve(unique_user.user_id, client.client_id, clock.now)
+
+    assert grant.user_id == unique_user.user_id and grant.client_id == client.client_id
+    matching = [g for g in grants.get_for_user(unique_user.user_id) if g.client_id == client.client_id]
+    assert [g.id for g in matching] == [grant.id]

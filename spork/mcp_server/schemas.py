@@ -59,11 +59,31 @@ def _blank(value: object) -> bool:
 # Recipe input
 
 
+class RecipeLinkInput(InputModel):
+    """Another recipe, as get_recipe returns it in an ingredient's `recipe`. Its id or slug picks it out."""
+
+    id: UUID | None = None
+    slug: str | None = None
+    name: str | None = Field(None, description="Ignored: the id or slug decides.")
+    url: str | None = Field(None, description="Ignored: the id or slug decides.")
+
+    @model_validator(mode="after")
+    def _id_or_slug(self) -> Self:
+        if self.id is None and _blank(self.slug):
+            raise ValueError("a linked recipe needs its id or slug")
+        return self
+
+    @property
+    def key(self) -> str:
+        """What finds the recipe: its id, else its slug."""
+        return str(self.id) if self.id is not None else (self.slug or "").strip()
+
+
 class IngredientInput(InputModel):
     """
     One entry of a recipe's ingredient list: either a section heading (`title` alone), which starts a section that
-    the ingredients after it belong to, or an ingredient (`quantity`, `unit`, `food`, `note`, at least one of them).
-    This is the shape get_recipe returns.
+    the ingredients after it belong to, or an ingredient (`quantity`, `unit`, `food`, `note`, `recipe`, at least one
+    of them). This is the shape get_recipe returns, so its list can be sent back as it is.
     """
 
     title: str | None = Field(None, description="A section heading, such as 'Sauce'. Send it alone.")
@@ -73,12 +93,21 @@ class IngredientInput(InputModel):
     )
     food: str | None = Field(None, description="A food Spork knows, such as 'garlic'. Call search_foods to check.")
     note: str | None = Field(None, description="Anything else, such as 'finely chopped' or 'salt to taste'.")
+    recipe: str | RecipeLinkInput | None = Field(
+        None,
+        description="Another recipe this ingredient calls for, such as a sauce made separately: its slug or id, or "
+        "the object get_recipe returns. Leave it out to keep the link the ingredient has; send null to remove it.",
+    )
+    display: str | None = Field(None, description="Ignored: get_recipe returns it, and Spork recomputes it.")
 
     @model_validator(mode="after")
     def _heading_or_ingredient(self) -> Self:
-        has_ingredient = not all(_blank(value) for value in (self.quantity, self.unit, self.food, self.note))
+        values = (self.quantity, self.unit, self.food, self.note, self.recipe)
+        has_ingredient = not all(_blank(value) for value in values)
         if _blank(self.title) and not has_ingredient:
-            raise ValueError("an ingredient needs at least one of quantity, unit, food or note, or a section title")
+            raise ValueError(
+                "an ingredient needs at least one of quantity, unit, food, note or recipe, or a section title"
+            )
         if not _blank(self.title) and has_ingredient:
             raise ValueError(
                 "a section title is an entry of its own: send {title} first, then the section's ingredients"
@@ -89,11 +118,18 @@ class IngredientInput(InputModel):
     def is_heading(self) -> bool:
         return not _blank(self.title)
 
+    @property
+    def recipe_key(self) -> str | None:
+        """The linked recipe's id or slug, when the entry names one."""
+        if isinstance(self.recipe, RecipeLinkInput):
+            return self.recipe.key
+        return self.recipe.strip() if self.recipe and self.recipe.strip() else None
+
 
 class InstructionInput(InputModel):
     """
     One entry of a recipe's instructions: either a section heading (`title` alone), which starts a section that the
-    steps after it belong to, or a step (`text`, with an optional `summary`). This is the shape get_recipe returns.
+    steps after it belong to, or a step (`text`, `summary` or both). This is the shape get_recipe returns.
     """
 
     title: str | None = Field(None, description="A section heading, such as 'Make the sauce'. Send it alone.")
@@ -102,8 +138,8 @@ class InstructionInput(InputModel):
 
     @model_validator(mode="after")
     def _heading_or_step(self) -> Self:
-        if _blank(self.title) and _blank(self.text):
-            raise ValueError("a step needs text, or send a section title alone")
+        if _blank(self.title) and _blank(self.text) and _blank(self.summary):
+            raise ValueError("a step needs text or a summary, or send a section title alone")
         if not _blank(self.title) and not (_blank(self.text) and _blank(self.summary)):
             raise ValueError("a section title is an entry of its own: send {title} first, then the section's steps")
         return self
@@ -167,6 +203,10 @@ class RecipeSummaryResult(ItemSummary):
     rating: float | None = None
 
 
+class RecipeRef(ItemSummary):
+    """A recipe that something else refers to."""
+
+
 class IngredientResult(ToolModel):
     """
     One entry of a recipe's ingredient list: a section heading (`title` alone), or an ingredient. The headings
@@ -178,6 +218,9 @@ class IngredientResult(ToolModel):
     unit: str | None = None
     food: str | None = None
     note: str | None = None
+    recipe: RecipeRef | None = Field(
+        None, description="Another recipe this ingredient calls for, such as a sauce made separately."
+    )
     display: str | None = Field(None, description="The ingredient as the recipe page shows it.")
 
 
@@ -264,10 +307,6 @@ class UnitResult(ToolModel):
 
 # ======================================================================================================================
 # Meal plans
-
-
-class RecipeRef(ItemSummary):
-    """A recipe that something else refers to."""
 
 
 class MealPlanEntryResult(ToolModel):

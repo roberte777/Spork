@@ -70,7 +70,7 @@ Groups 1–4 land on branch `-1`, groups 5–6 on `-2`, groups 7–9 on `-3`, an
 ## 8. Ingredient resolution
 
 - [x] 8.1 Implement `spork/mcp_server/ingredients.py` on top of `DataMatcher`:
-  - exact and fuzzy matching
+  - exact matching only, with the fuzzy match leading the suggestions
   - up to five suggestions at cutoff 60
   - `new_foods`/`new_units` creation only for listed names with no existing match
   - creation turned off for shopping list items

@@ -83,11 +83,11 @@ API tokens are left unchanged. `load_access_token` tries the OAuth token table f
 
 ### 5. Data model
 
-There are five new tables. All of them are deleted when their user or grant is deleted.
+There are five new tables. A client is kept once any user approves it, and only never-approved clients are purged (Decision 13). The other four are deleted when their user or grant is deleted.
 
 | Table | Columns | Notes |
 |---|---|---|
-| `oauth_clients` | `client_id` (PK, random), `client_secret_hash` (nullable), `client_name`, `redirect_uris` (JSON), `metadata` (JSON, the full registration), `created_at` | Public clients (PKCE, no secret) are the norm. |
+| `oauth_clients` | `client_id` (PK, random), `client_secret_hash` (nullable), `client_name`, `redirect_uris` (JSON), `metadata` (JSON, the full registration), `approved_at` (first approval, nullable), `created_at` | Public clients (PKCE, no secret) are the norm. |
 | `oauth_grants` | `id`, `user_id`, `client_id`, `approved_at`, `last_used_at`; unique on `(user_id, client_id)` | One row per approved user and client pair. This is the Connected apps list, and revoking deletes it. |
 | `oauth_authorization_codes` | `code_hash`, `grant_id`, `redirect_uri`, `redirect_uri_provided_explicitly`, `code_challenge`, `scopes`, `expires_at` | Deleted on exchange, which makes codes single-use. |
 | `oauth_refresh_tokens` | `token_hash`, `grant_id`, `last_used_at`, `created_at` | Deleted on rotation. |
@@ -136,10 +136,11 @@ REST behavior is unchanged, and the existing route tests guard the refactor.
 
 ### 9. Ingredient matching
 
-`spork/mcp_server/ingredients.py` wraps the existing `DataMatcher`, which does exact lookups by name, plural and alias (plus abbreviation for units), then `rapidfuzz` `fuzz.ratio` at 85 for foods and 70 for units:
+`spork/mcp_server/ingredients.py` uses the existing `DataMatcher`'s index of the group's foods and units by normalized name, plural and alias (plus abbreviation for units):
 
-- **Suggestions:** for an unmatched name, `rapidfuzz.process.extract` over the same keys at a lower cutoff (60) returns up to 5 distinct foods or units.
-- **Explicit creation:** a name in `new_foods` or `new_units` must have no `DataMatcher` match. Otherwise the call fails and returns the match.
+- **Linking:** a name links only on an exact match against that index, after normalizing case, accents and punctuation. The parser's `rapidfuzz` fallback (`fuzz.ratio` at 85 for foods and 70 for units) doesn't link, because distinct foods can be close spellings: "pears" scores 88.9 against "peas".
+- **Suggestions:** an unmatched name fails the call. Its suggestions lead with the parser's fuzzy match, if any, then `rapidfuzz.process.extract` over the same keys at a lower cutoff (60), up to 5 distinct foods or units.
+- **Explicit creation:** a name in `new_foods` or `new_units` is refused only when it matches an existing food or unit exactly, and the error returns that match. A name that is only close to one, such as "pears" next to "peas", can be created.
 - **Order of work:** the whole ingredient list is resolved before anything is written. Creation of new foods and units and the recipe write then happen in one session, so a failed recipe write can't leave orphan foods behind.
 - **Shopping list items** use the same resolver with creation turned off.
 
@@ -160,7 +161,7 @@ After a successful MCP `create_recipe`, `update_recipe` or `import_recipe_from_u
 ### 13. Cleanup and password change
 
 - **Daily scheduler task:** `purge_oauth_records` deletes:
-  - clients created more than 24 hours ago that have no grants
+  - clients created more than 24 hours ago that no user has ever approved (`approved_at` is null)
   - expired authorization codes and access tokens
   - refresh tokens unused for 90 days
 - **Password change:** the path that sets `tokens_valid_after` also deletes the user's OAuth access and refresh tokens. The grants are kept, so the client shows in Connected apps and only has to sign in again.
@@ -189,7 +190,7 @@ After a successful MCP `create_recipe`, `update_recipe` or `import_recipe_from_u
 - **Sub-path deployments, like `https://host/spork`:** RFC 8414 metadata sits at the origin root, which a sub-path reverse proxy doesn't route to Spork → The docs say OAuth needs Spork at the root of its host, and API tokens still work.
 - **Synchronous database work in async tools** → Run in a thread pool (Decision 7). MCP traffic from one user is light.
 - **Prompt injection through imported recipe text** that reaches the model → Every destructive tool needs `confirm: true`, the model is told to ask the user before passing it, and tools never act on another user's data.
-- **Registration spam** filling `oauth_clients` → Each registration's size is capped. Each address gets 20 registrations an hour, counted in memory per worker. At most 1000 clients can wait for approval, and unapproved clients are deleted after 24 hours. The per-address limit trusts the address uvicorn reports, so a proxy that forwards spoofable headers weakens it, and the overall cap is the backstop.
+- **Registration spam** filling `oauth_clients` → Each registration's size is capped. Each address gets 20 registrations an hour, counted in memory per worker. At most 1000 clients can wait for approval, and unapproved clients are deleted after 24 hours. Approved clients are kept, so the cap counts only never-approved ones. The per-address limit trusts the address uvicorn reports, so a proxy that forwards spoofable headers weakens it, and the overall cap is the backstop.
 - **A copied refresh token** → Rotation means the real client only holds the newest token. A consumed token coming back more than 30 seconds later revokes the grant's tokens. The 30 seconds let a client that refreshes twice at once stay signed in.
 - **`fuzz.ratio` at 85 can link a near-miss name to the wrong food**, like "green onion" to "red onion" (~82, so not today, but close) → Results name the matched food for every ingredient, so the model and user can see what linked. The threshold matches what the UI parser already uses.
 - **Removing admin powers through a user copy** relies on every check reading `user.admin` → Add a test for each admin-only path a tool can reach (recipe delete, recipe update on locked recipes).

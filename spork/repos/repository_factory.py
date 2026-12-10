@@ -2,7 +2,8 @@ from collections.abc import Sequence
 from functools import cached_property
 
 from pydantic import UUID4
-from sqlalchemy import delete, func, select, update
+from slugify import slugify
+from sqlalchemy import ColumnElement, delete, func, select, update
 from sqlalchemy.orm import Session, with_expression
 
 from spork.db.models._model_utils.guid import GUID
@@ -60,6 +61,7 @@ from spork.repos.repository_oauth import (
     RepositoryOAuthRefreshTokens,
 )
 from spork.repos.repository_units import RepositoryUnit
+from spork.schema._spork import SporkModel
 from spork.schema.cookbook.cookbook import CookBookOut
 from spork.schema.group.ai_providers import AIPromptOverrideOut, AIProviderOut, AIProviderSettingsOut
 from spork.schema.group.group_exports import GroupDataExport
@@ -98,7 +100,7 @@ from spork.schema.user import GroupOut, LongLiveTokenInDB, PrivateUser
 from spork.schema.user.user import UserRatingOut
 from spork.schema.user.user_passwords import PrivatePasswordResetToken
 
-from ._utils import NOT_SET, NotSet
+from ._utils import NOT_SET, NotSet, parse_uuid
 from .repository_generic import GroupRepositoryGeneric, HouseholdRepositoryGeneric
 from .repository_group import RepositoryGroup
 from .repository_meals import RepositoryMeals
@@ -113,7 +115,27 @@ PK_GROUP_ID = "group_id"
 PK_HOUSEHOLD_ID = "household_id"
 
 
-class RepositoryCategories(GroupRepositoryGeneric[CategoryOut, Category]):
+class RepositoryOrganizer[Schema: SporkModel, Model: Category | Tag | Tool](GroupRepositoryGeneric[Schema, Model]):
+    """A repository of the group's tags, categories or tools."""
+
+    def find_id(self, value: str) -> UUID4 | None:
+        """
+        The id of the group's organizer that `value` names, trying in order its id, its slug, its name (ignoring
+        case), and a name that slugifies to its slug.
+        """
+        text = value.strip()
+        conditions: list[ColumnElement[bool]] = []
+        if (value_id := parse_uuid(text)) is not None:
+            conditions.append(self.model.id == value_id)
+        conditions += [
+            self.model.slug == text,
+            func.lower(self.model.name) == text.lower(),
+            self.model.slug == slugify(text),
+        ]
+        return self.first_id_matching(*conditions)
+
+
+class RepositoryCategories(RepositoryOrganizer[CategoryOut, Category]):
     def _query(self, override_schema=None, with_options=True):
         q = super()._query(override_schema=override_schema, with_options=with_options)
         count_sq = (
@@ -155,7 +177,7 @@ class RepositoryCategories(GroupRepositoryGeneric[CategoryOut, Category]):
         return self.get_one(to_category)
 
 
-class RepositoryTags(GroupRepositoryGeneric[TagOut, Tag]):
+class RepositoryTags(RepositoryOrganizer[TagOut, Tag]):
     def _query(self, override_schema=None, with_options=True):
         q = super()._query(override_schema=override_schema, with_options=with_options)
         count_sq = (
@@ -192,7 +214,7 @@ class RepositoryTags(GroupRepositoryGeneric[TagOut, Tag]):
         return self.get_one(to_tag)
 
 
-class RepositoryTools(GroupRepositoryGeneric[ToolOut, Tool]):
+class RepositoryTools(RepositoryOrganizer[ToolOut, Tool]):
     def _query(self, override_schema=None, with_options=True):
         q = super()._query(override_schema=override_schema, with_options=with_options)
         count_sq = (

@@ -538,6 +538,24 @@ class RepositoryGeneric[Schema: SporkModel, Model: SqlAlchemyBase]:
         search_filter = SearchFilter(self.session, search, schema._normalize_search)
         return search_filter.filter_query_by_search(query, schema, self.model)
 
+    def first_id_matching(self, *conditions: ColumnElement[bool]) -> Any | None:
+        """
+        The id of a row in this repo's scope that meets one of `conditions`, tried in order. The first condition
+        any row meets decides, so an exact way of naming a row (its id or slug) wins over a looser one (its
+        name); among rows that meet it, the oldest wins. None when no row meets any.
+        """
+        for condition in conditions:
+            stmt = (
+                select(self.model.id)
+                .filter_by(**self._filter_builder())
+                .where(condition)
+                .order_by(self.model.created_at, self.model.id)
+                .limit(1)
+            )
+            if (found := self.session.scalars(stmt).first()) is not None:
+                return found
+        return None
+
 
 class GroupRepositoryGeneric[Schema: SporkModel, Model: SqlAlchemyBase](RepositoryGeneric[Schema, Model]):
     def __init__(

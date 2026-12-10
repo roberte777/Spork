@@ -120,7 +120,7 @@ Recipe authoring tools SHALL accept ingredients only as structured entries, eith
 - **THEN** the ingredient is saved with that note and no food or unit
 
 ### Requirement: Food and unit matching
-Each food and unit name in a recipe write SHALL be matched against the group's foods and units by name, plural name, alias and (for units) abbreviation, ignoring case, and then by fuzzy matching. A match SHALL link the ingredient to the existing food or unit.
+Each food and unit name in a recipe write SHALL be matched against the group's foods and units by name, plural name, alias and (for units) abbreviation, ignoring case, accents and punctuation. An exact match SHALL link the ingredient to the existing food or unit. A name that only resembles an existing one SHALL NOT be linked to it, and SHALL be treated as unmatched with the closest existing names suggested.
 
 #### Scenario: Plural matches singular
 - **GIVEN** a food "chicken breast" with plural "chicken breasts"
@@ -132,6 +132,11 @@ Each food and unit name in a recipe write SHALL be matched against the group's f
 - **WHEN** an ingredient names the unit "tbsp"
 - **THEN** it is linked to the "tablespoon" unit
 
+#### Scenario: Close but distinct food
+- **GIVEN** a food "peas" and no food "pears"
+- **WHEN** an ingredient names the food "pears"
+- **THEN** nothing is saved and the tool error lists "pears" as unmatched, with "peas" as the first suggestion
+
 ### Requirement: Unmatched names block the write
 If any food or unit name in a recipe write matches nothing and is not listed in `new_foods` or `new_units`, the tool SHALL save nothing and SHALL return every unmatched name with up to five of the closest existing foods or units.
 
@@ -142,7 +147,7 @@ If any food or unit name in a recipe write matches nothing and is not listed in 
 - **AND** the tool error lists "garlic bulb" with "garlic" among its suggestions
 
 ### Requirement: Explicit creation of foods and units
-A food or unit SHALL be created only when its exact name appears in the call's `new_foods` or `new_units` list. A listed name that matches an existing food or unit SHALL be rejected, with nothing saved and the existing match returned. The result SHALL list every food and unit the call created.
+A food or unit SHALL be created only when its exact name appears in the call's `new_foods` or `new_units` list. A listed name that matches an existing food or unit exactly (by name, plural name, alias or abbreviation) SHALL be rejected, with nothing saved and the existing match returned. A listed name that only resembles an existing one SHALL be created. The result SHALL list every food and unit the call created.
 
 #### Scenario: New food listed
 - **GIVEN** no food resembling "gochujang"
@@ -150,9 +155,14 @@ A food or unit SHALL be created only when its exact name appears in the call's `
 - **THEN** the food "gochujang" is created, the recipe links to it, and the result lists "gochujang" as created
 
 #### Scenario: Listed name duplicates an existing food
-- **GIVEN** a food "chicken breast"
+- **GIVEN** a food "chicken breast" with plural "chicken breasts"
 - **WHEN** a client lists "chicken breasts" in `new_foods`
 - **THEN** nothing is saved and the tool error names "chicken breast" as the existing match
+
+#### Scenario: Listed name resembles an existing food
+- **GIVEN** a food "peas"
+- **WHEN** a client lists "pears" in `new_foods` and an ingredient names the food "pears"
+- **THEN** the food "pears" is created and the ingredient links to it
 
 ### Requirement: Organizers by name
 Recipe writes SHALL take tags, categories and tools by name. Each name SHALL link to an existing organizer with the same name ignoring case, and SHALL create one when none exists.

@@ -5,7 +5,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from typing import Any
-from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+from urllib.parse import urlencode, urlsplit, urlunsplit
 
 import jwt
 from pydantic import UUID4
@@ -136,11 +136,14 @@ class IssuedTokens:
 
 
 def add_query_params(uri: str, **params: str | None) -> str:
-    """Appends the non-None params to the URI's query, keeping the parameters it already has."""
+    """
+    Appends the non-None params to the URI's query. The query the URI already has is kept byte for byte: a
+    client may compare its redirect URI exactly, so re-encoding it (`%20` as `+`, say) could break the sign-in.
+    """
     parts = urlsplit(uri)
-    query = parse_qsl(parts.query, keep_blank_values=True)
-    query += [(key, value) for key, value in params.items() if value is not None]
-    return urlunsplit(parts._replace(query=urlencode(query)))
+    added = urlencode([(key, value) for key, value in params.items() if value is not None])
+    query = "&".join(part for part in (parts.query, added) if part)
+    return urlunsplit(parts._replace(query=query))
 
 
 class OAuthService(BaseService):

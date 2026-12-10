@@ -21,9 +21,12 @@ from spork.db.models.recipe.recipe import RecipeModel
 from spork.db.models.recipe.tool import Tool
 from spork.db.models.users.user_to_recipe import UserToRecipe
 from spork.db.models.users.users import User
+from spork.mcp_server.oauth.service import OAuthService
+from spork.repos.all_repositories import get_repositories
 from spork.services.backups_v2.alchemy_exporter import AlchemyExporter
 from spork.services.backups_v2.backup_file import BackupFile
 from spork.services.backups_v2.backup_v2 import BackupV2
+from tests.utils.fixture_schemas import TestUser
 
 
 def dict_sorter(d: dict) -> Any:
@@ -67,6 +70,41 @@ def test_database_restore():
 
     for s1, s2 in zip(snapshop_1, snapshop_2, strict=False):
         assert snapshop_1[s1].sort(key=dict_sorter) == snapshop_2[s2].sort(key=dict_sorter)
+
+
+def test_database_restore_keeps_oauth_client_ids(unique_user: TestUser):
+    """An OAuth client_id is a dashed UUID in a String column, so a restore must not rewrite it as a GUID."""
+    redirect_uri = "https://client.example.com/callback"
+    client_id = str(uuid.uuid4())
+    # Its own session, closed before the restore: on PostgreSQL the restore drops tables, which waits on any
+    # session still holding them
+    with session_context() as setup_session:
+        service = OAuthService(get_repositories(setup_session, group_id=None, household_id=None))
+        service.register_client(
+            client_id=client_id,
+            client_name="Claude",
+            redirect_uris=[redirect_uri],
+            metadata={"client_id": client_id, "redirect_uris": [redirect_uri]},
+            confidential=False,
+        )
+        grant = service.repos.oauth_grants.approve(unique_user.user_id, client_id, service.now())
+        tokens = service._issue_tokens(grant.id)
+
+    settings = get_app_settings()
+    backup_v2 = BackupV2(settings.DB_URL)
+    backup_v2.restore(backup_v2.backup())
+
+    with session_context() as restored_session:
+        restored = OAuthService(get_repositories(restored_session, group_id=None, household_id=None))
+
+        client = restored.get_client(client_id)
+        assert client is not None
+        assert client.client_metadata["client_id"] == client_id
+
+        access_token = restored.load_access_token(tokens.access_token)
+        assert access_token is not None
+        assert access_token.grant.client_id == client_id
+        assert restored.load_refresh_token(client_id, tokens.refresh_token) is not None
 
 
 def _5ab195a474eb_add_normalized_search_properties(session: Session):

@@ -788,6 +788,28 @@ class RecipeService(RecipeServiceBase):
 
         return update_data
 
+    def _remove_stale_step_references(self, recipe: RecipeOut, patch_data: RecipeDraft) -> RecipeDraft:
+        """
+        A patch that replaces the ingredients or notes removes the steps' links to the entries it left out, as
+        `update_one` does. The steps are the patch's own when it sends them, and otherwise the recipe's, which the
+        patch then carries.
+        """
+        sent = patch_data.model_fields_set
+        if "recipe_ingredient" not in sent and "notes" not in sent:
+            return patch_data
+
+        merged = RecipeDraft(
+            recipe_ingredient=patch_data.recipe_ingredient if "recipe_ingredient" in sent else recipe.recipe_ingredient,
+            notes=patch_data.notes if "notes" in sent else recipe.notes,
+            recipe_instructions=patch_data.recipe_instructions
+            if "recipe_instructions" in sent
+            else [step.model_copy(deep=True) for step in recipe.recipe_instructions],
+        )
+        merged = self._remove_non_existent_ingredient_references(merged)
+        merged = self._remove_non_existent_note_references(merged)
+        patch_data.recipe_instructions = merged.recipe_instructions
+        return patch_data
+
     def _resolve_ingredient_sub_recipes(self, update_data: RecipeDraft) -> RecipeDraft:
         """Resolve all referenced_recipe slugs to IDs within the current group."""
         if not update_data.recipe_ingredient:
@@ -878,6 +900,7 @@ class RecipeService(RecipeServiceBase):
     def patch_one(self, slug_or_id: str | UUID, patch_data: RecipeDraft) -> RecipeOut:
         recipe = self._pre_update_check(slug_or_id, patch_data)
 
+        patch_data = self._remove_stale_step_references(recipe, patch_data)
         patch_data = self._validate_reassignment(recipe, patch_data)
         new_data = self.group_recipes.patch(recipe.slug, patch_data.model_dump(exclude_unset=True))
 

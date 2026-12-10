@@ -64,6 +64,39 @@ def test_search_by_cookbook(
     assert [item["slug"] for item in result["items"]] == [chili["slug"]]
 
 
+def test_search_by_cookbook_prefers_the_exact_slug(
+    mcp_client: TestClient, api_client: TestClient, api_token: str, unique_user: TestUser
+):
+    tag = post(api_client, unique_user, api_routes.organizers_tags, {"name": random_string()})
+    tagged = create_recipe(api_client, unique_user, random_string(), tags=[tag])
+    empty_tag = post(api_client, unique_user, api_routes.organizers_tags, {"name": random_string()})
+
+    # The older cookbook ends up named after the newer one's slug, so the slug and a name match pick out
+    # different cookbooks
+    older = post(
+        api_client,
+        unique_user,
+        api_routes.households_cookbooks,
+        {"name": random_string(), "queryFilterString": f'tags.id IN ["{empty_tag["id"]}"]'},
+    )
+    newer = post(
+        api_client,
+        unique_user,
+        api_routes.households_cookbooks,
+        {"name": f"Dinner {random_string(5)}", "queryFilterString": f'tags.id IN ["{tag["id"]}"]'},
+    )
+    response = api_client.put(
+        api_routes.households_cookbooks_item_id(older["id"]),
+        json=older | {"name": newer["slug"]},
+        headers=unique_user.token,
+    )
+    assert response.status_code == 200, response.text
+    assert response.json()["slug"] != newer["slug"]
+
+    result = tool_data(mcp_client, api_token, "search_recipes", {"cookbook": newer["slug"]})
+    assert [item["slug"] for item in result["items"]] == [tagged["slug"]]
+
+
 def test_search_by_food(mcp_client: TestClient, api_client: TestClient, api_token: str, unique_user: TestUser):
     food = post(api_client, unique_user, api_routes.foods, {"name": f"saffron {random_string(5)}"})
     with_food = create_recipe(
@@ -167,6 +200,30 @@ def test_get_recipe_by_slug(mcp_client: TestClient, api_client: TestClient, api_
 
     # Read by id too
     assert tool_data(mcp_client, api_token, "get_recipe", {"recipe": recipe["id"]})["slug"] == recipe["slug"]
+
+
+def test_get_recipe_shows_linked_recipes(
+    mcp_client: TestClient, api_client: TestClient, api_token: str, unique_user: TestUser
+):
+    pesto = create_recipe(api_client, unique_user, f"Pesto {random_string(5)}")
+    pasta = create_recipe(
+        api_client,
+        unique_user,
+        f"Pesto Pasta {random_string(5)}",
+        recipeIngredient=[{"note": "", "referencedRecipe": {"id": pesto["id"]}}, {"quantity": 1, "note": "pasta"}],
+    )
+
+    result = tool_data(mcp_client, api_token, "get_recipe", {"recipe": pasta["slug"]})
+
+    # The link alone is the whole ingredient, so it isn't mistaken for an empty section entry
+    assert result["ingredients"][0]["recipe"] == {
+        "id": pesto["id"],
+        "name": pesto["name"],
+        "slug": pesto["slug"],
+        "url": f"{BASE_URL}/g/{group_slug(api_client, unique_user)}/r/{pesto['slug']}",
+    }
+    assert result["ingredients"][1]["note"] == "pasta"
+    assert "recipe" not in result["ingredients"][1]
 
 
 def test_get_recipe_not_found(mcp_client: TestClient, api_token: str):
