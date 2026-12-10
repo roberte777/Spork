@@ -107,6 +107,26 @@ You can subscribe to your household's meal plan from any calendar app that suppo
 
 Recipe fields are left empty for note entries.
 
+## Gatherings
+
+A gathering is a get-together you plan in Spork, like a holiday dinner or a potluck. It has a name and a date, plus an optional start time, location, and description. Open **Gatherings** from the sidebar, or from **More** on a phone.
+
+When you create a gathering, choose who's invited:
+
+- **My Household**: only people in your household can see it.
+- **Whole Group**: everyone in every household of your group can see it.
+
+Anyone invited can add items. An item is a recipe from your group, or something else such as a bag of ice, with an optional note. Items start **On the Menu**. Choose **I'll Make It** to take one, or assign it to anyone else who's invited, and it moves to **Who's Making What**. If you're all cooking together, you can leave everything on the menu.
+
+Times show on the gathering's own clock, with its timezone when you're somewhere else. **Add to Shopping List** puts the ingredients of the recipes you pick on a shopping list. The ones you're making start checked, or all of them when nobody has taken anything yet.
+
+Who can change what:
+
+- The person who created a gathering, or anyone who can manage its household, can edit or delete it.
+- The person who added an item, the person making it, or the gathering's creator can edit or remove that item.
+- Switching a whole-group gathering to your household only puts items taken by other households back on the menu.
+- Deleting a recipe removes it from every gathering it's on.
+
 ## Shopping Lists
 
 Shopping lists keep track of what you need to buy. Add items by hand, or add a recipe and all of its ingredients. From the meal planner you can add a day, a week, or the whole plan to a list.

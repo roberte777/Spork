@@ -143,9 +143,9 @@ Rules:
   - `GatheringItemDialog`: a recipe or free-text toggle, using `RecipeSelector` for recipes, plus note and assignee
   - `GatheringItemRow`: duplicate badge, adder ("former member" when null), claim and assign controls
   - `GatheringAssigneeSelect`
-- **Date and time inputs:** a Vuetify `v-date-picker` inside a menu, plus a `type="time"` field like the one in `GroupWebhookEditor`. These are local to `GatheringEditor`, because `MealPlanDatePicker` is tied to meal plan entry types.
+- **Date and time inputs:** native `type="date"` and `type="time"` fields (the time one matches `GroupWebhookEditor`). They give phones their own pickers, and `MealPlanDatePicker` is tied to meal plan entry types.
 - **Duplicates:** items that share a `recipe_id`, worked out on the client.
-- **Shopping list:** the detail page uses `useAddToShoppingListDialog` and `RecipeDialogAddToShoppingList`. It passes the recipe items as `RecipeWithScale` (scale 1), and preselects items whose `assignedUser.id` is the current user. If the dialog can't preselect, add an optional `selected` prop to it.
+- **Shopping list:** `RecipeDialogAddToShoppingList` has no recipe-level selection, so `GatheringShoppingListDialog` adds a first step: a checklist of the gathering's recipe items, with the current user's assigned items checked. The chosen recipes then go to the existing dialog (through `useAddToShoppingListDialog`) as `RecipeWithScale` with scale 1. The existing dialog doesn't change.
 - **Navigation:** a `topLinks` entry in `DefaultLayout.vue` placed after Cookbooks (`restricted: true`), with an icon from `$globals.icons`. `AppMoreSheet` turns it into a tile automatically.
 - **Recipe delete:** `RecipeContextMenuContent.vue` fetches `recipe-usage` when the delete dialog opens, and adds a pluralized warning line when the count is above zero.
 - **Strings:** all new text goes under a `gathering` key in `frontend/app/lang/messages/en-US.json`.

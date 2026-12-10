@@ -36,24 +36,24 @@ Note: the permission rules and the unassign routine are tested through the integ
 
 ## 5. Frontend: API client and shared logic
 
-- [ ] 5.1 Add `GatheringsAPI` in `frontend/app/lib/api/user/household-gatherings.ts` and register it as `gatherings` in `client-user.ts`. Verify that `just ui-check` type-checks.
-- [ ] 5.2 Add a composable that formats a gathering's date and time in its timezone, adding the short timezone name only when it differs from the browser's. Add a helper that splits gatherings into upcoming and past and orders them. Verify with Vitest tests covering the same-zone and other-zone formatting and the ordering in "Gathering list ordering".
-- [ ] 5.3 Add the `gathering.*` strings to `frontend/app/lang/messages/en-US.json`, and the strings for the server's error messages to `spork/lang/messages/en-US.json`. Verify that no component in sections 6–7 has hardcoded user-facing text.
+- [x] 5.1 Add `GatheringsAPI` in `frontend/app/lib/api/user/household-gatherings.ts` and register it as `gatherings` in `client-user.ts`. Verify that `just ui-check` type-checks.
+- [x] 5.2 Add a composable that formats a gathering's date and time in its timezone, adding the short timezone name only when it differs from the browser's. Add a helper that splits gatherings into upcoming and past and orders them. Verify with Vitest tests covering the same-zone and other-zone formatting and the ordering in "Gathering list ordering".
+- [x] 5.3 Add the `gathering.*` strings to `frontend/app/lang/messages/en-US.json`, and the strings for the server's error messages to `spork/lang/messages/en-US.json`. Verify that no component in sections 6–7 has hardcoded user-facing text.
 
 ## 6. Frontend: pages and components
 
-- [ ] 6.1 Read `frontend/DESIGN.md`. Build `GatheringEditor` with the date menu, time field, audience choice and the narrowing warning, and send the timezone as design.md "Timezone in the client" describes. Verify in the browser (frontend-e2e skill) that create and edit work and that the warning shows the right count.
-- [ ] 6.2 Build `pages/g/[groupSlug]/gatherings/index.vue` with `GatheringCard`, an upcoming list, a collapsed Past section and an empty state. Verify in the browser on desktop and at phone width, in light and dark mode.
-- [ ] 6.3 Build `pages/g/[groupSlug]/gatherings/[id].vue` with Unclaimed and Who's bringing what (grouped by assignee), `GatheringItemRow` (duplicate badge, "former member" adder, claim and assign), `GatheringItemDialog` (`RecipeSelector` or free text) and `GatheringAssigneeSelect`. Edit and remove controls appear only where the user has rights. Verify in the browser with two users from different households on a group-audience gathering.
-- [ ] 6.4 Add the "Add to shopping list" action using `useAddToShoppingListDialog` and `RecipeDialogAddToShoppingList`. Preselect the user's assigned recipe items (add a `selected` prop to the dialog if needed) and leave out free-text items. Verify in the browser that the ingredients of the preselected recipes land on the chosen list.
-- [ ] 6.5 Add a Gatherings `topLinks` entry after Cookbooks in `DefaultLayout.vue`. Verify that it shows in the desktop sidebar and as a More-sheet tile at phone width.
-- [ ] 6.6 Add the gathering-count warning to the recipe delete dialog in `RecipeContextMenuContent.vue`, using `recipe-usage`. Verify in the browser that it appears for a recipe on gatherings and not for other recipes.
-- [ ] 6.7 Check that every action works without hover, motion honors reduced-motion and the pages print acceptably, as `CONTRIBUTING.md` and `DESIGN.md` require. Verify that `just ui-check` passes.
+- [x] 6.1 Read `frontend/DESIGN.md`. Build `GatheringEditor` with the date menu, time field, audience choice and the narrowing warning, and send the timezone as design.md "Timezone in the client" describes. Verify in the browser (frontend-e2e skill) that create and edit work and that the warning shows the right count.
+- [x] 6.2 Build `pages/g/[groupSlug]/gatherings/index.vue` with `GatheringCard`, an upcoming list, a collapsed Past section and an empty state. Verify in the browser on desktop and at phone width, in light and dark mode.
+- [x] 6.3 Build `pages/g/[groupSlug]/gatherings/[id].vue` with Unclaimed and Who's bringing what (grouped by assignee), `GatheringItemRow` (duplicate badge, "former member" adder, claim and assign), `GatheringItemDialog` (`RecipeSelector` or free text) and `GatheringAssigneeSelect`. Edit and remove controls appear only where the user has rights. Verify in the browser with two users from different households on a group-audience gathering.
+- [x] 6.4 Add the "Add to shopping list" action using `useAddToShoppingListDialog` and `RecipeDialogAddToShoppingList`. Preselect the user's assigned recipe items (add a `selected` prop to the dialog if needed) and leave out free-text items. Verify in the browser that the ingredients of the preselected recipes land on the chosen list.
+- [x] 6.5 Add a Gatherings `topLinks` entry after Cookbooks in `DefaultLayout.vue`. Verify that it shows in the desktop sidebar and as a More-sheet tile at phone width.
+- [x] 6.6 Add the gathering-count warning to the recipe delete dialog in `RecipeContextMenuContent.vue`, using `recipe-usage`. Verify in the browser that it appears for a recipe on gatherings and not for other recipes.
+- [x] 6.7 Check that every action works without hover, motion honors reduced-motion and the pages print acceptably, as `CONTRIBUTING.md` and `DESIGN.md` require. Verify that `just ui-check` passes.
 
 ## 7. Documentation and integration
 
-- [ ] 7.1 Add Gatherings to `docs/docs/documentation/getting-started/features.md`, covering audiences, claiming items and who can edit. Verify that `just docs` renders the page.
-- [ ] 7.2 Run an end-to-end pass in the browser: create a group-audience gathering, have a second household add and claim items, narrow the audience, delete a recipe that's on the gathering, then delete the gathering. Verify that every step matches the spec scenarios, and that `just py-check` and `just ui-check` both pass.
+- [x] 7.1 Add Gatherings to `docs/docs/documentation/getting-started/features.md`, covering audiences, claiming items and who can edit. Verify that `just docs` renders the page.
+- [x] 7.2 Run an end-to-end pass in the browser: create a group-audience gathering, have a second household add and claim items, narrow the audience, delete a recipe that's on the gathering, then delete the gathering. Verify that every step matches the spec scenarios, and that `just py-check` and `just ui-check` both pass.
 
 ## Workflow follow-up
 
