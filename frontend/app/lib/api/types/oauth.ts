@@ -90,6 +90,7 @@ export interface OAuthRefreshTokenOut {
   tokenHash: string;
   grantId: string;
   lastUsedAt: string;
+  consumedAt?: string | null;
   id: string;
   grant: OAuthGrantOut;
 }
@@ -97,6 +98,7 @@ export interface OAuthRefreshTokenSave {
   tokenHash: string;
   grantId: string;
   lastUsedAt: string;
+  consumedAt?: string | null;
 }
 export interface OAuthRequestOut {
   clientName: string;
