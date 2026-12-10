@@ -18,7 +18,7 @@ from spork.core.security.tokens import ALGORITHM
 from spork.db.db_setup import generate_session
 from spork.repos.all_repositories import get_repositories
 from spork.schema.user import PrivateUser, TokenData
-from spork.schema.user.user import DEFAULT_INTEGRATION_ID, GroupOut
+from spork.schema.user.user import DEFAULT_INTEGRATION_ID, GroupOut, LongLiveTokenInDB
 
 oauth2_scheme_soft_fail = OAuth2PasswordBearer(tokenUrl="/api/auth/token", auto_error=False)
 app_dirs = get_app_dirs()
@@ -156,23 +156,27 @@ async def get_admin_user(current_user: PrivateUser = Depends(get_current_user)) 
     return current_user
 
 
-def validate_long_live_token(session: Session, client_token: str, user_id: str) -> PrivateUser:
+def find_long_live_token(session: Session, client_token: str, user_id: str | None) -> LongLiveTokenInDB | None:
+    """The stored API token matching the raw JWT and its user, or None once the user deleted it."""
     repos = get_repositories(session, group_id=None, household_id=None)
+    tokens = repos.api_tokens.multi_query({"token": client_token, "user_id": user_id})
+    return tokens[0] if tokens else None
 
-    token = repos.api_tokens.multi_query({"token": client_token, "user_id": user_id})
 
-    try:
-        user = token[0].user
-        # Match get_current_user(): end the read transaction opened during auth
-        # immediately, otherwise long-lived/API-token auth can hold a DB
-        # connection idle-in-transaction until request teardown. Browsers/PWAs
-        # and automation issuing many concurrent requests can then exhaust
-        # SQLAlchemy's connection pool.
-        session.commit()
-        return user
-    except IndexError as e:
+def validate_long_live_token(session: Session, client_token: str, user_id: str) -> PrivateUser:
+    token = find_long_live_token(session, client_token, user_id)
+
+    if token is None:
         session.rollback()
-        raise HTTPException(status.HTTP_401_UNAUTHORIZED) from e
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED)
+
+    # Match get_current_user(): end the read transaction opened during auth
+    # immediately, otherwise long-lived/API-token auth can hold a DB
+    # connection idle-in-transaction until request teardown. Browsers/PWAs
+    # and automation issuing many concurrent requests can then exhaust
+    # SQLAlchemy's connection pool.
+    session.commit()
+    return token.user
 
 
 def validate_file_token(token: str | None = None) -> Path:

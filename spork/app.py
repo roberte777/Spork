@@ -23,6 +23,7 @@ from spork.core.settings import branding
 from spork.core.settings.static import APP_VERSION
 from spork.mcp_server.oauth.availability import oauth_available
 from spork.mcp_server.oauth.routes import register_oauth_routes
+from spork.mcp_server.server import mcp_session_manager, mount_mcp
 from spork.middleware.body_size_limit import BodySizeLimitMiddleware
 from spork.middleware.locale_context import LocaleContextMiddleware
 from spork.routes import router, spa, utility_routes
@@ -53,7 +54,7 @@ logger = get_logger()
 
 
 @asynccontextmanager
-async def lifespan_fn(_: FastAPI) -> AsyncGenerator[None]:
+async def lifespan_fn(app: FastAPI) -> AsyncGenerator[None]:
     """
     lifespan_fn controls the startup and shutdown of the FastAPI Application.
     This function is called when the FastAPI application starts and stops.
@@ -95,7 +96,9 @@ async def lifespan_fn(_: FastAPI) -> AsyncGenerator[None]:
             f"({', '.join(sorted(branding.ALLOWED_IMAGE_SUFFIXES))}); falling back to the default logo"
         )
 
-    yield
+    # /mcp serves requests only while its session manager runs
+    async with mcp_session_manager(app):
+        yield
 
     logger.info("-----SYSTEM SHUTDOWN----- \n")
 
@@ -156,7 +159,9 @@ def api_routers(app: FastAPI, *, serve_spa: bool) -> None:
     app.include_router(router)
     app.include_router(media_router)
     app.include_router(utility_routes.router)
-    register_oauth_routes(app, oauth_available())
+    available = oauth_available()
+    register_oauth_routes(app, available)
+    mount_mcp(app, oauth=available)
 
     # Last: the SPA's catch-all would shadow anything registered after it
     if serve_spa:

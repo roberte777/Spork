@@ -46,18 +46,18 @@ Groups 1–4 land on branch `-1`, groups 5–6 on `-2`, groups 7–9 on `-3`, an
 
 ## 5. MCP server mount and auth
 
-- [ ] 5.1 Create `spork/mcp_server/server.py` building `MCPServer(stateless_http=True, json_response=True)`, with the provider when `oauth_available()` and otherwise a `TokenVerifier` that accepts API tokens only. Mount it at `/mcp` before `mount_spa`, and run its session manager inside `lifespan_fn`. Verify an integration test can `initialize` over `/mcp` with the API test client.
-- [ ] 5.2 Make `load_access_token` and the API-token verifier fall back to the existing `long_token` JWT check (`validate_long_live_token`), returning an `AccessToken` that carries `user_id` and `client_label`. Verify integration tests from spec "MCP authentication": an API token works, an OAuth token works, no token gives 401 with `WWW-Authenticate`, a cookie-only request gives 401, and a deleted API token gives 401.
-- [ ] 5.3 Implement `spork/mcp_server/context.py`: read the token, run the body in `anyio.to_thread.run_sync`, open `session_context()`, load the user with `admin=False`, and build scoped `AllRepositories` and services. Add one error boundary that turns `NoEntryFound`, permission and validation errors into tool errors. Verify with unit tests for each error mapping and for removing admin powers.
-- [ ] 5.4 Add `spork/mcp_server/schemas.py` with shared result models (summary with `url`, the pagination envelope), outside `spork/schema/`. Verify `just generate` produces no TypeScript changes for them.
+- [x] 5.1 Create `spork/mcp_server/server.py` building `MCPServer(stateless_http=True, json_response=True)`, with the provider when `oauth_available()` and otherwise a `TokenVerifier` that accepts API tokens only. Mount it at `/mcp` before `mount_spa`, and run its session manager inside `lifespan_fn`. Verify an integration test can `initialize` over `/mcp` with the API test client.
+- [x] 5.2 Make `load_access_token` and the API-token verifier fall back to the existing `long_token` JWT check (`validate_long_live_token`), returning an `AccessToken` that carries `user_id` and `client_label`. Verify integration tests from spec "MCP authentication": an API token works, an OAuth token works, no token gives 401 with `WWW-Authenticate`, a cookie-only request gives 401, and a deleted API token gives 401.
+- [x] 5.3 Implement `spork/mcp_server/context.py`: read the token, run the body in `anyio.to_thread.run_sync`, open `session_context()`, load the user with `admin=False`, and build scoped `AllRepositories` and services. Add one error boundary that turns `NoEntryFound`, permission and validation errors into tool errors. Verify with unit tests for each error mapping and for removing admin powers.
+- [x] 5.4 Add `spork/mcp_server/schemas.py` with shared result models (summary with `url`, the pagination envelope), outside `spork/schema/`. Verify `just generate` produces no TypeScript changes for them.
 
 ## 6. Read-only tools
 
-- [ ] 6.1 Implement `search_recipes` and `get_recipe` in `spork/mcp_server/tools/recipes.py`, reusing `group_recipes.page_all` filters and `RecipeService.get_one`. Verify integration tests for the "Recipe search" and "Recipe read" scenarios and for the not-found and other-group errors.
-- [ ] 6.2 Implement `list_tags`, `list_categories`, `list_tools`, `list_cookbooks`, `search_foods` and `search_units` in `spork/mcp_server/tools/organizers.py`. Verify integration tests, including "garlic" ranking before "garlic powder".
-- [ ] 6.3 Implement `get_meal_plan` in `spork/mcp_server/tools/meal_plans.py`. Verify an integration test that a date range returns only entries in range, ordered by date and position.
-- [ ] 6.4 Implement `list_shopping_lists` and `get_shopping_list` in `spork/mcp_server/tools/shopping_lists.py`. Verify an integration test that items return with checked state and labels, and that another household's list is not found.
-- [ ] 6.5 Verify with an integration test that `tools/list` returns exactly the tools registered so far with descriptions and input schemas. This test grows to the full 24 in group 9.
+- [x] 6.1 Implement `search_recipes` and `get_recipe` in `spork/mcp_server/tools/recipes.py`, reusing `group_recipes.page_all` filters and `RecipeService.get_one`. Verify integration tests for the "Recipe search" and "Recipe read" scenarios and for the not-found and other-group errors.
+- [x] 6.2 Implement `list_tags`, `list_categories`, `list_tools`, `list_cookbooks`, `search_foods` and `search_units` in `spork/mcp_server/tools/organizers.py`. Verify integration tests, including "garlic" ranking before "garlic powder".
+- [x] 6.3 Implement `get_meal_plan` in `spork/mcp_server/tools/meal_plans.py`. Verify an integration test that a date range returns only entries in range, ordered by date and position.
+- [x] 6.4 Implement `list_shopping_lists` and `get_shopping_list` in `spork/mcp_server/tools/shopping_lists.py`. Verify an integration test that items return with checked state and labels, and that another household's list is not found.
+- [x] 6.5 Verify with an integration test that `tools/list` returns exactly the tools registered so far with descriptions and input schemas. This test grows to the full 24 in group 9.
 - [ ] 6.6 Manually connect Claude Code with an API token (`claude mcp add --transport http …`) and a claude.ai custom connector against a test deployment with an HTTPS `BASE_URL`. Verify both can search recipes and read a meal plan.
 
 ## 7. Service refactors
