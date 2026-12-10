@@ -7,9 +7,10 @@ Ids are positions ('i1' is the first ingredient) in the version of the recipe ge
 new ids on every save, so positions are the only ids all three lists can share. They stay exact because update_recipe
 refuses a call whose version isn't the recipe's current one: the positions it names are the positions it read.
 
-A section heading is stored on the entry that starts the section. Removing that entry moves its heading to the next
-entry of the section, so the rest of the section keeps it, unless the entry was nothing but the heading. Reordering
-moves a heading with its entry, and the result warns when it does.
+A section heading is stored on the entry that starts the section. Removing that entry moves its heading to the entry
+that takes its place, an added one first, so the rest of the section keeps it, unless the entry was nothing but the
+heading or that entry already starts the same section. Reordering moves a heading with its entry, and the result warns
+when it does.
 """
 
 import hashlib
@@ -116,24 +117,32 @@ class Headings[E]:
 
 
 def _keep_removed_headings[E](
-    kind: str, ids: list[str], existing: Sequence[E], entries: dict[str, E], removed: set[str], headings: Headings[E]
+    kind: str,
+    ids: list[str],
+    existing: Sequence[E],
+    entries: dict[str, E],
+    added: dict[str | None, list[str]],
+    removed: set[str],
+    headings: Headings[E],
 ) -> list[str]:
     """
-    Moves the heading of each removed entry that starts a section to the next entry of that section, in `entries`.
-    Returns a warning for each heading no entry is left to carry.
+    Moves the heading of each removed entry that starts a section to the entry that now comes first in its place, in
+    `entries`: one added after the entry before it, else the next entry of that section. `added` holds the keys of the
+    added entries by the id they follow. Returns a warning for each heading no entry is left to carry.
     """
     warnings = []
     for position, id in enumerate(ids):
         heading = headings.get(existing[position])
         if id not in removed or not heading or headings.only(existing[position]):
             continue
+        before = next((kept for kept in reversed(ids[:position]) if kept not in removed), START)
         carrier = None
-        for next_id in ids[position + 1 :]:
-            starts_section = bool(headings.get(entries[next_id]))
+        for next_id in [*added[before], *ids[position + 1 :]]:
+            next_heading = headings.get(entries[next_id])
             if next_id not in removed:
-                carrier = None if starts_section else next_id
+                carrier = next_id if next_heading in (None, heading) else None
                 break
-            if starts_section:
+            if next_heading:
                 break
         if carrier is None:
             warnings.append(
@@ -181,21 +190,24 @@ def apply_changes[E, U: _Update, A: _Add](
     for change in changes.update:
         entries[change.id] = update(entries[change.id], change)
 
+    # Added entries get keys no id has, so a removed entry's heading can move onto one
+    after: dict[str | None, list[str]] = defaultdict(list)
+    for number, add in enumerate(changes.add):
+        key = f"+{number}"
+        entries[key] = create(add)
+        after[add.after].append(key)
+
     removed = set(changes.remove)
     remaining = [id for id in ids if id not in removed]
     order = changes.order if changes.order is not None else remaining
     warnings: list[str] = []
     if headings is not None:
-        warnings += _keep_removed_headings(kind, ids, existing, entries, removed, headings)
+        warnings += _keep_removed_headings(kind, ids, existing, entries, after, removed, headings)
         warnings += _moved_heading_warnings(kind, remaining, order, entries, headings)
 
-    after: dict[str | None, list[A]] = defaultdict(list)
-    for add in changes.add:
-        after[add.after].append(add)
-
-    result = [create(add) for add in after[START]]
+    result = [entries[key] for key in after[START]]
     for id in order:
         result.append(entries[id])
-        result.extend(create(add) for add in after[id])
-    result.extend(create(add) for add in after[None])
+        result.extend(entries[key] for key in after[id])
+    result.extend(entries[key] for key in after[None])
     return result, warnings

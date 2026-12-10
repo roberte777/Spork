@@ -5,7 +5,9 @@ import pytest
 from mcp.server.mcpserver.exceptions import ToolError
 
 from spork.mcp_server.recipe_edits import Headings, apply_changes, check_changes, content_version
-from spork.mcp_server.tools.recipes import _sorted_names
+from spork.mcp_server.tools.recipes import INGREDIENT_HEADINGS, STEP_HEADINGS, _sorted_names
+from spork.schema.recipe.recipe_ingredient import RecipeIngredient
+from spork.schema.recipe.recipe_step import RecipeStep
 
 
 @dataclass
@@ -18,6 +20,7 @@ class Update:
 class Add:
     value: str
     after: str | None = None
+    section: str | None = None
 
 
 @dataclass
@@ -184,4 +187,44 @@ def test_order_that_keeps_sections_in_place_does_not_warn():
     # Entries move within their sections; each heading still follows the same entries
     _, warnings = apply_sectioned(Changes(order=["s1", "s3", "s2", "s4", "s5"]))
 
+    assert warnings == []
+
+
+def _ingredient(value: str, section: str | None = None) -> RecipeIngredient:
+    return RecipeIngredient(note=value, title=section)
+
+
+def _step(value: str, section: str | None = None) -> RecipeStep:
+    return RecipeStep(text=value, title=section or "")
+
+
+LISTS = pytest.mark.parametrize(
+    ("kind", "prefix", "make", "headings"),
+    [("ingredient", "i", _ingredient, INGREDIENT_HEADINGS), ("step", "s", _step, STEP_HEADINGS)],
+)
+
+
+@LISTS
+def test_entry_added_in_place_of_a_section_start_with_its_section_keeps_one_heading(kind, prefix, make, headings):
+    existing = [make("butter"), make("garlic", "Sauce"), make("salt")]
+    changes = Changes(remove=[f"{prefix}2"], add=[Add("cream", f"{prefix}1", "Sauce")])
+
+    result, warnings = apply_changes(
+        kind, prefix, existing, changes, lambda old, _: old, lambda add: make(add.value, add.section), headings
+    )
+
+    assert [headings.get(entry) for entry in result] == [None, "Sauce", None]
+    assert warnings == []
+
+
+@LISTS
+def test_entry_added_in_place_of_a_section_start_takes_its_heading(kind, prefix, make, headings):
+    existing = [make("butter"), make("garlic", "Sauce"), make("salt")]
+    changes = Changes(remove=[f"{prefix}2"], add=[Add("cream", f"{prefix}1")])
+
+    result, warnings = apply_changes(
+        kind, prefix, existing, changes, lambda old, _: old, lambda add: make(add.value, add.section), headings
+    )
+
+    assert [headings.get(entry) for entry in result] == [None, "Sauce", None]
     assert warnings == []
