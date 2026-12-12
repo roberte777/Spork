@@ -15,7 +15,7 @@ from spork.schema.recipe.recipe_step import RecipeStep
 from .recipe_edits import INGREDIENT_PREFIX, STEP_PREFIX, item_ids
 
 MAX_HEADING_LENGTH = 60
-"""The longest step text read as a section heading when it ends in a colon."""
+"""The longest step or ingredient text read as a section heading when it ends in a colon."""
 
 
 def heading_only(ingredient: RecipeIngredient) -> bool:
@@ -29,30 +29,67 @@ def heading_only(ingredient: RecipeIngredient) -> bool:
     )
 
 
+def _collapse(text: str | None) -> str:
+    return " ".join((text or "").split())
+
+
+def _reads_as_heading(text: str) -> bool:
+    """Whether collapsed text reads as a section heading: short and ending in a colon."""
+    return text.endswith(":") and len(text) <= MAX_HEADING_LENGTH
+
+
+def _heading_note(ingredient: RecipeIngredient) -> bool:
+    """An entry whose note alone reads as a section heading, as scrapers save a heading in the ingredient list."""
+    return not (
+        ingredient.food or ingredient.unit or ingredient.quantity or ingredient.referenced_recipe
+    ) and _reads_as_heading(_collapse(ingredient.note))
+
+
 def _ids(ids: Sequence[str]) -> str:
     return ", ".join(ids)
+
+
+def _named(ids: Sequence[str], singular: str, plural: str) -> str:
+    """The noun for `ids`, singular or plural by count, followed by the ids."""
+    return f"{singular if len(ids) == 1 else plural} {_ids(ids)}"
 
 
 def unlinked_ingredients_warning(ingredients: Sequence[RecipeIngredient]) -> str | None:
     """A warning naming the ingredients that link to no food, or None when every one does."""
     ids = item_ids(INGREDIENT_PREFIX, len(ingredients))
-    entries = [ingredient for ingredient in ingredients if not heading_only(ingredient)]
-    unlinked = [
-        id
+    entries = [
+        (id, ingredient)
         for id, ingredient in zip(ids, ingredients, strict=True)
-        if not heading_only(ingredient) and ingredient.food is None and ingredient.referenced_recipe is None
+        if not heading_only(ingredient) and not _heading_note(ingredient)
     ]
+    unlinked = [id for id, ingredient in entries if ingredient.food is None and ingredient.referenced_recipe is None]
     if not unlinked:
         return None
-    count = f"{len(unlinked)} of {len(entries)} ingredients"
-    verb = "isn't" if len(unlinked) == 1 else "aren't"
+    noun = "ingredient" if len(entries) == 1 else "ingredients"
+    one = len(unlinked) == 1
+    verb, subject, pronoun, each = ("isn't", "it", "it", "it") if one else ("aren't", "they", "them", "each")
     return (
-        f"{count} {verb} linked to foods ({_ids(unlinked)}), so they won't "
-        "merge on shopping lists or match food searches. Linking them is part of this import: give each a "
-        "quantity, unit and food with update_recipe, using foods and units search_foods and search_units find. "
-        "Ask the user before listing any food or unit in new_foods or new_units, and before splitting one line "
-        "into two."
+        f"{len(unlinked)} of {len(entries)} {noun} {verb} linked to foods ({_ids(unlinked)}), so {subject} won't "
+        f"merge on shopping lists or match food searches. Linking {pronoun} is part of this import: give {each} a "
+        "food with update_recipe, using foods search_foods finds, "
+        "and set a quantity and unit only where the line states them, using units search_units finds. Ask the user "
+        "before listing any food or unit in new_foods or new_units, and before splitting one line into two."
     )
+
+
+def ingredient_heading_warning(ingredients: Sequence[RecipeIngredient]) -> str | None:
+    """A warning naming the ingredients that look like section headings saved as ingredients, or None."""
+    ids = item_ids(INGREDIENT_PREFIX, len(ingredients))
+    headings = [id for id, ingredient in zip(ids, ingredients, strict=True) if _heading_note(ingredient)]
+    if not headings:
+        return None
+    if len(headings) == 1:
+        found = f"{_named(headings, 'Ingredient', 'Ingredients')} looks like a section heading saved as an ingredient."
+        fix = "put its text as `section` on the next ingredient and remove the entry"
+    else:
+        found = f"{_named(headings, 'Ingredient', 'Ingredients')} look like section headings saved as ingredients."
+        fix = "put each one's text as `section` on the ingredient after it and remove the entry"
+    return f"{found} To fix, ask the user first, then with update_recipe {fix}."
 
 
 def step_warnings(steps: Sequence[RecipeStep]) -> list[str]:
@@ -64,7 +101,7 @@ def step_warnings(steps: Sequence[RecipeStep]) -> list[str]:
     seen: dict[str, str] = {}
 
     for id, step in zip(ids, steps, strict=True):
-        text = " ".join((step.text or "").split())
+        text = _collapse(step.text)
         if not text:
             empty.append(id)
             continue
@@ -73,16 +110,22 @@ def step_warnings(steps: Sequence[RecipeStep]) -> list[str]:
             repeated.append(f"{id} repeats {seen[key]}")
         else:
             seen[key] = id
-        if text.endswith(":") and len(text) <= MAX_HEADING_LENGTH:
+        if _reads_as_heading(text):
             headings.append(id)
 
     warnings = []
     if empty:
-        warnings.append(f"Steps {_ids(empty)} have no text.")
+        verb = "has" if len(empty) == 1 else "have"
+        warnings.append(f"{_named(empty, 'Step', 'Steps')} {verb} no text.")
     if repeated:
         warnings.append(f"Some steps repeat an earlier one: {_ids(repeated)}.")
     if headings:
-        warnings.append(f"Steps {_ids(headings)} look like section headings saved as steps.")
+        looks = (
+            "looks like a section heading saved as a step"
+            if len(headings) == 1
+            else "look like section headings saved as steps"
+        )
+        warnings.append(f"{_named(headings, 'Step', 'Steps')} {looks}.")
     if warnings:
         warnings.append(
             "The import may have broken these steps. Fixing them is part of the import: propose a fix and ask the "
@@ -93,5 +136,5 @@ def step_warnings(steps: Sequence[RecipeStep]) -> list[str]:
 
 def import_warnings(ingredients: Sequence[RecipeIngredient], steps: Sequence[RecipeStep]) -> list[str]:
     """Everything an import may have left for the model to finish, ingredients first."""
-    warning = unlinked_ingredients_warning(ingredients)
-    return ([warning] if warning else []) + step_warnings(steps)
+    ingredient_warnings = [unlinked_ingredients_warning(ingredients), ingredient_heading_warning(ingredients)]
+    return [warning for warning in ingredient_warnings if warning] + step_warnings(steps)
