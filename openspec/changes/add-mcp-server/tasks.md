@@ -57,7 +57,7 @@ Groups 1–4 land on branch `-1`, groups 5–6 on `-2`, groups 7–9 on `-3`, an
 - [x] 6.2 Implement `list_tags`, `list_categories`, `list_tools`, `list_cookbooks`, `search_foods` and `search_units` in `spork/mcp_server/tools/organizers.py`. Verify integration tests, including "garlic" ranking before "garlic powder".
 - [x] 6.3 Implement `get_meal_plan` in `spork/mcp_server/tools/meal_plans.py`. Verify an integration test that a date range returns only entries in range, ordered by date and position.
 - [x] 6.4 Implement `list_shopping_lists` and `get_shopping_list` in `spork/mcp_server/tools/shopping_lists.py`. Verify an integration test that items return with checked state and labels, and that another household's list is not found.
-- [x] 6.5 Verify with an integration test that `tools/list` returns exactly the tools registered so far with descriptions and input schemas. This test grows to the full 24 in group 9.
+- [x] 6.5 Verify with an integration test that `tools/list` returns exactly the tools registered so far with descriptions and input schemas. This test grows to the full 25 in group 9.
 - [ ] 6.6 Manually connect Claude Code with an API token (`claude mcp add --transport http …`) and a claude.ai custom connector against a test deployment with an HTTPS `BASE_URL`. Verify both can search recipes and read a meal plan.
 
 ## 7. Service refactors
@@ -87,8 +87,9 @@ Groups 1–4 land on branch `-1`, groups 5–6 on `-2`, groups 7–9 on `-3`, an
 - [x] 9.4 Add timeline attribution (`recipe.created-via-client` and `recipe.updated-via-client` in `spork/lang/messages/en-US.json`) for create, update and import. Verify integration tests for an OAuth client name and an API token name.
 - [x] 9.5 Implement `add_meal_plan_entry`, `update_meal_plan_entry` and `delete_meal_plan_entry` (with `confirm`). Verify integration tests for a recipe entry, a free-text "Leftovers" entry, moving an entry, and a recipe from another group.
 - [x] 9.6 Implement `add_shopping_list_items`, `add_recipe_to_shopping_list` (with `scale`), `check_shopping_list_items`, `remove_shopping_list_items` and `delete_shopping_list` (both with `confirm`). Verify integration tests for a free-text item, an unknown food rejected with suggestions, the doubled-rice scaling scenario, checking items, and removing items.
-- [x] 9.7 Verify with the `tools/list` integration test that exactly the 24 tools in spec "Tool catalog" are exposed, and that every destructive tool's description tells the model to get the user's approval.
+- [x] 9.7 Verify with the `tools/list` integration test that exactly the 25 tools in spec "Tool catalog" are exposed, and that every destructive tool's description tells the model to get the user's approval.
 - [x] 9.9 Edit recipes by id against a version (design.md Decision 10b): `get_recipe` returns ids and a version; `update_recipe` requires the version and takes update, add, remove and order per list, and add and remove for organizers; nutrition merges; a failed write deletes the organizers it created; URLs Spork can't fetch get a clear error. Verify integration tests for each "Recipe update", "Recipe update checks the version" and "Recipe lists are edited by id" scenario.
+- [x] 9.10 Make `search_foods` and `search_units` batch searches with an exact flag per name, matching names the way writes link them; let `new_foods` name a shopping list label; add `list_labels`. Verify integration tests for many names in one call, exact and inexact matches, two rows sharing a normalized name, a new food's label, and listing labels.
 - [ ] 9.8 Manually, through a claude.ai connector, create a recipe that needs one new food, add it to a meal plan, add it to a shopping list doubled, and delete a test recipe after confirmation. Verify the recipe's timeline names the client.
 
 ## 10. Settings card and docs

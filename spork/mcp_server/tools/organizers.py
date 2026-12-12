@@ -1,4 +1,4 @@
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from functools import partial
 from typing import Annotated, Any
 
@@ -8,25 +8,30 @@ from rapidfuzz import fuzz
 
 from spork.repos.repository_generic import RepositoryGeneric
 from spork.schema.cookbook.cookbook import CookBookOut
+from spork.schema.labels import MultiPurposeLabelOut, MultiPurposeLabelSummary
 from spork.schema.recipe.recipe_ingredient import IngredientFoodOut, IngredientUnitOut
 from spork.schema.recipe.recipe_organizers import OrganizerOut
+from spork.services.parser_services._base import DataMatcher
 from spork.services.urls import url_constructors as urls
 
 from ..context import ToolContext, run_tool
+from ..ingredients import normalize
 from ..schemas import (
     DEFAULT_PER_PAGE,
     CookbookResult,
     FoodResult,
+    LabelResult,
+    NameMatches,
+    NameSearchResult,
     OrganizerResult,
     Page,
     PageNumber,
     PerPage,
     UnitResult,
 )
-from ._common import READ_ONLY, pagination, slice_page, to_page
+from ._common import READ_ONLY, pagination, to_page
 
 OrganizerQuery = Annotated[str | None, Field(description="Only return those whose name contains this text.")]
-SearchQuery = Annotated[str, Field(min_length=1, description="The name to look for.")]
 
 # ======================================================================================================================
 # Tags, categories and tools
@@ -102,96 +107,137 @@ async def list_cookbooks(page: PageNumber = 1, per_page: PerPage = DEFAULT_PER_P
 
 
 # ======================================================================================================================
-# Foods and units
+# Foods, units and labels
+
+MAX_SEARCH_NAMES = 50
+DEFAULT_SEARCH_LIMIT = 5
+MAX_SEARCH_LIMIT = 20
+
+SearchNames = Annotated[
+    list[Annotated[str, Field(min_length=1)]],
+    Field(
+        min_length=1,
+        max_length=MAX_SEARCH_NAMES,
+        description=f"The names to look for, up to {MAX_SEARCH_NAMES}. Send every name you need in one call.",
+    ),
+]
+SearchLimit = Annotated[
+    int,
+    Field(ge=1, le=MAX_SEARCH_LIMIT, description=f"Matches to return per name, at most {MAX_SEARCH_LIMIT}."),
+]
 
 
-def _rank[T: IngredientFoodOut | IngredientUnitOut](
-    query: str, items: Sequence[T], names: dict[str, list[str]]
-) -> list[T]:
+def _rank[T: IngredientFoodOut | IngredientUnitOut](query: str, found: Sequence[T], exact: T | None) -> list[T]:
     """
-    Closest first: an exact name (or plural, alias or abbreviation) match, then names that start with the query,
-    then by similarity. So "garlic" comes before "garlic powder".
+    Closest first: the exact match, then names that start with the query, then by similarity. So "garlic" comes
+    before "garlic powder". `exact` leads even when the search didn't find it.
     """
     wanted = query.strip().lower()
 
     def key(item: T) -> tuple[int, float, str]:
-        candidates = [name.lower() for name in names[str(item.id)] if name]
         name = item.name.lower()
-        if wanted in candidates:
-            tier = 0
-        elif name.startswith(wanted):
-            tier = 1
-        else:
-            tier = 2
-        return tier, -fuzz.ratio(wanted, name), name
+        return 0 if name.startswith(wanted) else 1, -fuzz.ratio(wanted, name), name
 
-    return sorted(items, key=key)
+    others = sorted((item for item in found if exact is None or item.id != exact.id), key=key)
+    return ([exact] if exact is not None else []) + others
 
 
-def _search_foods(ctx: ToolContext, query: str, page: int, per_page: int) -> Page[FoodResult]:
+def _matches[T: IngredientFoodOut | IngredientUnitOut, R](
+    query: str, found: Sequence[T], by_alias: dict[str, T], convert: Callable[[T], R], limit: int
+) -> NameMatches[R]:
+    """
+    The exact match is the row a recipe or list write would link `query` to: the one `DataMatcher` keys by its
+    normalized form (see `ingredients.normalize`). Other rows whose names normalize the same way rank as ordinary
+    matches, since a write would never link to them.
+    """
+    wanted_key = normalize(query)
+    exact = by_alias.get(wanted_key) if wanted_key else None
+    ranked = _rank(query, found, exact)
+    return NameMatches[R](
+        query=query, exact=exact is not None, total=len(ranked), items=[convert(item) for item in ranked[:limit]]
+    )
+
+
+def _food_result(ctx: ToolContext, food: IngredientFoodOut) -> FoodResult:
+    return FoodResult(
+        id=food.id,
+        name=food.name,
+        plural_name=food.plural_name or None,
+        aliases=[alias.name for alias in food.aliases],
+        label=food.label.name if food.label else None,
+        url=urls.filtered_recipes_url(ctx.group.slug, "foods", food.id, ctx.base_url),
+    )
+
+
+def _food_matches(ctx: ToolContext, matcher: DataMatcher, query: str, limit: int) -> NameMatches[FoodResult]:
     foods = ctx.repos.ingredient_foods.search_with_aliases(query)
-    names = {
-        str(food.id): [food.name, food.plural_name or "", *(alias.name for alias in food.aliases)] for food in foods
-    }
-    ranked = [
-        FoodResult(
-            id=food.id,
-            name=food.name,
-            plural_name=food.plural_name or None,
-            aliases=[alias.name for alias in food.aliases],
-            label=food.label.name if food.label else None,
-            url=urls.filtered_recipes_url(ctx.group.slug, "foods", food.id, ctx.base_url),
-        )
-        for food in _rank(query, foods, names)
-    ]
-    return slice_page(ranked, page, per_page)
+    return _matches(query, foods, matcher.foods_by_alias, partial(_food_result, ctx), limit)
 
 
-async def search_foods(
-    query: SearchQuery, page: PageNumber = 1, per_page: PerPage = DEFAULT_PER_PAGE
-) -> Page[FoodResult]:
+def _search_foods(ctx: ToolContext, queries: list[str], limit: int) -> NameSearchResult[FoodResult]:
+    matcher = DataMatcher(ctx.repos)
+    return NameSearchResult[FoodResult](results=[_food_matches(ctx, matcher, query, limit) for query in queries])
+
+
+async def search_foods(names: SearchNames, limit: SearchLimit = DEFAULT_SEARCH_LIMIT) -> NameSearchResult[FoodResult]:
     """
-    Find the group's foods (ingredients such as "garlic" or "chicken breast") closest to a name, best match
-    first. Use it to learn the exact food names Spork knows.
+    Find the group's foods (ingredients such as "garlic" or "chicken breast") closest to each of several names,
+    best match first. Use it to learn the exact food names Spork knows: search every ingredient of a recipe or list
+    in one call. A result marked exact can be used as given.
     """
-    return await run_tool(lambda ctx: _search_foods(ctx, query, page, per_page))
+    return await run_tool(lambda ctx: _search_foods(ctx, names, limit))
 
 
-def _search_units(ctx: ToolContext, query: str, page: int, per_page: int) -> Page[UnitResult]:
+def _unit_result(unit: IngredientUnitOut) -> UnitResult:
+    return UnitResult(
+        id=unit.id,
+        name=unit.name,
+        plural_name=unit.plural_name or None,
+        abbreviation=unit.abbreviation or None,
+        aliases=[alias.name for alias in unit.aliases],
+    )
+
+
+def _unit_matches(ctx: ToolContext, matcher: DataMatcher, query: str, limit: int) -> NameMatches[UnitResult]:
     units = ctx.repos.ingredient_units.search_with_aliases(query)
-    names = {
-        str(unit.id): [
-            unit.name,
-            unit.plural_name or "",
-            unit.abbreviation or "",
-            unit.plural_abbreviation or "",
-            *(alias.name for alias in unit.aliases),
-        ]
-        for unit in units
-    }
-    ranked = [
-        UnitResult(
-            id=unit.id,
-            name=unit.name,
-            plural_name=unit.plural_name or None,
-            abbreviation=unit.abbreviation or None,
-            aliases=[alias.name for alias in unit.aliases],
-        )
-        for unit in _rank(query, units, names)
-    ]
-    return slice_page(ranked, page, per_page)
+    return _matches(query, units, matcher.units_by_alias, _unit_result, limit)
 
 
-async def search_units(
-    query: SearchQuery, page: PageNumber = 1, per_page: PerPage = DEFAULT_PER_PAGE
-) -> Page[UnitResult]:
+def _search_units(ctx: ToolContext, queries: list[str], limit: int) -> NameSearchResult[UnitResult]:
+    matcher = DataMatcher(ctx.repos)
+    return NameSearchResult[UnitResult](results=[_unit_matches(ctx, matcher, query, limit) for query in queries])
+
+
+async def search_units(names: SearchNames, limit: SearchLimit = DEFAULT_SEARCH_LIMIT) -> NameSearchResult[UnitResult]:
     """
-    Find the group's units of measure (such as "tablespoon" or "cup") closest to a name or abbreviation, best
-    match first.
+    Find the group's units of measure (such as "tablespoon" or "cup") closest to each of several names or
+    abbreviations, best match first. Search every unit you need in one call. A result marked exact can be used as
+    given.
     """
-    return await run_tool(lambda ctx: _search_units(ctx, query, page, per_page))
+    return await run_tool(lambda ctx: _search_units(ctx, names, limit))
+
+
+def _label_result(label: MultiPurposeLabelOut | MultiPurposeLabelSummary) -> LabelResult:
+    return LabelResult(id=label.id, name=label.name)
+
+
+def _list_labels(ctx: ToolContext, query: str | None, page: int, per_page: int) -> Page[LabelResult]:
+    result = ctx.repos.group_multi_purpose_labels.page_all(
+        pagination(page, per_page, order_by="name"), override=MultiPurposeLabelSummary, search=query or None
+    )
+    return to_page(result, _label_result)
+
+
+async def list_labels(
+    query: OrganizerQuery = None, page: PageNumber = 1, per_page: PerPage = DEFAULT_PER_PAGE
+) -> Page[LabelResult]:
+    """
+    List the group's shopping list labels (such as "Produce" or "Spices"), by name. Foods are filed under them, and
+    shopping lists are sorted by them. Give a new food one in create_recipe or update_recipe's new_foods.
+    """
+    return await run_tool(lambda ctx: _list_labels(ctx, query, page, per_page))
 
 
 def register(server: MCPServer) -> None:
-    for tool in (list_tags, list_categories, list_tools, list_cookbooks, search_foods, search_units):
+    for tool in (list_tags, list_categories, list_tools, list_cookbooks, search_foods, search_units, list_labels):
         server.add_tool(tool, annotations=READ_ONLY)

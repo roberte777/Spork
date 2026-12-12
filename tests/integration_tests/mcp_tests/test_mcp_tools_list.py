@@ -17,6 +17,7 @@ EXPECTED_TOOLS = {
     "list_cookbooks",
     "search_foods",
     "search_units",
+    "list_labels",
     "get_meal_plan",
     "add_meal_plan_entry",
     "update_meal_plan_entry",
@@ -39,6 +40,7 @@ READ_ONLY_TOOLS = {
     "list_cookbooks",
     "search_foods",
     "search_units",
+    "list_labels",
     "get_meal_plan",
     "list_shopping_lists",
     "get_shopping_list",
@@ -52,7 +54,7 @@ def test_tools_list_returns_exactly_the_catalog(mcp_client: TestClient, api_toke
     tools = list_tools(mcp_client, api_token)
 
     names = [tool["name"] for tool in tools]
-    assert len(names) == 24
+    assert len(names) == 25
     assert sorted(names) == sorted(EXPECTED_TOOLS)
 
     for tool in tools:

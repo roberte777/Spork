@@ -11,18 +11,22 @@ parser's fuzzy fallback isn't used to link, since distinct foods can be close sp
 - A food or unit is created only when the call lists its name in `new_foods` or `new_units`, and only if nothing
   existing matches it exactly, so a model can't add "chicken breasts" next to a "chicken breast" whose plural it
   is.
+- A new food may name a shopping list label, which must be one of the group's labels by name. Labels aren't created
+  here: a model guessing 'Spice' next to an existing 'Spices' would split the list's sorting.
 - Every name is resolved before anything is written. Creation happens afterwards, in `ResolvedNames.create_new`,
   and `discard_new` takes the new rows back out if the write they were for then fails.
 """
 
 from collections.abc import Iterable
 from dataclasses import dataclass, field
+from uuid import UUID
 
 from mcp.server.mcpserver.exceptions import ToolError
 from rapidfuzz import fuzz, process
 
 from spork.db.models._model_base import SqlAlchemyBase
 from spork.repos.repository_factory import AllRepositories
+from spork.schema.labels import MultiPurposeLabelOut
 from spork.schema.recipe.recipe_ingredient import (
     IngredientFoodOut,
     IngredientFoodSave,
@@ -30,6 +34,8 @@ from spork.schema.recipe.recipe_ingredient import (
     IngredientUnitSave,
 )
 from spork.services.parser_services._base import DataMatcher
+
+from .schemas import NewFoodInput
 
 SUGGESTION_CUTOFF = 60
 """The lowest `fuzz.ratio` score at which an existing name is offered as a suggestion."""
@@ -78,6 +84,8 @@ class ResolvedNames:
     units: dict[str, IngredientUnitOut] = field(default_factory=dict)
     new_foods: dict[str, str] = field(default_factory=dict)
     """Foods to create, by normalized name."""
+    new_food_labels: dict[str, UUID] = field(default_factory=dict)
+    """The label each new food that names one is filed under, by the food's normalized name."""
     new_units: dict[str, str] = field(default_factory=dict)
     """Units to create, by normalized name."""
     created_foods: list[IngredientFoodOut] = field(default_factory=list)
@@ -93,7 +101,9 @@ class ResolvedNames:
         """Creates the foods and units the call listed. Call it once nothing else can fail before the write."""
         group_id = self.repos.group_id
         for key, name in self.new_foods.items():
-            food = self.repos.ingredient_foods.create(IngredientFoodSave(name=name, group_id=group_id))
+            food = self.repos.ingredient_foods.create(
+                IngredientFoodSave(name=name, group_id=group_id, label_id=self.new_food_labels.get(key))
+            )
             self.created_foods.append(food)
             self.foods[key] = food
         for key, name in self.new_units.items():
@@ -122,12 +132,21 @@ class NameResolver:
         self.repos = repos
         self.allow_creation = allow_creation
         self.matcher = DataMatcher(repos)
+        self._labels_by_name: dict[str, MultiPurposeLabelOut] | None = None
+
+    @property
+    def labels_by_name(self) -> dict[str, MultiPurposeLabelOut]:
+        """The group's labels by normalized name, loaded the first time a new food names one."""
+        if self._labels_by_name is None:
+            labels = self.repos.group_multi_purpose_labels.get_all()
+            self._labels_by_name = {normalize(label.name): label for label in labels}
+        return self._labels_by_name
 
     def resolve(
         self,
         foods: Iterable[str | None],
         units: Iterable[str | None],
-        new_foods: Iterable[str] = (),
+        new_foods: Iterable[str | NewFoodInput] = (),
         new_units: Iterable[str] = (),
     ) -> ResolvedNames:
         """
@@ -139,7 +158,11 @@ class NameResolver:
 
         food_names = _distinct(foods)
         unit_names = _distinct(units)
-        resolved.new_foods = self._check_new("food", "new_foods", new_foods, food_names, problems)
+        new_food_list = [food if isinstance(food, NewFoodInput) else NewFoodInput(name=food) for food in new_foods]
+        resolved.new_foods = self._check_new(
+            "food", "new_foods", (food.name for food in new_food_list), food_names, problems
+        )
+        resolved.new_food_labels = self._new_food_labels(new_food_list, resolved.new_foods, problems)
         resolved.new_units = self._check_new("unit", "new_units", new_units, unit_names, problems)
 
         for key, name in food_names.items():
@@ -195,6 +218,35 @@ class NameResolver:
             else:
                 to_create[key] = name
         return to_create
+
+    def _new_food_labels(
+        self, new_foods: list[NewFoodInput], to_create: dict[str, str], problems: list[str]
+    ) -> dict[str, UUID]:
+        """The label of each food to create that names one. A label that matches none of the group's is a problem."""
+        label_ids: dict[str, UUID] = {}
+        for food in new_foods:
+            key = normalize(food.name)
+            if key not in to_create or not food.label or not food.label.strip() or key in label_ids:
+                continue
+            if (label := self.labels_by_name.get(normalize(food.label))) is not None:
+                label_ids[key] = label.id
+                continue
+
+            message = f"- The label '{food.label.strip()}' for the new food '{food.name.strip()}' matches no label."
+            if closest := self._closest_labels(food.label):
+                message += f" Closest labels: {_quoted(closest)}."
+            problems.append(f"{message} Use one of the group's labels (list_labels lists them), or leave it out.")
+        return label_ids
+
+    def _closest_labels(self, label: str) -> list[str]:
+        results = process.extract(
+            normalize(label),
+            self.labels_by_name.keys(),
+            scorer=fuzz.ratio,
+            score_cutoff=SUGGESTION_CUTOFF,
+            limit=MAX_SUGGESTIONS,
+        )
+        return [self.labels_by_name[key].name for key, _, _ in results]
 
     def _unmatched[T: IngredientFoodOut | IngredientUnitOut](
         self, kind: str, param: str, name: str, by_alias: dict[str, T], closest: T | None

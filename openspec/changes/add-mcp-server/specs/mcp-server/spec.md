@@ -61,14 +61,14 @@ Every tool SHALL run as the authenticated user, inside that user's group and hou
 - **THEN** it returns a permission tool error and the recipe still exists
 
 ### Requirement: Tool catalog
-The server SHALL expose exactly the 24 tools named below, each with a description and an input schema, and no others.
+The server SHALL expose exactly the 25 tools named below, each with a description and an input schema, and no others.
 
 #### Scenario: Client lists tools
 - **WHEN** a client sends `tools/list`
-- **THEN** the response contains exactly `search_recipes`, `get_recipe`, `create_recipe`, `update_recipe`, `delete_recipe`, `import_recipe_from_url`, `set_recipe_image_from_url`, `list_tags`, `list_categories`, `list_tools`, `list_cookbooks`, `search_foods`, `search_units`, `get_meal_plan`, `add_meal_plan_entry`, `update_meal_plan_entry`, `delete_meal_plan_entry`, `list_shopping_lists`, `get_shopping_list`, `add_shopping_list_items`, `add_recipe_to_shopping_list`, `check_shopping_list_items`, `remove_shopping_list_items` and `delete_shopping_list`, each with a description and an input schema
+- **THEN** the response contains exactly `search_recipes`, `get_recipe`, `create_recipe`, `update_recipe`, `delete_recipe`, `import_recipe_from_url`, `set_recipe_image_from_url`, `list_tags`, `list_categories`, `list_tools`, `list_cookbooks`, `search_foods`, `search_units`, `list_labels`, `get_meal_plan`, `add_meal_plan_entry`, `update_meal_plan_entry`, `delete_meal_plan_entry`, `list_shopping_lists`, `get_shopping_list`, `add_shopping_list_items`, `add_recipe_to_shopping_list`, `check_shopping_list_items`, `remove_shopping_list_items` and `delete_shopping_list`, each with a description and an input schema
 
 ### Requirement: Tool result format
-Successful tools SHALL return JSON structured content holding ids, names, slugs, and a link to the item in the Spork UI. Search and list tools SHALL return summaries with pagination (page, per-page, total). Failures SHALL be returned as tool errors with a message the model can act on, not as protocol errors.
+Successful tools SHALL return JSON structured content holding ids, names, slugs, and a link to the item in the Spork UI where the item has a page there. List tools and `search_recipes` SHALL return summaries with pagination (page, per-page, total). The batch name searches (`search_foods`, `search_units`) SHALL return one result per name searched, each with the name, whether it matched exactly, the total match count and the closest matches. Failures SHALL be returned as tool errors with a message the model can act on, not as protocol errors.
 
 #### Scenario: Search results
 - **WHEN** a client calls `search_recipes` with `per_page: 10`
@@ -148,6 +148,18 @@ If any food or unit name in a recipe write matches nothing and is not listed in 
 
 ### Requirement: Explicit creation of foods and units
 A food or unit SHALL be created only when its exact name appears in the call's `new_foods` or `new_units` list. A listed name that matches an existing food or unit exactly (by name, plural name, alias or abbreviation) SHALL be rejected, with nothing saved and the existing match returned. A listed name that only resembles an existing one SHALL be created. The result SHALL list every food and unit the call created.
+
+A `new_foods` entry SHALL be a name or a name with a shopping list label. The label SHALL match one of the group's labels by name, ignoring case, and SHALL be set on the created food. A label that matches none SHALL save nothing and SHALL return up to five of the closest labels. Labels SHALL NOT be created.
+
+#### Scenario: New food with a label
+- **GIVEN** a label "Spices" and no food resembling "shawarma seasoning"
+- **WHEN** a client calls `create_recipe` with an ingredient naming "shawarma seasoning" and `new_foods: [{"name": "shawarma seasoning", "label": "spices"}]`
+- **THEN** the food "shawarma seasoning" is created with the label "Spices"
+
+#### Scenario: New food with an unknown label
+- **GIVEN** a label "Canned Goods" and no label "Canned Good"
+- **WHEN** a client lists `{"name": "tomato paste", "label": "Canned Good"}` in `new_foods`
+- **THEN** nothing is saved and the tool error names "Canned Goods" as the closest label
 
 #### Scenario: New food listed
 - **GIVEN** no food resembling "gochujang"
@@ -263,12 +275,17 @@ When an MCP tool creates or updates a recipe, the system SHALL add a recipe time
 - **THEN** the recipe's timeline shows an event that it was updated via "claude-code"
 
 ### Requirement: Organizer, food and unit lookup
-`list_tags`, `list_categories`, `list_tools` and `list_cookbooks` SHALL return the group's organizers and the cookbooks the user can see. `search_foods` and `search_units` SHALL return the closest matching foods or units for a query.
+`list_tags`, `list_categories`, `list_tools` and `list_cookbooks` SHALL return the group's organizers and the cookbooks the user can see. `list_labels` SHALL return the group's shopping list labels. `search_foods` and `search_units` SHALL take a list of up to 50 names and SHALL return, for each name in order, its closest matching foods or units and whether the first is an exact match that a write would link to.
 
 #### Scenario: Search foods
 - **GIVEN** foods "garlic" and "garlic powder"
-- **WHEN** a client calls `search_foods` with "garlic"
-- **THEN** both are returned, "garlic" first
+- **WHEN** a client calls `search_foods` with the names "garlic"
+- **THEN** both are returned for "garlic", "garlic" first and marked exact
+
+#### Scenario: Search several foods at once
+- **GIVEN** foods "garlic" and "cumin" and no food resembling "saffron"
+- **WHEN** a client calls `search_foods` with the names "garlic", "cumin" and "saffron"
+- **THEN** the result has one entry per name in that order, the last with no matches
 
 ### Requirement: Meal plan read
 `get_meal_plan` SHALL return the household's meal plan entries for a start and end date, ordered by date and position, each with its date, entry type, recipe summary or title and text.
