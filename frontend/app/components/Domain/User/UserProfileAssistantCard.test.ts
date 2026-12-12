@@ -44,6 +44,7 @@ describe("Connect an AI assistant card", () => {
     expect(text).toContain(URL);
     expect(text).toContain("Add custom connector");
     expect(text).toContain("Claude Code");
+    expect(text).not.toContain("Add custom MCP server");
     expect(text).not.toContain("can't connect");
 
     expect(copied(wrapper)).toEqual([
@@ -54,15 +55,35 @@ describe("Connect an AI assistant card", () => {
     expect(wrapper.find(".doc").attributes("href")).toBe("/documentation/getting-started/ai-assistants/");
   });
 
+  test("the toggle switches to the ChatGPT steps and back", async () => {
+    const wrapper = mountCard({ oauthAvailable: true });
+    const toggle = wrapper.findAll(".sp-assistant__picker .v-btn");
+    expect(toggle.map(button => button.text())).toEqual(["Claude", "ChatGPT"]);
+
+    await toggle[1]!.trigger("click");
+    expect(wrapper.find("#assistant-chatgpt").exists()).toBe(true);
+    expect(wrapper.text()).toContain("Add custom MCP server");
+    expect(wrapper.find("#assistant-claude-ai").exists()).toBe(false);
+    expect(wrapper.find("#assistant-claude-code").exists()).toBe(false);
+    expect(copied(wrapper)).toEqual([URL]);
+
+    await toggle[0]!.trigger("click");
+    expect(wrapper.find("#assistant-claude-ai").exists()).toBe(true);
+    expect(wrapper.find("#assistant-chatgpt").exists()).toBe(false);
+  });
+
   test("without OAuth, warns about BASE_URL and offers API tokens only", () => {
     const wrapper = mountCard({ url: "http://192.168.1.10:9925/mcp", oauthAvailable: false });
     const text = wrapper.text();
 
-    expect(text).toContain("claude.ai and the Claude apps can't connect until an admin sets BASE_URL to an HTTPS address with no sub-path. API tokens still work.");
+    expect(text).toContain("claude.ai, ChatGPT and the Claude apps can't connect until an admin sets BASE_URL to an HTTPS address with no sub-path. API tokens still work.");
     expect(text).toContain("with an API token in place of <token>");
     expect(text).not.toContain("Add custom connector");
     expect(text).not.toContain("Choose Connect");
+    expect(text).not.toContain("Add custom MCP server");
     expect(wrapper.find("#assistant-claude-ai").exists()).toBe(false);
+    expect(wrapper.find("#assistant-chatgpt").exists()).toBe(false);
+    expect(wrapper.find(".sp-assistant__picker").exists()).toBe(false);
     expect(copied(wrapper)).toEqual([
       "http://192.168.1.10:9925/mcp",
       "claude mcp add --transport http spork http://192.168.1.10:9925/mcp --header \"Authorization: Bearer <token>\"",

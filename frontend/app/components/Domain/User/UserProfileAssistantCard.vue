@@ -28,9 +28,24 @@
       </i18n-t>
     </v-alert>
 
+    <v-btn-toggle
+      v-if="oauthAvailable"
+      v-model="assistant"
+      mandatory
+      class="sp-assistant__picker"
+      :aria-label="$t('mcp.choose-assistant')"
+    >
+      <v-btn value="claude">
+        {{ $t('mcp.claude-title') }}
+      </v-btn>
+      <v-btn value="chatgpt">
+        {{ $t('mcp.chatgpt-title') }}
+      </v-btn>
+    </v-btn-toggle>
+
     <div class="sp-assistant__clients">
       <section
-        v-if="oauthAvailable"
+        v-if="oauthAvailable && assistant === 'claude'"
         class="sp-assistant__client"
         aria-labelledby="assistant-claude-ai"
       >
@@ -51,6 +66,28 @@
       </section>
 
       <section
+        v-if="oauthAvailable && assistant === 'chatgpt'"
+        class="sp-assistant__client sp-assistant__client--wide"
+        aria-labelledby="assistant-chatgpt"
+      >
+        <h3
+          id="assistant-chatgpt"
+          class="sp-assistant__client-title"
+        >
+          {{ $t('mcp.chatgpt-title') }}
+        </h3>
+        <ol class="sp-assistant__steps">
+          <li>{{ $t('mcp.chatgpt-step-1') }}</li>
+          <li>{{ $t('mcp.chatgpt-step-2') }}</li>
+          <li>{{ $t('mcp.chatgpt-step-3') }}</li>
+        </ol>
+        <p class="sp-assistant__note">
+          {{ $t('mcp.chatgpt-note') }}
+        </p>
+      </section>
+
+      <section
+        v-if="!oauthAvailable || assistant === 'claude'"
         class="sp-assistant__client"
         aria-labelledby="assistant-claude-code"
       >
@@ -145,8 +182,9 @@
 <script setup lang="ts">
 /**
  * How to point an AI assistant at Spork's MCP server: the server URL with a copy button, and short
- * steps for claude.ai and Claude Code. Without OAuth, only API tokens work, so the card says so and
- * leaves out claude.ai.
+ * steps for Claude (claude.ai and Claude Code) or ChatGPT, picked with a toggle. Without OAuth, only
+ * API tokens work, so the card says so and shows only Claude Code: claude.ai and ChatGPT can only
+ * sign in with OAuth.
  */
 const props = defineProps<{
   /** The MCP server's address, or null to use `/mcp` under the address the browser reached Spork at */
@@ -163,6 +201,9 @@ const props = defineProps<{
  */
 const subPath = useRuntimeConfig().public.SUB_PATH.replace(/\/+$/, "");
 const serverUrl = computed(() => props.url ?? `${window.location.origin}${subPath}/mcp`);
+
+type Assistant = "claude" | "chatgpt";
+const assistant = ref<Assistant>("claude");
 
 const oauthCommand = computed(() => `claude mcp add --transport http spork ${serverUrl.value}`);
 const tokenCommand = computed(() => `${oauthCommand.value} --header "Authorization: Bearer <token>"`);
@@ -229,11 +270,26 @@ function words(command: string) {
   font-weight: 700;
 }
 
+.sp-assistant__picker {
+  margin-top: 20px;
+}
+
+/* min-height, because the group sets each button's height inline */
+.sp-assistant__picker > :deep(.v-btn) {
+  min-height: 44px;
+  min-width: 104px;
+  font-size: 0.9375rem;
+}
+
 .sp-assistant__clients {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 20px 28px;
   margin-top: 20px;
+}
+
+.sp-assistant__client--wide {
+  max-width: 64ch;
 }
 
 .sp-assistant__client {

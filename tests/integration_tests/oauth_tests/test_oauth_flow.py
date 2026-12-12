@@ -1,6 +1,7 @@
 from datetime import UTC, datetime, timedelta
 
 import jwt
+import pytest
 from fastapi.testclient import TestClient
 
 from spork.core.config import get_app_settings
@@ -10,6 +11,7 @@ from tests.utils.oauth import (
     BASE_URL,
     REDIRECT_URI,
     Pkce,
+    RegisteredClient,
     access_token_works,
     approve,
     authorize_code,
@@ -66,6 +68,9 @@ def test_allow_returns_a_code_and_the_state(oauth_client: TestClient, unique_use
     params = query_params(redirect_url)
     assert params["code"].startswith("spk_oac_")
     assert params["state"] == "abc123"
+    # RFC 9207: the issuer, spelled exactly as the metadata spells it
+    assert params["iss"] == BASE_URL
+    assert params["iss"] == oauth_client.get("/.well-known/oauth-authorization-server").json()["issuer"]
 
 
 def test_deny_returns_access_denied_and_the_state(oauth_client: TestClient, unique_user: TestUser):
@@ -73,7 +78,7 @@ def test_deny_returns_access_denied_and_the_state(oauth_client: TestClient, uniq
     request_token = request_token_from(start_authorization(oauth_client, registered, Pkce.new(), state="abc123"))
 
     params = approve(oauth_client, unique_user, request_token, approve=False)
-    assert params == {"error": "access_denied", "state": "abc123"}
+    assert params == {"error": "access_denied", "state": "abc123", "iss": BASE_URL}
 
     # Denying issues nothing: the user has no grant for the client
     assert registered.client_id not in grant_client_ids(unique_user)
@@ -177,6 +182,42 @@ def test_full_flow(oauth_client: TestClient, unique_user: TestUser):
     assert response.json()["error"] == "invalid_grant"
     assert access_token_works(refreshed["access_token"])
     assert not access_token_works(tokens["access_token"])
+
+
+@pytest.mark.parametrize(
+    "redirect_uri",
+    [
+        "https://chatgpt.com/connector_platform_oauth_redirect",
+        "https://chatgpt.com/connector/oauth/AbC123xyz",
+    ],
+)
+def test_chatgpt_flow(oauth_client: TestClient, unique_user: TestUser, redirect_uri: str):
+    """ChatGPT registers a confidential client with one of its redirect URIs and sends `resource` on both legs."""
+    response = oauth_client.post(
+        "/register",
+        json={
+            "client_name": "ChatGPT",
+            "redirect_uris": [redirect_uri],
+            "grant_types": ["authorization_code", "refresh_token"],
+            "response_types": ["code"],
+            "token_endpoint_auth_method": "client_secret_post",
+        },
+    )
+    assert response.status_code == 201, response.text
+    body = response.json()
+    registered = RegisteredClient(client_id=body["client_id"], client_secret=body["client_secret"])
+
+    pkce = Pkce.new()
+    resource = f"{BASE_URL}/mcp"
+    response = start_authorization(
+        oauth_client, registered, pkce, redirect_uri=redirect_uri, resource=resource, scope="spork"
+    )
+    params = approve(oauth_client, unique_user, request_token_from(response))
+    assert params["iss"] == BASE_URL
+
+    response = exchange_code(oauth_client, registered, params["code"], pkce.verifier, redirect_uri=redirect_uri)
+    assert response.status_code == 200, response.text
+    assert access_token_works(response.json()["access_token"])
 
 
 def test_confidential_client_flow(oauth_client: TestClient, unique_user: TestUser):

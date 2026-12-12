@@ -1,7 +1,9 @@
 import pytest
+from mcp.server.auth.routes import build_metadata
+from mcp.server.auth.settings import ClientRegistrationOptions, RevocationOptions
 
 from spork.core.config import get_app_settings
-from spork.mcp_server.oauth.availability import mcp_url, oauth_available
+from spork.mcp_server.oauth.availability import mcp_url, oauth_available, oauth_issuer
 
 
 @pytest.mark.parametrize(
@@ -38,3 +40,10 @@ def test_oauth_available(base_url: str, available: bool):
 def test_mcp_url(base_url: str, url: str | None):
     settings = get_app_settings().model_copy(update={"BASE_URL": base_url})
     assert mcp_url(settings) == url
+
+
+@pytest.mark.parametrize("base_url", ["https://spork.example.com", "https://spork.example.com/"])
+def test_oauth_issuer_matches_the_metadata(base_url: str):
+    """RFC 9207 clients compare `iss` to the metadata's issuer as a string, trailing slash and all."""
+    metadata = build_metadata(oauth_issuer(base_url), None, ClientRegistrationOptions(), RevocationOptions())
+    assert metadata.model_dump(mode="json")["issuer"] == oauth_issuer(base_url)
