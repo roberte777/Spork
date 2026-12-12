@@ -36,11 +36,13 @@ from spork.services.event_bus_service.publishers import (
 from spork.services.query_filter.builder import QueryFilterBuilder
 from spork.services.recipe.import_workflow.exceptions import NoRecipeDataError
 from spork.services.recipe.recipe_data_service import ImageDownloadError, InvalidDomainError, NotAnImageError
+from spork.services.scraper.scraper import create_from_html
 from spork.services.scraper.scraper_strategies import ForceTimeoutException
 from spork.services.urls import url_constructors as urls
 
 from ..context import ToolContext, run_tool
 from ..import_checks import heading_only, import_warnings
+from ..import_linking import link_ingredients
 from ..ingredients import NameResolver, ResolvedNames
 from ..recipe_edits import (
     INGREDIENT_PREFIX,
@@ -1018,15 +1020,34 @@ def _blocked_url(url: str, error: Exception) -> ToolError:
     )
 
 
+def _check_not_imported(ctx: ToolContext, url: str) -> None:
+    """Refuses to import a page a recipe of the group was already saved from."""
+    existing = ctx.group_repos.recipes.get_by_source_url(url)
+    if existing is not None:
+        raise ToolError(
+            f"'{existing.name}' was already saved from {url} ({recipe_ref(ctx, existing).url}), so nothing was "
+            "imported. Use that recipe, or ask the user whether they want a second copy and call again with "
+            "allow_duplicate: true."
+        )
+
+
 def _import_recipe_from_url(
-    ctx: ToolContext, url: str, include_tags: bool, include_categories: bool
+    ctx: ToolContext, url: str, include_tags: bool, include_categories: bool, allow_duplicate: bool
 ) -> RecipeWriteResult:
-    create = partial(
-        ctx.recipe_service.create_from_url, url, include_tags=include_tags, include_categories=include_categories
+    if not allow_duplicate:
+        _check_not_imported(ctx, url)
+
+    scrape = partial(
+        create_from_html,
+        url,
+        ctx.repos,
+        ctx.translator,
+        include_tags=include_tags,
+        include_categories=include_categories,
     )
     try:
         # The scraper is async; this tool body runs on a worker thread, so it runs on the event loop
-        recipe = from_thread.run(create)
+        draft, extras = from_thread.run(scrape)
     except (HTTPException, NoRecipeDataError) as e:
         raise ToolError(
             f"No recipe could be read from {url}. Check that it's a recipe page, or write the recipe with "
@@ -1041,22 +1062,40 @@ def _import_recipe_from_url(
     except httpx.HTTPError as e:
         raise ToolError(f"Spork couldn't connect to {url}. Check the address, or try again later.") from e
 
+    draft.recipe_ingredient, readings = link_ingredients(ctx, draft.recipe_ingredient)
+    recipe = ctx.recipe_service.create_from_scraped(draft, extras, include_tags, include_categories)
     _attribute(ctx, recipe, "recipe.created-via-client")
     publish_recipe_created(ctx.publish, ctx.translator, recipe, ctx.group.slug, ctx.base_url)
-    return _write_result(ctx, recipe, warnings=import_warnings(recipe.recipe_ingredient, recipe.recipe_instructions))
+    warnings = import_warnings(
+        recipe.recipe_ingredient,
+        recipe.recipe_instructions,
+        {id: reading.describe(id) for id, reading in readings.items()},
+    )
+    return _write_result(ctx, recipe, warnings=warnings)
 
 
 async def import_recipe_from_url(
     url: Annotated[str, Field(min_length=1, description="The recipe page's URL.")],
     include_tags: Annotated[bool, Field(description="Also add the tags the page lists.")] = False,
     include_categories: Annotated[bool, Field(description="Also add the categories the page lists.")] = False,
+    allow_duplicate: Annotated[
+        bool,
+        Field(
+            description="Import the page even though a recipe was already saved from it. Only once the user said "
+            "they want a second copy."
+        ),
+    ] = False,
 ) -> RecipeWriteResult:
     """
     Import a recipe from a web page, as the Spork UI's import does, including its image. The recipe is owned by the
-    user. The import isn't finished until its warnings are dealt with: ingredients come in as free text, not linked
-    to foods, so they won't merge on shopping lists or match food searches until linked with update_recipe.
+    user. A page a recipe was already saved from is refused, naming that recipe. Spork links each ingredient line
+    whose food and unit match ones it knows exactly; the rest stay as free text, which won't merge on shopping lists
+    or match food searches. The import isn't finished until its warnings are dealt with: they list those lines with
+    what Spork's parser read in each, to link with update_recipe.
     """
-    return await run_tool(lambda ctx: _import_recipe_from_url(ctx, url, include_tags, include_categories))
+    return await run_tool(
+        lambda ctx: _import_recipe_from_url(ctx, url, include_tags, include_categories, allow_duplicate)
+    )
 
 
 def _set_recipe_image_from_url(ctx: ToolContext, recipe: str, url: str) -> RecipeDetail:
