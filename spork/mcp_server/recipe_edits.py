@@ -10,7 +10,7 @@ refuses a call whose version isn't the recipe's current one: the positions it na
 A section heading is stored on the entry that starts the section. Removing that entry moves its heading to the entry
 that takes its place, an added one first, so the rest of the section keeps it, unless the entry was nothing but the
 heading or that entry already starts the same section. Reordering moves a heading with its entry, and the result warns
-when it does.
+when it moves one the entry had before the call.
 """
 
 import hashlib
@@ -51,6 +51,19 @@ class _Changes[U: _Update, A: _Add](Protocol):
     add: list[A]
     remove: list[str]
     order: list[str] | None
+
+
+class _Ordering(Protocol):
+    """What decides a list's order after a change: what it adds where, removes and reorders."""
+
+    @property
+    def add(self) -> Sequence[_Add]: ...
+
+    @property
+    def remove(self) -> list[str]: ...
+
+    @property
+    def order(self) -> list[str] | None: ...
 
 
 def _quoted(ids: Sequence[str]) -> str:
@@ -166,13 +179,25 @@ def _keep_removed_headings[E](
 
 
 def _moved_heading_warnings[E](
-    kind: str, remaining: list[str], order: list[str], entries: dict[str, E], headings: Headings[E]
+    kind: str,
+    remaining: list[str],
+    order: list[str],
+    existing: dict[str, E],
+    entries: dict[str, E],
+    headings: Headings[E],
 ) -> list[str]:
-    """A warning for each entry starting a section that `order` put after a different set of entries."""
+    """
+    A warning for each entry that started a section before the call, still starts it, and that `order` put after a
+    different set of entries. A heading the call set, on an entry it also moved, is where the call meant it to be.
+    """
     warnings = []
     for position, id in enumerate(order):
         heading = headings.get(entries[id])
-        if heading and set(order[:position]) != set(remaining[: remaining.index(id)]):
+        if (
+            heading
+            and headings.get(existing[id]) == heading
+            and set(order[:position]) != set(remaining[: remaining.index(id)])
+        ):
             warnings.append(
                 f"The section '{heading}' moved with {kind} {id}, which starts it. If the section should stay where "
                 "it was, set it on the entry that should start it and clear it from this one."
@@ -204,7 +229,7 @@ def apply_changes[E, U: _Update, A: _Add](
     # Added entries get keys no id has, so a removed entry's heading can move onto one
     after: dict[str | None, list[str]] = defaultdict(list)
     for number, add in enumerate(changes.add):
-        key = f"+{number}"
+        key = added_key(number)
         entries[key] = create(add)
         after[add.after].append(key)
 
@@ -214,11 +239,32 @@ def apply_changes[E, U: _Update, A: _Add](
     warnings: list[str] = []
     if headings is not None:
         warnings += _keep_removed_headings(kind, ids, existing, entries, after, removed, headings)
-        warnings += _moved_heading_warnings(kind, remaining, order, entries, headings)
+        warnings += _moved_heading_warnings(
+            kind, remaining, order, dict(zip(ids, existing, strict=True)), entries, headings
+        )
 
-    result = [entries[key] for key in after[START]]
+    return [entries[key] for key in result_keys(ids, changes)], warnings
+
+
+def added_key(number: int) -> str:
+    """The key `result_keys` gives the entry `changes.add[number]` adds: one no id has."""
+    return f"+{number}"
+
+
+def result_keys(ids: list[str], changes: _Ordering) -> list[str]:
+    """
+    The list after `changes`, in order: the id each kept entry had before, and `added_key` for each added one. The
+    entry at position p of the saved list is the one at position p here.
+    """
+    after: dict[str | None, list[str]] = defaultdict(list)
+    for number, add in enumerate(changes.add):
+        after[add.after].append(added_key(number))
+
+    removed = set(changes.remove)
+    order = changes.order if changes.order is not None else [id for id in ids if id not in removed]
+    keys = list(after[START])
     for id in order:
-        result.append(entries[id])
-        result.extend(entries[key] for key in after[id])
-    result.extend(entries[key] for key in after[None])
-    return result, warnings
+        keys.append(id)
+        keys.extend(after[id])
+    keys.extend(after[None])
+    return keys

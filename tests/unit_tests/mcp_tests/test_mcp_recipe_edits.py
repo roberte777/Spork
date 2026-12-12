@@ -6,7 +6,7 @@ from typing import Any
 import pytest
 from mcp.server.mcpserver.exceptions import ToolError
 
-from spork.mcp_server.recipe_edits import Headings, apply_changes, check_changes, content_version
+from spork.mcp_server.recipe_edits import Headings, apply_changes, check_changes, content_version, result_keys
 from spork.mcp_server.tools.recipes import INGREDIENT_HEADINGS, STEP_HEADINGS, _sorted_names
 from spork.schema.recipe.recipe_ingredient import RecipeIngredient
 from spork.schema.recipe.recipe_step import RecipeStep
@@ -190,6 +190,23 @@ def test_order_that_keeps_sections_in_place_does_not_warn():
     _, warnings = apply_sectioned(Changes(order=["s1", "s3", "s2", "s4", "s5"]))
 
     assert warnings == []
+
+
+def test_order_does_not_warn_about_headings_the_call_set():
+    # 'Cream' is new on s3 and 'Topping' moves from s4 to s5: the call put each heading where it is
+    changes = Changes(
+        update=[Update("s3", "Cream"), Update("s4", ""), Update("s5", "Topping")], order=["s1", "s3", "s2", "s5", "s4"]
+    )
+    result, warnings = apply_sectioned(changes)
+
+    assert [entry.heading for entry in result] == ["Sauce", "Cream", None, "Topping", None]
+    assert warnings == []
+
+
+def test_result_keys_line_up_with_the_saved_list():
+    changes = Changes(remove=["s2"], order=["s3", "s1"], add=[Add("x", "s3"), Add("y", "start")])
+
+    assert result_keys(["s1", "s2", "s3"], changes) == ["+1", "s3", "+0", "s1"]
 
 
 def _ingredient(value: str, section: str | None = None) -> RecipeIngredient:
