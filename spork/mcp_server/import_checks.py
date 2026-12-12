@@ -77,19 +77,63 @@ def unlinked_ingredients_warning(ingredients: Sequence[RecipeIngredient]) -> str
     )
 
 
+def _heading_targets(ingredients: Sequence[RecipeIngredient]) -> list[tuple[list[str], str | None]]:
+    """
+    The heading-note entries in runs, each with the id of the first ingredient after it that isn't a heading note:
+    the entry its text belongs on as `section`. A run at the end of the list has None, since nothing follows it.
+    """
+    ids = item_ids(INGREDIENT_PREFIX, len(ingredients))
+    runs: list[tuple[list[str], str | None]] = []
+    run: list[str] = []
+    for id, ingredient in zip(ids, ingredients, strict=True):
+        if _heading_note(ingredient):
+            run.append(id)
+        elif run:
+            runs.append((run, id))
+            run = []
+    if run:
+        runs.append((run, None))
+    return runs
+
+
 def ingredient_heading_warning(ingredients: Sequence[RecipeIngredient]) -> str | None:
     """A warning naming the ingredients that look like section headings saved as ingredients, or None."""
-    ids = item_ids(INGREDIENT_PREFIX, len(ingredients))
-    headings = [id for id, ingredient in zip(ids, ingredients, strict=True) if _heading_note(ingredient)]
-    if not headings:
+    runs = _heading_targets(ingredients)
+    if not runs:
         return None
+    headings = [id for run, _ in runs for id in run]
+    moves = [(run, target) for run, target in runs if target is not None]
+    trailing = [id for run, target in runs if target is None for id in run]
+
     if len(headings) == 1:
-        found = f"{_named(headings, 'Ingredient', 'Ingredients')} looks like a section heading saved as an ingredient."
-        fix = "put its text as `section` on the next ingredient and remove the entry"
-    else:
-        found = f"{_named(headings, 'Ingredient', 'Ingredients')} look like section headings saved as ingredients."
-        fix = "put each one's text as `section` on the ingredient after it and remove the entry"
-    return f"{found} To fix, ask the user first, then with update_recipe {fix}."
+        found = f"Ingredient {headings[0]} looks like a section heading saved as an ingredient."
+        if moves:
+            fix = (
+                f"set its text, without the trailing colon, as `section` on ingredient {moves[0][1]} "
+                f"and remove {headings[0]}"
+            )
+        else:
+            fix = "remove it, since no ingredient follows it"
+        return f"{found} To fix, ask the user first, then with update_recipe {fix}."
+
+    found = f"{_named(headings, 'Ingredient', 'Ingredients')} look like section headings saved as ingredients."
+    fixes = []
+    if moves:
+        arrows = "; ".join(f"{_ids(run)} → {target}" for run, target in moves)
+        fixes.append(
+            "set each heading's text, without the trailing colon, as `section` on the ingredient it heads and "
+            f"remove the heading entry ({arrows})"
+        )
+    if trailing:
+        fixes.append(f"remove {_ids(trailing)}, since no ingredient follows {'it' if len(trailing) == 1 else 'them'}")
+    warning = f"{found} To fix, ask the user first, then with update_recipe {' and '.join(fixes)}."
+    for run, target in moves:
+        if len(run) > 1:
+            warning += (
+                f" Ingredient {target} takes only one section: use the text of {run[-1]}, the heading just before "
+                f"it, unless the user picks another, and remove {_ids(run)}."
+            )
+    return warning
 
 
 def step_warnings(steps: Sequence[RecipeStep]) -> list[str]:
