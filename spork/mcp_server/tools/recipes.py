@@ -39,6 +39,7 @@ from spork.services.recipe.recipe_data_service import ImageDownloadError, Invali
 from spork.services.scraper.scraper_strategies import ForceTimeoutException
 from spork.services.urls import url_constructors as urls
 
+from ..change_report import describe_changes
 from ..context import ToolContext, run_tool
 from ..import_checks import heading_only, import_warnings
 from ..ingredients import NameResolver, ResolvedNames
@@ -553,13 +554,17 @@ STEP_HEADINGS = Headings[RecipeStep](
 
 
 def _timer_warnings(old_steps: Sequence[RecipeStep], changes: InstructionChanges) -> list[str]:
-    """Steps whose text changed while a timer they had didn't: the timer may no longer match."""
+    """
+    Steps whose text changed while a timer they had didn't: the timer may no longer match. A new summary or section
+    doesn't count, nor does text sent back unchanged.
+    """
     steps = dict(zip(item_ids(STEP_PREFIX, len(old_steps)), old_steps, strict=True))
     warnings = []
     for change in changes.update:
         old = steps[change.id]
         sent = change.model_fields_set
-        if old.duration_seconds and "timer_seconds" not in sent and ({"text", "summary"} & sent):
+        text_changed = "text" in sent and (change.text or "").strip() != (old.text or "").strip()
+        if old.duration_seconds and "timer_seconds" not in sent and text_changed:
             warnings.append(
                 f"Step {change.id}'s text changed but its {old.duration_seconds}-second timer didn't. If the "
                 "step's time changed, update timer_seconds too."
@@ -739,13 +744,20 @@ def _attribute(ctx: ToolContext, recipe: RecipeOut, subject_key: str) -> None:
 
 
 def _write_result(
-    ctx: ToolContext, recipe: RecipeOut, names: ResolvedNames | None = None, warnings: list[str] | None = None
+    ctx: ToolContext,
+    recipe: RecipeOut,
+    names: ResolvedNames | None = None,
+    warnings: list[str] | None = None,
+    describe: Callable[[RecipeDetail], list[str]] | None = None,
 ) -> RecipeWriteResult:
+    """The result of a write. `describe` lists what changed, given the recipe as saved."""
+    detail = recipe_detail(ctx, recipe)
     return RecipeWriteResult(
-        **recipe_detail(ctx, recipe).model_dump(),
+        **detail.model_dump(),
         created_foods=[food.name for food in names.created_foods] if names else [],
         created_units=[unit.name for unit in names.created_units] if names else [],
         warnings=warnings or [],
+        changes=describe(detail) if describe else [],
     )
 
 
@@ -843,7 +855,8 @@ def _update_recipe(
     # Checked before the write, which would refuse too, but only after new foods and organizers were created
     if not ctx.recipe_service.can_update([found.slug]):
         raise PermissionDenied("The recipe is locked, or its household doesn't let other households edit it.")
-    if recipe_detail(ctx, found).version != version.strip():
+    before = recipe_detail(ctx, found)
+    if before.version != version.strip():
         raise ToolError(
             f"'{found.name}' changed since that version was read, so nothing was saved. Call get_recipe for the "
             "current version and its ids, then make the change again."
@@ -922,7 +935,14 @@ def _update_recipe(
         ) from e
     _attribute(ctx, updated, "recipe.updated-via-client")
     publish_recipe_updated(ctx.publish, ctx.translator, updated, ctx.group.slug, ctx.base_url)
-    return _write_result(ctx, updated, lookups.names, warnings)
+    describe = partial(
+        describe_changes,
+        before,
+        ingredients=lists.ingredients,
+        instructions=lists.instructions,
+        notes=lists.notes,
+    )
+    return _write_result(ctx, updated, lookups.names, warnings, describe)
 
 
 OrganizerChangesParam = Annotated[
@@ -974,7 +994,9 @@ async def update_recipe(
     resend the whole recipe to change part of it. A recipe edited in Spork since your get_recipe is refused; read it
     again. Ingredients follow the same rules as create_recipe. A section's heading belongs to the entry that starts
     it: removing that entry moves the heading to an entry added in its place, if that has no section of its own, else
-    to the next entry of the section, and `order` moves the heading with its entry. Check the result's warnings.
+    to the next entry of the section, and `order` moves the heading with its entry. Check the result's warnings, and
+    its changes, which list everything that differs from the version you read. The result's version and ids are
+    current: use them for a next change without reading the recipe again.
     """
     fields = RecipeFields(
         name=name,

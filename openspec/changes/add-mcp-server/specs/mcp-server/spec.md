@@ -196,6 +196,14 @@ Recipe writes SHALL take tags, categories and tools by name. Each name SHALL lin
 - **WHEN** a client calls `update_recipe` with the current version and only `servings: 6`
 - **THEN** the servings become 6 and every other field is unchanged
 
+#### Scenario: The result lists what changed
+- **WHEN** an update changes an ingredient's unit, adds an ingredient before it, and sets a step's summary
+- **THEN** the result's `changes` has one line for each, naming the entry by the id it had and the id it has now, before → after as the recipe page shows it, and nothing for entries that only shifted position
+
+#### Scenario: The result's version is current
+- **WHEN** a client sends a second update with the version the first update's result returned
+- **THEN** the second update is saved
+
 ### Requirement: Recipe update checks the version
 `update_recipe` SHALL require the `version` from `get_recipe`, and SHALL save nothing when the recipe's editable content changed since that version.
 
@@ -220,6 +228,14 @@ Recipe writes SHALL take tags, categories and tools by name. Each name SHALL lin
 #### Scenario: Step text edited without its timer
 - **WHEN** a client changes the text of a step that has a timer and leaves the timer alone
 - **THEN** the timer is kept and the result warns that it may no longer match
+
+#### Scenario: Step title set on a timed step
+- **WHEN** a client sets only the summary of a step that has a timer, or sends its text unchanged
+- **THEN** the result has no timer warning
+
+#### Scenario: Sections set while reordering
+- **WHEN** one call reorders ingredients and sets new sections on the entries it moves
+- **THEN** the result has no warning about sections moving, since only a heading an entry had before the call can move with it
 
 #### Scenario: Unknown id
 - **WHEN** a client updates ingredient `i9` on a recipe with one ingredient
