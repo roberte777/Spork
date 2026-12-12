@@ -1,3 +1,4 @@
+import json
 from collections.abc import Generator
 from typing import Any
 
@@ -407,7 +408,7 @@ def without_version(recipe: dict) -> dict:
 def test_update_changes_only_the_fields_sent(mcp_client: TestClient, api_token: str, full_recipe: dict):
     result = update(mcp_client, api_token, full_recipe, {"servings": 6})
 
-    assert without_version(result) == without_version({**full_recipe, "servings": 6})
+    assert without_version(result) == without_version({**full_recipe, "servings": 6, "changes": ["servings: 2 → 6"]})
     assert result["version"] != full_recipe["version"]
 
 
@@ -752,6 +753,24 @@ def test_sections_survive_removing_the_entry_that_starts_them(
         "it on the entry that should start it and clear it from this one."
     ]
 
+    # Headings set by the same call that reorders are where the call meant them, so nothing warns
+    result = update(
+        mcp_client,
+        api_token,
+        recipe,
+        {
+            "ingredients": {
+                "update": [{"id": "i1", "section": "Base"}, {"id": "i2", "section": "Garlic"}],
+                "order": ["i2", "i1"],
+            }
+        },
+    )
+    assert [(i.get("section"), i.get("food")) for i in result["ingredients"]] == [
+        ("Garlic", "garlic"),
+        ("Base", "butter"),
+    ]
+    assert result["warnings"] == []
+
 
 @pytest.mark.parametrize(
     ("changes", "message"),
@@ -796,6 +815,16 @@ def test_edit_steps_by_id(
     )
     assert result["instructions"][0]["timer_seconds"] == 1200
     assert "warnings" not in result or result["warnings"] == []
+
+    # A new title, or the same text sent back, leaves the step's time as it was: no warning
+    result = update(
+        mcp_client,
+        api_token,
+        linked_recipe,
+        {"instructions": {"update": [{"id": "s1", "summary": "Melt", "text": " Melt it for 20 minutes. "}]}},
+    )
+    assert result["instructions"][0]["summary"] == "Melt"
+    assert result["warnings"] == []
 
     # One step removed and another added: the step that stays keeps its own links, and the new one has none
     result = update(
@@ -1018,6 +1047,81 @@ def test_import_recipe_from_url(
     assert "created this via claude-code" in " ".join(timeline_subjects(api_client, unique_user, saved["id"]))
 
 
+def recipe_page(name: str, ingredients: list[str], steps: list[str]) -> str:
+    """A recipe page with schema.org data, as recipe sites publish."""
+    data = {
+        "@context": "https://schema.org",
+        "@type": "Recipe",
+        "name": name,
+        "recipeIngredient": ingredients,
+        "recipeInstructions": [{"@type": "HowToStep", "text": text} for text in steps],
+    }
+    return f'<html><head><script type="application/ld+json">{json.dumps(data)}</script></head><body></body></html>'
+
+
+def test_import_links_lines_that_match_exactly(
+    mcp_client: TestClient,
+    api_client: TestClient,
+    api_token: str,
+    unique_user,
+    pantry,
+    monkeypatch: pytest.MonkeyPatch,
+):
+    post(api_client, unique_user, api_routes.foods, {"name": "scallion", "pluralName": "scallions"})
+    lines = [
+        "2 tablespoons butter, softened",
+        "2 unit Scallions",
+        "1 cup chicken breasts",
+        "For the sauce:",
+        "3 cloves garlic",
+        "1 Shawarma Spice Blend",
+        "1 tablespoon butter or garlic",
+    ]
+    scrape_html(monkeypatch, recipe_page(f"Turkey Bowls {random_string(5)}", lines, ["Cook it all."]))
+
+    result = tool_data(
+        mcp_client, api_token, "import_recipe_from_url", {"url": f"https://example.com/{random_string()}"}
+    )
+
+    # The meal kit's 'unit' isn't a unit; a unit Spork lacks ('cloves') or a food it lacks leaves the line as text
+    assert [(i.get("quantity"), i.get("unit"), i.get("food"), i.get("note")) for i in result["ingredients"]] == [
+        (2, "tablespoon", "butter", "softened"),
+        (2, None, "scallion", None),
+        (1, "cup", "chicken breast", None),
+        (None, None, None, "For the sauce:"),
+        (None, None, None, "3 cloves garlic"),
+        (None, None, None, "1 Shawarma Spice Blend"),
+        (None, None, None, "1 tablespoon butter or garlic"),
+    ]
+    warning = result["warnings"][0]
+    assert warning.startswith("3 of 6 ingredients aren't linked to foods (i5, i6, i7)")
+    assert 'i5 "3 cloves garlic" reads as quantity 3, unit "cloves" (no such unit), food "garlic"' in warning
+    assert 'i6 "1 Shawarma Spice Blend" reads as quantity 1, food "Shawarma Spice Blend" (no such food)' in warning
+    # A line with alternatives is the user's choice
+    assert 'i7 "1 tablespoon butter or garlic" reads as' in warning and "with alternatives" in warning
+    saved = get_recipe(api_client, unique_user, result["slug"])
+    assert saved["recipeIngredient"][0]["originalText"] == "2 tablespoons butter, softened"
+
+
+def test_import_refuses_a_page_already_saved(
+    mcp_client: TestClient, api_token: str, unique_user, monkeypatch: pytest.MonkeyPatch
+):
+    url = f"https://example.com/{random_string()}"
+    scrape_html(monkeypatch, recipe_page(f"Turkey Bowls {random_string(5)}", ["1 lemon"], ["Squeeze it."]))
+    first = tool_data(mcp_client, api_token, "import_recipe_from_url", {"url": url})
+    before = recipe_names(unique_user)
+
+    # A trailing slash is the same page
+    message = tool_error(mcp_client, api_token, "import_recipe_from_url", {"url": f"{url}/"})
+
+    assert f"'{first['name']}' was already saved from {url}/ ({first['url']}), so nothing was imported" in message
+    assert "allow_duplicate: true" in message
+    assert recipe_names(unique_user) == before
+
+    second = tool_data(mcp_client, api_token, "import_recipe_from_url", {"url": url, "allow_duplicate": True})
+    assert second["id"] != first["id"]
+
+
 def test_import_page_without_a_recipe(
     mcp_client: TestClient, api_token: str, unique_user, monkeypatch: pytest.MonkeyPatch
 ):
@@ -1122,3 +1226,43 @@ def test_updated_through_an_api_token(
 
     subjects = timeline_subjects(api_client, unique_user, full_recipe["id"])
     assert f"{unique_user.full_name} updated this via claude-code" in subjects
+
+
+def test_update_lists_what_changed_and_its_result_is_current(
+    mcp_client: TestClient, api_token: str, linked_recipe: dict
+):
+    result = update(
+        mcp_client,
+        api_token,
+        linked_recipe,
+        {
+            "servings": 3,
+            "ingredients": {
+                "update": [{"id": "i1", "quantity": 2}],
+                "add": [{"after": "start", "note": "salt to taste"}],
+            },
+            "instructions": {"update": [{"id": "s2", "summary": "Garlic"}]},
+            "tags": {"add": ["Quick"]},
+        },
+    )
+
+    assert result["changes"] == [
+        "servings: none → 3",
+        'tags: added "Quick"',
+        'ingredient i1 added: "salt to taste"',
+        'ingredient i1, now i2: "1 cup butter" → "2 cups butter"',
+        'step s2: summary none → "Garlic"',
+    ]
+
+    # The result's version and ids are the recipe's current ones: a next change needs no new read
+    chained = tool_data(
+        mcp_client,
+        api_token,
+        "update_recipe",
+        {
+            "recipe": linked_recipe["id"],
+            "version": result["version"],
+            "ingredients": {"remove": ["i1"]},
+        },
+    )
+    assert chained["changes"] == ['ingredient i1 removed: "salt to taste"']

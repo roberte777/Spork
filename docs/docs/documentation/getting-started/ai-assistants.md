@@ -75,6 +75,10 @@ An assistant writes each ingredient as a quantity, unit, food and note, like "2 
 
 An assistant only adds a new food or unit to Spork when it asks to by name, and only if nothing similar already exists. When it does, it tells you which foods and units it added. Items added to a shopping list never create new foods.
 
+### Importing a recipe
+
+When an assistant imports a recipe from a web page, Spork links each ingredient to one of your foods and units, but only where the names match exactly. The rest stay as plain text, and the assistant is told to finish them with you, asking before it adds a new food or unit. A page you've already imported is refused unless you tell the assistant you want a second copy.
+
 ### Editing a recipe
 
 An assistant changes only the parts of a recipe it names: one ingredient's amount, one step's text, a tag. Everything else stays as it is, including step timers, links between steps and ingredients, and ingredient substitutions. If you edit the recipe in Spork after the assistant read it, its change is refused and it has to read the recipe again, so it can't overwrite your edit.

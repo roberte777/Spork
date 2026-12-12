@@ -43,6 +43,19 @@ def test_unlinked_ingredients_are_counted_and_named():
     assert "Ask the user before listing any food or unit in new_foods or new_units" in warning
 
 
+def test_unlinked_ingredients_come_with_what_the_parser_read():
+    ingredients = [free_text("1 Shawarma Spice Blend"), RecipeIngredient(quantity=1, food=food("egg"))]
+    readings = {"i1": 'i1 "1 Shawarma Spice Blend" reads as quantity 1, food "Shawarma Spice Blend" (no such food)'}
+
+    warning = unlinked_ingredients_warning(ingredients, readings)
+
+    assert warning is not None
+    assert warning.endswith(
+        "What Spork's parser read in each, a starting point to check against the line: "
+        'i1 "1 Shawarma Spice Blend" reads as quantity 1, food "Shawarma Spice Blend" (no such food).'
+    )
+
+
 def test_section_headings_are_not_ingredients():
     ingredients = [RecipeIngredient(title="Sauce"), free_text("1 tbsp soy sauce")]
 

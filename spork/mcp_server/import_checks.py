@@ -7,7 +7,7 @@ It also flags steps the scraper may have broken. The page's author didn't write 
 the import, unlike rewording what the author did write.
 """
 
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 
 from spork.schema.recipe.recipe_ingredient import RecipeIngredient
 from spork.schema.recipe.recipe_step import RecipeStep
@@ -38,7 +38,7 @@ def _reads_as_heading(text: str) -> bool:
     return text.endswith(":") and len(text) <= MAX_HEADING_LENGTH
 
 
-def _heading_note(ingredient: RecipeIngredient) -> bool:
+def heading_note(ingredient: RecipeIngredient) -> bool:
     """An entry whose note alone reads as a section heading, as scrapers save a heading in the ingredient list."""
     return not (
         ingredient.food or ingredient.unit or ingredient.quantity or ingredient.referenced_recipe
@@ -54,13 +54,18 @@ def _named(ids: Sequence[str], singular: str, plural: str) -> str:
     return f"{singular if len(ids) == 1 else plural} {_ids(ids)}"
 
 
-def unlinked_ingredients_warning(ingredients: Sequence[RecipeIngredient]) -> str | None:
-    """A warning naming the ingredients that link to no food, or None when every one does."""
+def unlinked_ingredients_warning(
+    ingredients: Sequence[RecipeIngredient], readings: Mapping[str, str] | None = None
+) -> str | None:
+    """
+    A warning naming the ingredients that link to no food, or None when every one does. `readings` describes, by id,
+    what the parser read in a line the import couldn't link.
+    """
     ids = item_ids(INGREDIENT_PREFIX, len(ingredients))
     entries = [
         (id, ingredient)
         for id, ingredient in zip(ids, ingredients, strict=True)
-        if not heading_only(ingredient) and not _heading_note(ingredient)
+        if not heading_only(ingredient) and not heading_note(ingredient)
     ]
     unlinked = [id for id, ingredient in entries if ingredient.food is None and ingredient.referenced_recipe is None]
     if not unlinked:
@@ -74,7 +79,15 @@ def unlinked_ingredients_warning(ingredients: Sequence[RecipeIngredient]) -> str
         "food with update_recipe, using foods search_foods finds, "
         "and set a quantity and unit only where the line states them, using units search_units finds. Ask the user "
         "before listing any food or unit in new_foods or new_units, and before splitting one line into two."
-    )
+    ) + _readings(unlinked, readings or {})
+
+
+def _readings(ids: Sequence[str], readings: Mapping[str, str]) -> str:
+    """What the parser read in each unlinked line, for the model to start from."""
+    known = [readings[id] for id in ids if id in readings]
+    if not known:
+        return ""
+    return " What Spork's parser read in each, a starting point to check against the line: " + "; ".join(known) + "."
 
 
 def _heading_targets(ingredients: Sequence[RecipeIngredient]) -> list[tuple[list[str], str | None]]:
@@ -86,7 +99,7 @@ def _heading_targets(ingredients: Sequence[RecipeIngredient]) -> list[tuple[list
     runs: list[tuple[list[str], str | None]] = []
     run: list[str] = []
     for id, ingredient in zip(ids, ingredients, strict=True):
-        if _heading_note(ingredient):
+        if heading_note(ingredient):
             run.append(id)
         elif run:
             runs.append((run, id))
@@ -181,7 +194,11 @@ def step_warnings(steps: Sequence[RecipeStep]) -> list[str]:
     return warnings
 
 
-def import_warnings(ingredients: Sequence[RecipeIngredient], steps: Sequence[RecipeStep]) -> list[str]:
+def import_warnings(
+    ingredients: Sequence[RecipeIngredient],
+    steps: Sequence[RecipeStep],
+    readings: Mapping[str, str] | None = None,
+) -> list[str]:
     """Everything an import may have left for the model to finish, ingredients first."""
-    ingredient_warnings = [unlinked_ingredients_warning(ingredients), ingredient_heading_warning(ingredients)]
+    ingredient_warnings = [unlinked_ingredients_warning(ingredients, readings), ingredient_heading_warning(ingredients)]
     return [warning for warning in ingredient_warnings if warning] + step_warnings(steps)
