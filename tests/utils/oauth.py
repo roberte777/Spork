@@ -107,11 +107,13 @@ def authorize_code(
     return approve(client, user, request_token)["code"]
 
 
-def exchange_code(client: TestClient, registered: RegisteredClient, code: str, verifier: str) -> Response:
+def exchange_code(
+    client: TestClient, registered: RegisteredClient, code: str, verifier: str, redirect_uri: str = REDIRECT_URI
+) -> Response:
     data = {
         "grant_type": "authorization_code",
         "code": code,
-        "redirect_uri": REDIRECT_URI,
+        "redirect_uri": redirect_uri,
         "client_id": registered.client_id,
         "code_verifier": verifier,
     }

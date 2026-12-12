@@ -51,6 +51,27 @@
       </section>
 
       <section
+        v-if="oauthAvailable"
+        class="sp-assistant__client"
+        aria-labelledby="assistant-chatgpt"
+      >
+        <h3
+          id="assistant-chatgpt"
+          class="sp-assistant__client-title"
+        >
+          {{ $t('mcp.chatgpt-title') }}
+        </h3>
+        <ol class="sp-assistant__steps">
+          <li>{{ $t('mcp.chatgpt-step-1') }}</li>
+          <li>{{ $t('mcp.chatgpt-step-2') }}</li>
+          <li>{{ $t('mcp.chatgpt-step-3') }}</li>
+        </ol>
+        <p class="sp-assistant__note">
+          {{ $t('mcp.chatgpt-note') }}
+        </p>
+      </section>
+
+      <section
         class="sp-assistant__client"
         aria-labelledby="assistant-claude-code"
       >
@@ -145,8 +166,8 @@
 <script setup lang="ts">
 /**
  * How to point an AI assistant at Spork's MCP server: the server URL with a copy button, and short
- * steps for claude.ai and Claude Code. Without OAuth, only API tokens work, so the card says so and
- * leaves out claude.ai.
+ * steps for claude.ai, ChatGPT and Claude Code. Without OAuth, only API tokens work, so the card says
+ * so and leaves out claude.ai and ChatGPT, which can only sign in with OAuth.
  */
 const props = defineProps<{
   /** The MCP server's address, or null to use `/mcp` under the address the browser reached Spork at */

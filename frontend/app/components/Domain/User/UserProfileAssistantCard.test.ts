@@ -37,12 +37,13 @@ describe("Connect an AI assistant card", () => {
     vi.stubGlobal("useRuntimeConfig", () => ({ public: { SUB_PATH: subPath } }));
   });
 
-  test("with OAuth, shows the URL and how to add it to claude.ai and Claude Code", () => {
+  test("with OAuth, shows the URL and how to add it to claude.ai, ChatGPT and Claude Code", () => {
     const wrapper = mountCard({ oauthAvailable: true });
     const text = wrapper.text();
 
     expect(text).toContain(URL);
     expect(text).toContain("Add custom connector");
+    expect(text).toContain("Add custom MCP server");
     expect(text).toContain("Claude Code");
     expect(text).not.toContain("can't connect");
 
@@ -58,11 +59,13 @@ describe("Connect an AI assistant card", () => {
     const wrapper = mountCard({ url: "http://192.168.1.10:9925/mcp", oauthAvailable: false });
     const text = wrapper.text();
 
-    expect(text).toContain("claude.ai and the Claude apps can't connect until an admin sets BASE_URL to an HTTPS address with no sub-path. API tokens still work.");
+    expect(text).toContain("claude.ai, ChatGPT and the Claude apps can't connect until an admin sets BASE_URL to an HTTPS address with no sub-path. API tokens still work.");
     expect(text).toContain("with an API token in place of <token>");
     expect(text).not.toContain("Add custom connector");
     expect(text).not.toContain("Choose Connect");
+    expect(text).not.toContain("Add custom MCP server");
     expect(wrapper.find("#assistant-claude-ai").exists()).toBe(false);
+    expect(wrapper.find("#assistant-chatgpt").exists()).toBe(false);
     expect(copied(wrapper)).toEqual([
       "http://192.168.1.10:9925/mcp",
       "claude mcp add --transport http spork http://192.168.1.10:9925/mcp --header \"Authorization: Bearer <token>\"",

@@ -1,12 +1,12 @@
 # AI Assistants
 
-Spork has a built-in [MCP](https://modelcontextprotocol.io) server, so an AI assistant such as Claude can search your recipes, write new ones, plan meals, and fill your shopping lists. The assistant acts as you: it sees what you see in Spork and can change what you can change, inside your own group and household.
+Spork has a built-in [MCP](https://modelcontextprotocol.io) server, so an AI assistant such as Claude or ChatGPT can search your recipes, write new ones, plan meals, and fill your shopping lists. The assistant acts as you: it sees what you see in Spork and can change what you can change, inside your own group and household.
 
 You'll find your server's address on your profile page, under **Connect an AI Assistant**. It's your Spork address followed by `/mcp`, for example `https://spork.example.com/mcp`.
 
 ## Before you start
 
-claude.ai and the Claude desktop and phone apps sign in to Spork with OAuth, the same "sign in and allow" flow you've seen on other sites. For that to work:
+claude.ai, the Claude desktop and phone apps, and ChatGPT sign in to Spork with OAuth, the same "sign in and allow" flow you've seen on other sites. For that to work:
 
 - An admin must set [`BASE_URL`](installation/backend-config.md) to your Spork address, and it must start with `https://`, or `http://localhost` for an assistant on the same machine.
 - Spork must be served at the root of its address, like `https://spork.example.com`, not under a path like `https://example.com/spork`.
@@ -22,6 +22,15 @@ If your server doesn't meet these, the **Connect an AI Assistant** card says so.
 3. Choose **Connect**. Claude opens Spork, where you sign in if you need to and choose **Allow**.
 
 A connector you add on claude.ai also works in the Claude desktop and phone apps.
+
+### ChatGPT
+
+1. On [chatgpt.com](https://chatgpt.com), open **Plugins**, select the plus button, and choose **Add custom MCP server**.
+2. Name it Spork, paste your server address, and choose **OAuth** for authentication.
+3. Confirm the warning and choose **Create as a plugin**.
+4. When ChatGPT asks you to connect, it opens Spork, where you sign in if you need to and choose **Allow**.
+
+To use Spork in a chat, type `@` and choose it. ChatGPT asks before it runs a tool that changes something, such as creating a recipe or adding to a shopping list. In a ChatGPT workspace, an admin may need to allow custom MCP servers first. See OpenAI's [guide to custom MCP servers](https://developers.openai.com/api/docs/guides/developer-mode) for more.
 
 ### Claude Code
 
@@ -84,7 +93,7 @@ When an assistant creates, imports or updates a recipe, the recipe's timeline sa
 
 ## Revoking access
 
-- **Apps that signed in with OAuth**, such as claude.ai: open your profile, then **Connected Apps**, and choose **Revoke**. The app is signed out straight away.
+- **Apps that signed in with OAuth**, such as claude.ai or ChatGPT: open your profile, then **Connected Apps**, and choose **Revoke**. The app is signed out straight away.
 - **API tokens**: delete the token on the **API Tokens** page.
 
 Changing your password also signs out every connected app. They stay in **Connected Apps**, and you can sign in again from the app to reconnect.

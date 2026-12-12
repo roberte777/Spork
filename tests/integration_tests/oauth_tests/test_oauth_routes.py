@@ -16,10 +16,19 @@ def test_authorization_server_metadata(oauth_client: TestClient):
     assert metadata["revocation_endpoint"] == f"{BASE_URL}/revoke"
     assert metadata["code_challenge_methods_supported"] == ["S256"]
     assert metadata["scopes_supported"] == ["spork"]
+    assert metadata["authorization_response_iss_parameter_supported"] is True
 
 
-def test_protected_resource_metadata(oauth_client: TestClient):
-    response = oauth_client.get("/.well-known/oauth-protected-resource/mcp")
+# RFC 9728's path-suffixed URL, which the 401 names, and the bare one ChatGPT tries
+PROTECTED_RESOURCE_METADATA_PATHS = [
+    "/.well-known/oauth-protected-resource/mcp",
+    "/.well-known/oauth-protected-resource",
+]
+
+
+@pytest.mark.parametrize("path", PROTECTED_RESOURCE_METADATA_PATHS)
+def test_protected_resource_metadata(oauth_client: TestClient, path: str):
+    response = oauth_client.get(path)
     assert response.status_code == 200
     metadata = response.json()
 
@@ -28,9 +37,29 @@ def test_protected_resource_metadata(oauth_client: TestClient):
     assert metadata["scopes_supported"] == ["spork"]
 
 
+def test_unauthorized_mcp_request_names_the_metadata(oauth_client: TestClient):
+    response = oauth_client.post("/mcp", json={"jsonrpc": "2.0", "id": 1, "method": "ping"})
+    assert response.status_code == 401
+    assert (
+        f'resource_metadata="{BASE_URL}/.well-known/oauth-protected-resource/mcp"'
+        in response.headers["www-authenticate"]
+    )
+
+
+@pytest.mark.parametrize("path", ["/.well-known/openid-configuration", "/.well-known/some/other/document"])
+@pytest.mark.parametrize("client_fixture", ["oauth_client", "lan_client", "default_base_url_client"])
+def test_unknown_well_known_paths_are_not_found(request: pytest.FixtureRequest, client_fixture: str, path: str):
+    client: TestClient = request.getfixturevalue(client_fixture)
+    response = client.get(path)
+    assert response.status_code == 404
+    assert response.headers["content-type"] == "application/json"
+    assert response.json() == {"detail": "Not Found"}
+
+
 OAUTH_REQUESTS = [
     ("GET", "/.well-known/oauth-authorization-server"),
     ("GET", "/.well-known/oauth-protected-resource/mcp"),
+    ("GET", "/.well-known/oauth-protected-resource"),
     ("GET", "/authorize"),
     ("POST", "/authorize"),
     ("POST", "/token"),

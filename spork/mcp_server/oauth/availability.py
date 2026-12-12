@@ -1,11 +1,16 @@
 from urllib.parse import urlsplit
 
+from pydantic import AnyHttpUrl, ConfigDict, TypeAdapter
+
 from spork.core.config import get_app_settings
 from spork.core.settings.settings import AppSettings
 
 LOCAL_HOSTS = frozenset({"localhost", "127.0.0.1"})
 
 MCP_PATH = "/mcp"
+
+_ISSUER_URL = TypeAdapter(AnyHttpUrl, config=ConfigDict(url_preserve_empty_path=True))
+"""Parses URLs as the SDK's auth models do: without adding a trailing slash to an empty path."""
 
 
 def oauth_available(settings: AppSettings | None = None) -> bool:
@@ -24,6 +29,14 @@ def oauth_available(settings: AppSettings | None = None) -> bool:
         return False
 
     return url.scheme == "https" or (url.scheme == "http" and url.hostname in LOCAL_HOSTS)
+
+
+def oauth_issuer(base_url: str) -> str:
+    """
+    The issuer as the authorization server metadata spells it. RFC 9207 clients compare the `iss` on a redirect to
+    it as a plain string, so it's parsed the way the SDK's metadata parses it.
+    """
+    return str(_ISSUER_URL.validate_python(base_url))
 
 
 def mcp_url_for(base_url: str) -> str:

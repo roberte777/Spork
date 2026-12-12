@@ -29,6 +29,7 @@ from spork.schema.oauth.oauth import (
 )
 from spork.services._base_service import BaseService
 
+from .availability import oauth_issuer
 from .tokens import (
     ACCESS_TOKEN_PREFIX,
     AUTHORIZATION_CODE_PREFIX,
@@ -283,11 +284,15 @@ class OAuthService(BaseService):
         return OAuthRequestOut(client_name=client.display_name, redirect_host=redirect_host(request.redirect_uri))
 
     def decide(self, request_token: str, user_id: UUID4, approve: bool) -> OAuthDecisionOut:
-        """Records the user's answer and returns where to send the browser: a code on allow, an error on deny."""
+        """
+        Records the user's answer and returns where to send the browser: a code on allow, an error on deny. Both
+        name the issuer (RFC 9207), so a client talking to several servers can tell which one answered.
+        """
         request, client = self.read_request(request_token)
+        iss = oauth_issuer(self.settings.BASE_URL)
         if not approve:
             return OAuthDecisionOut(
-                redirect_url=add_query_params(request.redirect_uri, error="access_denied", state=request.state)
+                redirect_url=add_query_params(request.redirect_uri, error="access_denied", state=request.state, iss=iss)
             )
 
         now = self.now()
@@ -305,7 +310,9 @@ class OAuthService(BaseService):
                 expires_at=now + AUTHORIZATION_CODE_LIFETIME,
             )
         )
-        return OAuthDecisionOut(redirect_url=add_query_params(request.redirect_uri, code=code, state=request.state))
+        return OAuthDecisionOut(
+            redirect_url=add_query_params(request.redirect_uri, code=code, state=request.state, iss=iss)
+        )
 
     # ================================================================
     # Codes and tokens
