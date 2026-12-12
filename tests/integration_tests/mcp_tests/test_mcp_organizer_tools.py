@@ -3,12 +3,17 @@ from typing import Any
 import pytest
 from fastapi.testclient import TestClient
 
+from spork.schema.labels import MultiPurposeLabelOut, MultiPurposeLabelSave
 from spork.schema.recipe.recipe_organizers import TagSave
 from tests.utils import api_routes
 from tests.utils.factories import random_string
 from tests.utils.fixture_schemas import TestUser
 from tests.utils.mcp import tool_data, tool_error
 from tests.utils.oauth import BASE_URL
+
+
+def add_label(user: TestUser, name: str) -> MultiPurposeLabelOut:
+    return user.repos.group_multi_purpose_labels.create(MultiPurposeLabelSave(name=name, group_id=user.group_id))
 
 
 def post(api_client: TestClient, user: TestUser, route: str, data: dict[str, Any]) -> Any:
@@ -84,6 +89,11 @@ def test_list_cookbooks(mcp_client: TestClient, api_client: TestClient, api_toke
     )
 
 
+def matches(result: dict[str, Any], index: int = 0) -> dict[str, Any]:
+    """The matches for the `index`th searched name."""
+    return result["results"][index]
+
+
 def test_search_foods_ranks_the_exact_name_first(
     mcp_client: TestClient, api_client: TestClient, api_token: str, unique_user: TestUser
 ):
@@ -92,23 +102,55 @@ def test_search_foods_ranks_the_exact_name_first(
     garlic = post(api_client, unique_user, api_routes.foods, {"name": "garlic", "aliases": [{"name": "ajo"}]})
     post(api_client, unique_user, api_routes.foods, {"name": "onion"})
 
-    result = tool_data(mcp_client, api_token, "search_foods", {"query": "garlic"})
-    ids = [item["id"] for item in result["items"]]
-    assert ids[:2] == [garlic["id"], powder["id"]]
-    assert result["total"] == 2
-    assert result["items"][0]["aliases"] == ["ajo"]
-    assert result["items"][0]["url"].endswith(f"?foods={garlic['id']}")
+    found = matches(tool_data(mcp_client, api_token, "search_foods", {"names": ["garlic"]}))
+    assert found["query"] == "garlic"
+    assert found["exact"] is True
+    assert [item["id"] for item in found["items"]][:2] == [garlic["id"], powder["id"]]
+    assert found["total"] == 2
+    assert found["items"][0]["aliases"] == ["ajo"]
+    assert found["items"][0]["url"].endswith(f"?foods={garlic['id']}")
+
+
+def test_search_foods_takes_many_names(
+    mcp_client: TestClient, api_client: TestClient, api_token: str, unique_user: TestUser
+):
+    suffix = random_string(5)
+    cumin = post(api_client, unique_user, api_routes.foods, {"name": f"cumin{suffix}"})
+    lemon = post(api_client, unique_user, api_routes.foods, {"name": f"lemon{suffix}"})
+    post(api_client, unique_user, api_routes.foods, {"name": f"lemon{suffix} zest"})
+    queries = [f"lemon{suffix}", f"cumin{suffix}", f"saffron{suffix}"]
+
+    result = tool_data(mcp_client, api_token, "search_foods", {"names": queries, "limit": 1})
+
+    assert [found["query"] for found in result["results"]] == queries
+    assert [item["id"] for item in matches(result, 0)["items"]] == [lemon["id"]]
+    assert matches(result, 0)["total"] == 2
+    assert [item["id"] for item in matches(result, 1)["items"]] == [cumin["id"]]
+    assert matches(result, 2) == {"query": queries[2], "exact": False, "total": 0, "items": []}
+
+
+def test_search_foods_marks_inexact_matches(
+    mcp_client: TestClient, api_client: TestClient, api_token: str, unique_user: TestUser
+):
+    name = f"basil {random_string(5)}"
+    post(api_client, unique_user, api_routes.foods, {"name": f"{name} leaves"})
+
+    found = matches(tool_data(mcp_client, api_token, "search_foods", {"names": [name]}))
+    assert found["total"] == 1
+    assert found["exact"] is False
 
 
 def test_search_units_matches_abbreviations(
     mcp_client: TestClient, api_client: TestClient, api_token: str, unique_user: TestUser
 ):
     tablespoon = post(api_client, unique_user, api_routes.units, {"name": "tablespoon", "abbreviation": "tbsp"})
-    post(api_client, unique_user, api_routes.units, {"name": "teaspoon", "abbreviation": "tsp"})
+    teaspoon = post(api_client, unique_user, api_routes.units, {"name": "teaspoon", "abbreviation": "tsp"})
 
-    result = tool_data(mcp_client, api_token, "search_units", {"query": "tbsp"})
-    assert result["items"][0]["id"] == tablespoon["id"]
-    assert result["items"][0]["abbreviation"] == "tbsp"
+    result = tool_data(mcp_client, api_token, "search_units", {"names": ["tbsp", "TSP"]})
+    assert matches(result, 0)["items"][0]["id"] == tablespoon["id"]
+    assert matches(result, 0)["items"][0]["abbreviation"] == "tbsp"
+    assert matches(result, 0)["exact"] is True
+    assert matches(result, 1)["items"][0]["id"] == teaspoon["id"]
 
 
 def test_search_foods_matches_aliases(
@@ -122,9 +164,10 @@ def test_search_foods_matches_aliases(
         {"name": f"green onion {random_string(5)}", "aliases": [{"name": alias}]},
     )
 
-    result = tool_data(mcp_client, api_token, "search_foods", {"query": alias.upper()})
-    assert [item["id"] for item in result["items"]] == [food["id"]]
-    assert result["items"][0]["aliases"] == [alias]
+    found = matches(tool_data(mcp_client, api_token, "search_foods", {"names": [alias.upper()]}))
+    assert [item["id"] for item in found["items"]] == [food["id"]]
+    assert found["items"][0]["aliases"] == [alias]
+    assert found["exact"] is True
 
 
 def test_search_units_matches_aliases(
@@ -135,9 +178,20 @@ def test_search_units_matches_aliases(
         api_client, unique_user, api_routes.units, {"name": f"spoon {random_string(5)}", "aliases": [{"name": alias}]}
     )
 
-    result = tool_data(mcp_client, api_token, "search_units", {"query": alias})
-    assert [item["id"] for item in result["items"]] == [unit["id"]]
+    found = matches(tool_data(mcp_client, api_token, "search_units", {"names": [alias]}))
+    assert [item["id"] for item in found["items"]] == [unit["id"]]
 
 
-def test_search_foods_needs_a_query(mcp_client: TestClient, api_token: str):
-    assert "query" in tool_error(mcp_client, api_token, "search_foods", {"query": ""})
+@pytest.mark.parametrize("names", [[], [""]])
+def test_search_foods_needs_names(mcp_client: TestClient, api_token: str, names: list[str]):
+    assert "names" in tool_error(mcp_client, api_token, "search_foods", {"names": names})
+
+
+def test_list_labels(mcp_client: TestClient, api_token: str, unique_user: TestUser):
+    suffix = random_string(5)
+    spices = add_label(unique_user, f"Spices{suffix}")
+    add_label(unique_user, f"Produce{suffix}")
+
+    result = tool_data(mcp_client, api_token, "list_labels", {"query": f"spices{suffix}"})
+    assert result["total"] == 1
+    assert result["items"] == [{"id": str(spices.id), "name": f"Spices{suffix}"}]

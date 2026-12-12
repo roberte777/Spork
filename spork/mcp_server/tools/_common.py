@@ -1,4 +1,4 @@
-from collections.abc import Callable, Sequence
+from collections.abc import Callable
 from typing import Annotated
 
 from mcp.server.mcpserver.exceptions import ToolError
@@ -63,9 +63,3 @@ def to_page[S: BaseModel, T](result: PaginationBase[S], convert: Callable[[S], T
         total=result.total,
         items=[convert(item) for item in result.items],
     )
-
-
-def slice_page[T](items: Sequence[T], page: int, per_page: int) -> Page[T]:
-    """One page of results that were ranked in memory."""
-    start = (page - 1) * per_page
-    return Page[T](page=page, per_page=per_page, total=len(items), items=list(items[start : start + per_page]))

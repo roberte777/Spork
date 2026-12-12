@@ -283,6 +283,17 @@ class NutritionInput(InputModel):
     unsaturated_fat_content: str | None = None
 
 
+class NewFoodInput(InputModel):
+    """A food to create, with the label that sorts it on shopping lists."""
+
+    name: str = Field(min_length=1, description="The food's name, exactly as an ingredient uses it.")
+    label: str | None = Field(
+        None,
+        description="The shopping list label the food is filed under, such as 'Produce' or 'Spices': one of the "
+        "group's labels, by name. list_labels lists them.",
+    )
+
+
 # ======================================================================================================================
 # Shopping list input
 
@@ -417,6 +428,30 @@ class UnitResult(ToolModel):
     plural_name: str | None = None
     abbreviation: str | None = None
     aliases: list[str] = []
+
+
+class LabelResult(ToolModel):
+    """A shopping list label, such as 'Produce', that foods are filed under."""
+
+    id: UUID
+    name: str
+
+
+class NameMatches[T](ToolModel):
+    """The closest matches to one searched name, best first."""
+
+    query: str
+    exact: bool = Field(
+        description="True when the first item is this name exactly, so recipes and lists can use the name as given."
+    )
+    total: int = Field(description="How many matches there are, including any past the limit.")
+    items: list[T]
+
+
+class NameSearchResult[T](ToolModel):
+    """The matches for each searched name, in the order the names were given."""
+
+    results: list[NameMatches[T]]
 
 
 # ======================================================================================================================

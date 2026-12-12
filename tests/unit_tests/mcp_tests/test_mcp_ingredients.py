@@ -4,8 +4,15 @@ import pytest
 from mcp.server.mcpserver.exceptions import ToolError
 from pydantic import TypeAdapter, ValidationError
 
-from spork.mcp_server.ingredients import NameResolver, ResolvedNames, suggest
-from spork.mcp_server.schemas import IngredientAdd, IngredientInput, InstructionInput, ShoppingListItemInput
+from spork.mcp_server.ingredients import NameResolver, ResolvedNames, normalize, suggest
+from spork.mcp_server.schemas import (
+    IngredientAdd,
+    IngredientInput,
+    InstructionInput,
+    NewFoodInput,
+    ShoppingListItemInput,
+)
+from spork.schema.labels import MultiPurposeLabelOut, MultiPurposeLabelSave
 from spork.schema.recipe.recipe_ingredient import (
     IngredientFoodAliasCreate,
     IngredientFoodOut,
@@ -207,6 +214,52 @@ def test_listed_new_food_is_created_only_by_create_new(unique_user: TestUser, fo
     assert names.food("gochujang") == names.created_foods[0]
     assert names.unit("pinch") == names.created_units[0]
     assert names.food("garlic") == foods["garlic"]
+
+
+@pytest.fixture(scope="module")
+def labels(unique_user: TestUser) -> dict[str, MultiPurposeLabelOut]:
+    return {
+        name: unique_user.repos.group_multi_purpose_labels.create(
+            MultiPurposeLabelSave(name=name, group_id=unique_user.group_id)
+        )
+        for name in ("Spices", "Canned Goods")
+    }
+
+
+def test_new_food_is_created_with_its_label(unique_user: TestUser, foods, labels):
+    names = resolve(
+        unique_user,
+        foods=["za'atar", "bouillon"],
+        new_foods=[NewFoodInput(name="za'atar", label=" spices "), NewFoodInput(name="bouillon")],
+    )
+    assert names.new_food_labels == {normalize("za'atar"): labels["Spices"].id}
+
+    names.create_new()
+    created = {food.name: food for food in names.created_foods}
+    assert created["za'atar"].label_id == labels["Spices"].id
+    assert created["bouillon"].label_id is None
+    names.discard_new()
+
+
+def test_unknown_label_is_rejected_with_the_closest(unique_user: TestUser, foods, labels):
+    before = food_names(unique_user)
+
+    with pytest.raises(ToolError) as error:
+        resolve(unique_user, foods=["tomato paste"], new_foods=[NewFoodInput(name="tomato paste", label="canned good")])
+
+    message = str(error.value)
+    assert "The label 'canned good' for the new food 'tomato paste' matches no label." in message
+    assert "Closest labels: 'Canned Goods'." in message
+    assert food_names(unique_user) == before
+
+
+def test_label_of_a_rejected_new_food_is_not_checked(unique_user: TestUser, foods, labels):
+    with pytest.raises(ToolError) as error:
+        resolve(unique_user, foods=["garlic"], new_foods=[NewFoodInput(name="garlic", label="nonsense")])
+
+    message = str(error.value)
+    assert "that food exists already" in message
+    assert "label" not in message
 
 
 def test_discard_new_deletes_what_create_new_created(unique_user: TestUser, foods, units):

@@ -64,6 +64,7 @@ from ..schemas import (
     InstructionInput,
     InstructionResult,
     InstructionUpdate,
+    NewFoodInput,
     NoteChanges,
     NoteEntry,
     NoteInput,
@@ -393,10 +394,11 @@ ToolsParam = Annotated[
 NutritionParam = Annotated[NutritionInput | None, Field(description="Nutrition per serving.")]
 SourceUrlParam = Annotated[str | None, Field(description="Where the recipe comes from.")]
 NewFoodsParam = Annotated[
-    list[str] | None,
+    list[NewFoodInput | str] | None,
     Field(
-        description="Foods to create, by the exact name an ingredient uses. Only list a food after search_foods "
-        "found no food it is: a name that is an existing food's name, plural or alias is rejected."
+        description="Foods to create, each {name, label} or just a name. The name is the exact one an ingredient "
+        "uses. Only list a food after search_foods found no food it is: a name that is an existing food's name, "
+        "plural or alias is rejected. Give each a label (list_labels lists them) so shopping lists sort it."
     ),
 ]
 NewUnitsParam = Annotated[
@@ -420,7 +422,7 @@ class RecipeFields:
     total_minutes: int | None = None
     nutrition: NutritionInput | None = None
     source_url: str | None = None
-    new_foods: list[str] | None = None
+    new_foods: list[NewFoodInput | str] | None = None
     new_units: list[str] | None = None
 
     def scalar_data(self, existing: RecipeOut | None = None) -> dict[str, Any]:
@@ -815,8 +817,8 @@ async def create_recipe(
     """
     Create a recipe owned by the user, with the household's default recipe settings. Ingredients are structured:
     each food and unit must match one Spork knows exactly, or the call saves nothing and returns the closest names to
-    choose from. To add a food or unit Spork doesn't have, list its name in new_foods or new_units. Returns the recipe
-    as saved, with the foods each ingredient linked to.
+    choose from. To add a food or unit Spork doesn't have, list it in new_foods (with its shopping list label) or
+    new_units. Returns the recipe as saved, with the foods each ingredient linked to.
     """
     fields = RecipeFields(
         name=name,

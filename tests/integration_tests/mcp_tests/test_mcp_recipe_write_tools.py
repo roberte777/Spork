@@ -11,6 +11,7 @@ from spork.pkgs import safehttp
 from spork.pkgs.safehttp.fetch import FetchResult
 from spork.pkgs.safehttp.transport import AsyncSafeTransport
 from spork.repos.all_repositories import get_repositories
+from spork.schema.labels import MultiPurposeLabelOut, MultiPurposeLabelSave
 from spork.schema.response.pagination import PaginationQuery
 from spork.services.recipe.recipe_data_service import RecipeDataService
 from spork.services.scraper.recipe_scraper import DEFAULT_SCRAPER_STRATEGIES
@@ -20,6 +21,10 @@ from tests.utils.fixture_schemas import TestUser
 from tests.utils.mcp import call_tool, create_api_token, tool_data, tool_error
 from tests.utils.oauth import BASE_URL, connect
 from tests.utils.recipe_data import get_recipe_test_cases
+
+
+def add_label(user: TestUser, name: str) -> MultiPurposeLabelOut:
+    return user.repos.group_multi_purpose_labels.create(MultiPurposeLabelSave(name=name, group_id=user.group_id))
 
 
 def post(api_client: TestClient, user: TestUser, route: str, data: dict[str, Any]) -> Any:
@@ -252,6 +257,52 @@ def test_new_food_listed(mcp_client: TestClient, api_token: str, unique_user, pa
     assert result["created_foods"] == ["gochujang"]
     assert result["ingredients"][0]["food"] == "gochujang"
     assert "gochujang" in food_names(unique_user)
+
+
+def test_new_food_with_a_label(mcp_client: TestClient, api_client: TestClient, api_token: str, unique_user, pantry):
+    label = add_label(unique_user, "Spices")
+
+    result = tool_data(
+        mcp_client,
+        api_token,
+        "create_recipe",
+        {
+            "name": random_string(),
+            "ingredients": [{"food": "shawarma seasoning"}, {"food": "chicken bouillon"}],
+            "new_foods": [{"name": "shawarma seasoning", "label": "spices"}, "chicken bouillon"],
+        },
+    )
+
+    assert sorted(result["created_foods"]) == ["chicken bouillon", "shawarma seasoning"]
+    foods = {
+        food.name: food
+        for food in unique_user.repos.ingredient_foods.page_all(PaginationQuery(page=1, per_page=-1)).items
+    }
+    assert foods["shawarma seasoning"].label_id == label.id
+    assert foods["chicken bouillon"].label_id is None
+
+
+def test_new_food_with_an_unknown_label(
+    mcp_client: TestClient, api_client: TestClient, api_token: str, unique_user, pantry
+):
+    add_label(unique_user, "Canned Goods")
+    name = random_string()
+
+    message = tool_error(
+        mcp_client,
+        api_token,
+        "create_recipe",
+        {
+            "name": name,
+            "ingredients": [{"food": "tomato paste"}],
+            "new_foods": [{"name": "tomato paste", "label": "Canned Good"}],
+        },
+    )
+
+    assert "The label 'Canned Good' for the new food 'tomato paste' matches no label" in message
+    assert "'Canned Goods'" in message
+    assert name not in recipe_names(unique_user)
+    assert "tomato paste" not in food_names(unique_user)
 
 
 def test_listed_name_that_duplicates_an_existing_food(mcp_client: TestClient, api_token: str, unique_user, pantry):
