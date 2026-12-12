@@ -68,7 +68,7 @@ The server SHALL expose exactly the 25 tools named below, each with a descriptio
 - **THEN** the response contains exactly `search_recipes`, `get_recipe`, `create_recipe`, `update_recipe`, `delete_recipe`, `import_recipe_from_url`, `set_recipe_image_from_url`, `list_tags`, `list_categories`, `list_tools`, `list_cookbooks`, `search_foods`, `search_units`, `list_labels`, `get_meal_plan`, `add_meal_plan_entry`, `update_meal_plan_entry`, `delete_meal_plan_entry`, `list_shopping_lists`, `get_shopping_list`, `add_shopping_list_items`, `add_recipe_to_shopping_list`, `check_shopping_list_items`, `remove_shopping_list_items` and `delete_shopping_list`, each with a description and an input schema
 
 ### Requirement: Tool result format
-Successful tools SHALL return JSON structured content holding ids, names, slugs, and a link to the item in the Spork UI. Search and list tools SHALL return summaries with pagination (page, per-page, total). Failures SHALL be returned as tool errors with a message the model can act on, not as protocol errors.
+Successful tools SHALL return JSON structured content holding ids, names, slugs, and a link to the item in the Spork UI where the item has a page there. List tools and `search_recipes` SHALL return summaries with pagination (page, per-page, total). The batch name searches (`search_foods`, `search_units`) SHALL return one result per name searched, each with the name, whether it matched exactly, the total match count and the closest matches. Failures SHALL be returned as tool errors with a message the model can act on, not as protocol errors.
 
 #### Scenario: Search results
 - **WHEN** a client calls `search_recipes` with `per_page: 10`

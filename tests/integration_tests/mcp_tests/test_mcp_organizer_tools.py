@@ -3,6 +3,7 @@ from typing import Any
 import pytest
 from fastapi.testclient import TestClient
 
+from spork.mcp_server.ingredients import NameResolver
 from spork.schema.labels import MultiPurposeLabelOut, MultiPurposeLabelSave
 from spork.schema.recipe.recipe_organizers import TagSave
 from tests.utils import api_routes
@@ -180,6 +181,51 @@ def test_search_units_matches_aliases(
 
     found = matches(tool_data(mcp_client, api_token, "search_units", {"names": [alias]}))
     assert [item["id"] for item in found["items"]] == [unit["id"]]
+
+
+def test_search_foods_marks_the_food_a_write_links_as_exact(
+    mcp_client: TestClient, api_client: TestClient, api_token: str, unique_user: TestUser
+):
+    # Two foods share a name once normalized: one as an alias, the other as its name. A write links the name to
+    # one of them, and search must put that one first as the exact match, whichever is the closer spelling.
+    name = f"scallion{random_string(5)}"
+    aliased = post(
+        api_client,
+        unique_user,
+        api_routes.foods,
+        {"name": f"green onion {random_string(5)}", "aliases": [{"name": name}]},
+    )
+    named = post(api_client, unique_user, api_routes.foods, {"name": name})
+    linked = NameResolver(unique_user.repos).resolve([name], []).food(name)
+    assert linked is not None
+
+    found = matches(tool_data(mcp_client, api_token, "search_foods", {"names": [name]}))
+    assert found["exact"] is True
+    assert found["items"][0]["id"] == str(linked.id)
+    assert {item["id"] for item in found["items"]} == {aliased["id"], named["id"]}
+    assert found["total"] == 2
+
+
+def test_search_units_marks_the_unit_a_write_links_as_exact(
+    mcp_client: TestClient, api_client: TestClient, api_token: str, unique_user: TestUser
+):
+    # 't' and 'T' are the same once normalized, so a write links either to one unit
+    suffix = random_string(5)
+    tablespoon = post(
+        api_client, unique_user, api_routes.units, {"name": f"tablespoon{suffix}", "abbreviation": f"T{suffix}"}
+    )
+    teaspoon = post(
+        api_client, unique_user, api_routes.units, {"name": f"teaspoon{suffix}", "abbreviation": f"t{suffix}"}
+    )
+    linked = NameResolver(unique_user.repos).resolve([], [f"T{suffix}"]).unit(f"T{suffix}")
+    assert linked is not None
+
+    for query in (f"t{suffix}", f"T{suffix}"):
+        found = matches(tool_data(mcp_client, api_token, "search_units", {"names": [query]}))
+        assert found["exact"] is True
+        assert found["items"][0]["id"] == str(linked.id)
+        assert {item["id"] for item in found["items"]} == {teaspoon["id"], tablespoon["id"]}
+        assert found["total"] == 2
 
 
 @pytest.mark.parametrize("names", [[], [""]])

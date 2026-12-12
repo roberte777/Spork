@@ -11,6 +11,7 @@ from spork.schema.cookbook.cookbook import CookBookOut
 from spork.schema.labels import MultiPurposeLabelOut, MultiPurposeLabelSummary
 from spork.schema.recipe.recipe_ingredient import IngredientFoodOut, IngredientUnitOut
 from spork.schema.recipe.recipe_organizers import OrganizerOut
+from spork.services.parser_services._base import DataMatcher
 from spork.services.urls import url_constructors as urls
 
 from ..context import ToolContext, run_tool
@@ -126,35 +127,35 @@ SearchLimit = Annotated[
 ]
 
 
-def _rank[T: IngredientFoodOut | IngredientUnitOut](
-    query: str, items: Sequence[T], names: dict[str, list[str]]
-) -> tuple[list[T], bool]:
+def _rank[T: IngredientFoodOut | IngredientUnitOut](query: str, found: Sequence[T], exact: T | None) -> list[T]:
     """
-    Closest first: an exact name (or plural, alias or abbreviation) match, then names that start with the query,
-    then by similarity. So "garlic" comes before "garlic powder". Also returns whether the first is an exact match,
-    compared the way recipe and list writes link names (see `ingredients.normalize`).
+    Closest first: the exact match, then names that start with the query, then by similarity. So "garlic" comes
+    before "garlic powder". `exact` leads even when the search didn't find it.
     """
     wanted = query.strip().lower()
-    wanted_key = normalize(query)
-
-    def tier(item: T) -> int:
-        if wanted_key in {normalize(name) for name in names[str(item.id)] if name}:
-            return 0
-        return 1 if item.name.lower().startswith(wanted) else 2
 
     def key(item: T) -> tuple[int, float, str]:
         name = item.name.lower()
-        return tier(item), -fuzz.ratio(wanted, name), name
+        return 0 if name.startswith(wanted) else 1, -fuzz.ratio(wanted, name), name
 
-    ranked = sorted(items, key=key)
-    return ranked, bool(ranked) and tier(ranked[0]) == 0
+    others = sorted((item for item in found if exact is None or item.id != exact.id), key=key)
+    return ([exact] if exact is not None else []) + others
 
 
 def _matches[T: IngredientFoodOut | IngredientUnitOut, R](
-    query: str, found: Sequence[T], names: dict[str, list[str]], convert: Callable[[T], R], limit: int
+    query: str, found: Sequence[T], by_alias: dict[str, T], convert: Callable[[T], R], limit: int
 ) -> NameMatches[R]:
-    ranked, exact = _rank(query, found, names)
-    return NameMatches[R](query=query, exact=exact, total=len(ranked), items=[convert(item) for item in ranked[:limit]])
+    """
+    The exact match is the row a recipe or list write would link `query` to: the one `DataMatcher` keys by its
+    normalized form (see `ingredients.normalize`). Other rows whose names normalize the same way rank as ordinary
+    matches, since a write would never link to them.
+    """
+    wanted_key = normalize(query)
+    exact = by_alias.get(wanted_key) if wanted_key else None
+    ranked = _rank(query, found, exact)
+    return NameMatches[R](
+        query=query, exact=exact is not None, total=len(ranked), items=[convert(item) for item in ranked[:limit]]
+    )
 
 
 def _food_result(ctx: ToolContext, food: IngredientFoodOut) -> FoodResult:
@@ -168,16 +169,14 @@ def _food_result(ctx: ToolContext, food: IngredientFoodOut) -> FoodResult:
     )
 
 
-def _food_matches(ctx: ToolContext, query: str, limit: int) -> NameMatches[FoodResult]:
+def _food_matches(ctx: ToolContext, matcher: DataMatcher, query: str, limit: int) -> NameMatches[FoodResult]:
     foods = ctx.repos.ingredient_foods.search_with_aliases(query)
-    names = {
-        str(food.id): [food.name, food.plural_name or "", *(alias.name for alias in food.aliases)] for food in foods
-    }
-    return _matches(query, foods, names, partial(_food_result, ctx), limit)
+    return _matches(query, foods, matcher.foods_by_alias, partial(_food_result, ctx), limit)
 
 
 def _search_foods(ctx: ToolContext, queries: list[str], limit: int) -> NameSearchResult[FoodResult]:
-    return NameSearchResult[FoodResult](results=[_food_matches(ctx, query, limit) for query in queries])
+    matcher = DataMatcher(ctx.repos)
+    return NameSearchResult[FoodResult](results=[_food_matches(ctx, matcher, query, limit) for query in queries])
 
 
 async def search_foods(names: SearchNames, limit: SearchLimit = DEFAULT_SEARCH_LIMIT) -> NameSearchResult[FoodResult]:
@@ -199,23 +198,14 @@ def _unit_result(unit: IngredientUnitOut) -> UnitResult:
     )
 
 
-def _unit_matches(ctx: ToolContext, query: str, limit: int) -> NameMatches[UnitResult]:
+def _unit_matches(ctx: ToolContext, matcher: DataMatcher, query: str, limit: int) -> NameMatches[UnitResult]:
     units = ctx.repos.ingredient_units.search_with_aliases(query)
-    names = {
-        str(unit.id): [
-            unit.name,
-            unit.plural_name or "",
-            unit.abbreviation or "",
-            unit.plural_abbreviation or "",
-            *(alias.name for alias in unit.aliases),
-        ]
-        for unit in units
-    }
-    return _matches(query, units, names, _unit_result, limit)
+    return _matches(query, units, matcher.units_by_alias, _unit_result, limit)
 
 
 def _search_units(ctx: ToolContext, queries: list[str], limit: int) -> NameSearchResult[UnitResult]:
-    return NameSearchResult[UnitResult](results=[_unit_matches(ctx, query, limit) for query in queries])
+    matcher = DataMatcher(ctx.repos)
+    return NameSearchResult[UnitResult](results=[_unit_matches(ctx, matcher, query, limit) for query in queries])
 
 
 async def search_units(names: SearchNames, limit: SearchLimit = DEFAULT_SEARCH_LIMIT) -> NameSearchResult[UnitResult]:
