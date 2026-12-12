@@ -224,6 +224,14 @@ Recipe writes SHALL take tags, categories and tools by name. Each name SHALL lin
 - **WHEN** a client calls `import_recipe_from_url` with a recipe page URL
 - **THEN** a recipe is created from that page and the result includes its slug and UI link
 
+#### Scenario: Imported ingredients aren't linked to foods
+- **WHEN** an import saves ingredients that link to no food or recipe
+- **THEN** the result's warnings say how many, name their ids, and say to link them with `update_recipe`, asking the user before creating any food or unit
+
+#### Scenario: Import may have broken steps
+- **WHEN** an imported step has no text, repeats an earlier step, or is a short line ending in a colon
+- **THEN** the result's warnings name those steps and say to propose a fix and ask the user first
+
 #### Scenario: Page has no recipe
 - **WHEN** the URL has no recipe the scraper can read
 - **THEN** it returns a tool error and nothing is created

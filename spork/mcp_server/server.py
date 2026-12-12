@@ -33,6 +33,15 @@ Results include a `url` for each item's page in Spork; share it when the user wa
 Recipes are the user's own work. To change one, read it with get_recipe, then change only what the user asked for,
 naming entries by the ids get_recipe returned. Don't rewrite wording, fix formatting or reorder anything the user
 didn't ask about. Tell the user about any warnings update_recipe returns.
+
+Ingredients should link to foods and units, so they merge on shopping lists and match food searches. Use the generic
+food ("soy sauce", not a brand's soy sauce) and put brands and preparation in the note. Never create a food or unit
+without asking: gather the new ones a recipe needs and ask the user about them together. Ask, too, before splitting
+one line into two ("bok choy and napa cabbage") or when a unit isn't a real one. An ingredient needs no quantity.
+
+An import isn't finished until its warnings are dealt with. Linking its ingredients, and fixing what the import broke
+(merged or split steps, headings saved as steps, repeated steps), are part of importing, not changes the user didn't
+ask for. Propose step fixes and ask first, and don't reword what the recipe's author wrote.
 """.strip()
 
 

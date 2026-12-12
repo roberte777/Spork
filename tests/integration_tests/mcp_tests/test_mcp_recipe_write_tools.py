@@ -960,6 +960,7 @@ def test_import_recipe_from_url(
     assert result["slug"] == case.expected_slug
     assert result["url"].endswith(f"/r/{case.expected_slug}")
     assert len(result["instructions"]) >= case.num_steps
+    assert "ingredients aren't linked to foods" in result["warnings"][0]
     saved = get_recipe(api_client, unique_user, case.expected_slug)
     assert len(saved["recipeIngredient"]) == case.num_ingredients
     assert saved["userId"] == str(unique_user.user_id)

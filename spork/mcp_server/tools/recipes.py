@@ -40,6 +40,7 @@ from spork.services.scraper.scraper_strategies import ForceTimeoutException
 from spork.services.urls import url_constructors as urls
 
 from ..context import ToolContext, run_tool
+from ..import_checks import heading_only, import_warnings
 from ..ingredients import NameResolver, ResolvedNames
 from ..recipe_edits import (
     INGREDIENT_PREFIX,
@@ -132,7 +133,7 @@ def _ingredients(ctx: ToolContext, recipe: RecipeOut) -> list[IngredientResult]:
             food=ingredient.food.name if ingredient.food else None,
             note=ingredient.note or None,
             recipe=_linked_recipe_ref(ctx, ingredient.referenced_recipe),
-            display=None if _heading_only(ingredient) else ingredient.display or None,
+            display=None if heading_only(ingredient) else ingredient.display or None,
         )
         for id, ingredient in zip(ids, recipe.recipe_ingredient, strict=True)
     ]
@@ -453,17 +454,6 @@ def _section(value: str | None) -> str | None:
     return value.strip() if value and value.strip() else None
 
 
-def _heading_only(ingredient: RecipeIngredient) -> bool:
-    """An entry that carries a section title alone: no food, unit, note, quantity or linked recipe."""
-    return not (
-        ingredient.food
-        or ingredient.unit
-        or (ingredient.note or "").strip()
-        or ingredient.quantity
-        or ingredient.referenced_recipe
-    )
-
-
 def _id_of(item: Any) -> Any:
     return getattr(item, "id", None) if item is not None else None
 
@@ -515,7 +505,7 @@ class _Lookups:
         if _ingredient_content(new) != _ingredient_content(old):
             new.original_text = None
         new.display = ""
-        if _heading_only(new) and not new.title:
+        if heading_only(new) and not new.title:
             raise ToolError(f"Ingredient {change.id} would have nothing left. Remove it instead.")
         return new
 
@@ -523,7 +513,7 @@ class _Lookups:
 INGREDIENT_HEADINGS = Headings[RecipeIngredient](
     get=lambda ingredient: ingredient.title or None,
     set=lambda ingredient, heading: ingredient.model_copy(update={"title": heading}),
-    only=_heading_only,
+    only=heading_only,
 )
 
 
@@ -1051,7 +1041,7 @@ def _import_recipe_from_url(
 
     _attribute(ctx, recipe, "recipe.created-via-client")
     publish_recipe_created(ctx.publish, ctx.translator, recipe, ctx.group.slug, ctx.base_url)
-    return _write_result(ctx, recipe)
+    return _write_result(ctx, recipe, warnings=import_warnings(recipe.recipe_ingredient, recipe.recipe_instructions))
 
 
 async def import_recipe_from_url(
@@ -1061,7 +1051,8 @@ async def import_recipe_from_url(
 ) -> RecipeWriteResult:
     """
     Import a recipe from a web page, as the Spork UI's import does, including its image. The recipe is owned by the
-    user. Check the result: imported ingredients may not be linked to foods.
+    user. The import isn't finished until its warnings are dealt with: ingredients come in as free text, not linked
+    to foods, so they won't merge on shopping lists or match food searches until linked with update_recipe.
     """
     return await run_tool(lambda ctx: _import_recipe_from_url(ctx, url, include_tags, include_categories))
 
