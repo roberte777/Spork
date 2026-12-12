@@ -390,6 +390,11 @@ class RecipeWriteResult(RecipeDetail):
     created_foods: list[str] = Field([], description="Foods this call created, from new_foods.")
     created_units: list[str] = Field([], description="Units this call created, from new_units.")
     warnings: list[str] = Field([], description="Things the change may have left wrong. Tell the user about them.")
+    changes: list[str] = Field(
+        [],
+        description="update_recipe only: everything that differs from the version you read, one line each, as the "
+        "recipe page shows it, before → after. Check each line is what you meant, and tell the user what changed.",
+    )
 
 
 class DeleteResult(ToolModel):

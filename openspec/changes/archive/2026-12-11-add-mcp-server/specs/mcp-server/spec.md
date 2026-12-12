@@ -196,6 +196,14 @@ Recipe writes SHALL take tags, categories and tools by name. Each name SHALL lin
 - **WHEN** a client calls `update_recipe` with the current version and only `servings: 6`
 - **THEN** the servings become 6 and every other field is unchanged
 
+#### Scenario: The result lists what changed
+- **WHEN** an update changes an ingredient's unit, adds an ingredient before it, and sets a step's summary
+- **THEN** the result's `changes` has one line for each, naming the entry by the id it had and the id it has now, before → after as the recipe page shows it, and nothing for entries that only shifted position
+
+#### Scenario: The result's version is current
+- **WHEN** a client sends a second update with the version the first update's result returned
+- **THEN** the second update is saved
+
 ### Requirement: Recipe update checks the version
 `update_recipe` SHALL require the `version` from `get_recipe`, and SHALL save nothing when the recipe's editable content changed since that version.
 
@@ -221,6 +229,14 @@ Recipe writes SHALL take tags, categories and tools by name. Each name SHALL lin
 - **WHEN** a client changes the text of a step that has a timer and leaves the timer alone
 - **THEN** the timer is kept and the result warns that it may no longer match
 
+#### Scenario: Step title set on a timed step
+- **WHEN** a client sets only the summary of a step that has a timer, or sends its text unchanged
+- **THEN** the result has no timer warning
+
+#### Scenario: Sections set while reordering
+- **WHEN** one call reorders ingredients and sets new sections on the entries it moves
+- **THEN** the result has no warning about sections moving, since only a heading an entry had before the call can move with it
+
 #### Scenario: Unknown id
 - **WHEN** a client updates ingredient `i9` on a recipe with one ingredient
 - **THEN** it returns a tool error naming `i9`, and nothing is saved
@@ -230,15 +246,29 @@ Recipe writes SHALL take tags, categories and tools by name. Each name SHALL lin
 - **THEN** the tag it created is deleted again
 
 ### Requirement: Recipe import from URL
-`import_recipe_from_url` SHALL scrape the URL the same way the UI's import does, including the image, and SHALL create a recipe owned by the user.
+`import_recipe_from_url` SHALL scrape the URL the same way the UI's import does, including the image, and SHALL create a recipe owned by the user. Before saving, it SHALL link each ingredient line whose parsed food, and unit if it names one, match the group's exactly, by the same rule as recipe writes. It SHALL refuse a URL a recipe of the group was already saved from, unless the call passes `allow_duplicate: true`.
 
 #### Scenario: Import succeeds
 - **WHEN** a client calls `import_recipe_from_url` with a recipe page URL
 - **THEN** a recipe is created from that page and the result includes its slug and UI link
 
+#### Scenario: Ingredient lines that match are linked
+- **GIVEN** the group has the foods butter and scallion, and the unit tablespoon
+- **WHEN** a client imports a page listing "2 tablespoons butter, softened" and "2 unit Scallions"
+- **THEN** the first is saved as 2 tablespoon butter with the note "softened" and the second as 2 scallion with no unit, each keeping its line as original text
+
+#### Scenario: Ingredient lines that don't match stay as text
+- **WHEN** an imported line names a food or unit the group doesn't have, or offers alternatives ("butter or oil")
+- **THEN** the line is saved as text, unlinked
+
 #### Scenario: Imported ingredients aren't linked to foods
 - **WHEN** an import saves ingredients that link to no food or recipe
-- **THEN** the result's warnings say how many, name their ids, and say to link each to a food with `update_recipe`, setting a quantity and unit only where the line states them, and asking the user before creating any food or unit
+- **THEN** the result's warnings say how many, name their ids, say to link each to a food with `update_recipe`, setting a quantity and unit only where the line states them, and asking the user before creating any food or unit, and show what the parser read in each line with the closest existing foods or units
+
+#### Scenario: Page already imported
+- **GIVEN** a recipe of the group was saved from a URL
+- **WHEN** a client imports that URL, with or without a trailing slash
+- **THEN** it returns a tool error naming that recipe and `allow_duplicate`, and nothing is created; with `allow_duplicate: true` the page is imported again
 
 #### Scenario: Imported ingredient lines read as section headings
 - **WHEN** an import saves an ingredient whose only text is a short line ending in a colon, such as "For the sauce:"

@@ -42,6 +42,9 @@ one line into two ("bok choy and napa cabbage") or when a unit isn't a real one.
 An import isn't finished until its warnings are dealt with. Linking its ingredients, and fixing what the import broke
 (merged or split steps, headings saved as steps, repeated steps), are part of importing, not changes the user didn't
 ask for. Propose step fixes and ask first, and don't reword what the recipe's author wrote.
+
+After an import, when the steps have no titles, or the ingredients split cleanly by what they make (a rice, a sauce, a
+topping), offer to add step titles or ingredient sections. Add them only once the user agrees.
 """.strip()
 
 
