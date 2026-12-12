@@ -553,6 +553,18 @@ class RepositoryRecipes(RecipeSuggestionMixin, HouseholdRepositoryGeneric[Recipe
             return None
         return self.schema.model_validate(dbrecipe)
 
+    def get_by_source_url(self, url: str) -> RecipeSummary | None:
+        """The group's first recipe saved from `url`, which a trailing slash doesn't make a different page."""
+        bare = url.strip().rstrip("/")
+        stmt = (
+            sa.select(RecipeModel)
+            .filter(RecipeModel.group_id == self.group_id, RecipeModel.org_url.in_([bare, f"{bare}/"]))
+            .order_by(RecipeModel.created_at)
+            .limit(1)
+        )
+        dbrecipe = self.session.execute(stmt).scalars().one_or_none()
+        return RecipeSummary.model_validate(dbrecipe) if dbrecipe is not None else None
+
     def all_ids(self, group_id: UUID4) -> Sequence[UUID4]:
         stmt = sa.select(RecipeModel.id).filter(RecipeModel.group_id == group_id)
         return self.session.execute(stmt).scalars().all()
