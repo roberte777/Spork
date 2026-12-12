@@ -13,7 +13,7 @@
 
 ## 3. Card and docs
 
-- [x] 3.1 Add a ChatGPT section to `UserProfileAssistantCard.vue` with `en-US` strings, name ChatGPT in the OAuth-unavailable warning and the card description, and verify with `just ui-check` and a look at the card on desktop and phone widths
+- [x] 3.1 Add a ChatGPT section to `UserProfileAssistantCard.vue`, behind a Claude or ChatGPT toggle, with `en-US` strings, name ChatGPT in the OAuth-unavailable warning and the card description, and verify with `just ui-check` and a look at the card on desktop and phone widths
 - [x] 3.2 Add ChatGPT steps to `docs/docs/documentation/getting-started/ai-assistants.md` and verify the page builds with `just docs`
 
 ## 4. Integration

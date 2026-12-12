@@ -9,7 +9,7 @@ Users want to connect Spork to ChatGPT as well as Claude. ChatGPT looks for the 
 - Serve the `/mcp` protected resource metadata at `/.well-known/oauth-protected-resource` as well as `/.well-known/oauth-protected-resource/mcp`.
 - Answer 404 with JSON, never the SPA page, for any other `/.well-known/` path, such as `openid-configuration`, whether or not OAuth is available, so discovery falls back to the documents Spork does serve.
 - Add the issuer as `iss` to the authorization response on allow and on deny (RFC 9207), and advertise `authorization_response_iss_parameter_supported`. With it, ChatGPT uses its stable redirect URI, `https://chatgpt.com/connector_platform_oauth_redirect`, instead of one per connection.
-- The **Connect an AI Assistant** card and the AI assistants docs page gain ChatGPT instructions, and the OAuth-unavailable warning names ChatGPT too.
+- The **Connect an AI Assistant** card gets a Claude or ChatGPT toggle that switches its instructions. The AI assistants docs page gains ChatGPT steps, and the OAuth-unavailable warning names ChatGPT too.
 - Out of scope:
   - Client ID Metadata Documents (CIMD); ChatGPT falls back to dynamic client registration, which Spork already supports.
   - The Apps SDK extras: `search`/`fetch` tools, per-tool `securitySchemes`, widgets.
