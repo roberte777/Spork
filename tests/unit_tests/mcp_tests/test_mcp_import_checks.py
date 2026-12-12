@@ -98,9 +98,31 @@ def test_consecutive_heading_notes_share_the_ingredient_after_them():
 
     assert warning == (
         "Ingredients i1, i2 look like section headings saved as ingredients. To fix, ask the user first, then with "
-        "update_recipe set each heading's text, without the trailing colon, as `section` on the ingredient it heads "
-        "and remove the heading entry (i1, i2 → i3). Ingredient i3 takes only one section: use the text of i2, the "
-        "heading just before it, unless the user picks another, and remove i1, i2."
+        "update_recipe use the text of i2, the last heading before ingredient i3, without the trailing colon, as the "
+        "`section` of i3 unless the user picks another of i1, i2, and remove i1, i2."
+    )
+    # The run gets one instruction: never one that sets every heading on the ingredient it shares.
+    assert "set each heading's text" not in warning
+    assert "i1, i2 → i3" not in warning
+
+
+def test_a_heading_run_and_a_lone_heading_each_get_one_instruction():
+    ingredients = [
+        free_text("Ingredients:"),
+        free_text("For the crust:"),
+        free_text("2 cups flour"),
+        free_text("Filling:"),
+        free_text("1 apple"),
+    ]
+
+    warning = ingredient_heading_warning(ingredients)
+
+    assert warning == (
+        "Ingredients i1, i2, i4 look like section headings saved as ingredients. To fix, ask the user first, then "
+        "with update_recipe set the heading's text, without the trailing colon, as `section` on the ingredient it "
+        "heads and remove the heading entry (i4 → i5); use the text of i2, the last heading before ingredient i3, "
+        "without the trailing colon, as the `section` of i3 unless the user picks another of i1, i2, and remove "
+        "i1, i2."
     )
 
 
@@ -119,7 +141,7 @@ def test_a_trailing_heading_note_among_others_is_only_removed():
     warning = ingredient_heading_warning(ingredients)
 
     assert warning is not None
-    assert warning.endswith("remove the heading entry (i1 → i2) and remove i3, since no ingredient follows it.")
+    assert warning.endswith("remove the heading entry (i1 → i2); remove i3, since no ingredient follows it.")
 
 
 def test_an_ingredient_with_an_amount_or_long_note_is_not_a_heading():

@@ -117,23 +117,26 @@ def ingredient_heading_warning(ingredients: Sequence[RecipeIngredient]) -> str |
         return f"{found} To fix, ask the user first, then with update_recipe {fix}."
 
     found = f"{_named(headings, 'Ingredient', 'Ingredients')} look like section headings saved as ingredients."
+    # A lone heading moves onto the ingredient after it. Several headings in a row get their own instruction instead,
+    # since that ingredient takes only one section.
+    singles = [(run[0], target) for run, target in moves if len(run) == 1]
     fixes = []
-    if moves:
-        arrows = "; ".join(f"{_ids(run)} → {target}" for run, target in moves)
+    if singles:
+        arrows = "; ".join(f"{id} → {target}" for id, target in singles)
+        whose = "the heading's" if len(singles) == 1 else "each heading's"
         fixes.append(
-            "set each heading's text, without the trailing colon, as `section` on the ingredient it heads and "
+            f"set {whose} text, without the trailing colon, as `section` on the ingredient it heads and "
             f"remove the heading entry ({arrows})"
         )
-    if trailing:
-        fixes.append(f"remove {_ids(trailing)}, since no ingredient follows {'it' if len(trailing) == 1 else 'them'}")
-    warning = f"{found} To fix, ask the user first, then with update_recipe {' and '.join(fixes)}."
     for run, target in moves:
         if len(run) > 1:
-            warning += (
-                f" Ingredient {target} takes only one section: use the text of {run[-1]}, the heading just before "
-                f"it, unless the user picks another, and remove {_ids(run)}."
+            fixes.append(
+                f"use the text of {run[-1]}, the last heading before ingredient {target}, without the trailing colon, "
+                f"as the `section` of {target} unless the user picks another of {_ids(run)}, and remove {_ids(run)}"
             )
-    return warning
+    if trailing:
+        fixes.append(f"remove {_ids(trailing)}, since no ingredient follows {'it' if len(trailing) == 1 else 'them'}")
+    return f"{found} To fix, ask the user first, then with update_recipe {'; '.join(fixes)}."
 
 
 def step_warnings(steps: Sequence[RecipeStep]) -> list[str]:
